@@ -17,8 +17,16 @@ version =
     ws.versions.document.plugin
         .get()
 
+// GBL-014 — channel-projected BOM platform (Central = real platform, JitPack = POM-only).
+val centralChannel = providers.gradleProperty("channel").getOrElse("jitpack") == "central"
+
+
 dependencies {
-    implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
+    if (centralChannel) {
+                implementation(platform("education.cccp:workspace-bom:0.0.139"))
+            } else {
+                implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
+            }
 
     // kotlin-stdlib is pulled transitively (and pinned by the BOM). The
     // kotlin-stdlib-jdk8 shim is an empty 953-byte artifact since Kotlin 1.8
@@ -47,23 +55,23 @@ dependencies {
     implementation(libs.langchain4j.ollama)
 
     // LLM bridge — partage avec planner-gradle (compileOnly, evite duplication)
-    compileOnly("com.github.cccp-education.planner-gradle:planner-plugin:0.0.1")
+    compileOnly(ws.planner.plugin)
 
     // PlantUML — composition (contenant→contenu), implementation pour validation syntaxique post-traduction
-    implementation(libs.plantuml.plugin)
+    implementation(ws.plantuml.plugin)
 
     // N0 contract — PlantUML diagram block types (EPIC PLT-DIAGRAM-OWNERSHIP).
     // The validation type (SyntaxValidationResult) lives in the contract, not the
     // plugin: document consumes the N0 contract directly (D2 — ends the N2→N2 type
     // coupling; the plugin is kept only for PlantumlService, the native parser).
-    implementation(libs.plantuml.contracts)
+    implementation(ws.plantuml.contracts)
 
     // N0 contracts — i18n (internationalisation documents)
     // + opencode-session (traçabilité release notes, vision MEM-4 — non implémenté, gardé pour roadmap)
     // + pipeline-contracts (release notes generator, MEM-2 DOC-8)
-    implementation(libs.i18n.contracts)
-    implementation(libs.opencode.session.contracts)
-    implementation(libs.pipeline.contracts)
+    implementation(ws.i18n.contracts)
+    implementation(ws.opencode.session.contracts)
+    implementation(ws.pipeline.contracts)
 
     // Coroutines — ContentTranslationService parallel translation
     implementation(libs.kotlinx.coroutines.core)
