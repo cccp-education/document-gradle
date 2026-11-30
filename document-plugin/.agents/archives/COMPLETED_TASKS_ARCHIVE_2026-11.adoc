@@ -1,0 +1,2 @@
+
+[2026-11-30] Session 297 — canal dual (Central + Portal), JitPack desactive, defaut `central` ; publication Central/Portal, migration central, conventions 0.0.20, BOM 0.0.140.

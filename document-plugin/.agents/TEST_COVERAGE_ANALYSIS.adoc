@@ -1952,3 +1952,7 @@ garde `ReleaseWorkflow.check(workflow, contract)` accepte la délégation. Aucun
 test métier modifié, aucune couverture retirée. Preuve = CI `43503173120`
 verte (jobs static/unit/publish-local + shards inchangés).
 
+
+== Session 297 (2026-11-30) — canal dual
+
+Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`) ; aucun test metier ajoute. Preuve = CI.

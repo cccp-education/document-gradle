@@ -989,3 +989,7 @@ Voir aussi : `TAXONOMIE_WORKSPACE.adoc` (racine workspace) pour l'ontologie comp
 == Session 293 — JitPack mirror (CNV-16)
 
 Publication JitPack de document-plugin 0.0.30 (le tag v0.0.30 a aussi déclenché le workflow Central → échec doublon attendu). JitPack : 0.0.30 — POM HTTP 200.
+
+== Session 297 (2026-11-30) — canal dual (Central + Portal)
+
+Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut `central`. Rapports : `.agents/sessions/`.
