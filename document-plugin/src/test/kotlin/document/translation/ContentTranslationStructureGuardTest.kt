@@ -41,6 +41,10 @@ Fin.
 
     private fun targetFile(): File = tempDir.resolve("article-en.adoc")
 
+    private class IdentityTranslationService : TranslationService {
+        override fun translate(request: TranslationRequest): TranslationResult = TranslationResult.Success(request.sourceText)
+    }
+
     private class NewlineHeadingService : TranslationService {
         override fun translate(request: TranslationRequest): TranslationResult =
             if (request.sourceText == "Introduction") {
@@ -103,6 +107,21 @@ Fin.
             DocumentTranslator.structureSignature(renderedBlocks),
         )
         assertFalse(target.readText().lines().any { it.trim() == "== Injected" })
+    }
+
+    @Test
+    fun `a source-returning translation is rejected and the target is untouched`() {
+        val source = sourceFile()
+        val target = targetFile()
+        val service = ContentTranslationService(IdentityTranslationService(), parser, AsciiDocRenderer())
+
+        val exception =
+            assertFailsWith<TranslationException> {
+                service.translateSingleFileWithBlockDelta(source, target, emptyMap(), "fr", "ar")
+            }
+
+        assertTrue(exception.message.orEmpty().contains("returned the source text unchanged"))
+        assertFalse(target.exists(), "the source fallback must not be written over a validated variant")
     }
 
     @Test
