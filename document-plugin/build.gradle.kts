@@ -1,5 +1,4 @@
 import build.CucumberTaskSpec
-import org.gradle.plugin.compatibility.compatibility
 
 plugins {
     id("education.cccp.build.gradle-plugin") version "0.0.23"
@@ -354,11 +353,6 @@ gradlePlugin {
             displayName = "Document Plugin"
             description = "Gradle plugin for AsciiDoc document creation and multi-format publication (HTML, PDF, EPUB, DocBook, ManPage) via AsciidoctorJ."
             tags.set(listOf("asciidoc", "documentation", "pdf", "html", "epub", "asciidoctorj", "publishing"))
-            compatibility {
-                features {
-                    configurationCache = false
-                }
-            }
         }
     }
 }
