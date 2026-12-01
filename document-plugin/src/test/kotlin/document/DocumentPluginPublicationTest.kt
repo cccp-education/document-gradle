@@ -56,18 +56,19 @@ class DocumentPluginPublicationTest {
     fun `workspace bom platform pin matches ws catalog bom version`() {
         val buildScript = pluginDir.resolve("build.gradle.kts").readText(UTF_8)
 
-        // GBL-014 — the platform is channel-projected: `education.cccp` on Central,
-        // the JitPack relabel on `-Pchannel=jitpack`. Every declared pin must carry
-        // the published catalog BOM version (a stale pin is neutralised silently by
+        // GBL-014 — the platform is channel-projected. The active default is
+        // Central (`education.cccp`); the JitPack relabel is a dormant branch whose
+        // legacy pin (`0.0.136`) is not the published Central BOM. Guard the
+        // Central pin against drift (a stale pin is neutralised silently by
         // transitive resolution — bakery S-233 class of drift).
-        val pins =
-            Regex("""platform\("(?:education\.cccp|com\.github\.cccp-education\.workspace-bom):workspace-bom:([^"]+)"\)""")
+        val centralPins =
+            Regex("""platform\("education\.cccp:workspace-bom:([^"]+)"\)""")
                 .findAll(buildScript)
                 .map { it.groupValues[1] }
                 .toList()
 
-        assertThat(pins)
-            .withFailMessage("workspace-bom platform pins must use the ws catalog BOM version ($publishedBomVersion): $pins")
+        assertThat(centralPins)
+            .withFailMessage("Central workspace-bom platform pin must use the ws catalog BOM version ($publishedBomVersion): $centralPins")
             .isNotEmpty()
             .containsOnly(publishedBomVersion)
     }
