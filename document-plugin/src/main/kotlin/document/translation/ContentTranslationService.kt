@@ -213,6 +213,14 @@ class ContentTranslationService(
             renderedBlocks = renderedBlocks,
             sourceLabel = file.path,
         )
+        // DOC-SOURCE-FALLBACK — never overwrite a variant with the source text.
+        TranslationSourceFallbackGuard.requireNoSourceFallback(
+            sourceArticle = sourceArticle,
+            renderedContent = outcome.content,
+            sourceLanguage = sourceLanguage,
+            targetLanguage = targetLanguage,
+            articleLabel = file.name,
+        )
         file.writeText(outcome.content)
     }
 
@@ -240,6 +248,13 @@ class ContentTranslationService(
                     sourceBlocks = sourceArticle.blocks,
                     renderedBlocks = renderedBlocks,
                     sourceLabel = sourceFile.path,
+                )
+                TranslationSourceFallbackGuard.requireNoSourceFallback(
+                    sourceArticle = sourceArticle,
+                    renderedContent = translated.content,
+                    sourceLanguage = sourceLanguage,
+                    targetLanguage = targetLanguage,
+                    articleLabel = sourceFile.name,
                 )
                 targetFile.writeText(translated.content)
                 translated.trace
@@ -279,6 +294,13 @@ class ContentTranslationService(
                     sourceBlocks = sourceArticle.blocks,
                     renderedBlocks = renderedBlocks,
                     sourceLabel = sourceFile.path,
+                )
+                TranslationSourceFallbackGuard.requireNoSourceFallback(
+                    sourceArticle = sourceArticle,
+                    renderedContent = rendered,
+                    sourceLanguage = sourceLanguage,
+                    targetLanguage = targetLanguage,
+                    articleLabel = sourceFile.name,
                 )
                 targetFile.writeText(rendered)
                 translatedArticle.trace
