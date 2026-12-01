@@ -1956,3 +1956,11 @@ verte (jobs static/unit/publish-local + shards inchangés).
 == Session 297 (2026-11-30) — canal dual
 
 Tests de garde realignes le cas echeant (BOM platform 0.0.140, branche `central`) ; aucun test metier ajoute. Preuve = CI.
+
+== Session 298 (2026-12-01) — garde source-fallback
+
+Tests ajoutés : `TranslationSourceFallbackGuardTest` (5 UT : prose FR identique
+refusée, traduction arabe acceptée, code identique autorisé, label PlantUML FR
+refusé, titre marque seule autorisé) + `ContentTranslationStructureGuardTest`
+1 test write-path (service LLM identité → aucun fichier cible). Preuve : CI
+`46723033447` verte ; 0 test supprimé.

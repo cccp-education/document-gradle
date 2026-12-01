@@ -1,0 +1,9 @@
+= Archive des tâches complétées — Décembre 2026 (document)
+
+== Session 298 — 2026-12-01 — garde source-fallback + release 0.0.31
+
+* `TranslationSourceFallbackGuard` branché sur les 3 chemins d'écriture.
+* 5 UT + 1 test write-path ; CI `46723033447` verte.
+* MEMPHIS catalogue `0.0.146` → document `0.0.31` (Central + Portal, tag
+  `v0.0.31`, bundle `109428bf-920c-47ca-bf00-e6f94192e5ac`).
+* Garde de publication channel-aware.

@@ -1,0 +1,11 @@
+
+== ✅ DOC-SOURCE-FALLBACK — garde write-time langue/source (S-298, 2026-12-01)
+
+* Incident cheroliv `ar` : un run a écrit le texte source français (front matter
+  + labels PlantUML) par-dessus des variantes validées. Garde
+  `TranslationSourceFallbackGuard` : une sortie identique à la source française
+  n'est jamais écrite (variante préservée, bloc `PENDING`).
+* 5 UT + 1 test write-path ; release `document-plugin 0.0.31` (Central + Portal,
+  tag `v0.0.31`, catalogue `0.0.146`). CI verte `46723033447`.
+* Reste : généraliser le contrôle aux scripts non latins (au-delà du
+  byte-identique) et à la préservation des attributs front matter locaux.

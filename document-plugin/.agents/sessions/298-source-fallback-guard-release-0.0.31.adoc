@@ -1,0 +1,51 @@
+= Session 298 — Garde source-fallback + release `document-plugin 0.0.31`
+
+:date: 2026-12-01
+:statut: ✅ TERMINÉE
+:type: fix + release
+
+== Contexte
+
+Incident cheroliv.com (2026-12-01) : un run de traduction `ar` a réécrit 13
+articles avec le **texte source français** (front matter + labels PlantUML) et
+supprimé `:jbake-lang: ar`. L'adaptateur a renvoyé `Success` sur une réponse
+identique à la source ; rien ne l'arrêtait avant l'écriture. Violation directe de
+la Loi de l'Économie d'Encre (écrasement d'un résultat validé).
+
+== Correctif
+
+* `document.translation.TranslationSourceFallbackGuard` (objet pur) : refuse une
+  sortie **identique à la source** quand la source ressemble à de la prose
+  française (≥ 2 tokens + un mot fonction FR) — front matter (`title`,
+  `summary`, `description`), blocs prose traduisibles, blocs `[plantuml]`.
+  Identifiants, marques, blocs de code et fragments techniques restent autorisés.
+* Branché sur les **3 chemins d'écriture** de `ContentTranslationService`
+  (`translateSingleFile` + les 2 branches delta) : l'exception est levée **avant**
+  `writeText` ; la variante validée est intacte et le bloc reste `PENDING`.
+* Garde de publication rendue channel-aware (pin BOM Central actif) — la CI
+  document, rouge avant la session, est verte.
+
+== Tests
+
+* `TranslationSourceFallbackGuardTest` : 5 tests (prose FR identique refusée,
+  traduction arabe acceptée, code identique autorisé, label PlantUML FR refusé,
+  titre marque seule autorisé).
+* `ContentTranslationStructureGuardTest` : un service LLM qui renvoie la source
+  ne produit **aucun fichier** cible (preuve write-path « un seul bloc »).
+
+== Preuves et release
+
+* CI `Test` `46723033447` **VERTE** (commits `9efd002`/`ed98a30`/`7e0de51`).
+* DAG : catalogue MEMPHIS **0.0.146** (document 0.0.31 ; la 0.0.145 d'une session
+  concurrente ne le déclarait pas) → document re-pin `v0.0.146`, self **0.0.31**
+  (commit `0ddc1cd`, CI `46723033447`).
+* Publication Central bundle `109428bf-920c-47ca-bf00-e6f94192e5ac` + **Portal** ;
+  propagation repo1 : pom/jar/marker **200** ; tag **`v0.0.31`**.
+* Test réel « un bloc » (`/tmp`, `nemotron-3-super:cloud`) : traduction arabe
+  valide, garde non déclenché.
+
+== Suite
+
+* Cheroliv : lot `ar` partiel (8 articles traduits + front matter réparé),
+  46 blocs diagrammes restent `PENDING`. Reprise fichier par fichier avec le
+  garde actif.
