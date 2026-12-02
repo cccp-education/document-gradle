@@ -605,7 +605,7 @@ class AsciiDocParser {
         }
         if (i < lines.size) i++
 
-        val rows = parseTableRows(cellLines)
+        val rows = parseTableRows(cellLines, cols)
         if (rows.isEmpty()) {
             return PivotBlock.Table(cols, header = emptyList(), rows = emptyList(), headerOption = headerOption) to i
         }
@@ -614,9 +614,21 @@ class AsciiDocParser {
         return PivotBlock.Table(cols, header, bodyRows, headerOption = headerOption) to i
     }
 
-    private fun parseTableRows(cellLines: List<String>): List<List<List<PivotInline>>> {
+    private fun parseTableRows(
+        cellLines: List<String>,
+        cols: String?,
+    ): List<List<List<PivotInline>>> {
         val rows = mutableListOf<List<List<PivotInline>>>()
         var currentRow = mutableListOf<List<PivotInline>>()
+        // S-095 — a standard AsciiDoc table writes one row per `|` line, but the
+        // legacy pivot grouped every consecutive `|` line into a single row until a
+        // blank line. Corpus tables without blank separators were therefore merged
+        // into one enormous row (measured on zh/0122: a 5-column table became a
+        // single 55-cell line, `cols count (2) does not match body row 0 column
+        // count (8)`). When `[cols=…]` declares the width, finalise the row as soon
+        // as it holds that many cells: the cell-per-line style (`| A` newline `| B`)
+        // still works, and contiguous full rows split correctly.
+        val expectedColumns = cols?.split(",")?.size ?: 0
         for (line in cellLines) {
             if (line.isBlank()) {
                 if (currentRow.isNotEmpty()) {
@@ -638,6 +650,10 @@ class AsciiDocParser {
             val cells = splitTableCells(line)
             for (cell in cells) {
                 currentRow.add(parseInline(cell.trim()))
+            }
+            if (expectedColumns > 0 && currentRow.size >= expectedColumns) {
+                rows.add(currentRow)
+                currentRow = mutableListOf()
             }
         }
         if (currentRow.isNotEmpty()) rows.add(currentRow)

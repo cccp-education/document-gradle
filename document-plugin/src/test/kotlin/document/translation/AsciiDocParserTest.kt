@@ -368,6 +368,39 @@ class AsciiDocParserTest {
     }
 
     @Test
+    fun `splits contiguous body rows on the declared column count`() {
+        // S-095 — a 2-column table whose body rows are written one `|` line each
+        // (no blank separator) must yield one row per line. The legacy pivot merged
+        // them into a single 6-cell row, which the renderer emitted on one line
+        // (measured on zh/0122: `cols count (2) does not match body row 0 column
+        // count (8)`).
+        val adoc =
+            """
+            title=Test
+            date=2026-01-01
+            type=page
+            status=published
+            ~~~~~~
+
+            [cols="2,2"]
+            |===
+            | Metrique | Valeur
+
+            | A | 1
+            | B | 2
+            | C | 3
+            |===
+            """.trimIndent()
+
+        val table = parser.parse(adoc).blocks[0] as PivotBlock.Table
+
+        assertEquals(1, table.header.size)
+        assertEquals(3, table.rows.size)
+        assertEquals(2, table.rows[0].size)
+        assertEquals("C", (table.rows[2][0][0] as PivotInline.Text).text)
+    }
+
+    @Test
     fun `parses table without cols spec as null cols`() {
         val adoc =
             """
