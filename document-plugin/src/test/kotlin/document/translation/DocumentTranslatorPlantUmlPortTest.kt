@@ -45,6 +45,30 @@ class "Utilisateur"
     }
 
     @Test
+    fun `translate localises the alt of a plantuml block header`() {
+        val preservingPort =
+            object : PlantUmlTranslationPort {
+                override fun translate(request: PlantUmlTranslationRequest): PlantUmlTranslationOutcome =
+                    PlantUmlTranslationOutcome.Preserved("semantic identity")
+            }
+        val translator = DocumentTranslator(fakeService, plantUmlPort = preservingPort)
+        val source = """title=Test
+
+[plantuml, format=svg, id=diag, alt="Matrice de décision"]
+----
+@startuml
+U --> Foo.Bar
+@enduml
+----
+"""
+
+        val result = translator.translate(source, "fr", "en")
+
+        assertTrue(result.contains("alt=\"Matrice de décision [EN]\""), result)
+        assertTrue(result.contains("[plantuml, format=svg, id=diag"), result)
+    }
+
+    @Test
     fun `a preserved outcome keeps the source block verbatim`() {
         val preservingPort =
             object : PlantUmlTranslationPort {

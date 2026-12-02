@@ -443,23 +443,47 @@ class DocumentTranslator(
         articleTitle: String,
         blockIndex: Int,
     ): BlockTranslation {
+        // The block header carries the accessibility `alt="…"` prose, which the N0
+        // port never sees (it receives only the plantuml content). Translate it
+        // here so the published `alt` matches the target language and the site's
+        // diagram detector — which measures the header too — can converge.
+        val localized = block.copy(header = translateDiagramHeader(block.header, sourceLanguage, targetLanguage))
         val request =
             PlantUmlTranslationRequest(
-                block = PlantUmlBlock(raw = block.content),
+                block = PlantUmlBlock(raw = localized.content),
                 sourceLanguage = sourceLanguage,
                 targetLanguage = targetLanguage,
             )
         val outcome = plantUmlPort!!.translate(request)
         return when (outcome) {
             is PlantUmlTranslationOutcome.Translated -> {
-                val translated = block.copy(content = outcome.block.raw)
+                val translated = localized.copy(content = outcome.block.raw)
                 // Validate only a translated block (the source was validated upstream
                 // by the port's round-trip gate; a preserved block carries no new risk).
                 val trace = validateTranslatedPlantUml(translated.content, articleTitle, blockIndex, strategy = "n0-port")
                 BlockTranslation(translated, trace)
             }
-            is PlantUmlTranslationOutcome.Preserved -> BlockTranslation(block)
+            is PlantUmlTranslationOutcome.Preserved -> BlockTranslation(localized)
         }
+    }
+
+    /**
+     * Localises the `alt="…"` prose of a `[plantuml, …]` block header. The header
+     * is AsciiDoc (not PlantUML), so it goes through the editorial translation
+     * service. A failure or blank translation keeps the source header byte-identical.
+     */
+    private fun translateDiagramHeader(
+        header: String,
+        sourceLanguage: String,
+        targetLanguage: String,
+    ): String {
+        if (header.isBlank()) return header
+        val match = ALT_ATTRIBUTE.find(header) ?: return header
+        val altText = match.groupValues[1]
+        if (altText.isBlank()) return header
+        val translated = doTranslate(altText, sourceLanguage, targetLanguage).text
+        if (translated.isBlank() || translated == altText) return header
+        return header.replace(match.value, "alt=\"$translated\"")
     }
 
     private fun validateTranslatedPlantUml(
@@ -586,6 +610,9 @@ class DocumentTranslator(
     )
 
     companion object {
+        /** The `alt="…"` accessibility prose of a `[plantuml, …]` block header. */
+        private val ALT_ATTRIBUTE = Regex("\\balt\\s*=\\s*\"([^\"]*)\"")
+
         /**
          * Block count and kind sequence of [blocks].
          *

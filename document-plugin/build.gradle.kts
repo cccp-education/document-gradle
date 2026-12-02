@@ -359,18 +359,14 @@ gradlePlugin {
 
 publishingConventions {
     publicationType = "PLUGIN"
+    pomName = gradlePlugin.plugins.getByName("document").displayName
+    pomDescription = gradlePlugin.plugins.getByName("document").description
 }
 
 // RELOCATION : garde comme echappatoire future.
 // Activable avec -Prem relocationGroup="<futur-namespace>"
 
 publishing {
-    publications.withType<MavenPublication> {
-        pom {
-            name.set("Document Gradle Plugin")
-            description.set("Gradle plugin for AsciiDoc document creation and multi-format publication (HTML, PDF, EPUB, DocBook, ManPage) via AsciidoctorJ.")
-        }
-    }
     repositories.mavenCentral()
 }
 
