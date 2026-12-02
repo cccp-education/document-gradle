@@ -429,7 +429,11 @@ class AsciiDocParserTest {
         assertTrue(!rendered.contains("```"), rendered)
         val reparsed = parser.parse(rendered)
         assertEquals(article.blocks.size, reparsed.blocks.size)
-        assertEquals("a\nb", reparsed.blocks.filterIsInstance<PivotBlock.Source>().single().content)
+        val reparsedSource =
+            reparsed.blocks
+                .filterIsInstance<PivotBlock.Source>()
+                .single()
+        assertEquals("a\nb", reparsedSource.content)
     }
 
     @Test
