@@ -394,7 +394,7 @@ class AsciiDocParserTest {
 
         val table = parser.parse(adoc).blocks[0] as PivotBlock.Table
 
-        assertEquals(1, table.header.size)
+        assertEquals(2, table.header.size)
         assertEquals(3, table.rows.size)
         assertEquals(2, table.rows[0].size)
         assertEquals("C", (table.rows[2][0][0] as PivotInline.Text).text)

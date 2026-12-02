@@ -647,13 +647,17 @@ class AsciiDocParser {
                 }
                 continue
             }
-            val cells = splitTableCells(line)
-            for (cell in cells) {
-                currentRow.add(parseInline(cell.trim()))
-            }
+            // Finalise the previous row **before** starting this `|` line: a row
+            // that already holds the declared width is complete. A continuation
+            // line (not starting with `|`) above is appended to the last cell and
+            // never starts a new row, so the multi-line-cell style still works.
             if (expectedColumns > 0 && currentRow.size >= expectedColumns) {
                 rows.add(currentRow)
                 currentRow = mutableListOf()
+            }
+            val cells = splitTableCells(line)
+            for (cell in cells) {
+                currentRow.add(parseInline(cell.trim()))
             }
         }
         if (currentRow.isNotEmpty()) rows.add(currentRow)
