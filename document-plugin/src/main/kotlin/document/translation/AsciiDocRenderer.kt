@@ -163,7 +163,13 @@ class AsciiDocRenderer : ArticleRenderer {
         src: PivotBlock.Source,
         sb: StringBuilder,
     ) {
-        if (src.header.isNotEmpty()) {
+        // S-095 — a Markdown fence (```) is stored as the block header by the
+        // parser. Re-emitting that fence AND the `----` AsciiDoc delimiters
+        // produced an unclosed fence (` ``` ` then `----` … `----`), so the next
+        // parse swallowed the rest of the article (measured zh/0122: 134 source
+        // blocks rendered back as 31). Always render a canonical AsciiDoc source
+        // block; the language is already parsed.
+        if (src.header.isNotEmpty() && !src.header.trimStart().startsWith("```")) {
             sb.appendLine(src.header)
         } else {
             val lang = if (src.language.isNotEmpty()) ",${src.language}" else ""

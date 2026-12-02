@@ -401,6 +401,38 @@ class AsciiDocParserTest {
     }
 
     @Test
+    fun `renders a markdown fenced source block as an AsciiDoc source block`() {
+        // S-095 — the parser stores a ``` fence as the block header. Re-emitting
+        // it with the `----` delimiters produced an unclosed fence and the next
+        // parse swallowed the rest of the article (zh/0122: 134 -> 31 blocks).
+        val adoc =
+            """
+            title=Test
+            date=2026-01-01
+            type=page
+            status=published
+            ~~~~~~
+
+            Before.
+
+            ```
+            a
+            b
+            ```
+
+            After.
+            """.trimIndent()
+
+        val article = parser.parse(adoc)
+        val rendered = AsciiDocRenderer().render(article)
+
+        assertTrue(!rendered.contains("```"), rendered)
+        val reparsed = parser.parse(rendered)
+        assertEquals(article.blocks.size, reparsed.blocks.size)
+        assertEquals("a\nb", reparsed.blocks.filterIsInstance<PivotBlock.Source>().single().content)
+    }
+
+    @Test
     fun `parses table without cols spec as null cols`() {
         val adoc =
             """
