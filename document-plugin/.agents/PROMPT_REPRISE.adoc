@@ -30,3 +30,7 @@
 
 * Local = Build, Tests = CI ; zéro Python ; English only code/tests/features.
 * Publication canal dual ; `-Pchannel=central` ; ne jamais republier.
+
+== Session 299 — Adoption convention (clôture)
+
+Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `document-gradle/document-plugin/.agents/sessions/299-conventions-adoption.adoc`.

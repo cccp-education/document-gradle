@@ -994,3 +994,5 @@ Publication JitPack de document-plugin 0.0.30 (le tag v0.0.30 a aussi déclench�
 == Session 297 (2026-11-30) — canal dual (Central + Portal)
 
 Publication Maven Central + Gradle Plugin Portal ; JitPack desactive (implementation conservee), defaut `central`. Rapports : `.agents/sessions/`.
+
+_session terminee_ : 299 — Adoption convention CNV-19 (pins `0.0.25`, config manuelle supprimée). Rapport `document-gradle/document-plugin/.agents/sessions/299-conventions-adoption.adoc`.

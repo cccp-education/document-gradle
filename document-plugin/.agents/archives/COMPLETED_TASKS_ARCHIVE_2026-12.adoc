@@ -1,0 +1,5 @@
+
+== Session 299 — 2026-12-01 — Adoption convention CNV-19
+
+* Pins `education.cccp.build.*` → `0.0.25` ; config manuelle redondante supprimée.
+* `help` + ktlint VERTS ; CI poussée. Rapport `document-gradle/document-plugin/.agents/sessions/299-conventions-adoption.adoc`.
