@@ -160,7 +160,11 @@ class JbakeNativeRenderer : ArticleRenderer {
         src: PivotBlock.Source,
         sb: StringBuilder,
     ) {
-        if (src.header.isNotEmpty()) {
+        // S-095 — same fence-header trap as AsciiDocRenderer: a markdown fence is
+        // stored as the header and must not be re-emitted between `----`
+        // delimiters (it produced an unclosed fence, zh/0122 rendered 31 blocks
+        // instead of 134).
+        if (src.header.isNotEmpty() && !src.header.trimStart().startsWith("```")) {
             sb.appendLine(src.header)
         } else {
             val lang = if (src.language.isNotEmpty()) ",${src.language}" else ""

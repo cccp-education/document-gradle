@@ -437,6 +437,34 @@ class AsciiDocParserTest {
     }
 
     @Test
+    fun `renders a markdown-fenced source block with the jbake renderer`() {
+        // S-095 — the jbake-native renderer had the same fence-header trap.
+        val adoc =
+            """
+            = T
+            2026-01-01
+            :jbake-type: post
+            :jbake-status: published
+
+            Before.
+
+            ```
+            a
+            b
+            ```
+
+            After.
+            """.trimIndent()
+
+        val article = parser.parse(adoc)
+        val rendered = JbakeNativeRenderer().render(article)
+
+        assertTrue(!rendered.contains("```"), rendered)
+        val reparsed = parser.parse(rendered)
+        assertEquals(article.blocks.size, reparsed.blocks.size)
+    }
+
+    @Test
     fun `parses table without cols spec as null cols`() {
         val adoc =
             """
