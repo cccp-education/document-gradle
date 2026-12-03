@@ -234,6 +234,10 @@ class ContentTranslationService(
         val sourceText = sourceFile.readText()
         val sourceArticle = parser.parse(sourceText)
         val currentBlockHashes = BlockChecksum.computeForBlocks(sourceArticle.blocks)
+        // A full rebuild has no validated translation to lose: a block the provider
+        // preserved stays PENDING (re-attempted by the next delta) instead of
+        // aborting the whole rebuild. The delta path stays strict.
+        var rebuildSourceFallbackKeys: Set<String> = emptySet()
         val trace: TranslationTrace =
             if (previousBlockChecksums.isEmpty() || !targetFile.exists()) {
                 val translated = documentTranslator.translateOutcome(sourceText, sourceLanguage, targetLanguage)
@@ -249,13 +253,14 @@ class ContentTranslationService(
                     renderedBlocks = renderedBlocks,
                     sourceLabel = sourceFile.path,
                 )
-                TranslationSourceFallbackGuard.requireNoSourceFallback(
-                    sourceArticle = sourceArticle,
-                    renderedContent = translated.content,
-                    sourceLanguage = sourceLanguage,
-                    targetLanguage = targetLanguage,
-                    articleLabel = sourceFile.name,
-                )
+                rebuildSourceFallbackKeys =
+                    TranslationSourceFallbackGuard.requireNoSourceFallbackOnRebuild(
+                        sourceArticle = sourceArticle,
+                        renderedContent = translated.content,
+                        sourceLanguage = sourceLanguage,
+                        targetLanguage = targetLanguage,
+                        articleLabel = sourceFile.name,
+                    )
                 targetFile.writeText(translated.content)
                 translated.trace
             } else {
@@ -310,7 +315,10 @@ class ContentTranslationService(
         // PENDING, never TRANSLATED: the next delta re-attempts it instead of
         // freezing the silent French fallback (BlockDelta preserves a TRANSLATED
         // block whose hash is unchanged).
-        return BlockChecksum.resolveStatuses(currentBlockHashes, trace.translationFailures)
+        return BlockChecksum.resolveStatuses(
+            currentBlockHashes,
+            trace.translationFailures + rebuildSourceFallbackKeys,
+        )
     }
 
     fun retranslateFrontmatter(

@@ -10,6 +10,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.io.TempDir
 import java.io.File
 import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
 import kotlin.test.assertTrue
 
 /**
@@ -158,6 +159,103 @@ Second paragraph.
         val hashes = mapOf("0" to "h0", "1" to "h1")
         val statuses = BlockChecksum.resolveStatuses(hashes, emptySet())
         assertTrue(statuses.values.all { it.status == BlockTranslationStatus.TRANSLATED })
+    }
+
+    @Test
+    fun `a full rebuild writes a preserved source block and stores it PENDING`() {
+        val source =
+            """= Titre
+
+== Introduction
+
+Premier paragraphe sur le site.
+
+== Conclusion
+
+Dernier paragraphe sur le site.
+"""
+        val sourceFile = tempDir.resolve("source.adoc").apply { writeText(source) }
+        val targetFile = tempDir.resolve("target.adoc")
+        val service = EchoOneBlockService("Premier paragraphe sur le site.")
+        val contentService = ContentTranslationService(service, parser, renderer, jbakeRenderer = JbakeNativeRenderer())
+
+        val checksums =
+            contentService.translateSingleFileWithBlockDelta(
+                sourceFile,
+                targetFile,
+                emptyMap(),
+                "fr",
+                "ar",
+            )
+
+        assertTrue(targetFile.exists(), "a partial rebuild must write the article")
+        assertTrue(targetFile.readText().contains("Premier paragraphe sur le site."))
+        assertTrue(targetFile.readText().contains("Dernier paragraphe sur le site. [AR]"))
+        // index 1 = preserved paragraph, index 3 = translated paragraph
+        assertEquals(BlockTranslationStatus.PENDING, checksums.getValue("1").status)
+        assertEquals(BlockTranslationStatus.TRANSLATED, checksums.getValue("3").status)
+    }
+
+    @Test
+    fun `a delta translation that returns the source is rejected and the variant preserved`() {
+        val source =
+            """= Titre
+
+== Introduction
+
+Premier paragraphe sur le site.
+
+== Conclusion
+
+Dernier paragraphe sur le site.
+"""
+        val previousVariant =
+            """= Titre [AR]
+
+== Introduction [AR]
+
+Premier paragraphe sur le site. [AR]
+
+== Conclusion [AR]
+
+Dernier paragraphe sur le site. [AR]
+"""
+        val sourceFile = tempDir.resolve("source.adoc").apply { writeText(source) }
+        val targetFile = tempDir.resolve("target.adoc").apply { writeText(previousVariant) }
+        val sourceArticle = parser.parse(source)
+        val currentHashes = BlockChecksum.computeForBlocks(sourceArticle.blocks)
+        val previous =
+            currentHashes
+                .mapValues { BlockChecksumEntry(it.value, BlockTranslationStatus.TRANSLATED) }
+                .toMutableMap()
+        previous["1"] = BlockChecksumEntry("stale", BlockTranslationStatus.TRANSLATED)
+        val service = EchoOneBlockService("Premier paragraphe sur le site.")
+        val contentService = ContentTranslationService(service, parser, renderer, jbakeRenderer = JbakeNativeRenderer())
+
+        val exception =
+            assertFailsWith<TranslationException> {
+                contentService.translateSingleFileWithBlockDelta(
+                    sourceFile,
+                    targetFile,
+                    previous,
+                    "fr",
+                    "ar",
+                )
+            }
+
+        assertTrue(exception.message.orEmpty().contains("returned the source text unchanged"))
+        assertEquals(previousVariant, targetFile.readText(), "the validated variant must not be overwritten")
+    }
+
+    private class EchoOneBlockService(
+        private val echo: String,
+    ) : TranslationService {
+        override fun translate(request: TranslationRequest): TranslationResult =
+            if (request.sourceText == echo) {
+                TranslationResult.Success(request.sourceText)
+            } else {
+                TranslationResult.Success("${request.sourceText} [AR]")
+            }
     }
 
     private class FlakyTranslationService(
