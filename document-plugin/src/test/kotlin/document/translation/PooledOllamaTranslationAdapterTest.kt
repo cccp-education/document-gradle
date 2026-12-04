@@ -127,4 +127,19 @@ class PooledOllamaTranslationAdapterTest {
             "All URLs must be localhost Ollama ports",
         )
     }
+
+    @Test
+    fun `prompt requires placeholder and parenthetical translation`() {
+        val adapter =
+            PooledOllamaTranslationAdapter(
+                baseUrls = listOf("http://localhost:1"),
+                model = "gemma4:31b-cloud",
+                timeout = Duration.ofMillis(100),
+            )
+        val prompt = adapter.buildPrompt(TranslationRequest("Tour de parole\ndu __PLT1__ en cours", "fr", "ar"))
+
+        assertTrue(prompt.contains("__PLT<number>__"), prompt)
+        assertTrue(prompt.contains("parentheticals"), prompt)
+        assertTrue(prompt.contains("never leave a word in the source language"), prompt)
+    }
 }

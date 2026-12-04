@@ -100,7 +100,7 @@ class PooledOllamaTranslationAdapter(
         return patterns.any { lower.contains(it) }
     }
 
-    private fun buildPrompt(request: TranslationRequest): String {
+    internal fun buildPrompt(request: TranslationRequest): String {
         val docContext = docKnowledgeBase.queryContext(request.sourceText)
         val docSection =
             if (docContext.isNotBlank()) {
@@ -114,6 +114,8 @@ $docContext
 
         return """${docSection}Translate from ${request.sourceLanguage} to ${request.targetLanguage}.
 Preserve ALL backtick code spans (`...`) exactly as-is — never modify backtick content, spacing, or position.
+Preserve ALL placeholders of the form __PLT<number>__ exactly as-is — they stand for protected code terms.
+Translate every word, including parentheticals, labels after a colon, and note bodies; never leave a word in the source language.
 This text may be a fragment of a larger sentence — translate the fragment without requesting more context.
 Output ONLY the translated text with zero explanation, commentary, introduction, or options.
 
