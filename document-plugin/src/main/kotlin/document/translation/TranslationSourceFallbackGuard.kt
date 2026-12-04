@@ -100,6 +100,18 @@ object TranslationSourceFallbackGuard {
 
     private val TOKEN_SEPARATOR = Regex("""[^\p{L}']+""")
 
+    /** A quoted PlantUML label carrying at least one letter. */
+    private val PLANTUML_QUOTED_LABEL = Regex("\"[^\"]*\\p{L}[^\"]*\"")
+
+    /** Directive, note, activity or sequence-message forms (the port's surfaces). */
+    private val PLANTUML_SURFACE =
+        Regex(
+            """(?m)^\s*(?:title|header|footer|caption)\s+\S""" +
+                """|^\s*note\b""" +
+                """|^\s*:.*;\s*$""" +
+                """|\S+\s*(?:->|-->|<-|\.\.>|==>)\s*\S+\s*:\s*\S""",
+        )
+
     /**
      * Strict guard: any source fallback is fatal. Used for the **delta** of an
      * already validated variant — writing the source over it would lose content.
@@ -218,8 +230,23 @@ object TranslationSourceFallbackGuard {
             "The validated variant is preserved and the block stays PENDING."
 
     private fun isTranslatableLeaf(block: PivotBlock): Boolean =
-        block.translatable ||
-            (block is PivotBlock.Source && block.language.equals("plantuml", ignoreCase = true))
+        when {
+            block is PivotBlock.Source && block.language.equals("plantuml", ignoreCase = true) ->
+                hasPlantumlTranslatableSurface(block.content)
+            else -> block.translatable
+        }
+
+    /**
+     * DOC-SOURCE-FALLBACK — a PlantUML block is only a translatable leaf when it
+     * carries an actual translatable **surface** (quoted label, directive, note,
+     * sequence message, activity, state description). A pure code diagram (salt
+     * UI tree, class identifiers, a directory listing) has nothing to translate:
+     * its byte-identical output is correct, not a source fallback. Without this
+     * distinction a salt tree containing the directory `en` was flagged as French
+     * prose forever (`vi/0095` block 8).
+     */
+    private fun hasPlantumlTranslatableSurface(content: String): Boolean =
+        PLANTUML_SURFACE.containsMatchIn(content) || PLANTUML_QUOTED_LABEL.containsMatchIn(content)
 
     private fun isSourceFallback(
         source: String,

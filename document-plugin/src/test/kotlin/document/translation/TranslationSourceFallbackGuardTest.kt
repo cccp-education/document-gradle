@@ -66,6 +66,79 @@ class TranslationSourceFallbackGuardTest {
     }
 
     @Test
+    fun `an untouched non-prose PlantUML tree is allowed`() {
+        // A salt UI mockup is code, not prose: the directory `en` must not make it
+        // look like French text (cheroliv.com vi/0095 block 8).
+        val source =
+            """
+            = Arborescence
+
+            [plantuml]
+            ----
+            @startuml
+            @startsalt
+            {
+            {T
+            + projet-jbake
+            ++ content
+            +++ en
+            +++ fr
+            }
+            }
+            @endsalt
+            @enduml
+            ----
+            """.trimIndent()
+
+        assertThatCode {
+            guard(source, source)
+        }.doesNotThrowAnyException()
+    }
+
+    @Test
+    fun `an untouched French PlantUML note is rejected`() {
+        val source =
+            """
+            = Stack
+
+            [plantuml]
+            ----
+            @startuml
+            note right of A
+              Avec fine-tune intégré.
+              Zéro prompt engineering.
+            end note
+            @enduml
+            ----
+            """.trimIndent()
+
+        assertThatThrownBy {
+            guard(source, source)
+        }.isInstanceOf(TranslationException::class.java)
+            .hasMessageContaining("returned the source text unchanged")
+    }
+
+    @Test
+    fun `an untouched French PlantUML sequence message is rejected`() {
+        val source =
+            """
+            = Stack
+
+            [plantuml]
+            ----
+            @startuml
+            A -> B : Lance le terminal
+            @enduml
+            ----
+            """.trimIndent()
+
+        assertThatThrownBy {
+            guard(source, source)
+        }.isInstanceOf(TranslationException::class.java)
+            .hasMessageContaining("returned the source text unchanged")
+    }
+
+    @Test
     fun `a brand-only title returned unchanged is allowed`() {
         val source = "= OpenCode\n"
 
