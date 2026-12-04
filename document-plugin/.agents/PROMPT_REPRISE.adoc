@@ -26,3 +26,11 @@
 
 * Local = Build, Tests = CI ; zéro Python ; English only code/tests/features.
 * Publication : canal dual Central + Portal ; ne jamais republier une version.
+
+== ⚠️ Exception temporaire — tests en LOCAL (quota GitHub Actions)
+
+Le quota GitHub Actions est atteint. Jusqu'au rétablissement, la règle
+« Local = Build, Tests = CI » est **temporairement suspendue pour document** :
+les tests peuvent être exécutés en local (`./gradlew test`, `functionalTest`,
+`cucumberTest`, `check`). Consigner les résultats locaux dans le rapport de
+session et re-passer la CI dès que le quota est rétabli.
