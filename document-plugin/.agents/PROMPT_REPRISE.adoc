@@ -1,36 +1,24 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
 
-:session: 302
+:session: 303
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-04
-:etat: ✅ S-301 — source-fallback plantuml seulement sur surface traduisible ; release `document-plugin 0.0.37` (catalogue 0.0.161).
+:etat: ✅ S-302 — prompt placeholders/parenthèses/notes ; release `document-plugin 0.0.38` (catalogue 0.0.165).
 :epic_actif: aucun
-:epic_suivant: C6 diagrammes cassés (syntaxe) / backlog DOC
+:epic_suivant: backlog DOC / C6
 
-== Session 301 — source-fallback non-prose + 0.0.37
+== Session 302 — prompt + 0.0.38
 
-* `TranslationSourceFallbackGuard` : un `[plantuml]` n'est traduisible que s'il
-  porte label/directive/note/message/activité ; un arbre salt n'est plus un
-  source fallback.
-* `TranslationSourceFallbackGuardTest` +3. CI `47272251246` VERTE.
-* Release `0.0.37` Central + Portal (bundle `9c626f2f`), catalogue/BOM `0.0.161`.
-* Convergence cheroliv `vi` 8→1, `ar` 1→0.
-* Rapport `.agents/sessions/301-plantuml-source-fallback-non-prose.adoc`.
-
-== Mission S-302
-
-1. Suivre les prochains catalogues/BOM ; aucune API document changée.
-2. Backlog DOC (DOC-OUT-3/4) selon priorité pilote.
+* `PooledOllamaTranslationAdapter.buildPrompt` : `__PLT<number>__` préservés,
+  parenthèses/labels/notes traduits, zéro langue source ; test dédié.
+* Suite document **VERTE 9m22s** ; `ktlintCheck` + `validatePlugins` VERTS.
+* Release `0.0.38` (Central `72f4508d` + Portal) ; catalogue/BOM `0.0.165` ;
+  runner `0.0.165`.
+* cheroliv : `0104` reste `PENDING` (modèle diagrammes) ; `0123` résolu.
+* Commit `1d0c78e` ; rapport `.agents/sessions/302-document-prompt-placeholders-0.0.38.adoc`.
 
 == Rappels
 
-* Local = Build, Tests = CI ; zéro Python ; English only code/tests/features.
-* Publication : canal dual Central + Portal ; ne jamais republier une version.
-
-== ⚠️ Exception temporaire — tests en LOCAL (quota GitHub Actions)
-
-Le quota GitHub Actions est atteint. Jusqu'au rétablissement, la règle
-« Local = Build, Tests = CI » est **temporairement suspendue pour document** :
-les tests peuvent être exécutés en local (`./gradlew test`, `functionalTest`,
-`cucumberTest`, `check`). Consigner les résultats locaux dans le rapport de
-session et re-passer la CI dès que le quota est rétabli.
+* Local = Build, Tests = CI ; exception quota : tests locaux autorisés.
+* Canal dual Central + Portal ; ne jamais republier une version.
+* Zéro secret ; English only code/tests.

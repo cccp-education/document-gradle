@@ -1,0 +1,34 @@
+= Session 302 — Prompt de traduction : placeholders, parenthèses, notes
+
+:date: 2026-12-04
+:statut: CLOTUREE
+:epic: C6 / cheroliv.com
+
+== Contexte
+
+Cheroliv `0104` : le port plantuml découpe (0.0.22) mais le fournisseur renvoie
+la source ; le prompt de traduction ne mentionnait ni les placeholders
+`__PLT<n>__` (termes protégés) ni l'obligation de traduire parenthèses/labels/
+notes.
+
+== Livré
+
+* `PooledOllamaTranslationAdapter.buildPrompt` (internal pour test) :
+  - préserver `__PLT<number>__` ;
+  - traduire chaque mot (parenthèses, labels après `:`, notes) ;
+  - ne jamais laisser un mot dans la langue source.
+* Test `prompt requires placeholder and parenthetical translation` ; suite
+  document complète **VERTE 9m22s** ; `ktlintCheck`, `validatePlugins` VERTS.
+* **Release `document-plugin 0.0.38`** : Central bundle `72f4508d` + Portal.
+* Commit `1d0c78e`.
+
+== DAG / preuves
+
+* MEMPHIS `0.0.165` (bundle `3b32441f`) : catalogue/BOM, document `0.0.38`.
+* Runner `0.0.165` : `buildEnvironment` résout document `0.0.38`.
+* cheroliv : `0104` reste `PENDING` (le modèle `deepseek-v4.1-flash` ne renvoie
+  pas de réponse finale sur ces labels) ; `0123` résolu, `0122` amélioré.
+
+== Suivant
+
+* cheroliv `0104` : modèle prose ou reprise manuelle (hors document).

@@ -634,3 +634,5 @@ Rapport `.agents/sessions/296-gbl-014-5-channel-rollout.adoc`.
 [2026-12-04] Session 300 — rebuild complet à bloc préservé PENDING (`SourceFallbackReport`/`detect`, `requireNoSourceFallbackOnRebuild`) ; `TranslationResilienceTest` +2 ; release `0.0.36` Central + Portal, catalogue/BOM `0.0.158` ; CI `47148010978`/`47163735201` vertes. Rapport `.agents/sessions/300-rebuild-block-pending-0.0.36.adoc`.
 
 [2026-12-04] Session 301 — source-fallback plantuml seulement sur une surface traduisible ; release `0.0.37` (Central `9c626f2f` + Portal), catalogue `0.0.161`, CI `47272251246` verte ; convergence cheroliv `vi` 8→1, `ar` 1→0. Rapport `.agents/sessions/301-plantuml-source-fallback-non-prose.adoc`.
+
+[2026-12-04] Session 302 — prompt placeholders/parenthèses/notes ; release `0.0.38` (Central `72f4508d` + Portal), catalogue `0.0.165` ; cheroliv `0104` reste fournisseur. Rapport `.agents/sessions/302-document-prompt-placeholders-0.0.38.adoc`.
