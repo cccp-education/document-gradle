@@ -1,0 +1,42 @@
+= Session 300 — rebuild complet à bloc préservé PENDING + release 0.0.36
+
+:date: 2026-12-04
+:statut: CLOTUREE
+:epic: DOC-SOURCE-FALLBACK (extension)
+
+== Contexte
+
+Session transverse pilotée depuis cheroliv.com (S-096) pour débloquer
+`vi/0122` : le rebuild complet levait `TranslationSourceFallbackGuard` dès qu'un
+seul bloc français revenait inchangé, donc le fichier entier n'était pas écrit.
+
+== Livré
+
+* `TranslationSourceFallbackGuard` : `SourceFallbackReport` + `detect(...)` ;
+  `requireNoSourceFallbackOnRebuild(...)` tolère un **bloc** préservé en rebuild
+  complet et retourne ses clés `PENDING` ; le **delta** d'une variante validée
+  reste strict ; le front matter et l'**écho total** (fournisseur qui refuse
+  tout l'article) restent stricts.
+* `ContentTranslationService` : le rebuild écrit l'article et marque les blocs
+  préservés `PENDING` (`resolveStatuses` ∪ `rebuildSourceFallbackKeys`).
+* Tests `TranslationResilienceTest` +2 (rebuild partiel écrit + `PENDING` ;
+  delta rejeté + variante intacte).
+
+== Release
+
+* `document-plugin 0.0.36` publié **Central + Portal**, propagation repo1 200 ;
+  catalogue/BOM MEMPHIS `0.0.158`.
+* CI `47148010978` (fix) et `47163735201` (release) **VERTES**.
+* Note cross-borough : les fakes de `bakery` (`DiagramModelRouting`,
+  `PlantUmlTranslationChainTest`) ont été réalignés sur ce garde (S-293 bakery) ;
+  aucun changement d'API.
+
+== Preuves
+
+* `compileKotlin`/`compileTestKotlin`/`ktlintCheck` VERTS.
+* CI document verte ; bakery CI `47232595061` verte après réalignement des fakes.
+
+== Suite
+
+* `BKY-VARIANT-BAKE-DIAGRAMS` (bakery) : `bakeVariants`/`serve` fidèles ;
+  release `0.0.51` + catalogue `0.0.159` ; adoption runner.

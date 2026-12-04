@@ -1,36 +1,31 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
 
-:session: 299
+:session: 301
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
-:date: 2026-12-01
-:etat: ✅ S-298 — **garde source-fallback** + release **`document-plugin 0.0.31`** (Central + Portal, tag `v0.0.31`) sur catalogue `0.0.146`.
+:date: 2026-12-04
+:etat: ✅ S-300 — rebuild complet à bloc préservé `PENDING` + release `document-plugin 0.0.36` (catalogue 0.0.158).
 :epic_actif: aucun
-:epic_suivant: DOC-OUT-3/4 ; consommation `0.0.31` par cheroliv (runner 0.0.146 fait).
+:epic_suivant: adoption catalogue 0.0.158 (pins), support bakery 0.0.51
 
-== Session 298 — garde source-fallback + release 0.0.31
+== Session 300 — rebuild complet + 0.0.36
 
-* `TranslationSourceFallbackGuard` : une sortie **identique à la source**
-  (front matter, prose, labels PlantUML) n'est jamais écrite ; la variante est
-  préservée et le bloc reste `PENDING`. Branché sur les 3 chemins d'écriture.
-* Tests : 5 UT du garde + 1 test write-path (LLM identité → aucun fichier).
-  CI `46723033447` **VERTE**.
-* DAG : MEMPHIS catalogue **0.0.146** (document 0.0.31) → document self
-  **0.0.31** (`0ddc1cd`) → Central bundle `109428bf-920c-47ca-bf00-e6f94192e5ac`
-  + Portal ; propagation repo1 200 ; tag **`v0.0.31`**.
-* Garde de publication rendue channel-aware (pin BOM Central actif).
-* Rapport `.agents/sessions/298-source-fallback-guard-release-0.0.31.adoc`.
+* `TranslationSourceFallbackGuard` : `SourceFallbackReport`/`detect` ;
+  `requireNoSourceFallbackOnRebuild` tolère un bloc français inchangé en rebuild
+  complet (écrit + `PENDING`), delta strict, front matter + écho total stricts.
+* `ContentTranslationService` : `resolveStatuses` ∪ `rebuildSourceFallbackKeys`.
+* `TranslationResilienceTest` +2. CI `47148010978`/`47163735201` VERTES.
+* Release `0.0.36` Central + Portal (repo1 200), catalogue/BOM `0.0.158`.
+* Rapport `.agents/sessions/300-rebuild-block-pending-0.0.36.adoc`.
 
-== État
+== Mission S-301
 
-* Dernière release : `0.0.31` (Central + Portal). Catalogue `0.0.146`.
-* Cheroliv : garde actif via runner 0.0.146 ; lot `ar` partiel (8 articles,
-  46 blocs `PENDING`).
+1. Vérifier/adopter le catalogue `0.0.158` (pins settings/BOM) et la nouvelle
+   version self `0.0.36`.
+2. Accompagner l'adoption de `bakery-plugin 0.0.51` (catalogue `0.0.159`) —
+   aucun changement d'API document attendu.
+3. Backlog document (DOC-OUT-3/4) selon priorité pilote.
 
 == Rappels
 
 * Local = Build, Tests = CI ; zéro Python ; English only code/tests/features.
-* Publication canal dual ; `-Pchannel=central` ; ne jamais republier.
-
-== Session 299 — Adoption convention (clôture)
-
-Pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `document-gradle/document-plugin/.agents/sessions/299-conventions-adoption.adoc`.
+* Publication : canal dual Central + Portal ; ne jamais republier une version.
