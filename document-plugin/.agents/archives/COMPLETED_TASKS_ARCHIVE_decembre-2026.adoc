@@ -1,5 +1,13 @@
 = Archive des tâches complétées — Décembre 2026 (document)
 
+== Session 302 — 2026-12-04 — prompt placeholders/parenthèses/notes (0.0.38)
+
+* `PooledOllamaTranslationAdapter.buildPrompt` : `__PLT<number>__` préservés,
+  parenthèses/labels/notes traduits, zéro langue source ; test dédié.
+* Release `0.0.38` (Central `72f4508d` + Portal), catalogue `0.0.165`,
+  runner `0.0.165` ; cheroliv `0104` reste fournisseur, `0123` résolu.
+* Suite document VERTE 9m22s.
+
 == Session 298 — 2026-12-01 — garde source-fallback + release 0.0.31
 
 * `TranslationSourceFallbackGuard` branché sur les 3 chemins d'écriture.

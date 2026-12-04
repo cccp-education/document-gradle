@@ -2,6 +2,14 @@
 :date: 2026-11-02
 :session: 291
 
+== Session 302 — prompt placeholders/parenthèses/notes (0.0.38) ✅
+
+* **+** `PooledOllamaTranslationAdapterTest.prompt requires placeholder and
+  parenthetical translation` : le prompt contient `__PLT<number>__`,
+  `parentheticals`, `never leave a word in the source language`.
+* Suite document complète **VERTE 9m22s** ; `ktlintCheck` + `validatePlugins`
+  VERTS. Release `0.0.38` (Central `72f4508d` + Portal), catalogue `0.0.165`.
+
 == Session 291 — DOC-A11Y socle : rapport producteur `a11y-report.json` (GBL-011-3) 🟡
 
 *Périmètre* : `document.a11y` (`DocumentA11yReport`/`DeliverableA11yReport`/
