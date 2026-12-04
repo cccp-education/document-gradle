@@ -1,29 +1,26 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
 
-:session: 301
+:session: 302
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-04
-:etat: ✅ S-300 — rebuild complet à bloc préservé `PENDING` + release `document-plugin 0.0.36` (catalogue 0.0.158).
+:etat: ✅ S-301 — source-fallback plantuml seulement sur surface traduisible ; release `document-plugin 0.0.37` (catalogue 0.0.161).
 :epic_actif: aucun
-:epic_suivant: adoption catalogue 0.0.158 (pins), support bakery 0.0.51
+:epic_suivant: C6 diagrammes cassés (syntaxe) / backlog DOC
 
-== Session 300 — rebuild complet + 0.0.36
+== Session 301 — source-fallback non-prose + 0.0.37
 
-* `TranslationSourceFallbackGuard` : `SourceFallbackReport`/`detect` ;
-  `requireNoSourceFallbackOnRebuild` tolère un bloc français inchangé en rebuild
-  complet (écrit + `PENDING`), delta strict, front matter + écho total stricts.
-* `ContentTranslationService` : `resolveStatuses` ∪ `rebuildSourceFallbackKeys`.
-* `TranslationResilienceTest` +2. CI `47148010978`/`47163735201` VERTES.
-* Release `0.0.36` Central + Portal (repo1 200), catalogue/BOM `0.0.158`.
-* Rapport `.agents/sessions/300-rebuild-block-pending-0.0.36.adoc`.
+* `TranslationSourceFallbackGuard` : un `[plantuml]` n'est traduisible que s'il
+  porte label/directive/note/message/activité ; un arbre salt n'est plus un
+  source fallback.
+* `TranslationSourceFallbackGuardTest` +3. CI `47272251246` VERTE.
+* Release `0.0.37` Central + Portal (bundle `9c626f2f`), catalogue/BOM `0.0.161`.
+* Convergence cheroliv `vi` 8→1, `ar` 1→0.
+* Rapport `.agents/sessions/301-plantuml-source-fallback-non-prose.adoc`.
 
-== Mission S-301
+== Mission S-302
 
-1. Vérifier/adopter le catalogue `0.0.158` (pins settings/BOM) et la nouvelle
-   version self `0.0.36`.
-2. Accompagner l'adoption de `bakery-plugin 0.0.51` (catalogue `0.0.159`) —
-   aucun changement d'API document attendu.
-3. Backlog document (DOC-OUT-3/4) selon priorité pilote.
+1. Suivre les prochains catalogues/BOM ; aucune API document changée.
+2. Backlog DOC (DOC-OUT-3/4) selon priorité pilote.
 
 == Rappels
 

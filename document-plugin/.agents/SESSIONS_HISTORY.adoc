@@ -632,3 +632,5 @@ Rapport `.agents/sessions/296-gbl-014-5-channel-rollout.adoc`.
 [2026-12-01] Session 299 — Adoption convention CNV-19 (clôture) : pins `education.cccp.build.*` → `0.0.25`, configuration manuelle redondante supprimée (compatibilité/POM/repositories/testLogging selon le dépôt). `help` + ktlint VERTS ; CI du commit poussé. Rapport `document-gradle/document-plugin/.agents/sessions/299-conventions-adoption.adoc`.
 
 [2026-12-04] Session 300 — rebuild complet à bloc préservé PENDING (`SourceFallbackReport`/`detect`, `requireNoSourceFallbackOnRebuild`) ; `TranslationResilienceTest` +2 ; release `0.0.36` Central + Portal, catalogue/BOM `0.0.158` ; CI `47148010978`/`47163735201` vertes. Rapport `.agents/sessions/300-rebuild-block-pending-0.0.36.adoc`.
+
+[2026-12-04] Session 301 — source-fallback plantuml seulement sur une surface traduisible ; release `0.0.37` (Central `9c626f2f` + Portal), catalogue `0.0.161`, CI `47272251246` verte ; convergence cheroliv `vi` 8→1, `ar` 1→0. Rapport `.agents/sessions/301-plantuml-source-fallback-non-prose.adoc`.

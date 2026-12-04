@@ -1,0 +1,35 @@
+= Session 301 — source-fallback plantuml seulement sur une surface traduisible
+
+:date: 2026-12-04
+:statut: CLOTUREE
+:epic: DOC-SOURCE-FALLBACK (extension)
+
+== Contexte
+
+Convergence C6 de cheroliv.com : un arbre salt (`[plantuml]` `@startsalt`,
+répertoires `+ projet-jbake`, `++ en`) était détecté comme de la prose française
+(le token `en` est un stopword) et le garde source-fallback le refusait
+éternellement (`vi/0095` bloc 8).
+
+== Livré
+
+* `TranslationSourceFallbackGuard.isTranslatableLeaf` : un bloc `[plantuml]`
+  n'est traduisible que s'il porte une **surface réelle** — label quoté,
+  directive (`title`/`header`/`footer`/`caption`), note, activité
+  (`:…;`), message de séquence (`A -> B : …`). Un diagramme de code pur n'est
+  plus un source fallback.
+* Tests : `TranslationSourceFallbackGuardTest` +3 (salt accepté, note
+  française rejetée, message français rejeté).
+* **Release `document-plugin 0.0.37`** (Central bundle `9c626f2f`, Portal) ;
+  catalogue/BOM MEMPHIS `0.0.161`.
+
+== Preuves
+
+* CI `47272251246` VERTE (après propagation du catalogue et de plantuml
+  `0.0.20`).
+* Convergence cheroliv : `vi/0095` bloc 8 accepté, `vi` 8→1 `PENDING`,
+  `ar` 1→0.
+
+== Suivant
+
+* C6 « diagrammes cassés » (syntaxe) et autres langues.
