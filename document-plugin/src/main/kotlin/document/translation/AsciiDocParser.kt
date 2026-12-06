@@ -177,7 +177,7 @@ class AsciiDocParser {
                     blocks.add(heading)
                     i++
                 }
-                line.startsWith("[source") || line.startsWith("[plantuml") -> {
+                line.trimStart().startsWith("[source") || line.trimStart().startsWith("[plantuml") -> {
                     val (block, next) = parseSourceBlock(lines, i)
                     blocks.add(block)
                     i = next
@@ -271,7 +271,14 @@ class AsciiDocParser {
         lines: List<String>,
         start: Int,
     ): Pair<PivotBlock.Source, Int> {
-        val header = lines[start]
+        val rawHeader = lines[start]
+        val header = rawHeader.trim()
+        // S-105 — a `[source,…]` block indented under a list item is part of the
+        // list continuation: the header and its fence carry the list indentation.
+        // Recognise it (the dispatch trims), store a canonical top-level header,
+        // and dedent the code by that indentation so the renderer's top-level
+        // block re-parses identically (measured 0089/0092: 39 -> 19/30 blocks).
+        val indent = rawHeader.length - rawHeader.trimStart().length
         val language =
             when {
                 header.startsWith("[source") ->
@@ -289,11 +296,22 @@ class AsciiDocParser {
             i = delimiter.second
             val contentStart = i
             while (i < lines.size && !isSourceClosingDelimiter(lines[i])) i++
-            val content = lines.subList(contentStart, i).joinToString("\n")
+            val content = lines.subList(contentStart, i).joinToString("\n") { dedent(it, indent) }
             if (i < lines.size) i++
             return PivotBlock.Source(language, content, header) to i
         }
         return PivotBlock.Source(language, "", header) to lines.size
+    }
+
+    /** Removes at most [indent] leading spaces (a blank line stays blank). */
+    private fun dedent(
+        line: String,
+        indent: Int,
+    ): String {
+        if (line.isBlank()) return ""
+        var removed = 0
+        while (removed < indent && removed < line.length && line[removed] == ' ') removed++
+        return line.substring(removed)
     }
 
     private fun firstBlockDelimiterAfterHeader(

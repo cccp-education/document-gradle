@@ -1272,4 +1272,35 @@ class AsciiDocParserTest {
             "a `=` line with no heading text must not be parsed as a heading, got: $blocks",
         )
     }
+
+    @Test
+    fun `parses an indented source block inside a list and round-trips its structure`() {
+        // Measured S-105 on 0089/0092: a `[source,kotlin]` block indented under a
+        // list item was parsed as a paragraph carrying the fence text. Rendering
+        // then re-parsed it as a real source block and dropped the following
+        // blocks (39 -> 19), so the translation structure guard rejected every
+        // rebuild of those articles. The parser must recognise the indented block
+        // and dedent its code by the header indentation.
+        val fragment =
+            """
+            * `settings.gradle.kts` : Ce fichier définit les modules inclus.
+                [source,kotlin]
+                ----
+                rootProject.name = "site-baker"
+                include("plugin")
+                ----
+            * `plugin/build.gradle.kts` : C'est le cœur de la configuration.
+            """.trimIndent()
+
+        val blocks = parser.parseBody(fragment)
+        val source = blocks.filterIsInstance<PivotBlock.Source>().single()
+
+        assertEquals("kotlin", source.language)
+        assertEquals("rootProject.name = \"site-baker\"\ninclude(\"plugin\")", source.content)
+        assertEquals(
+            DocumentTranslator.structureSignature(blocks),
+            DocumentTranslator.structureSignature(parser.parseBody(AsciiDocRenderer().renderBlocks(blocks))),
+            "the renderer must re-parse to the same block signature",
+        )
+    }
 }
