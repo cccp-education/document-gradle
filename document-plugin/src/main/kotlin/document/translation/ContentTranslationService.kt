@@ -238,6 +238,10 @@ class ContentTranslationService(
         // preserved stays PENDING (re-attempted by the next delta) instead of
         // aborting the whole rebuild. The delta path stays strict.
         var rebuildSourceFallbackKeys: Set<String> = emptySet()
+        // S-105 — a block explicitly reopened for a refusal is not validated
+        // content: a source fallback on it replaces the refusal (kept PENDING)
+        // instead of being rejected, so the refusal leaves the artefact.
+        var deltaSourceFallbackKeys: Set<String> = emptySet()
         val trace: TranslationTrace =
             if (previousBlockChecksums.isEmpty() || !targetFile.exists()) {
                 val translated = documentTranslator.translateOutcome(sourceText, sourceLanguage, targetLanguage)
@@ -300,13 +304,35 @@ class ContentTranslationService(
                     renderedBlocks = renderedBlocks,
                     sourceLabel = sourceFile.path,
                 )
-                TranslationSourceFallbackGuard.requireNoSourceFallback(
-                    sourceArticle = sourceArticle,
-                    renderedContent = rendered,
-                    sourceLanguage = sourceLanguage,
-                    targetLanguage = targetLanguage,
-                    articleLabel = sourceFile.name,
-                )
+                val fallbackReport =
+                    TranslationSourceFallbackGuard.detect(
+                        sourceArticle = sourceArticle,
+                        renderedContent = rendered,
+                        sourceLanguage = sourceLanguage,
+                        targetLanguage = targetLanguage,
+                        parser = parser,
+                    )
+                val pendingKeys =
+                    previousBlockChecksums
+                        .filterValues { it.status == BlockTranslationStatus.PENDING }
+                        .keys
+                val toleratedByPending =
+                    !fallbackReport.isEmpty &&
+                        fallbackReport.frontmatterViolations.isEmpty() &&
+                        !fallbackReport.totalSourceEcho &&
+                        fallbackReport.blockKeys.isNotEmpty() &&
+                        fallbackReport.blockKeys.all { it in pendingKeys }
+                if (toleratedByPending) {
+                    deltaSourceFallbackKeys = fallbackReport.blockKeys
+                } else {
+                    TranslationSourceFallbackGuard.requireNoSourceFallback(
+                        sourceArticle = sourceArticle,
+                        renderedContent = rendered,
+                        sourceLanguage = sourceLanguage,
+                        targetLanguage = targetLanguage,
+                        articleLabel = sourceFile.name,
+                    )
+                }
                 targetFile.writeText(rendered)
                 translatedArticle.trace
             }
@@ -317,7 +343,7 @@ class ContentTranslationService(
         // block whose hash is unchanged).
         return BlockChecksum.resolveStatuses(
             currentBlockHashes,
-            trace.translationFailures + rebuildSourceFallbackKeys,
+            trace.translationFailures + rebuildSourceFallbackKeys + deltaSourceFallbackKeys,
         )
     }
 

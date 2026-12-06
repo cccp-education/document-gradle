@@ -247,6 +247,67 @@ Dernier paragraphe sur le site. [AR]
         assertEquals(previousVariant, targetFile.readText(), "the validated variant must not be overwritten")
     }
 
+    @Test
+    fun `a PENDING block reopened for a refusal is written as source PENDING instead of preserving the refusal`() {
+        // S-105 — `reopenRefusals` evicts the block store of a variant that shows
+        // an LLM refusal. If the provider then returns the source unchanged, the
+        // strict delta guard preserved the *old refusal* forever. A block that is
+        // explicitly PENDING is not validated content: the source may replace the
+        // refusal and the block stays PENDING for the next retry.
+        val source =
+            """= Titre
+
+== Introduction
+
+Premier paragraphe sur le site.
+
+== Conclusion
+
+Dernier paragraphe sur le site.
+"""
+        val previousVariant =
+            """= Titre
+
+== Introduction
+
+Aucun texte source fourni.
+
+== Conclusion
+
+Dernier paragraphe sur le site. [AR]
+"""
+        val sourceFile = tempDir.resolve("source.adoc").apply { writeText(source) }
+        val targetFile = tempDir.resolve("target.adoc").apply { writeText(previousVariant) }
+        val sourceArticle = parser.parse(source)
+        val currentHashes = BlockChecksum.computeForBlocks(sourceArticle.blocks)
+        val previous =
+            currentHashes
+                .mapValues { BlockChecksumEntry(it.value, BlockTranslationStatus.TRANSLATED) }
+                .toMutableMap()
+        previous["1"] = BlockChecksumEntry("stale", BlockTranslationStatus.PENDING)
+        val contentService =
+            ContentTranslationService(
+                EchoOneBlockService("Premier paragraphe sur le site."),
+                parser,
+                renderer,
+                jbakeRenderer = JbakeNativeRenderer(),
+            )
+
+        val statuses =
+            contentService.translateSingleFileWithBlockDelta(
+                sourceFile,
+                targetFile,
+                previous,
+                "fr",
+                "ar",
+            )
+
+        assertTrue(targetFile.readText().contains("Premier paragraphe sur le site."))
+        assertTrue(!targetFile.readText().contains("Aucun texte source fourni."), "the refusal must be replaced")
+        assertEquals(BlockTranslationStatus.PENDING, statuses.getValue("1").status)
+        assertEquals(BlockTranslationStatus.TRANSLATED, statuses.getValue("3").status)
+    }
+
     private class EchoOneBlockService(
         private val echo: String,
     ) : TranslationService {
