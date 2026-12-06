@@ -308,6 +308,66 @@ Dernier paragraphe sur le site. [AR]
         assertEquals(BlockTranslationStatus.TRANSLATED, statuses.getValue("3").status)
     }
 
+    @Test
+    fun `a preserved source-identical block no longer blocks a reopened refusal translation`() {
+        // S-105 follow-up — an old partial translation may keep a source-identical
+        // (French) block that the delta *preserves*. The strict guard used to flag
+        // it and reject the whole file, so a reopened refusal in another block was
+        // never written. A preserved block is unchanged by this run; only a
+        // re-translated block that echoes the source is a real content loss.
+        val source =
+            """= Titre
+
+== Introduction
+
+Premier paragraphe sur le site.
+
+== Conclusion
+
+Dernier paragraphe sur le site.
+"""
+        val previousVariant =
+            """= Titre
+
+== Introduction
+
+Premier paragraphe sur le site.
+
+== Conclusion
+
+Dernier paragraphe sur le site. [AR]
+"""
+        val sourceFile = tempDir.resolve("source.adoc").apply { writeText(source) }
+        val targetFile = tempDir.resolve("target.adoc").apply { writeText(previousVariant) }
+        val sourceArticle = parser.parse(source)
+        val currentHashes = BlockChecksum.computeForBlocks(sourceArticle.blocks)
+        val previous =
+            currentHashes
+                .mapValues { BlockChecksumEntry(it.value, BlockTranslationStatus.TRANSLATED) }
+                .toMutableMap()
+        previous["3"] = BlockChecksumEntry("stale", BlockTranslationStatus.PENDING)
+        val contentService =
+            ContentTranslationService(
+                EchoOneBlockService(""),
+                parser,
+                renderer,
+                jbakeRenderer = JbakeNativeRenderer(),
+            )
+
+        val statuses =
+            contentService.translateSingleFileWithBlockDelta(
+                sourceFile,
+                targetFile,
+                previous,
+                "fr",
+                "ar",
+            )
+
+        assertTrue(targetFile.readText().contains("Dernier paragraphe sur le site. [AR]"))
+        assertEquals(BlockTranslationStatus.PENDING, statuses.getValue("1").status)
+        assertEquals(BlockTranslationStatus.TRANSLATED, statuses.getValue("3").status)
+    }
+
     private class EchoOneBlockService(
         private val echo: String,
     ) : TranslationService {

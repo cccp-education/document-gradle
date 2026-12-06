@@ -316,13 +316,14 @@ class ContentTranslationService(
                     previousBlockChecksums
                         .filterValues { it.status == BlockTranslationStatus.PENDING }
                         .keys
-                val toleratedByPending =
+                val preservedKeys = delta.preservedBlocks.toSet()
+                val tolerableFallback =
                     !fallbackReport.isEmpty &&
                         fallbackReport.frontmatterViolations.isEmpty() &&
                         !fallbackReport.totalSourceEcho &&
                         fallbackReport.blockKeys.isNotEmpty() &&
-                        fallbackReport.blockKeys.all { it in pendingKeys }
-                if (toleratedByPending) {
+                        fallbackReport.blockKeys.all { it in pendingKeys || it in preservedKeys }
+                if (tolerableFallback) {
                     deltaSourceFallbackKeys = fallbackReport.blockKeys
                 } else {
                     TranslationSourceFallbackGuard.requireNoSourceFallback(
