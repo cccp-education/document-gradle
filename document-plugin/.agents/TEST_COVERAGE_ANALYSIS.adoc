@@ -2,6 +2,15 @@
 :date: 2026-11-02
 :session: 291
 
+== Session 303 — parser/politique/cadrage/US-4/5/1 ✅
+
+* Tests ajoutés : `AsciiDocParserStrictTest` (6), `ParseRepairTest` (7),
+  `ParseRepairPromptTest` (6), `CodeTagTest` (9),
+  `TranslationResilienceTest` +3 (politique refus).
+* CI GitHub Actions : `Unit (test)` VERT sur `48470152024` (US-4),
+  `48484938966` (US-5), `48486019653` (US-1) ; Static/Functional/BDD verts.
+* Compiles + `ktlintFormat` locaux uniquement (pas de tests locaux).
+
 == Session 302 — prompt placeholders/parenthèses/notes (0.0.38) ✅
 
 * **+** `PooledOllamaTranslationAdapterTest.prompt requires placeholder and

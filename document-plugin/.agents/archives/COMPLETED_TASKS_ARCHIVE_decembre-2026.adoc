@@ -1,17 +1,20 @@
-= Archive des tâches complétées — Décembre 2026 (document)
+= Archive des tâches complétées — Décembre 2026 (document-gradle)
 
-== Session 302 — 2026-12-04 — prompt placeholders/parenthèses/notes (0.0.38)
+== Session 303 — 2026-12-10 — Parser AST, politique de refus, cadrage, US-4/5/1
 
-* `PooledOllamaTranslationAdapter.buildPrompt` : `__PLT<number>__` préservés,
-  parenthèses/labels/notes traduits, zéro langue source ; test dédié.
-* Release `0.0.38` (Central `72f4508d` + Portal), catalogue `0.0.165`,
-  runner `0.0.165` ; cheroliv `0104` reste fournisseur, `0123` résolu.
-* Suite document VERTE 9m22s.
+=== Fait
+* Parser `0.0.39` : `[source]` indenté sous une liste reconnu et dédenté ;
+  `0089`/`0092`/`0091` reconstruits. Central `ed25081a`, MEMPHIS `0.0.168`,
+  runner `0.0.168`.
+* Politique refus `0.0.40` (bloc `PENDING` rouvert remplace le refus) /
+  `0.0.41` (source-identique préservé toléré). Central `5466e47f` /
+  `8c388752`, MEMPHIS `0.0.169`/`0.0.170`, runner `0.0.169`/`0.0.170`.
+* Cadrage `CADRAGE_EPIC_DOC_TRANSLATION_PIPELINE.adoc` (3 phases + `CodeTag`).
+* US-4 `parseStrict` + diagnostics (CI `48470152024`).
+* US-5 `ParseRepairPort` + prompt JSON + validation + cache (CI `48484938966`).
+* US-1 `CodeTag`/`CodeComment`/`TextSpan`/statuts + reinjection (CI `48486019653`).
+* Backlog S-105 + US-1/US-5 ✅.
 
-== Session 298 — 2026-12-01 — garde source-fallback + release 0.0.31
-
-* `TranslationSourceFallbackGuard` branché sur les 3 chemins d'écriture.
-* 5 UT + 1 test write-path ; CI `46723033447` verte.
-* MEMPHIS catalogue `0.0.146` → document `0.0.31` (Central + Portal, tag
-  `v0.0.31`, bundle `109428bf-920c-47ca-bf00-e6f94192e5ac`).
-* Garde de publication channel-aware.
+=== Prochaine session
+* US-2 adapters Kotlin/Java/Groovy ; US-3 `TranslationPlan` ; câblage `gemma4`.
+* Traduction (US-6/7/8, campagne refus/PENDING) : session dédiée.

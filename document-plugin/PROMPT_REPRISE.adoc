@@ -1,44 +1,21 @@
-= PROMPT_REPRISE — document-gradle (New Orleans 🟢)
+= PROMPT_REPRISE — document-gradle (résumé)
+:session: 304
+:date: 2026-12-10
+:etat: ✅ S-303 clôturée — parser `0.0.39`, politique refus `0.0.40/0.0.41`, cadrage, US-4/5/1.
 
-:session: 295
-:borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
-:etat: S-294 — **CNV-17 : JitPack canal unique** ✅ : contrats N0 + plateforme BOM en coordonnées JitPack `0.0.136`, garde alignée ; CI `43473404203` verte ; zéro bump.
-:epic_actif: Aucun EPIC/US ouvert.
-:epic_suivant: maintenance ; toute release future = tag JitPack (Central/Portal désactivés pour `foundry/public/**`).
+La source canonique est **`.agents/PROMPT_REPRISE.adoc`** (session 304).
 
-== Acquis S-294 (2026-11-13)
+Résumé : parser `[source]` indenté (`0.0.39`, `0089`/`0092`) ; politique de refus
+(`0.0.40/0.0.41`) ; cadrage `CADRAGE_EPIC_DOC_TRANSLATION_PIPELINE.adoc` (3 phases
++ `CodeTag`) ; US-4 `parseStrict`, US-5 mécanisme de réparation, US-1 domaine
+`CodeTag` — CI GitHub Actions verte (`48470152024`, `48484938966`, `48486019653`).
 
-* Décision pilote S-045 : JitPack = canal **unique** des artefacts publics
-  (`foundry/private/**` et `office/**` exclus) — un artefact = un canal = un nom
-  = une version.
-* `gradle/libs.versions.toml` : contrats N0 (`plantuml-contracts`,
-  `i18n-contracts`, `opencode-session-contracts`, `pipeline-contracts`) au
-  groupe `com.github.cccp-education.workspace-bom:*:0.0.136`.
-* `build.gradle.kts` : plateforme
-  `com.github.cccp-education.workspace-bom:workspace-bom:0.0.136` ; planner en
-  coordonnée JitPack ; version injectée `ws.versions.workspace.bom`.
-* `settings.gradle.kts` : catalogue `ws` JitPack `0.0.136` + dépôt JitPack.
-* `DocumentPluginPublicationTest` : garde de plateforme alignée sur JitPack.
-* **CI verte** : `Test` `43473404203` (commit `f89a351`).
-* Rapport `.agents/sessions/294-cnv-17-jitpack-channel.adoc`.
+== Prochaine session
 
-== Mission session 295
-
-. **Maintenance** — aucun EPIC/US ouvert ; orientation à la demande du pilote.
-. **Réserve de contenu** : l'artefact JitPack `document 0.0.30` n'est pas
-   identique au `0.0.30` historiquement publié sur Central. La consommation est
-   traitée côté **bakery (US-3c)** ; ne pas relancer de publication sans
-   vérifier l'alignement de contenu.
-. Toute nouvelle release se fait désormais par **tag JitPack `vX.Y.Z`** (bump de
-   la version dans le dépôt avant le tag) : Central et le Plugin Portal ne sont
-   plus des canaux pour les dépôts publics.
-. Reste documentaire : DOC-OUT-3 (statut réel, dépend de CB-I18N-SAFETY),
-   DOC-OUT-4 (BDD dogfooding), DOC-A11Y-4.
+1. US-2 adapters Kotlin/Java/Groovy ; US-3 `TranslationPlan` ; câblage `gemma4`.
+2. Traduction (campagne refus/PENDING) : session dédiée.
 
 == Rappels
 
-* **Local = Build, Tests = CI** : compiler seulement.
-* **Zéro Python** ; English only code/tests/features (gouvernance `.adoc` en FR).
-* Ne pas lire les fichiers gitignorés. Commit/push sur accord pilote.
-* JitPack relabelle **tous** les modules d'un dépôt à la version du tag : une
-  seule version par dépôt.
+* `foundry/public` : tests + publication via GitHub Actions, pas de tests locaux.
+* Zéro Python ; English only code/tests/features.

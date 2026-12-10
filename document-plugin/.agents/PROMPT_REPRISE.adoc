@@ -1,24 +1,38 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
 
-:session: 303
+:session: 304
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
-:date: 2026-12-04
-:etat: ✅ S-302 — prompt placeholders/parenthèses/notes ; release `document-plugin 0.0.38` (catalogue 0.0.165).
-:epic_actif: aucun
-:epic_suivant: backlog DOC / C6
+:date: 2026-12-10
+:etat: ✅ S-303 clôturée — parser `0.0.39`, politique refus `0.0.40/0.0.41`, cadrage traduction, US-4/5/1 (CI verte).
+:epic_actif: DOC-TRANSLATION-PIPELINE (US-0/1/4/5 ✅)
+:epic_suivant: US-2 (adapters CodeTag), US-3 (TranslationPlan), câblage gemma4
 
-== Session 302 — prompt + 0.0.38
+== Session 303 (CLÔTURÉE)
 
-* `PooledOllamaTranslationAdapter.buildPrompt` : `__PLT<number>__` préservés,
-  parenthèses/labels/notes traduits, zéro langue source ; test dédié.
-* Suite document **VERTE 9m22s** ; `ktlintCheck` + `validatePlugins` VERTS.
-* Release `0.0.38` (Central `72f4508d` + Portal) ; catalogue/BOM `0.0.165` ;
-  runner `0.0.165`.
-* cheroliv : `0104` reste `PENDING` (modèle diagrammes) ; `0123` résolu.
-* Commit `1d0c78e` ; rapport `.agents/sessions/302-document-prompt-placeholders-0.0.38.adoc`.
+* **Parser `0.0.39`** : `[source]` indenté sous une liste reconnu et dédenté ;
+  `0089`/`0092`/`0091` reconstruits (39 → 19/30 corrigé). Release Central
+  `ed25081a`, MEMPHIS `0.0.168`, runner `0.0.168`.
+* **Politique refus `0.0.40/0.0.41`** : un bloc `PENDING` rouvert remplace le
+  refus par la source ; un bloc source-identique préservé ne bloque plus
+  l'écriture. Releases `5466e47f` / `8c388752`, MEMPHIS `0.0.169`/`0.0.170`,
+  runner `0.0.169`/`0.0.170`.
+* **Cadrage** `.agents/CADRAGE_EPIC_DOC_TRANSLATION_PIPELINE.adoc` (3 phases +
+  `CodeTag`).
+* **US-4** `parseStrict` + diagnostics (CI `48470152024`).
+* **US-5** `ParseRepairPort` + prompt JSON + validation + cache (CI `48484938966`).
+* **US-1** `CodeTag`/`CodeComment`/`TextSpan`/statuts + reinjection byte-identique
+  (CI `48486019653`).
 
-== Rappels
+== Prochaine session
 
-* Local = Build, Tests = CI ; exception quota : tests locaux autorisés.
-* Canal dual Central + Portal ; ne jamais republier une version.
-* Zéro secret ; English only code/tests.
+1. **US-2** : adapters `CodeSyntaxTreePort` Kotlin/Java/Groovy (JVM) + tests.
+2. **US-3** : `TranslationPlan` (feuilles prose + commentaires, aucune syntaxe).
+3. **US-5 (suite)** : câbler l'adaptateur `gemma4` dans l'orchestrateur (bakery).
+4. **Traduction** (US-6/7/8, campagne refus/PENDING) : session dédiée.
+
+== Règles
+
+* `foundry/public` : tests + publication via GitHub Actions ; compiles +
+  `ktlintFormat` locaux uniquement (pas de tests/check locaux).
+* Zéro Python ; English only code/tests/features.
+* Ne pas élargir la baseline ; ne jamais publier une sortie non validée.

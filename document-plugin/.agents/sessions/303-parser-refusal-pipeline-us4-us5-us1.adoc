@@ -1,0 +1,65 @@
+= Session 303 — Parser AST, politique de refus, cadrage traduction, US-4/5/1
+
+:date: 2026-12-10
+:statut: CLOTUREE
+:portee: document (N2) — traduction AsciiDoc, parsing, balise code
+
+== Contexte
+
+Reprise cheroliv.com S-105. Trois axes : (1) débloquer les articles
+structurellement divergents, (2) rendre la réparation des refus effective,
+(3) cadrer la vision de traduction en phases (AST → feuilles → traduction) avec
+la **balise code** (`CodeTag`).
+
+== Livré
+
+=== DOC-PARSER-INDENTED-SOURCE — `0.0.39`
+
+* Cause racine `0089`/`0092` (39 → 19/30 blocs) : un `[source,kotlin]`
+  **indenté sous un item de liste** était parsé en paragraphe ; le renderer le
+  réécrivait à la colonne 0 et le re-parse avalait des blocs.
+* Fix : dispatch `trimStart()`, header canonique, dédent du code par l'indent du
+  header. Test synthétique + sonde corpus (`0089`/`0092`/`0091` réparés).
+* Release `0.0.39` (Central `ed25081a`), MEMPHIS `0.0.168`, runner `0.0.168`.
+  Commit `f410b78`.
+
+=== DOC-REFUSAL-REPAIR — `0.0.40` / `0.0.41`
+
+* `0.0.40` : un bloc `PENDING` rouvert (refus) remplace le refus par la source
+  et reste `PENDING`.
+* `0.0.41` : un bloc source-identique **préservé** ne bloque plus l'écriture ;
+  seul un bloc re-traduit qui renvoie la source est refusé.
+* `TranslationResilienceTest` (3 tests RED→GREEN), suite unit 7 462/0.
+* Releases `0.0.40` (`5466e47f`) / `0.0.41` (`8c388752`), MEMPHIS
+  `0.0.169`/`0.0.170`, runner `0.0.169`/`0.0.170`. Commits `92b1635`,
+  `274e593`.
+
+=== Cadrage + US-4 / US-5 / US-1
+
+* `.agents/CADRAGE_EPIC_DOC_TRANSLATION_PIPELINE.adoc` : 3 phases (parseur strict
+  → réparation assistée `gemma4` → sélection de feuilles → traduction),
+  invariants, `CodeTag` (commentaires par arbre syntaxique JVM, code
+  byte-identique), US-0→US-8. Commit `8596406`.
+* **US-4** : `parseStrict`/`ParseOutcome`, `ParseDiagnostic`
+  (`unclosed-source`, `unclosed-table`, `source-without-delimiter`,
+  `block-attribute` warning), test S-105 (bloc indenté valide).
+  CI `48470152024` VERTE. Commit `b66c8ec`.
+* **US-5** : `ParseRepairPort`, `RepairEdit`/`ParseRepairResult`,
+  `ParseRepairPrompt` (JSON strict), `ParseRepairValidator` (re-parse strict +
+  round-trip de signature), `ParseRepairCache`. CI `48484938966` VERTE.
+  Commit `b64e3f3` (après `ktlintFormat`).
+* **US-1** : domaine `document.translation.code.CodeTag` (`CodeLanguage`,
+  `TextSpan`, `CodeComment`, statuts, ports, `SpanCodeCommentReinjector`
+  byte-identique). CI `48486019653` VERTE. Commit `f095355`.
+
+== Workflow
+
+`foundry/public` : tests + publication via GitHub Actions ; compiles et
+`ktlintFormat` locaux uniquement (pas de tests/check locaux).
+`cheroliv.com` : tests locaux (session S-105 déjà clôturée).
+
+== Reste
+
+US-2 (adapters Kotlin/Java/Groovy), US-3 (`TranslationPlan`), câblage de
+l'adaptateur `gemma4` (US-5), US-6/7/8 (traduction/dogfooding/release — prochaine
+session).
