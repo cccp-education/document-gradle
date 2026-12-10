@@ -149,12 +149,13 @@ object AsciiDocStructureDiagnoser {
         }
 
     private fun isSourceAttribute(line: String): Boolean {
-        return line.endsWith("]") && (line.startsWith("[source") || line.startsWith("[plantuml"))
+        val closed = line.endsWith("]")
+        return closed && (line.startsWith("[source") || line.startsWith("[plantuml"))
     }
 
     private fun isAdmonitionAttribute(line: String): Boolean {
-        return line.endsWith("]") &&
-            ADMONITION_ATTRIBUTES.any { line.equals("[$it]", ignoreCase = true) }
+        val closed = line.endsWith("]")
+        return closed && ADMONITION_ATTRIBUTES.any { line.equals("[$it]", ignoreCase = true) }
     }
 
     private fun isBlockTitle(line: String): Boolean = line.startsWith(".") && !line.startsWith("..") && line.length > 1
