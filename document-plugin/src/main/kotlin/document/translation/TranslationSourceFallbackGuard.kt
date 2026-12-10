@@ -35,13 +35,41 @@ data class SourceFallbackReport(
  * was overwritten (front matter and `[plantuml]` labels). This violates the Ink
  * Economy Law (never overwrite a validated result) and loses content.
  *
- * The guard is conservative: it only flags a source fallback when the source
- * fragment looks like French prose (at least two tokens and a French function
- * word). Identifiers, brand names, code blocks and French-source fragments left
- * identical by a legitimate technical translation are not flagged.
+ * The guard is conservative: for a French source it flags a byte-identical echo
+ * of a French-prose fragment (at least two tokens and a French function word).
+ * A second, source-language-independent check handles **non-Latin targets**: a
+ * multi-word Latin fragment with **no character of the target script** is a
+ * source/English fallback even when it is not byte-identical to the source
+ * (DOC-SOURCE-FALLBACK follow-up). Single brand tokens, code, numbers and
+ * PlantUML trees without a translatable surface are never flagged.
  */
 object TranslationSourceFallbackGuard {
     private const val FRENCH = "fr"
+
+    /**
+     * Target languages whose script is unambiguously non-Latin. A rendered leaf
+     * for such a target must contain at least one character of the script;
+     * otherwise a multi-word Latin fragment is a fallback. Bilingual or ambiguous
+     * scripts (`sr` Latin/Cyrillic, `ja` Han+Kana, Latin-script languages) are
+     * deliberately absent: no reliable signal, no false positive.
+     */
+    private val NON_LATIN_SCRIPTS =
+        mapOf(
+            "ar" to Regex("[\\u0600-\\u06FF\\u0750-\\u077F\\uFB50-\\uFDFF\\uFE70-\\uFEFF]"),
+            "fa" to Regex("[\\u0600-\\u06FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF]"),
+            "ur" to Regex("[\\u0600-\\u06FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF]"),
+            "zh" to Regex("[\\u3400-\\u4DBF\\u4E00-\\u9FFF]"),
+            "ko" to Regex("[\\u1100-\\u11FF\\uAC00-\\uD7AF]"),
+            "ru" to Regex("[\\u0400-\\u04FF]"),
+            "hi" to Regex("[\\u0900-\\u097F]"),
+            "bn" to Regex("[\\u0980-\\u09FF]"),
+            "th" to Regex("[\\u0E00-\\u0E7F]"),
+            "el" to Regex("[\\u0370-\\u03FF]"),
+        )
+
+    private val LATIN_LETTER = Regex("[A-Za-z]")
+
+    private val WHITESPACE = Regex("""\s+""")
 
     private val FRENCH_STOPWORDS =
         setOf(
@@ -166,7 +194,16 @@ object TranslationSourceFallbackGuard {
         targetLanguage: String,
         parser: AsciiDocParser = AsciiDocParser(),
     ): SourceFallbackReport {
-        if (sourceLanguage == targetLanguage || sourceLanguage != FRENCH) return SourceFallbackReport.NONE
+        if (sourceLanguage == targetLanguage) return SourceFallbackReport.NONE
+        val targetScript = NON_LATIN_SCRIPTS[targetLanguage]
+        if (sourceLanguage != FRENCH && targetScript == null) return SourceFallbackReport.NONE
+
+        fun isFallback(
+            source: String,
+            rendered: String,
+        ): Boolean =
+            (sourceLanguage == FRENCH && isSourceFallback(source, rendered)) ||
+                (targetScript != null && isScriptMismatch(rendered, targetScript))
 
         val rendered = parser.parse(renderedContent)
         val violations = mutableListOf<String>()
@@ -189,7 +226,7 @@ object TranslationSourceFallbackGuard {
                             ),
                         )
                     fields.forEach { (name, pair) ->
-                        if (isSourceFallback(pair.first, pair.second)) {
+                        if (isFallback(pair.first, pair.second)) {
                             violations += "frontmatter.$name"
                             frontmatterViolations += "frontmatter.$name"
                         }
@@ -205,7 +242,7 @@ object TranslationSourceFallbackGuard {
                 if (blockSignature(source) != blockSignature(renderedBlock)) {
                     sameBlocks = false
                 }
-                if (isTranslatableLeaf(source) && isSourceFallback(blockSignature(source), blockSignature(renderedBlock))) {
+                if (isTranslatableLeaf(source) && isFallback(blockSignature(source), blockSignature(renderedBlock))) {
                     violations += "block[$index]"
                     blockIndices += index
                 }
@@ -254,6 +291,24 @@ object TranslationSourceFallbackGuard {
     ): Boolean {
         if (!looksLikeFrenchProse(source)) return false
         return normalize(source) == normalize(rendered)
+    }
+
+    /**
+     * DOC-SOURCE-FALLBACK follow-up — for a non-Latin target, a rendered leaf that
+     * carries Latin letters but **no character of the target script** is a
+     * fallback even when it is not byte-identical to the source (partial echo,
+     * English answer, etc.). Requires at least two words: a single brand token
+     * (`OpenCode`) is a legitimate preserve, never a fallback.
+     */
+    private fun isScriptMismatch(
+        rendered: String,
+        targetScript: Regex,
+    ): Boolean {
+        val normalized = normalize(rendered)
+        if (normalized.isBlank()) return false
+        if (targetScript.containsMatchIn(normalized)) return false
+        if (!LATIN_LETTER.containsMatchIn(normalized)) return false
+        return normalized.split(WHITESPACE).count { it.isNotBlank() } >= 2
     }
 
     private fun looksLikeFrenchProse(text: String): Boolean {
