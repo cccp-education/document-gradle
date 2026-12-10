@@ -185,7 +185,7 @@ Dernier paragraphe sur le site.
                 targetFile,
                 emptyMap(),
                 "fr",
-                "ar",
+                "de",
             )
 
         assertTrue(targetFile.exists(), "a partial rebuild must write the article")
@@ -239,7 +239,7 @@ Dernier paragraphe sur le site. [AR]
                     targetFile,
                     previous,
                     "fr",
-                    "ar",
+                    "de",
                 )
             }
 
@@ -299,7 +299,7 @@ Dernier paragraphe sur le site. [AR]
                 targetFile,
                 previous,
                 "fr",
-                "ar",
+                "de",
             )
 
         assertTrue(targetFile.readText().contains("Premier paragraphe sur le site."))
@@ -360,7 +360,7 @@ Dernier paragraphe sur le site. [AR]
                 targetFile,
                 previous,
                 "fr",
-                "ar",
+                "de",
             )
 
         assertTrue(targetFile.readText().contains("Dernier paragraphe sur le site. [AR]"))
