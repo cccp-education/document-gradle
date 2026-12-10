@@ -53,15 +53,19 @@ $source"""
 
         val edits = mutableListOf<RepairEdit>()
         for (node in editsNode) {
-            val line = node.get("line")?.takeIf { it.isInt }?.asInt()
-                ?: return ParseRepairResult.Failure("edit without an integer 'line'")
+            val line =
+                node.get("line")?.takeIf { it.isInt }?.asInt()
+                    ?: return ParseRepairResult.Failure("edit without an integer 'line'")
             val operation =
-                node.get("operation")?.asText()
+                node
+                    .get("operation")
+                    ?.asText()
                     ?.let { raw -> RepairOperation.entries.firstOrNull { it.name.equals(raw, ignoreCase = true) } }
                     ?: return ParseRepairResult.Failure("edit with an unknown 'operation'")
             val expectedConstruct = node.get("expectedConstruct")?.asText().orEmpty()
-            val replacement = node.get("replacement")?.asText()
-                ?: return ParseRepairResult.Failure("edit without a 'replacement'")
+            val replacement =
+                node.get("replacement")?.asText()
+                    ?: return ParseRepairResult.Failure("edit without a 'replacement'")
             if (replacement.contains('\n')) {
                 return ParseRepairResult.Failure("edit at line $line is not single-line")
             }

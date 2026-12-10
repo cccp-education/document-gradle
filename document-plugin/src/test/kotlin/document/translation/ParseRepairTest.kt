@@ -14,12 +14,14 @@ import kotlin.test.assertTrue
  */
 class ParseRepairTest {
     private val unclosedSource =
-        """= Titre
+        """
+        = Titre
 
 [source,kotlin]
 ----
-val x = 1"""
-            .trimIndent()
+val x = 1
+        
+        """.trimIndent()
 
     private fun pipeline(
         port: ParseRepairPort,

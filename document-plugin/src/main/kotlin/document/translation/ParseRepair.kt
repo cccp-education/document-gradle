@@ -25,11 +25,15 @@ data class RepairEdit(
 )
 
 sealed interface ParseRepairResult {
-    data class Patch(val edits: List<RepairEdit>) : ParseRepairResult
+    data class Patch(
+        val edits: List<RepairEdit>,
+    ) : ParseRepairResult
 
     data object NoRepair : ParseRepairResult
 
-    data class Failure(val reason: String) : ParseRepairResult
+    data class Failure(
+        val reason: String,
+    ) : ParseRepairResult
 }
 
 /** The LLM seam: it proposes a patch for a set of diagnostics, never the tree. */
@@ -59,7 +63,9 @@ sealed interface RepairValidation {
         val outcome: ParseOutcome.Parsed,
     ) : RepairValidation
 
-    data class Invalid(val reason: String) : RepairValidation
+    data class Invalid(
+        val reason: String,
+    ) : RepairValidation
 }
 
 /**
@@ -139,8 +145,7 @@ class ParseRepairCache {
     fun getOrPropose(
         key: String,
         propose: () -> ParseRepairResult,
-    ): ParseRepairResult =
-        entries.getOrPut(key) { propose() }
+    ): ParseRepairResult = entries.getOrPut(key) { propose() }
 
     fun size(): Int = entries.size
 }
@@ -156,8 +161,8 @@ class ParseRepairPipeline(
     private val parser: AsciiDocParser = AsciiDocParser(),
     private val cache: ParseRepairCache = ParseRepairCache(),
 ) {
-    fun repair(source: String): ParseRepairOutcome {
-        return when (val strict = parser.parseStrict(source)) {
+    fun repair(source: String): ParseRepairOutcome =
+        when (val strict = parser.parseStrict(source)) {
             is ParseOutcome.Parsed -> ParseRepairOutcome.Parsed(strict.article, strict.diagnostics, repaired = false)
             is ParseOutcome.Failed -> {
                 val key = cache.key(source, strict.diagnostics)
@@ -180,5 +185,4 @@ class ParseRepairPipeline(
                 }
             }
         }
-    }
 }
