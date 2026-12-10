@@ -1,0 +1,52 @@
+= Session 306 — document — DOC-SOURCE-FALLBACK (suite) : cibles non-latines
+
+:date: 2026-12-10
+:statut: ✅ CLÔTURÉE (CI verte `48540112437`)
+
+== Objet
+
+Suivi de S-298 (incident cheroliv `ar` : source FR écrasée sur variantes
+validées). La garde `TranslationSourceFallbackGuard` ne détectait que le
+byte-identique d'une **prose française** (`sourceLanguage == "fr"`). Suite :
+détecter un fallback pour les **cibles non-latines** au-delà du byte-identique,
+et couvrir le front matter.
+
+== Livré
+
+* **`NON_LATIN_SCRIPTS`** : ar/fa/ur (arabe), zh (Han), ko (Hangul), ru
+  (cyrillique), hi (devanagari), bn (bengali), th (thaï), el (grec).
+  Volontairement exclus : `sr` (latin/cyrillique), `ja` (Han+kana), langues
+  latines — pas de signal fiable, pas de faux positif.
+* **`isScriptMismatch`** : une feuille rendue qui porte des lettres latines mais
+  **aucun caractère du script cible** est un fallback même si elle n'est **pas**
+  byte-identique à la source (écho partiel, réponse anglaise). Exige **≥ 2 mots**
+  → un token de marque (`OpenCode`), du code, des nombres, un arbre PlantUML
+  non-prose ne sont jamais flaggés.
+* **`detect`** : la vérification s'applique désormais dès que la cible est
+  non-latine (indépendamment de la langue source), sur le **front matter**
+  (title/summary/description) et les blocs traduisibles. Le chemin source-FR
+  byte-identique est inchangé.
+* Tests `TranslationSourceFallbackNonLatinTest` (5) : écho latin multi-mots rejeté,
+  traduction arabe acceptée, marque 1 mot non flaggée, cible latine sans contrôle
+  de script, front matter latin rejeté.
+
+== Ajustement de test
+
+`TranslationResilienceTest` simulait une traduction `ar` réussie avec un marqueur
+**latin** `[AR]` (résultat impossible en réel) ; la nouvelle garde le flague
+(correctement). Ces 4 tests ciblent la résilience (écho FR → PENDING), pas les
+scripts → cible `de` (latine). Comportement identique à l'ancienne garde.
+
+== Preuve
+
+* `compileKotlin`/`compileTestKotlin` + `ktlintCheck` VERTS ; aucun test local
+  (Local = Build).
+* **CI `Test` verte** run `48540112437` (les 5 nouveaux tests + non-régression
+  résilience/structure).
+* Zéro publication, zéro bump, zéro secret.
+
+== Reste
+
+* **CI `publish`** (`Nmcp: username missing`) : publication par tag à réparer
+  (infra, indépendant).
+* Traduction US-6/7/8 (campagne) : session dédiée.

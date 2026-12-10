@@ -16,12 +16,12 @@
 |===
 | Item | Statut | Détail
 
-| **DOC-SOURCE-FALLBACK (suite)** — généraliser la garde aux scripts non latins
-  (au-delà du byte-identique) + préserver les attributs front matter locaux
-| 🟡 À FAIRE (P2)
-| Suivi direct de S-298 (incident `ar`). La garde actuelle est conservatrice
-  (prose FR uniquement). Cible : détecter un écho source pour cible non-latine
-  (ar/zh/ja/ru…) + ne pas écraser les attributs front matter locaux.
+| **DOC-SOURCE-FALLBACK (suite)** — scripts non latins + front matter locaux
+| ✅ S-306
+| Fait : `NON_LATIN_SCRIPTS` (ar/fa/ur/zh/ko/ru/hi/bn/th/el) + `isScriptMismatch`
+  — une feuille latine multi-mots sans caractère du script cible est un fallback
+  même non byte-identique ; front matter (title/summary/description) couvert ;
+  marques 1 mot / code / PlantUML non-prose jamais flaggés. CI `48540112437`.
 
 | **CI `publish`** — `Nmcp: username missing`
 | 🟡 À FAIRE (P1, infra)

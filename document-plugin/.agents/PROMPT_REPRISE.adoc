@@ -1,11 +1,20 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
 
-:session: 306
+:session: 307
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-10
-:etat: ✅ S-305 clôturée — hook `parseRepair` + release `document 0.0.42` (Central, bundle `691ae89e`, repo1 200).
-:epic_actif: DOC-TRANSLATION-PIPELINE (US-0/1/2/3/4/5 ✅)
+:etat: ✅ S-306 clôturée — DOC-SOURCE-FALLBACK suite (cibles non-latines + front matter), CI verte `48540112437`.
+:epic_actif: aucun (DOC-TRANSLATION-PIPELINE US-0→US-5 ✅)
 :epic_suivant: traduction US-6/7/8 (session dédiée) ; réparer le job CI `publish` (secret nmcp)
+
+== Session 306 (CLÔTURÉE)
+
+* **DOC-SOURCE-FALLBACK suite** : `NON_LATIN_SCRIPTS` + `isScriptMismatch` —
+  une feuille latine multi-mots sans caractère du script cible (ar/zh/ru/…) est
+  un fallback même non byte-identique ; front matter couvert. Marques 1 mot /
+  code / PlantUML non-prose jamais flaggés. 5 tests ; `TranslationResilienceTest`
+  passé en cible `de` (fake latin). CI verte `48540112437`.
+  Rapport `.agents/sessions/306-source-fallback-nonlatin.adoc`.
 
 == Session 305 (CLÔTURÉE)
 
