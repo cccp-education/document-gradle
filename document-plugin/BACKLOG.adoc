@@ -1,6 +1,46 @@
 = BACKLOG — Document Gradle (New Orleans 🟢)
 :toc:
 
+== ✅ S-105 — Parser AST `[source]` indenté + politique de refus (2026-12-10)
+
+*Contexte* : reprise cheroliv.com S-105. Le parser et la politique de refus ont
+été corrigés ; `foundry/public` garde le workflow GitHub Actions (tests +
+Maven Central / Plugin Portal), pas de tests locaux.
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Description | Pts | Statut
+
+| DOC-PARSER-INDENTED-SOURCE
+| **Cause racine `0089`/`0092`** (39 → 19/30 blocs) : un `[source,kotlin]`
+  **indenté sous un item de liste** était parsé en paragraphe (fence dans le
+  texte) ; le renderer le réécrivait à la colonne 0 et le re-parse avalait des
+  blocs. Fix : dispatch `trimStart()`, header canonique, **dédentation** du code
+  par l'indent du header. Test synthétique + sonde corpus (`0089`/`0092`/`0091`
+  réparés). Release **`0.0.39`** (Central `ed25081a`), MEMPHIS `0.0.168`,
+  runner `0.0.168`. Commit `f410b78`.
+| 3
+| ✅ S-105
+
+| DOC-REFUSAL-REPAIR
+| **`0.0.40`** : un bloc `PENDING` rouvert (refus) remplace le refus par la
+  source et reste `PENDING` (plus de préservation de l'ancien refus).
+  **`0.0.41`** : un bloc **source-identique préservé** par le delta ne bloque
+  plus l'écriture ; seul un bloc *re-traduit* qui renvoie la source est refusé.
+  Tests `TranslationResilienceTest` (RED→GREEN), suite unit 7 462/0.
+  Releases `0.0.40` (`5466e47f`) / `0.0.41` (`8c388752`), MEMPHIS
+  `0.0.169`/`0.0.170`, runner `0.0.169`/`0.0.170`. Commits `92b1635`,
+  `274e593`.
+| 4
+| ✅ S-105
+|===
+
+*Effet mesuré* : refus site 235 → 128 (dont `ru` 18→0, `id` 19→1, `th` 18→5) ;
+gate 0 ; convergence 12/21 (`PENDING` 610, refus remplacés par la source,
+retryables).
+*Workflow* : `foundry/public` = GitHub Actions (tests + Central/Portal) ;
+compilation locale uniquement.
+
 == 🟡 EPIC DOC-TRANSLATION-PIPELINE — AST → feuilles → traduction (+ balise code)
 
 *Demande pilote* (2026-12-10) : clarifier la vision de traduction en phases —
