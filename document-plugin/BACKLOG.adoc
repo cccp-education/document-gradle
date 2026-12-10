@@ -21,7 +21,7 @@ restant byte-identique.
 | US-1 | Domaine `CodeTag`/`CodeComment`/`TextSpan`/statuts | 2 | 🟡 À FAIRE
 | US-2 | Ports `CodeSyntaxTreePort`/extractor/reinjector + adapters Kotlin/Java/Groovy | 3 | 🟡 À FAIRE
 | US-3 | Intégration AST + `TranslationPlan` (prose + commentaires) | 3 | 🟡 À FAIRE
-| US-4 | Parseur strict + `ParseDiagnostic` | 3 | 🟡 À FAIRE
+| US-4 | Parseur strict + `ParseDiagnostic` (dont règle S-105) | 3 | ✅ S-105 (CI `48470152024`)
 | US-5 | `ParseRepairPort` gemma4 (schéma, patch minimal, re-validation, cache) | 3 | 🟡 À FAIRE
 | US-6 | Orchestration phase 3 (prose + commentaires, réinjection, gardes) | 5 | 🟡 À FAIRE
 | US-7 | Dogfooding cheroliv.com (0089/0092 + article commenté) | 3 | 🟡 À FAIRE
