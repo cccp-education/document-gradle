@@ -1,6 +1,34 @@
 = BACKLOG — Document Gradle (New Orleans 🟢)
 :toc:
 
+== 🟡 EPIC DOC-TRANSLATION-PIPELINE — AST → feuilles → traduction (+ balise code)
+
+*Demande pilote* (2026-12-10) : clarifier la vision de traduction en phases —
+construction de l'arbre AsciiDoc (AST), sélection des feuilles de texte
+traduisibles, puis traduction ; le modèle ne doit jamais voir de syntaxe
+AsciiDoc. Le parsing est déterministe d'abord, avec `gemma4:31b-cloud` en
+**assistance** uniquement si le code lève une erreur. Nouvel objet de domaine
+**`CodeTag`** (balise code) attaché au borough document : par langage, un arbre
+syntaxique JVM existant extrait les **commentaires** pour les traduire, le code
+restant byte-identique.
+
+*Cadrage* : `.agents/CADRAGE_EPIC_DOC_TRANSLATION_PIPELINE.adoc`.
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Description | Pts | Statut
+| US-0 | Cadrage (vision 3 phases + `CodeTag`) | 1 | ✅ S-105
+| US-1 | Domaine `CodeTag`/`CodeComment`/`TextSpan`/statuts | 2 | 🟡 À FAIRE
+| US-2 | Ports `CodeSyntaxTreePort`/extractor/reinjector + adapters Kotlin/Java/Groovy | 3 | 🟡 À FAIRE
+| US-3 | Intégration AST + `TranslationPlan` (prose + commentaires) | 3 | 🟡 À FAIRE
+| US-4 | Parseur strict + `ParseDiagnostic` | 3 | 🟡 À FAIRE
+| US-5 | `ParseRepairPort` gemma4 (schéma, patch minimal, re-validation, cache) | 3 | 🟡 À FAIRE
+| US-6 | Orchestration phase 3 (prose + commentaires, réinjection, gardes) | 5 | 🟡 À FAIRE
+| US-7 | Dogfooding cheroliv.com (0089/0092 + article commenté) | 3 | 🟡 À FAIRE
+| US-8 | Release `document` + catalogue/BOM + runner | 2 | 🟡 À FAIRE
+| *Total* | | *25* |
+|===
+
 == 🟡 EPIC DOC-TEST-PERF — Temps d'exécution des tests (séparation + parallélisation)
 
 *Demande pilote* (2026-11-04) : « le temps de test de document est trop

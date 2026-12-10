@@ -1,0 +1,382 @@
+= Cadrage — Pipeline de traduction documentaire en 3 phases (AST → feuilles → traduction)
+
+:date: 2026-12-10
+:statut: CADRE
+:epic: DOC-TRANSLATION-PIPELINE
+:portee: borough document (N2) — AST AsciiDoc, sélection de feuilles, balise code, traduction
+:toc: left
+:toclevels: 3
+
+== Contexte
+
+La traduction du corpus cheroliv.com a été mesurée (S-105) : refus LLM,
+duplications, effondrements structurels (`0089`/`0092` : 39 → 19 blocs), et
+surtout **le modèle reçoit parfois de la syntaxe AsciiDoc** (fences, labels,
+identifiants, URL) qu'il tente de « traduire ». Résultat : refus, corruption,
+reprises coûteuses.
+
+Le borough `document` possède déjà un début d'AST (`PivotArticle`,
+`PivotBlock`, `PivotInline`) et un sélecteur de texte
+(`TextTranslatableClassifier`, `PreserveCatalog`). Il manque une séparation
+**explicite et vérifiable** en phases : construire l'arbre, sélectionner les
+feuilles, traduire, réinjecter, re-valider. Ce cadrage fixe cette vision et
+intègre l'objet de domaine **balise code** (`CodeTag`) demandé par le pilote.
+
+== Vision — 3 phases, 1 invariant
+
+[cols="1,3,3", options="header"]
+|===
+| Phase | Entrée / sortie | Propriétaire
+
+| 0. **Construction de l'arbre**
+| AsciiDoc → `PivotArticle` (AST). Parsing **déterministe d'abord** ; diagnostics
+structurés en cas d'échec.
+| `document` (code)
+
+| 1. **Réparation assistée du parsing**
+| Sur diagnostic uniquement : `gemma4:31b-cloud` propose un **patch structuré**
+(minimal), le code re-parse et re-valide.
+| `document` (code) + LLM assistant
+
+| 2. **Sélection des feuilles**
+| AST → `TranslationPlan` : uniquement les feuilles de texte traduisibles
+(prose) + les commentaires de `CodeTag`. Jamais de syntaxe AsciiDoc.
+| `document` (code)
+
+| 3. **Traduction**
+| `TranslationPlan` → textes traduits → réinjection dans l'AST → rendu →
+re-validation (signature de blocs + round-trip).
+| `document` + LLM (prose/code) + feuille `plantuml`
+|===
+
+**Invariant central** : *l'AST est la seule vérité ; le modèle ne voit et
+n'émet jamais d'AsciiDoc.* Il ne reçoit que du **texte pur de feuille**.
+
+=== Invariants vérifiables
+
+. `parseStrict()` ne dégrade jamais silencieusement : toute construction non
+  reconnue produit un `ParseDiagnostic` (ligne, construction, attendu).
+. Le round-trip `render(parse(x))` doit conserver la **signature de blocs**
+  (`DocumentTranslator.structureSignature`) — garde existante, à étendre au
+  corpus complet.
+. Une feuille `PivotBlock.Source` (code) n'est **jamais** envoyée comme prose.
+. Un `CodeTag` ne transmet au modèle que les **commentaires** ; le code est
+  préservé octet pour octet.
+. Toute réparation de parsing non re-validée par le code est **rejetée**
+  (fallback `PENDING`/`BROKEN`, jamais d'écriture).
+. Cache par hash de source (Économie d'encre) : pas de second appel LLM sur une
+  entrée identique.
+
+== Phase 0 — Parseur strict + diagnostics
+
+`AsciiDocParser` reste le parseur de référence. Il gagne un mode `strict` :
+
+[source,kotlin]
+----
+sealed interface ParseOutcome {
+    data class Parsed(val article: PivotArticle) : ParseOutcome
+    data class Failed(val diagnostics: List<ParseDiagnostic>) : ParseOutcome
+}
+
+data class ParseDiagnostic(
+    val line: Int,
+    val construct: String,      // "list-continuation", "source-attribute", "table", ...
+    val expected: String,       // grammaire attendue, ex. "un bloc [source,<lang>] indenté"
+    val snippet: String,        // extrait borné
+    val severity: Severity,     // ERROR | WARNING
+)
+----
+
+Règles :
+* un `WARNING` n'interrompt pas le parsing (l'arbre est produit) ;
+* un `ERROR` bloque la phase 2 et déclenche la phase 1 ;
+* les cas déjà connus (bloc `[source]` indenté sous une liste → S-105) deviennent
+  des règles du parseur, pas des réparations LLM.
+
+== Phase 1 — Réparation assistée (`gemma4:31b-cloud`)
+
+*Décision pilote* : `gemma4:31b-cloud` est le modèle d'assistance au parsing,
+**uniquement** lorsqu'un `ParseDiagnostic` de sévérité `ERROR` est levé par le
+code de la tâche Gradle.
+
+=== Contrat
+
+[source,kotlin]
+----
+fun interface ParseRepairPort {
+    fun propose(source: String, diagnostics: List<ParseDiagnostic>): ParseRepairResult
+}
+
+sealed interface ParseRepairResult {
+    data class Patch(val edits: List<RepairEdit>) : ParseRepairResult
+    data object NoRepair : ParseRepairResult
+    data class Failure(val reason: String) : ParseRepairResult
+}
+
+data class RepairEdit(
+    val line: Int,
+    val operation: Operation,    // INSERT | REPLACE | DELETE
+    val expectedConstruct: String,
+    val replacement: String,     // texte AsciiDoc minimal, sans réécriture globale
+)
+----
+
+=== Garde-fous (obligatoires)
+
+. **Schéma strict** : la réponse est un JSON validé (pas de texte libre).
+. **Patch minimal** : une édition ciblée par diagnostic, jamais une réécriture
+  de l'article.
+. **Re-validation par le code** : le patch est appliqué en mémoire, re-parsé
+  (`strict`), et le round-trip de signature doit être identique. Sinon → rejet.
+. **Cache** : clé = `sha256(source) + diagnostics` ; un même échec n'est pas
+  repayé.
+. **Bornage** : un seul cycle proposition→validation (pas de boucle infinie) ;
+  échec → `BROKEN`/`PENDING` explicite.
+. **Jamais de traduction** dans cette phase : le modèle ne traduit pas, il
+  propose une structure.
+
+=== Avis sur `gemma4:31b-cloud`
+
+* **Adapté comme réparateur assisté**, pas comme parseur : il propose, le code
+  valide. Il n'a pas d'autorité sur l'AST.
+* Ce n'est pas un modèle spécialisé code/parsing ; sur nos runs il a montré des
+  échos de source et des duplications. En mode *patch minimal + re-validation*,
+  ces défauts sont sans conséquence (rejetés).
+* Pour une fiabilité maximale du parsing, un modèle orienté code serait
+  supérieur ; si le pilote garde `gemma4`, les garde-fous ci-dessus sont la
+  condition d'acceptation.
+* Les diagrammes restent sur `deepseek-v4-flash:cloud` (feuille `plantuml`).
+
+== Phase 2 — Sélection des feuilles
+
+`PivotArticle` → `TranslationPlan`. Une feuille est traduisible si et seulement
+si :
+
+* c'est une feuille **texte** (`PivotInline.Text`, `Bold`, `Link.label`) ;
+* `TextTranslatableClassifier.isTranslatable` est vrai ;
+* `PreserveCatalog.isFullyPreserved` est faux ;
+* ce n'est ni du code inline, ni une macro/ancre/attribut/fence, ni un bloc
+  `plantuml` (délégué), ni un `CodeTag` (traité par ses commentaires).
+
+[source,kotlin]
+----
+data class TranslationPlan(
+    val documentId: String,
+    val proseLeaves: List<ProseLeaf>,
+    val codeComments: List<CodeCommentLeaf>,   // voir CodeTag
+)
+
+data class ProseLeaf(val leafId: String, val text: String, val kind: LeafKind)
+----
+
+Le plan est **déterministe** et auditable : il liste exactement ce qui partira au
+modèle. Aucune feuille de syntaxe ne peut y entrer (garde de type).
+
+== Nouvel objet de domaine — `CodeTag` (balise code)
+
+=== Rôle
+
+Un bloc `[source,<lang>]` (`PivotBlock.Source`) porte du **code**, non
+traduisible en tant que tel, mais ses **commentaires** sont de la prose. Le
+`CodeTag` est l'objet de domaine qui représente cette balise dans l'AST, attache
+l'arbre syntaxique du langage, extrait les commentaires, les fait traduire, puis
+les réinjecte **sans toucher au code**.
+
+[source,kotlin]
+----
+data class CodeTag(
+    val language: CodeLanguage,
+    val raw: String,
+    val comments: List<CodeComment>,
+    val status: CodeTagStatus,
+)
+
+data class CodeComment(
+    val id: String,               // stable : hash(language + span + text)
+    val kind: CommentKind,        // LINE | BLOCK | DOC
+    val span: TextSpan,           // offsets dans raw (code inclus)
+    val text: String,             // texte du commentaire, sans marqueurs
+    val translatable: Boolean,
+)
+
+data class TextSpan(val start: Int, val end: Int)
+
+enum class CodeTagStatus { NO_COMMENTS, TRANSLATABLE, PRESERVED, BROKEN }
+----
+
+=== Ports (contrats purs, testables sans LLM)
+
+[source,kotlin]
+----
+fun interface CodeSyntaxTreePort {
+    fun parse(tag: CodeTag): CodeSyntaxTreeResult
+}
+
+interface CodeCommentExtractor {
+    fun extract(tag: CodeTag, tree: CodeSyntaxTree): List<CodeComment>
+}
+
+interface CodeCommentReinjector {
+    fun apply(raw: String, comments: List<CodeComment>, translations: Map<String, String>): String
+}
+----
+
+* `CodeSyntaxTreePort.parse` : parse le code avec l'outil du langage ; échec →
+  `BROKEN` (aucune traduction, bloc préservé).
+* `CodeCommentExtractor` : ne retourne que les **commentaires** (jamais les
+  chaînes de code, identifiants, littéraux).
+* `CodeCommentReinjector` : remplace **les seuls spans** de commentaires ;
+  vérifie que tout octet hors commentaire est identique. Identité quand aucune
+  traduction (`apply(raw, comments, emptyMap()) == raw`).
+
+=== Outils par langage (JVM uniquement — zéro Python)
+
+[cols="1,3,2", options="header"]
+|===
+| Langage | Arbre syntaxique / outil | Première cible
+
+| Kotlin
+| Kotlin PSI (compiler embeddable) ou ANTLR4 grammaire Kotlin
+| ✅
+| Java
+| JavaParser (JVM pur) ou ANTLR4 Java
+| ✅
+| Groovy
+| Groovy AST (`AstBuilder` / `SourceUnit`)
+| ✅
+| Bash / shell
+| ANTLR4 grammar bash (ou parser dédié JVM)
+| 🟡
+| YAML / properties
+| SnakeYAML (commentaires) / parser properties dédié
+| 🟡
+| Autres
+| ANTLR4 grammars (JVM pur) ; à défaut `PRESERVED`
+| 🟡
+|===
+
+Règle : **langage non supporté = `PRESERVED`** (bloc conservé, aucun commentaire
+envoyé). On n'invente jamais un extracteur de commentaires à la volée.
+
+=== Intégration AST
+
+* `PivotBlock.Source` reste **non traduisible en prose**.
+* Lors de la construction de l'AST, un `Source` dont le langage est supporté est
+  enveloppé en `CodeTag` (statut calculé) ; les autres restent `PRESERVED`.
+* La phase 2 ajoute les `CodeComment` traduisibles au `TranslationPlan`
+  (`codeComments`), **jamais** le code.
+* La phase 3 traduit ces commentaires (même service de traduction que la prose),
+  réinjecte, re-rend, re-valide.
+
+=== Invariants
+
+. Le code est **byte-identique** hors commentaires (assertion de réinjection).
+. Aucun commentaire d'un langage non supporté n'est envoyé.
+. Un échec de parsing du langage → `BROKEN` : bloc préservé, aucune écriture
+  partielle.
+. Idempotence : rejouer l'extraction sur le résultat réinjecté donne les mêmes
+  spans/textes (à traduction constante).
+
+== Phase 3 — Traduction et réassemblage
+
+. Traduire les `ProseLeaf` (modèle prose `gemma4:31b-cloud`).
+. Traduire les `CodeCommentLeaf` (même modèle ; ce sont des phrases).
+. Réinjecter : `CodeCommentReinjector` pour les blocs, remplacement des feuilles
+   prose dans l'AST.
+. Re-render, puis **deux gardes** : signature de blocs identique et round-trip
+   render→parse stable.
+5. Échec d'une feuille → `PENDING` (jamais d'écriture d'une source à la place
+   d'un contenu validé).
+6. Les blocs `plantuml` restent délégués au port N0 `PlantUmlTranslationPort`
+   (aucune réimplémentation).
+
+== Frontières
+
+* **N2 `document`** : AST, `CodeTag`, sélection de feuilles, orchestration,
+  réparation de parsing (adaptateurs JVM).
+* **N2 `plantuml`** : feuille diagramme, inchangé.
+* **N0 `PreserveCatalog`** : marqueurs non traduisibles partagés (pas de
+  duplication).
+* **LLM** : prose `gemma4:31b-cloud` ; diagrammes `deepseek-v4-flash:cloud` ;
+  parsing assisté `gemma4:31b-cloud` (patch re-validé).
+* **Zéro Python** ; parsers JVM exclusivement.
+
+== Découpage (US)
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Contenu | Pts | Preuve
+
+| US-0
+| Ce cadrage (vision 3 phases + `CodeTag`)
+| 1
+| ✅ ce document
+| US-1
+| Domaine `CodeTag`/`CodeComment`/`TextSpan`/statuts (pur)
+| 2
+| UT : identité, spans, statuts
+| US-2
+| Ports `CodeSyntaxTreePort`/`Extractor`/`Reinjector` + adapters Kotlin/Java/Groovy
+| 3
+| UT par langage + byte-identité hors commentaires
+| US-3
+| Intégration AST : `Source → CodeTag`, `TranslationPlan` (prose + code)
+| 3
+| UT + `TranslationPlan` auditable (aucune syntaxe)
+| US-4
+| Parseur strict + `ParseDiagnostic` (dont règle S-105 bloc indenté)
+| 3
+| UT : diagnostic au lieu de dégradation
+| US-5
+| `ParseRepairPort` + `gemma4` (schéma, patch minimal, re-validation, cache)
+| 3
+| UT + fake LLM ; rejet d'un patch invalide
+| US-6
+| Orchestration phase 3 : prose + commentaires, réinjection, gardes
+| 5
+| UT/BDD + round-trip signature
+| US-7
+| Dogfooding cheroliv.com (0089/0092/0093 + un article à commentaires)
+| 3
+| mesure avant/après, zéro code envoyé
+| US-8
+| Release `document` + catalogue/BOM + runner, consommation site
+| 2
+| DAG publié, runner résout la version
+| *Total* | | *25* |
+|===
+
+== Tests & critères d'acceptation
+
+* **UT domaine** : `CodeTag` (extraction, spans, réinjection, byte-identité),
+  `TranslationPlan` (aucune feuille de syntaxe), diagnostics.
+* **UT ports** : chaque langage cible extrait ses commentaires ; langage non
+  supporté → `PRESERVED`.
+* **UT réparation** : patch valide accepté ; patch invalide rejeté ; cache
+  (un seul appel) ; fallback `BROKEN`.
+* **BDD** : un article avec `[source,kotlin]` commenté est traduit (commentaires
+  seulement) ; le code reste identique ; une feuille prose traduite ; un bloc
+  `plantuml` délégué.
+* **Garde anti-fuite** : un `TranslationService` espion prouve qu'aucun extrait
+  de code n'est passé au modèle.
+* **Dogfooding** : `0089`/`0092` (code) et un article à commentaires ; mesure
+  artefact + convergence, zéro régression de gate.
+
+== Risques & options
+
+* **Parseur d'un langage non disponible** → `PRESERVED` (pas de traduction de
+  commentaires) ; décision locale, jamais de fallback heuristique.
+* **`gemma4` hallucine un patch** → re-validation code obligatoire ; rejet.
+* **Réinjection** → remplacer par **offsets** (pas par regex) ; assertion
+  byte-identité du code.
+* **Coût** → cache par hash ; pas de LLM si l'arbre est stable ; pas de
+  traduction des blocs sans commentaire.
+* **Dérive AST/réinjection** → round-trip de signature + test de non-régression
+  corpus.
+
+== Dépendances
+
+* `document` (N2) — propriétaire du domaine et des adapters.
+* `plantuml` (N2) — feuille diagramme, via N0 `PlantUmlTranslationPort`.
+* `PreserveCatalog` (N0) — marqueurs partagés.
+* `MEMPHIS`/`runner` — publication et consommation DAG.
