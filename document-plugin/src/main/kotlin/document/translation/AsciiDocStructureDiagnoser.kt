@@ -148,12 +148,11 @@ object AsciiDocStructureDiagnoser {
             else -> isDelimiter(trimmed) && trimmed.first() == open.delimiter
         }
 
-    private fun isSourceAttribute(line: String): Boolean =
-        line.endsWith("]") && (line.startsWith("[source") || line.startsWith("[plantuml"))
+    private fun isSourceAttribute(line: String): Boolean = line.endsWith("]") &&
+        (line.startsWith("[source") || line.startsWith("[plantuml"))
 
-    private fun isAdmonitionAttribute(line: String): Boolean =
-        line.endsWith("]") &&
-            ADMONITION_ATTRIBUTES.any { line.equals("[$it]", ignoreCase = true) }
+    private fun isAdmonitionAttribute(line: String): Boolean = line.endsWith("]") &&
+        ADMONITION_ATTRIBUTES.any { line.equals("[$it]", ignoreCase = true) }
 
     private fun isBlockTitle(line: String): Boolean = line.startsWith(".") && !line.startsWith("..") && line.length > 1
 
