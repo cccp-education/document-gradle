@@ -458,7 +458,7 @@ Feature: Document plugin (DOC-1 stub + DOC-2 IA generation)
     And the translated document should contain 'Some text after code. [EN]'
 
   @doc-translate @translation @jbake-native
-  Scenario: translateDocument preserves cheroliv.com JBake native article structure
+  Scenario: translateDocument preserves cccp.education JBake native article structure
     Given a new document project with translation DSL and a JBake native article
     When I am executing the task 'translateDocument'
     Then the build should succeed

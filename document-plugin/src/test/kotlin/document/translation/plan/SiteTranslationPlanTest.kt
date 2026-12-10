@@ -12,11 +12,11 @@ class SiteTranslationPlanTest {
     fun `valid plan creates successfully`() {
         val plan =
             SiteTranslationPlan(
-                siteName = "cheroliv.com",
+                siteName = "cccp.education",
                 sourceLanguage = "fr",
                 targetLanguages = setOf("en", "ar", "zh"),
             )
-        assertEquals("cheroliv.com", plan.siteName)
+        assertEquals("cccp.education", plan.siteName)
         assertEquals("fr", plan.sourceLanguage)
         assertEquals(setOf("en", "ar", "zh"), plan.targetLanguages)
     }

@@ -8,7 +8,7 @@ import kotlin.test.assertTrue
  * DOC-TRANSLATE — the translatability classifier must never mistake *prose* for a
  * technical fragment.
  *
- * The 0119 benchmark article (cheroliv.com) carries ordinary French paragraphs
+ * The 0119 benchmark article (cccp.education) carries ordinary French paragraphs
  * mentioning `120+ Go`, `128 Go unifié`, `128 Go HBM`: the unanchored `\d+\s*Go`
  * pattern matched anywhere in the fragment, so the whole paragraph (and the list
  * item next to it) was classified non-translatable and shipped in French in all

@@ -68,7 +68,7 @@ class TranslationSourceFallbackGuardTest {
     @Test
     fun `an untouched non-prose PlantUML tree is allowed`() {
         // A salt UI mockup is code, not prose: the directory `en` must not make it
-        // look like French text (cheroliv.com vi/0095 block 8).
+        // look like French text (cccp.education vi/0095 block 8).
         val source =
             """
             = Arborescence

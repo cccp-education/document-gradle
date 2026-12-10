@@ -9,7 +9,7 @@ import kotlin.test.assertTrue
 /**
  * DOC-OUT-2 — the service must never write a structurally duplicated artefact.
  * The duplication is produced by a renderer that emits the body twice (the
- * failure mode measured on cheroliv.com), and the guard fails before the write.
+ * failure mode measured on cccp.education), and the guard fails before the write.
  */
 class TranslationOutputIntegrityServiceTest {
     @TempDir
