@@ -58,11 +58,11 @@ restant byte-identique.
 |===
 | US | Description | Pts | Statut
 | US-0 | Cadrage (vision 3 phases + `CodeTag`) | 1 | ✅ S-105
-| US-1 | Domaine `CodeTag`/`CodeComment`/`TextSpan`/statuts | 2 | 🟡 À FAIRE
+| US-1 | Domaine `CodeTag`/`CodeComment`/`TextSpan`/statuts | 2 | ✅ S-105 (CI `48486019653`)
 | US-2 | Ports `CodeSyntaxTreePort`/extractor/reinjector + adapters Kotlin/Java/Groovy | 3 | 🟡 À FAIRE
 | US-3 | Intégration AST + `TranslationPlan` (prose + commentaires) | 3 | 🟡 À FAIRE
 | US-4 | Parseur strict + `ParseDiagnostic` (dont règle S-105) | 3 | ✅ S-105 (CI `48470152024`)
-| US-5 | `ParseRepairPort` gemma4 (schéma, patch minimal, re-validation, cache) | 3 | 🟡 À FAIRE
+| US-5 | `ParseRepairPort` + prompt JSON + validation + cache (mécanisme) ; adaptateur LLM `gemma4` à câbler dans l orchestration | 3 | ✅ S-105 (mécanisme, CI `48484938966`) ; adaptateur à câbler
 | US-6 | Orchestration phase 3 (prose + commentaires, réinjection, gardes) | 5 | 🟡 À FAIRE
 | US-7 | Dogfooding cheroliv.com (0089/0092 + article commenté) | 3 | 🟡 À FAIRE
 | US-8 | Release `document` + catalogue/BOM + runner | 2 | 🟡 À FAIRE
