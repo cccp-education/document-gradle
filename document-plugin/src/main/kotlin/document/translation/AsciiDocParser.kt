@@ -11,6 +11,25 @@ class AsciiDocParser {
     }
 
     /**
+     * US-4 DOC-TRANSLATION-PIPELINE — strict parsing with structured diagnostics.
+     *
+     * [parse] stays permissive (the OCR corpus contains prose that looks like
+     * markup). [parseStrict] runs the same parser but first scans the document
+     * with [AsciiDocStructureDiagnoser]; an [ParseSeverity.ERROR] returns
+     * [ParseOutcome.Failed] and blocks leaf selection / translation until the
+     * tree is repaired (US-5). Warnings are carried on
+     * [ParseOutcome.Parsed] — the tree is still usable.
+     */
+    fun parseStrict(adoc: String): ParseOutcome {
+        val diagnostics = AsciiDocStructureDiagnoser.diagnose(adoc.lines())
+        return if (diagnostics.any { it.severity == ParseSeverity.ERROR }) {
+            ParseOutcome.Failed(diagnostics)
+        } else {
+            ParseOutcome.Parsed(parse(adoc), diagnostics)
+        }
+    }
+
+    /**
      * Parses an AsciiDoc *body fragment* (no document header, no frontmatter)
      * into its pivot blocks.
      *
