@@ -1,0 +1,46 @@
+= Session 305 — document — hook parse-repair + release `0.0.42`
+
+:date: 2026-12-10
+:statut: ✅ CLÔTURÉE (CI verte, publié Central)
+
+== Objet
+
+US-5 (suite) `DOC-TRANSLATION-PIPELINE` : brancher la réparation de parsing
+assistée dans `ContentTranslationService`, puis publier le HEAD (US-2/US-3 +
+US-4/US-5 déjà dans HEAD, non publiés en `0.0.41`).
+
+== Livré
+
+* **Hook opt-in** `ContentTranslationService(parseRepair: ParseRepairPort? = null)` :
+  `null` = parse lenient historique (aucun appel LLM). Si fourni, une source qui
+  échoue `parseStrict` part à l'assistant ; le patch est validé par
+  `ParseRepairValidator` et le rendu canonique alimente le traducteur ; un patch
+  rejeté retombe sur le parse historique. Pipeline mémorisé (cache
+  source+diagnostics), `repairSource` `internal` testable.
+* **Test** `ContentTranslationServiceParseRepairTest` (fake port, 4 tests) :
+  identité sans port, réparation validée (repointe strict-propre), rejet →
+  fallback, source propre jamais réécrite.
+
+== Release DAG (MEMPHIS-first)
+
+* MEMPHIS catalogue **0.0.171** déclare `document-plugin 0.0.42` (session
+  MEMPHIS 376), propagation repo1 200.
+* document repinné `workspace-catalog/BOM 0.0.171` (commit `b8b2818`), CI `Test`
+  verte (`48503366976`), tag `v0.0.42`.
+* **Publication Central** : le job CI `publish` a échoué (`Nmcp: username
+  missing` — secret absent sur ce dépôt). Publication effectuée **localement**
+  via nmcp : bundle `691ae89e-cd17-443c-99ef-98ce8f97d923` (AUTOMATIC),
+  propagation jar/pom **200**. Contenu vérifié : `ParseRepairPort`,
+  `ParseRepairPrompt`, `CodeTag`, `CodeTagFactory`, `TranslationPlan`,
+  `ContentTranslationService` (hook).
+
+== Notes
+
+* `document 0.0.41` (Central) était stale (pré-US-4/5/1) : le hook + `CodeTag`
+  n'existaient pas. `0.0.42` est le premier artefact consommable par bakery.
+* Le job `publish` CI doit être réparé (secret nmcp) — hors périmètre de cette
+  session ; la publication locale reste le canal prouvé (bundle + repo1 200).
+
+== Portée
+
+Code + tests + release. Zéro secret commité, zéro Python, English only.

@@ -1,11 +1,21 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
 
-:session: 305
+:session: 306
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-10
-:etat: ✅ S-304 clôturée — US-2 adapters de commentaires + US-3 TranslationPlan (CI `Test` verte `48495388761`).
+:etat: ✅ S-305 clôturée — hook `parseRepair` + release `document 0.0.42` (Central, bundle `691ae89e`, repo1 200).
 :epic_actif: DOC-TRANSLATION-PIPELINE (US-0/1/2/3/4/5 ✅)
-:epic_suivant: US-5 suite (câblage gemma4 dans `ContentTranslationService`), puis traduction US-6/7/8
+:epic_suivant: traduction US-6/7/8 (session dédiée) ; réparer le job CI `publish` (secret nmcp)
+
+== Session 305 (CLÔTURÉE)
+
+* **Hook opt-in** `ContentTranslationService(parseRepair = null)` : réparation
+  seulement si port fourni + `parseStrict` ERROR ; patch validé puis rendu
+  canonique ; fallback parse historique. `repairSource` internal + 4 tests fake.
+* **Release 0.0.42** : MEMPHIS 0.0.171 (déclare 0.0.42) → repin document → tag
+  `v0.0.42` ; publication **locale** nmcp bundle `691ae89e` (le job CI `publish`
+  échoue sur `Nmcp: username missing`). repo1 200 jar/pom.
+  Rapport `.agents/sessions/305-parse-repair-hook-release-0.0.42.adoc`.
 
 == Session 304 (CLÔTURÉE)
 
@@ -35,11 +45,11 @@
 
 == Prochaine session
 
-1. **US-5 (suite)** : câbler un `ParseRepairPort` `gemma4` dans
-   `ContentTranslationService` (hook opt-in par défaut off) + adapter bakery
-   `LlmService` + tests fake-LLM, avec preuve CI.
-2. **Traduction** (US-6/7/8, campagne refus/PENDING) : session dédiée.
-3. Publication `document` et bump MEMPHIS/runner si le pilote l'ouvre (Règle 2).
+1. **Traduction** (US-6/7/8, campagne refus/PENDING) : session dédiée, modèle
+   `gemma4:31b-cloud` côté bakery (`ia.parseRepairEnabled`).
+2. Réparer le job CI `publish` (secret nmcp absent) pour reprendre la publication
+   pilotée par tag.
+3. Publication/cascade suivantes selon le pilote (Règle 2).
 
 == Règles
 
