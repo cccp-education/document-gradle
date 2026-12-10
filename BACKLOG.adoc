@@ -9,3 +9,26 @@
   tag `v0.0.31`, catalogue `0.0.146`). CI verte `46723033447`.
 * Reste : généraliser le contrôle aux scripts non latins (au-delà du
   byte-identique) et à la préservation des attributs front matter locaux.
+
+== Reste (hors traduction) — état S-305
+
+[cols="3,2,4", options="header"]
+|===
+| Item | Statut | Détail
+
+| **DOC-SOURCE-FALLBACK (suite)** — généraliser la garde aux scripts non latins
+  (au-delà du byte-identique) + préserver les attributs front matter locaux
+| 🟡 À FAIRE (P2)
+| Suivi direct de S-298 (incident `ar`). La garde actuelle est conservatrice
+  (prose FR uniquement). Cible : détecter un écho source pour cible non-latine
+  (ar/zh/ja/ru…) + ne pas écraser les attributs front matter locaux.
+
+| **CI `publish`** — `Nmcp: username missing`
+| 🟡 À FAIRE (P1, infra)
+| Le job `publish` (tag `v*`) échoue faute de secret nmcp sur ce dépôt ; les
+  releases `0.0.39→0.0.42` ont été publiées **localement**. Réparer le secret CI
+  pour reprendre la publication pilotée par tag.
+|===
+
+*Note* : `DOC-SEMANTIC-TABLE` est **TERMINÉ** (6/6 US, S-279) et `PUB 0.0.20`
+est **CADUQUE** (dépassé par `0.0.42`) — marqueurs INDEX corrigés S-305.
