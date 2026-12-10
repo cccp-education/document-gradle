@@ -1,11 +1,21 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
 
-:session: 304
+:session: 305
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-10
-:etat: ✅ S-303 clôturée — parser `0.0.39`, politique refus `0.0.40/0.0.41`, cadrage traduction, US-4/5/1 (CI verte).
-:epic_actif: DOC-TRANSLATION-PIPELINE (US-0/1/4/5 ✅)
-:epic_suivant: US-2 (adapters CodeTag), US-3 (TranslationPlan), câblage gemma4
+:etat: ✅ S-304 clôturée — US-2 adapters de commentaires + US-3 TranslationPlan (CI `Test` verte `48495388761`).
+:epic_actif: DOC-TRANSLATION-PIPELINE (US-0/1/2/3/4/5 ✅)
+:epic_suivant: US-5 suite (câblage gemma4 dans `ContentTranslationService`), puis traduction US-6/7/8
+
+== Session 304 (CLÔTURÉE)
+
+* **US-2** `CodeSyntaxAdapters.kt` : lexers JVM (Kotlin/Java/Groovy C-style,
+  Bash/YAML `#`, Properties) string-aware + `CodeTagFactory` (PRESERVED inconnu,
+  BROKEN arbre, TRANSLATABLE/NO_COMMENTS). Ids stables SHA-256.
+* **US-3** `TranslationPlan.kt` : `TranslationPlanner` → feuilles prose typées +
+  commentaires de code uniquement (jamais de syntaxe), chemins déterministes.
+* Compiles + `ktlintCheck` VERTS ; 24 tests unitaires laissés à la CI.
+  Rapport `.agents/sessions/304-translation-us2-us3.adoc`.
 
 == Session 303 (CLÔTURÉE)
 
@@ -25,10 +35,11 @@
 
 == Prochaine session
 
-1. **US-2** : adapters `CodeSyntaxTreePort` Kotlin/Java/Groovy (JVM) + tests.
-2. **US-3** : `TranslationPlan` (feuilles prose + commentaires, aucune syntaxe).
-3. **US-5 (suite)** : câbler l'adaptateur `gemma4` dans l'orchestrateur (bakery).
-4. **Traduction** (US-6/7/8, campagne refus/PENDING) : session dédiée.
+1. **US-5 (suite)** : câbler un `ParseRepairPort` `gemma4` dans
+   `ContentTranslationService` (hook opt-in par défaut off) + adapter bakery
+   `LlmService` + tests fake-LLM, avec preuve CI.
+2. **Traduction** (US-6/7/8, campagne refus/PENDING) : session dédiée.
+3. Publication `document` et bump MEMPHIS/runner si le pilote l'ouvre (Règle 2).
 
 == Règles
 

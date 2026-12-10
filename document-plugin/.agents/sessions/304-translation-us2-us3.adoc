@@ -1,0 +1,67 @@
+= Session 304 — document — US-2 adapters de commentaires + US-3 plan de traduction
+
+:date: 2026-12-10
+:statut: ✅ CLÔTURÉE (code + compiles + ktlint ; preuve = CI)
+
+== Objet
+
+EPIC `DOC-TRANSLATION-PIPELINE`, suite des US livrées en S-303 (`parseStrict`,
+`ParseRepair`, `CodeTag`). Deux US de domaine pur, sans LLM ni I/O :
+
+* **US-2** — adapters `CodeSyntaxTreePort` / `CodeCommentExtractor` pour les
+  langages JVM (Kotlin, Java, Groovy) et les langages à commentaires `#`
+  (Bash, YAML, Properties).
+* **US-3** — `TranslationPlan` : sélection déterministe des feuilles prose et des
+  commentaires de code, **jamais** de syntaxe AsciiDoc.
+
+== US-2 — adapters de commentaires (JVM, zéro dépendance externe)
+
+`defaultCodeSyntaxTreePort` + `defaultCodeCommentExtractor` + `CodeTagFactory`
+(`document.translation.code`, `CodeSyntaxAdapters.kt`) :
+
+* lexer **C-style** string-aware pour Kotlin/Java/Groovy : `//` (LINE),
+  `/* */` (BLOCK), `/** */` (DOC) ; un `//` dans une chaîne, un `char` ou une
+  chaîne triple (raw string) n'est **jamais** un commentaire ;
+* lexer `#` pour Bash/YAML (hors chaînes) et Properties (`#`/`!` en début de
+  ligne) ;
+* `CodeTagFactory.build` : `PRESERVED` pour un langage inconnu (jamais envoyé au
+  modèle), `BROKEN` si l'arbre échoue, `TRANSLATABLE`/`NO_COMMENTS`/`PRESERVED`
+  selon les commentaires ;
+* identifiant de commentaire **stable** (SHA-256 langue + span + texte), la
+  réinjection `SpanCodeCommentReinjector` reste l'identité sans traduction.
+
+== US-3 — `TranslationPlan` (sélection déterministe)
+
+`TranslationPlanner` (`document.translation.plan`, `TranslationPlan.kt`) :
+
+* `TranslationPlan(documentId, proseLeaves, codeComments)` ;
+* feuilles prose typées (`HEADING`, `PARAGRAPH`, `BOLD`, `LINK_LABEL`,
+  `LIST_ITEM`, `TABLE_HEADER`, `TABLE_CELL`, `DESCRIPTION_TERM`,
+  `DESCRIPTION_DEFINITION`) filtrées par `TextTranslatableClassifier` (donc
+  `PreserveCatalog`) et par le flag `translatable` du pivot ;
+* blocs `Source` → `CodeTag` → **uniquement** leurs commentaires traduisibles
+  (`CodeCommentLeaf`), rattachés au bloc (`codeBlockId`) ;
+* chemins stables (`b0.text`, `b1.i0`, `b2.r0c1`, …) : ids uniques et
+  reproductibles, auditables.
+
+== Preuves
+
+* `compileKotlin` + `compileTestKotlin` VERTS (local = build).
+* `ktlintCheck` VERTS (baseline inchangée, aucun fichier existant modifié).
+* 24 tests unitaires (14 `CodeSyntaxAdaptersTest` + 11 `TranslationPlanTest` +
+  non-régression `CodeTagTest`) — **CI `Test` verte, run `48495388761`
+  (6m40s, commit `2be3e27`)**.
+
+== Différé (assumé)
+
+* **US-5 (suite) / gemma4** : le câblage de `ParseRepairPort` dans
+  l'orchestrateur (bakery / `ContentTranslationService`) change le chemin de
+  parsing du service de traduction ; il exige une session dédiée avec preuve CI
+  (quand déclencher la réparation, cache inter-fichiers, DSL opt-in).
+  L'adaptateur LLM n'est pas ajouté ici pour ne pas créer un seam mort.
+* **Traduction** (US-6/7/8, campagne refus/PENDING) : session dédiée.
+
+== Portée
+
+Code de domaine + tests. Zéro publication, zéro bump BOM, zéro secret, zéro
+Python, English only.
