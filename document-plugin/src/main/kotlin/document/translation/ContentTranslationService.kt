@@ -40,8 +40,23 @@ class ContentTranslationService(
      */
     private val plantUmlValidationMode: ValidationMode = ValidationMode.LENIENT,
     private val tableValidationMode: ValidationMode = ValidationMode.LENIENT,
+    /**
+     * US-5 (suite) DOC-TRANSLATION-PIPELINE — optional assisted parsing repair.
+     *
+     * `null` (default) keeps the legacy lenient parse and never calls an LLM.
+     * When set (orchestrator opt-in), a source that fails `parseStrict` is sent to
+     * the assistant ([ParseRepairPort]); the proposed patch is validated by
+     * [ParseRepairValidator] and the canonical render of the validated article
+     * feeds the translator. A failed repair falls back to the legacy lenient
+     * parse, so enabling the hook never breaks an input that parsed before.
+     */
+    private val parseRepair: ParseRepairPort? = null,
 ) {
     private val log = LoggerFactory.getLogger(ContentTranslationService::class.java)
+
+    private val parseRepairPipeline: ParseRepairPipeline? by lazy {
+        parseRepair?.let { ParseRepairPipeline(it, parser) }
+    }
 
     private val documentTranslator: DocumentTranslator by lazy {
         DocumentTranslator(
@@ -190,12 +205,32 @@ class ContentTranslationService(
             ContentTranslationResult(translated.toList(), errors.toList())
         }
 
+    /**
+     * Returns the source text to translate. With no repair port this is the
+     * identity. With a port, only a source that needed repair (`repaired = true`)
+     * is replaced by the canonical render of the validated article; a source that
+     * parsed strictly clean, or whose repair was rejected, is returned unchanged.
+     */
+    internal fun repairSource(text: String): String {
+        val pipeline = parseRepairPipeline ?: return text
+        return when (val outcome = pipeline.repair(text)) {
+            is ParseRepairOutcome.Parsed ->
+                if (outcome.repaired) {
+                    val outputRenderer = if (outcome.article.frontmatter.isJbakeNative) jbakeRenderer else renderer
+                    outputRenderer.render(outcome.article)
+                } else {
+                    text
+                }
+            is ParseRepairOutcome.Failed -> text
+        }
+    }
+
     private fun translateSingleFile(
         file: File,
         sourceLanguage: String,
         targetLanguage: String,
     ) {
-        val original = file.readText()
+        val original = repairSource(file.readText())
         val sourceArticle = parser.parse(original)
         val outcome = documentTranslator.translateOutcome(original, sourceLanguage, targetLanguage)
         record(outcome.trace)
@@ -231,7 +266,7 @@ class ContentTranslationService(
         sourceLanguage: String,
         targetLanguage: String,
     ): Map<String, BlockChecksumEntry> {
-        val sourceText = sourceFile.readText()
+        val sourceText = repairSource(sourceFile.readText())
         val sourceArticle = parser.parse(sourceText)
         val currentBlockHashes = BlockChecksum.computeForBlocks(sourceArticle.blocks)
         // A full rebuild has no validated translation to lose: a block the provider
