@@ -7,6 +7,16 @@
 :epic_actif: aucun (DOC-TRANSLATION-PIPELINE US-0→US-5 ✅ ; DOC-SOURCE-FALLBACK ✅)
 :epic_suivant: traduction US-6/7/8 (session dédiée) ; prochaine release via tag CI (publish désormais authentifié)
 
+== Ordre du jour — prochaine session agentique (S-309)
+
+1. **Campagne traduction US-6/7/8** (`DOC-TRANSLATION-PIPELINE`) sur cible
+   réelle, orchestrée par **bakery** avec `bakery { ia { parseRepairEnabled = true } }`
+   (assistance de parsing `gemma4` + garde `DOC-SOURCE-FALLBACK` non-latine
+   active). Modèle `gemma4:31b-cloud`.
+2. Traiter refus / blocs `PENDING` (`reopenRefusals`) et mesurer le taux de
+   convergence par langue.
+3. Publier le résultat via **tag CI** (publish désormais authentifié).
+
 == Session 308 (CLÔTURÉE)
 
 * **Dette CI `publish` résolue** : le job `container:` a `HOME=/github/home` mais
