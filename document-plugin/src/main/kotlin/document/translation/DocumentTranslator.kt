@@ -7,6 +7,11 @@ import contracts.plantuml.PlantUmlBlock
 import contracts.plantuml.PlantUmlTranslationOutcome
 import contracts.plantuml.PlantUmlTranslationPort
 import contracts.plantuml.PlantUmlTranslationRequest
+import document.translation.code.CodeCommentReinjector
+import document.translation.code.CodeCommentSanitizer
+import document.translation.code.CodeReinjectionIntegrity
+import document.translation.code.CodeTagFactory
+import document.translation.code.SpanCodeCommentReinjector
 import document.translation.delta.BlockDelta
 import document.translation.validation.PlantUmlSyntaxValidator
 import document.translation.validation.PlantUmlValidationResult
@@ -42,6 +47,16 @@ class DocumentTranslator(
     private val plantUmlPort: PlantUmlTranslationPort? = null,
     /** Document-side syntax validation for the port path (report `DOC-PLANTUML-VALIDATE`). */
     private val plantUmlSyntaxValidator: PlantUmlSyntaxValidator = PlantUmlSyntaxValidator.create(),
+    /**
+     * US-6 DOC-TRANSLATION-PIPELINE — phase 3: the code comments of a
+     * `[source,<lang>]` block are selected through the same [CodeTagFactory] as
+     * the US-3 [document.translation.plan.TranslationPlanner]. The code itself is
+     * never sent to the model; only the comment spans are translated and
+     * reinjected.
+     */
+    private val codeTagFactory: CodeTagFactory = CodeTagFactory(),
+    /** US-6 — span-based reinjection; only the comment spans are replaced. */
+    private val codeCommentReinjector: CodeCommentReinjector = SpanCodeCommentReinjector,
 ) : TracedArticleTranslator {
     private val log = LoggerFactory.getLogger(DocumentTranslator::class.java)
 
@@ -347,7 +362,7 @@ class DocumentTranslator(
                 if (it.language == "plantuml" && plantUmlPort != null) {
                     translatePlantUmlWithPort(it, sourceLanguage, targetLanguage, articleTitle, plantUmlIndex)
                 } else {
-                    BlockTranslation(it)
+                    translateSourceComments(it, sourceLanguage, targetLanguage, topLevelIndex)
                 }
             },
             descriptionList = {
@@ -364,6 +379,47 @@ class DocumentTranslator(
             blockMacro = { BlockTranslation(it) },
             hr = { BlockTranslation(it) },
         )
+
+    /**
+     * US-6 DOC-TRANSLATION-PIPELINE — phase 3 for a `[source,<lang>]` block: the
+     * comment leaves are translated one by one (same editorial service as the
+     * prose), sanitized for the comment kind, then reinjected by span. The code
+     * bytes outside the comments are checked identical; a failed comment marks
+     * the owning top-level block as `PENDING` (never silently written as the
+     * source language). A language without a JVM adapter is `PRESERVED` and
+     * performs no LLM call.
+     */
+    private fun translateSourceComments(
+        block: PivotBlock.Source,
+        sourceLanguage: String,
+        targetLanguage: String,
+        topLevelIndex: String?,
+    ): BlockTranslation {
+        val tag = codeTagFactory.build(block)
+        val translatable = tag.comments.filter { it.translatable }
+        if (translatable.isEmpty()) return BlockTranslation(block)
+        var failed = false
+        val translations = linkedMapOf<String, String>()
+        translatable.forEach { comment ->
+            val field = doTranslateComment(comment.text, sourceLanguage, targetLanguage)
+            if (field.failed) {
+                failed = true
+            } else {
+                val sanitized = CodeCommentSanitizer.forReinjection(comment.text, field.text, comment.kind)
+                if (sanitized != comment.text) translations[comment.id] = sanitized
+            }
+        }
+        val trace =
+            if (failed && topLevelIndex != null) {
+                TranslationTrace(translationFailures = setOf(topLevelIndex))
+            } else {
+                TranslationTrace.EMPTY
+            }
+        if (translations.isEmpty()) return BlockTranslation(block, trace)
+        val translatedContent = codeCommentReinjector.apply(block.content, tag.comments, translations)
+        CodeReinjectionIntegrity.requireCodePreserved(block.content, translatedContent, tag.comments, translations)
+        return BlockTranslation(block.copy(content = translatedContent), trace)
+    }
 
     private fun translateInlines(
         inlines: List<PivotInline>,
@@ -558,6 +614,25 @@ class DocumentTranslator(
             // DOC-TRANSLATE-RESILIENCE — the silent French fallback is kept
             // (the rendered article stays complete), but the owning top-level
             // block is reported so it is stored as PENDING, never TRANSLATED.
+            is TranslationResult.Failure -> FieldTranslation(text, failed = true)
+        }
+    }
+
+    /**
+     * US-6 DOC-TRANSLATION-PIPELINE — a code comment is not AsciiDoc: it must not
+     * go through [TranslatedTextSanitizer] (which collapses lines and escapes
+     * leading markers). The comment-specific guard owns its formatting
+     * ([CodeCommentSanitizer.forReinjection]).
+     */
+    private fun doTranslateComment(
+        text: String,
+        sourceLanguage: String,
+        targetLanguage: String,
+    ): FieldTranslation {
+        if (text.isBlank()) return FieldTranslation(text, failed = false)
+        val request = TranslationRequest(text, sourceLanguage, targetLanguage)
+        return when (val result = translationService.translate(request)) {
+            is TranslationResult.Success -> FieldTranslation(result.translatedText, failed = false)
             is TranslationResult.Failure -> FieldTranslation(text, failed = true)
         }
     }

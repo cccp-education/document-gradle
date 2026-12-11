@@ -140,7 +140,7 @@ fun interface CodeCommentExtractor {
     ): List<CodeComment>
 }
 
-interface CodeCommentReinjector {
+fun interface CodeCommentReinjector {
     fun apply(
         raw: String,
         comments: List<CodeComment>,

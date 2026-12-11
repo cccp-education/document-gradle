@@ -171,6 +171,14 @@ cucumberConventions {
                 tags = listOf("@table"),
                 runnerClass = "document.translation.TableTranslationCucumberRunner",
             ),
+            // DOC-TRANSLATION-PIPELINE US-6 — phase 3: only the comments of a
+            // [source] block are translated; the code is never sent to the model.
+            CucumberTaskSpec(
+                name = "codeCommentTranslationCucumberTest",
+                features = listOf("src/test/resources/features/code_comment_translation.feature"),
+                tags = listOf("@code-comments"),
+                runnerClass = "document.translation.CodeCommentTranslationCucumberRunner",
+            ),
             CucumberTaskSpec(
                 name = "tableValidationCucumberTest",
                 features = listOf("src/test/resources/features/table_validation.feature"),
