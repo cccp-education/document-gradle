@@ -145,7 +145,7 @@ data class RepairEdit(
 * Pour une fiabilité maximale du parsing, un modèle orienté code serait
   supérieur ; si le pilote garde `gemma4`, les garde-fous ci-dessus sont la
   condition d'acceptation.
-* Les diagrammes restent sur `deepseek-v4-flash:cloud` (feuille `plantuml`).
+* Les diagrammes restent sur `deepseek-v4.1-flash:cloud` (feuille `plantuml`).
 
 == Phase 2 — Sélection des feuilles
 
@@ -297,7 +297,7 @@ envoyé). On n'invente jamais un extracteur de commentaires à la volée.
 * **N2 `plantuml`** : feuille diagramme, inchangé.
 * **N0 `PreserveCatalog`** : marqueurs non traduisibles partagés (pas de
   duplication).
-* **LLM** : prose `gemma4:31b-cloud` ; diagrammes `deepseek-v4-flash:cloud` ;
+* **LLM** : prose `gemma4:31b-cloud` ; diagrammes `deepseek-v4.1-flash:cloud` ;
   parsing assisté `gemma4:31b-cloud` (patch re-validé).
 * **Zéro Python** ; parsers JVM exclusivement.
 

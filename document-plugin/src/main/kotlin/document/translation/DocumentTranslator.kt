@@ -317,7 +317,11 @@ class DocumentTranslator(
             },
             paragraph = {
                 val inlines = translateInlines(it.inline, sourceLanguage, targetLanguage, topLevelIndex)
-                BlockTranslation(it.copy(inline = inlines.inlines), inlines.trace)
+                // DOC-PARAGRAPH-LIST-REPAIR (S-107) — the provider sometimes
+                // reformats a paragraph as a bullet/numbered list; strip the
+                // introduced markers so the block kind stays a paragraph.
+                val repaired = ParagraphListMarkerRepair.repair(it.inline, inlines.inlines)
+                BlockTranslation(it.copy(inline = repaired), inlines.trace)
             },
             listBlock = {
                 var trace = TranslationTrace.EMPTY

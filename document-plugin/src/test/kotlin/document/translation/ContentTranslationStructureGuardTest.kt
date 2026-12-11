@@ -63,6 +63,15 @@ Fin.
             }
     }
 
+    private class ListReformattingParagraphService : TranslationService {
+        override fun translate(request: TranslationRequest): TranslationResult =
+            if (request.sourceText == "Bonjour le monde.") {
+                TranslationResult.Success("* Bonjour\n* le monde")
+            } else {
+                TranslationResult.Success("${request.sourceText} [EN]")
+            }
+    }
+
     private class DroppingRenderer : ArticleRenderer {
         private val delegate = AsciiDocRenderer()
 
@@ -107,6 +116,24 @@ Fin.
             DocumentTranslator.structureSignature(renderedBlocks),
         )
         assertFalse(target.readText().lines().any { it.trim() == "== Injected" })
+    }
+
+    @Test
+    fun `a paragraph translated as a list keeps the paragraph structure`() {
+        val source = sourceFile()
+        val target = targetFile()
+        val service = ContentTranslationService(ListReformattingParagraphService(), parser, AsciiDocRenderer())
+
+        service.translateSingleFileWithBlockDelta(source, target, emptyMap(), "fr", "en")
+
+        assertTrue(target.exists())
+        val sourceBlocks = parser.parse(sourceText).blocks
+        val renderedBlocks = parser.parse(target.readText()).blocks
+        assertEquals(
+            DocumentTranslator.structureSignature(sourceBlocks),
+            DocumentTranslator.structureSignature(renderedBlocks),
+        )
+        assertFalse(target.readText().lines().any { it.trimStart().startsWith("* ") })
     }
 
     @Test
