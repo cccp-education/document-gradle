@@ -887,12 +887,12 @@ class AsciiDocParser {
 
     private fun isBlockMacro(line: String): Boolean {
         val trimmed = line.trim()
-        return Regex("^(image|video)::\\S").containsMatchIn(trimmed)
+        return Regex("^(image|video|toc)::").containsMatchIn(trimmed)
     }
 
     private fun parseBlockMacro(line: String): PivotBlock.BlockMacro {
         val trimmed = line.trim()
-        val match = Regex("^(image|video)::([^\\[]+)(?:\\[(.*)\\])?$").find(trimmed)
+        val match = Regex("^(image|video|toc)::([^\\[]*)(?:\\[(.*)\\])?$").find(trimmed)
         return if (match != null) {
             PivotBlock.BlockMacro(
                 name = match.groupValues[1],

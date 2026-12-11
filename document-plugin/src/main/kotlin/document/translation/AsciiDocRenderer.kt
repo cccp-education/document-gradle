@@ -195,7 +195,10 @@ class AsciiDocRenderer : ArticleRenderer {
         macro: PivotBlock.BlockMacro,
         sb: StringBuilder,
     ) {
-        val attrs = if (macro.attributes.isNotEmpty()) "[${macro.attributes}]" else ""
+        // DOC-TOC-MACRO (S-107) — `toc::[]` has an empty target: the brackets are
+        // mandatory (`toc::` alone is not the macro). Always emit them when the
+        // target is empty, otherwise the round-trip loses the table of contents.
+        val attrs = if (macro.attributes.isNotEmpty() || macro.target.isEmpty()) "[${macro.attributes}]" else ""
         sb.appendLine("${macro.name}::${macro.target}$attrs")
     }
 
