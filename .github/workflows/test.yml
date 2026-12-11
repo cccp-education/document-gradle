@@ -96,7 +96,7 @@ jobs:
             tasks: >-
               n3PipelineCucumberTest tableSemanticCucumberTest articleTreeCucumberTest
               bookTreeCucumberTest bookImagesCucumberTest preserveCucumberTest
-              tableTranslationCucumberTest
+              tableTranslationCucumberTest codeCommentTranslationCucumberTest
           - shard: b
             tasks: >-
               frontmatterRetranslateCucumberTest includeGuardCucumberTest
