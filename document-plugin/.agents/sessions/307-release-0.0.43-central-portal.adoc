@@ -1,0 +1,33 @@
+= Session 307 — document — release `0.0.43` (Central + Plugin Portal)
+
+:date: 2026-12-11
+:statut: ✅ CLÔTURÉE (publié sur les deux canaux)
+
+== Objet
+
+Publier le HEAD avec la garde `DOC-SOURCE-FALLBACK` non-latine (`0.0.43`), une
+fois le catalogue MEMPHIS `0.0.173` disponible (il déclare `document-plugin
+0.0.43`).
+
+== Livré
+
+* Repin `document` : `workspace-catalog/BOM 0.0.171 → 0.0.173`, toml
+  `document 0.0.42 → 0.0.43` (commit `0eb0b10`, tag `v0.0.43`).
+* **Maven Central (nmcp local)** : bundle `87245b46-004c-4314-ade2-d943f32f4474`
+  (AUTOMATIC) ; propagation repo1 **200** (`document-plugin-0.0.43.pom/jar`).
+* **Gradle Plugin Portal** : `publishPlugins` BUILD SUCCESSFUL (sous
+  `education.cccp` = cccp.education).
+
+== Consommateurs propagés
+
+* `bakery` : catalogue/BOM `0.0.171 → 0.0.173` (document 0.0.43) — `help` VERT.
+* `runner` : catalogue/BOM `0.0.171 → 0.0.173` — `tasks` VERT.
+
+== Point ouvert (infra CI)
+
+Le job CI `publish` (tag `v*`) échoue **encore** sur `Nmcp: username is missing`
+malgré les secrets `OSSRH_USERNAME`/`OSSRH_PASSWORD` réécrits (via stdin puis
+`--body`), alors que les tâches `sign*` passent (secrets GPG OK). Donc le souci
+n'est ni GPG ni Central (la publication locale nmcp réussit) : probablement la
+valeur/path du secret Sonatype lue par le job. Publication de cette session faite
+**en local nmcp** (canal prouvé). À déboguer avec l'admin du dépôt.

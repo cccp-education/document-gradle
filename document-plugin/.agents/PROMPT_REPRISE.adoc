@@ -1,11 +1,20 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
 
-:session: 307
+:session: 308
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
-:date: 2026-12-10
-:etat: ✅ S-306 clôturée — DOC-SOURCE-FALLBACK suite (cibles non-latines + front matter), CI verte `48540112437`.
-:epic_actif: aucun (DOC-TRANSLATION-PIPELINE US-0→US-5 ✅)
-:epic_suivant: traduction US-6/7/8 (session dédiée) ; réparer le job CI `publish` (secret nmcp)
+:date: 2026-12-11
+:etat: ✅ S-307 clôturée — `document 0.0.43` publié **Central** (bundle `87245b46`, repo1 200) + **Plugin Portal**. catalogue MEMPHIS `0.0.173`.
+:epic_actif: aucun (DOC-TRANSLATION-PIPELINE US-0→US-5 ✅ ; DOC-SOURCE-FALLBACK ✅)
+:epic_suivant: traduction US-6/7/8 (session dédiée) ; déboguer le job CI `publish` (Nmcp username malgré secret)
+
+== Session 307 (CLÔTURÉE)
+
+* Release `0.0.43` : repin `0.0.173`, tag `v0.0.43` ; Central bundle `87245b46`
+  (repo1 200) + Portal (`publishPlugins` OK). Consommateurs `bakery`/`runner`
+  repinnés `0.0.173`.
+* **Job CI `publish` toujours KO** (`Nmcp: username is missing` malgré secret,
+  GPG OK) → publication nmcp locale. À déboguer.
+  Rapport `.agents/sessions/307-release-0.0.43-central-portal.adoc`.
 
 == Session 306 (CLÔTURÉE)
 
