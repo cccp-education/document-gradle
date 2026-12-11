@@ -1,11 +1,19 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
 
-:session: 308
+:session: 309
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-11
-:etat: ✅ S-307 clôturée — `document 0.0.43` publié **Central** (bundle `87245b46`, repo1 200) + **Plugin Portal**. catalogue MEMPHIS `0.0.173`.
+:etat: ✅ S-308 clôturée — dette CI `publish` résolue (creds écrits dans $user.home/.gradle + GRADLE_USER_HOME ; auth Central prouvée).
 :epic_actif: aucun (DOC-TRANSLATION-PIPELINE US-0→US-5 ✅ ; DOC-SOURCE-FALLBACK ✅)
-:epic_suivant: traduction US-6/7/8 (session dédiée) ; déboguer le job CI `publish` (Nmcp username malgré secret)
+:epic_suivant: traduction US-6/7/8 (session dédiée) ; prochaine release via tag CI (publish désormais authentifié)
+
+== Session 308 (CLÔTURÉE)
+
+* **Dette CI `publish` résolue** : le job `container:` a `HOME=/github/home` mais
+  `GRADLE_USER_HOME=/root/.gradle` et `user.home=/root` ; les creds étaient
+  écrits dans `~/.gradle` (non lu par `settings`). Désormais écrits dans
+  `$user.home/.gradle` + `$GRADLE_USER_HOME`. Preuve : publish authentifié
+  (« 0.0.43 already exists »). Rapport `.agents/sessions/308-ci-publish-creds-path-fix.adoc`.
 
 == Session 307 (CLÔTURÉE)
 

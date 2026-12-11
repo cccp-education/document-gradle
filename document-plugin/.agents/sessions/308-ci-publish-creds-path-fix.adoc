@@ -1,0 +1,43 @@
+= Session 308 — document — dette CI `publish` résolue (chemin des credentials)
+
+:date: 2026-12-11
+:statut: ✅ CLÔTURÉE
+
+== Symptôme
+
+Job CI `publish` (tag `v*`) en échec : `Nmcp: username is missing`, alors que les
+tâches `sign*` passaient (secrets GPG OK) et que la publication nmcp **locale**
+réussissait.
+
+== Cause racine (mesurée dans les logs du job, conteneur)
+
+* Le job `publish` utilise `container:`, où `HOME=/github/home` mais
+  `GRADLE_USER_HOME=/root/.gradle`, et le JVM a **`user.home=/root`**.
+* Le step écrivait les creds dans `~/.gradle` = `/github/home/.gradle`.
+* `settings.gradle.kts` lit `System.getProperty("user.home")/.gradle` =
+  `/root/.gradle/gradle.properties` → **`ossrhUsername` introuvable**.
+
+== Correctif (workflow uniquement — settings Sonatype inchangé)
+
+`Configure Maven Central credentials` écrit désormais dans **`$user.home/.gradle`**
+(calculé via `java -XshowSettings`) **et** `$GRADLE_USER_HOME`, au lieu de
+`~/.gradle`. Commit `3b8c6ba`.
+
+== Preuve
+
+Diagnostic `workflow_dispatch` temporaire (supprimé après) :
+`user.home=/root`, `creds written to: /root/.gradle /root/.gradle`,
+`ossrhUsername_len[/root/.gradle]=6` ; puis `ci/run.sh publish` a reçu une
+réponse **authentifiée** de Central (« Component … 0.0.43 already exists ») au
+lieu de `username is missing`. → auth OK.
+
+== Portée
+
+Seul `document` était affecté (publish job en `container:`). `academy` a le même
+`~/.gradle` mais un publish job **hors conteneur** → non affecté. Les autres
+workflows n'ont pas ce pattern.
+
+== Effet
+
+La prochaine release (nouvelle version) sera publiée sur Central **depuis la CI**
+par tag, sans publication nmcp locale manuelle.
