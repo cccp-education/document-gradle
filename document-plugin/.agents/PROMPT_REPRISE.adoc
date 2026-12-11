@@ -1,95 +1,65 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
 
-:session: 309
+:session: 310
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-11
-:etat: ✅ S-308 clôturée — dette CI `publish` résolue (creds écrits dans $user.home/.gradle + GRADLE_USER_HOME ; auth Central prouvée).
-:epic_actif: aucun (DOC-TRANSLATION-PIPELINE US-0→US-5 ✅ ; DOC-SOURCE-FALLBACK ✅)
-:epic_suivant: traduction US-6/7/8 (session dédiée) ; prochaine release via tag CI (publish désormais authentifié)
+:etat: ✅ S-309 clôturée — DOC-TRANSLATION-PIPELINE US-6 ✅ + release 0.0.44 (Central + tag).
+:epic_actif: aucun (US-0→US-8 ✅)
+:epic_suivant: la campagne de convergence reste pilotée par le site (cheroliv.com S-106/S-107)
 
-== Ordre du jour — prochaine session agentique (S-309)
+== Ordre du jour — prochaine session agentique (S-310)
 
-1. **Campagne traduction US-6/7/8** (`DOC-TRANSLATION-PIPELINE`) sur cible
-   réelle, orchestrée par **bakery** avec `bakery { ia { parseRepairEnabled = true } }`
-   (assistance de parsing `gemma4` + garde `DOC-SOURCE-FALLBACK` non-latine
-   active). Modèle `gemma4:31b-cloud`.
-2. Traiter refus / blocs `PENDING` (`reopenRefusals`) et mesurer le taux de
-   convergence par langue.
-3. Publier le résultat via **tag CI** (publish désormais authentifié).
+1. **Suivre la campagne de convergence** (côté site, pas document) : refus /
+   blocs `PENDING`, lots de langues, mesure artefact.
+2. Aucun changement N0/N2 prévu ; prochaine release seulement sur besoin
+   consommateur (jamais republier 0.0.44).
+
+== Session 309 (CLÔTURÉE)
+
+* **US-6 orchestration phase 3** : `CodeCommentSanitizer` +
+  `CodeReinjectionIntegrity` + `DocumentTranslator.translateSourceComments` —
+  seuls les commentaires des blocs `[source]` partent au modèle, code
+  réinjecté par spans et vérifié byte-identique hors commentaires. Langue sans
+  adaptateur = `PRESERVED` (zéro appel LLM). Échec de commentaire → bloc
+  `PENDING`.
+* Tests : 8 UT garde/sanitizer + 5 UT orchestration + BDD `@code-comments`
+  (3 scénarios, runner dédié, shard BDD `a`).
+* **US-8 release** : MEMPHIS catalogue `0.0.174` (document 0.0.44 + bakery
+  0.0.54) → `document-plugin 0.0.44` Central (bundle `61c198bb`, tag
+  `v0.0.44`, marqueur 200) ; runner adopté.
+* **US-7 dogfooding** `it`/`th` sur 0089/0092/0093 : commentaires traduits,
+  code conservé ; 528 défauts / 0 non documenté ; suites site 618/72/69/10
+  VERTES.
+* Rapport `.agents/sessions/309-translation-us6-code-comments.adoc`.
 
 == Session 308 (CLÔTURÉE)
 
-* **Dette CI `publish` résolue** : le job `container:` a `HOME=/github/home` mais
-  `GRADLE_USER_HOME=/root/.gradle` et `user.home=/root` ; les creds étaient
-  écrits dans `~/.gradle` (non lu par `settings`). Désormais écrits dans
-  `$user.home/.gradle` + `$GRADLE_USER_HOME`. Preuve : publish authentifié
-  (« 0.0.43 already exists »). Rapport `.agents/sessions/308-ci-publish-creds-path-fix.adoc`.
+* Dette CI `publish` résolue (creds dans `$user.home/.gradle` +
+  `GRADLE_USER_HOME`). Rapport `.agents/sessions/308-ci-publish-creds-path-fix.adoc`.
 
 == Session 307 (CLÔTURÉE)
 
-* Release `0.0.43` : repin `0.0.173`, tag `v0.0.43` ; Central bundle `87245b46`
-  (repo1 200) + Portal (`publishPlugins` OK). Consommateurs `bakery`/`runner`
-  repinnés `0.0.173`.
-* **Job CI `publish` toujours KO** (`Nmcp: username is missing` malgré secret,
-  GPG OK) → publication nmcp locale. À déboguer.
+* Release `0.0.43` (Central `87245b46` + Portal) ; job CI `publish` alors KO.
   Rapport `.agents/sessions/307-release-0.0.43-central-portal.adoc`.
 
 == Session 306 (CLÔTURÉE)
 
-* **DOC-SOURCE-FALLBACK suite** : `NON_LATIN_SCRIPTS` + `isScriptMismatch` —
-  une feuille latine multi-mots sans caractère du script cible (ar/zh/ru/…) est
-  un fallback même non byte-identique ; front matter couvert. Marques 1 mot /
-  code / PlantUML non-prose jamais flaggés. 5 tests ; `TranslationResilienceTest`
-  passé en cible `de` (fake latin). CI verte `48540112437`.
-  Rapport `.agents/sessions/306-source-fallback-nonlatin.adoc`.
+* DOC-SOURCE-FALLBACK non-latin : une feuille latine sans caractère du script
+  cible est un fallback. Rapport `.agents/sessions/306-source-fallback-nonlatin.adoc`.
 
 == Session 305 (CLÔTURÉE)
 
-* **Hook opt-in** `ContentTranslationService(parseRepair = null)` : réparation
-  seulement si port fourni + `parseStrict` ERROR ; patch validé puis rendu
-  canonique ; fallback parse historique. `repairSource` internal + 4 tests fake.
-* **Release 0.0.42** : MEMPHIS 0.0.171 (déclare 0.0.42) → repin document → tag
-  `v0.0.42` ; publication **locale** nmcp bundle `691ae89e` (le job CI `publish`
-  échoue sur `Nmcp: username missing`). repo1 200 jar/pom.
+* Hook opt-in `parseRepair` + release 0.0.42.
   Rapport `.agents/sessions/305-parse-repair-hook-release-0.0.42.adoc`.
 
 == Session 304 (CLÔTURÉE)
 
-* **US-2** `CodeSyntaxAdapters.kt` : lexers JVM (Kotlin/Java/Groovy C-style,
-  Bash/YAML `#`, Properties) string-aware + `CodeTagFactory` (PRESERVED inconnu,
-  BROKEN arbre, TRANSLATABLE/NO_COMMENTS). Ids stables SHA-256.
-* **US-3** `TranslationPlan.kt` : `TranslationPlanner` → feuilles prose typées +
-  commentaires de code uniquement (jamais de syntaxe), chemins déterministes.
-* Compiles + `ktlintCheck` VERTS ; 24 tests unitaires laissés à la CI.
+* US-2 adapters JVM + US-3 `TranslationPlan`.
   Rapport `.agents/sessions/304-translation-us2-us3.adoc`.
-
-== Session 303 (CLÔTURÉE)
-
-* **Parser `0.0.39`** : `[source]` indenté sous une liste reconnu et dédenté ;
-  `0089`/`0092`/`0091` reconstruits (39 → 19/30 corrigé). Release Central
-  `ed25081a`, MEMPHIS `0.0.168`, runner `0.0.168`.
-* **Politique refus `0.0.40/0.0.41`** : un bloc `PENDING` rouvert remplace le
-  refus par la source ; un bloc source-identique préservé ne bloque plus
-  l'écriture. Releases `5466e47f` / `8c388752`, MEMPHIS `0.0.169`/`0.0.170`,
-  runner `0.0.169`/`0.0.170`.
-* **Cadrage** `.agents/CADRAGE_EPIC_DOC_TRANSLATION_PIPELINE.adoc` (3 phases +
-  `CodeTag`).
-* **US-4** `parseStrict` + diagnostics (CI `48470152024`).
-* **US-5** `ParseRepairPort` + prompt JSON + validation + cache (CI `48484938966`).
-* **US-1** `CodeTag`/`CodeComment`/`TextSpan`/statuts + reinjection byte-identique
-  (CI `48486019653`).
-
-== Prochaine session
-
-1. **Traduction** (US-6/7/8, campagne refus/PENDING) : session dédiée, modèle
-   `gemma4:31b-cloud` côté bakery (`ia.parseRepairEnabled`).
-2. Réparer le job CI `publish` (secret nmcp absent) pour reprendre la publication
-   pilotée par tag.
-3. Publication/cascade suivantes selon le pilote (Règle 2).
 
 == Règles
 
 * `foundry/public` : tests + publication via GitHub Actions ; compiles +
-  `ktlintFormat` locaux uniquement (pas de tests/check locaux).
+  `ktlintCheck` locaux uniquement.
 * Zéro Python ; English only code/tests/features.
 * Ne pas élargir la baseline ; ne jamais publier une sortie non validée.

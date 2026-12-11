@@ -1,6 +1,8 @@
 = INDEX — Document Gradle (New Orleans 🟢)
 :toc:
-_Derniere mise a jour_ : 2026-12-10 — Session **303** — **parser `0.0.39` + politique refus `0.0.40/0.0.41` + cadrage traduction + US-4/5/1** : `0089`/`0092` débloqués, refus 235→128 côté site ; CI `48470152024`/`48484938966`/`48486019653` VERTES. Rapport `.agents/sessions/303-parser-refusal-pipeline-us4-us5-us1.adoc`._
+_Derniere mise a jour_ : 2026-12-11 — Session **309** — **DOC-TRANSLATION-PIPELINE US-6/7/8 + release `0.0.44`** ✅ : orchestration phase 3 (commentaires de code uniquement, code byte-identique, sanitizer + garde de réinjection) ; BDD `@code-comments` ; dogfooding cheroliv `it`/`th` (commentaires traduits, code conservé, artefact 528/0) ; catalogue MEMPHIS `0.0.174`, `document 0.0.44` Central (bundle `61c198bb`, tag `v0.0.44`) + runner adopté. Rapport `.agents/sessions/309-translation-us6-code-comments.adoc`._
+
+_Derniere mise a jour (anterieure)_ : 2026-12-10 — Session **303** — **parser `0.0.39` + politique refus `0.0.40/0.0.41` + cadrage traduction + US-4/5/1** : `0089`/`0092` débloqués, refus 235→128 côté site ; CI `48470152024`/`48484938966`/`48486019653` VERTES. Rapport `.agents/sessions/303-parser-refusal-pipeline-us4-us5-us1.adoc`._
 
 _Derniere mise a jour (anterieure)_ : 2026-12-04 — Session **302** — **prompt placeholders/parenthèses/notes + release `0.0.38`** ✅ : `PooledOllamaTranslationAdapter.buildPrompt` préserve `__PLT<number>__`, traduit parenthèses/labels/notes, zéro langue source ; test dédié ; suite document VERTE 9m22s ; Central bundle `72f4508d` + Portal, catalogue/BOM `0.0.165`. cheroliv `0104` reste fournisseur. Rapport `.agents/sessions/302-document-prompt-placeholders-0.0.38.adoc`.
 

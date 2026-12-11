@@ -1,6 +1,19 @@
 = TEST_COVERAGE_ANALYSIS — document-gradle (New Orleans 🟢)
-:date: 2026-11-02
-:session: 291
+:date: 2026-12-11
+:session: 309
+
+== Session 309 — DOC-TRANSLATION-PIPELINE US-6 ✅
+
+* Tests ajoutés : `CodeCommentTranslationTest` (8 UT : sanitizer ligne/bloc,
+  espacement, garde de réinjection accept/reject/identité) ;
+  `DocumentTranslatorCodeCommentsTest` (5 UT : traduction des commentaires,
+  code byte-identique, multi-ligne replié, refus → `PENDING`, langue non
+  supportée sans appel LLM, réinjecteur corrompu rejeté).
+* BDD : `code_comment_translation.feature` (3 scénarios `@code-comments`) +
+  `CodeCommentTranslationCucumberRunner` (31e runner), câblé au shard BDD `a`
+  (garde `CucumberShardPartitionTest`).
+* CI : `48780404053` (tag `v0.0.44`) — toutes les suites vertes + publish.
+* Compiles + `ktlintCheck` locaux uniquement (pas de tests locaux).
 
 == Session 303 — parser/politique/cadrage/US-4/5/1 ✅
 

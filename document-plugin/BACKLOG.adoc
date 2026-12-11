@@ -41,7 +41,7 @@ retryables).
 *Workflow* : `foundry/public` = GitHub Actions (tests + Central/Portal) ;
 compilation locale uniquement.
 
-== 🟡 EPIC DOC-TRANSLATION-PIPELINE — AST → feuilles → traduction (+ balise code)
+== ✅ EPIC DOC-TRANSLATION-PIPELINE — AST → feuilles → traduction (+ balise code) — TERMINÉ (S-303→S-309)
 
 *Demande pilote* (2026-12-10) : clarifier la vision de traduction en phases —
 construction de l'arbre AsciiDoc (AST), sélection des feuilles de texte
@@ -59,13 +59,13 @@ restant byte-identique.
 | US | Description | Pts | Statut
 | US-0 | Cadrage (vision 3 phases + `CodeTag`) | 1 | ✅ S-105
 | US-1 | Domaine `CodeTag`/`CodeComment`/`TextSpan`/statuts | 2 | ✅ S-105 (CI `48486019653`)
-| US-2 | Ports `CodeSyntaxTreePort`/extractor/reinjector + adapters Kotlin/Java/Groovy | 3 | 🟡 À FAIRE
-| US-3 | Intégration AST + `TranslationPlan` (prose + commentaires) | 3 | 🟡 À FAIRE
+| US-2 | Ports `CodeSyntaxTreePort`/extractor/reinjector + adapters Kotlin/Java/Groovy | 3 | ✅ S-304
+| US-3 | Intégration AST + `TranslationPlan` (prose + commentaires) | 3 | ✅ S-304
 | US-4 | Parseur strict + `ParseDiagnostic` (dont règle S-105) | 3 | ✅ S-105 (CI `48470152024`)
-| US-5 | `ParseRepairPort` + prompt JSON + validation + cache (mécanisme) ; adaptateur LLM `gemma4` à câbler dans l orchestration | 3 | ✅ S-105 (mécanisme, CI `48484938966`) ; adaptateur à câbler
-| US-6 | Orchestration phase 3 (prose + commentaires, réinjection, gardes) | 5 | 🟡 À FAIRE
-| US-7 | Dogfooding cheroliv.com (0089/0092 + article commenté) | 3 | 🟡 À FAIRE
-| US-8 | Release `document` + catalogue/BOM + runner | 2 | 🟡 À FAIRE
+| US-5 | `ParseRepairPort` + prompt JSON + validation + cache (mécanisme) ; adaptateur LLM `gemma4` à câbler dans l orchestration | 3 | ✅ S-105 + S-297 (adapter bakery)
+| US-6 | Orchestration phase 3 (prose + commentaires, réinjection, gardes) | 5 | ✅ S-309
+| US-7 | Dogfooding cheroliv.com (0089/0092 + article commenté) | 3 | ✅ S-309 (`it`/`th`, commentaires traduits)
+| US-8 | Release `document` + catalogue/BOM + runner | 2 | ✅ S-309 (`0.0.44`, catalogue `0.0.174`)
 | *Total* | | *25* |
 |===
 

@@ -1,0 +1,77 @@
+= Session 309 — DOC-TRANSLATION-PIPELINE US-6/7/8 (campagne traduction)
+
+:date: 2026-12-11
+:epic: DOC-TRANSLATION-PIPELINE
+:statut: CLÔTURÉE
+:commits: 9bcfedb, caf88d4, b5db5bb, 98b095b
+:release: document-plugin 0.0.44
+
+== Mission
+
+Attaquer la campagne de traduction US-6/7/8 en session dédiée, avec
+`ia.parseRepairEnabled=true` côté bakery, sur la cible réelle cheroliv.com.
+
+== Livré (US-6 — orchestration phase 3)
+
+* `document.translation.code.CodeCommentSanitizer` : une réponse multi-ligne ne
+  casse plus un commentaire `//` (retour à la ligne replié), un `*/` modelé est
+  neutralisé ; l'espacement extérieur du commentaire est conservé.
+* `document.translation.code.CodeReinjectionIntegrity` : garde indépendante du
+  réinjecteur — reconstruit la sortie attendue et échoue si un octet de code
+  hors commentaire a bougé.
+* `DocumentTranslator` : les blocs `[source,<lang>]` non-plantuml passent par
+  `CodeTagFactory` ; seuls les commentaires traduisibles partent au modèle, le
+  code est réinjecté par spans. Un échec de commentaire marque le bloc
+  `PENDING` ; une langue sans adaptateur JVM reste `PRESERVED` (zéro appel LLM).
+* `CodeCommentReinjector` devient `fun interface` (injection de test, API
+  rétro-compatible).
+* Le chemin commentaire n'utilise **pas** `TranslatedTextSanitizer` (qui
+  aplatit les lignes et échappe les marqueurs AsciiDoc) : le garde commentaire
+  est propriétaire du formatage.
+* Tests : `CodeCommentTranslationTest` (8 UT), `DocumentTranslatorCodeCommentsTest`
+  (5 UT), BDD `code_comment_translation.feature` (3 scénarios) + runner dédié,
+  câblé au shard BDD `a` (garde `CucumberShardPartitionTest`).
+
+== Livré (US-8 — release + consommation)
+
+* MEMPHIS catalogue `0.0.174` (bundle `1e87ad84`, déclare document 0.0.44 +
+  bakery 0.0.54), propagation repo1 200.
+* `document-plugin 0.0.44` publié Central (bundle `61c198bb`, tag `v0.0.44`,
+  POM importe `workspace-bom:0.0.174`, marqueur 200).
+* `bakery-plugin 0.0.54` publié Central (bundle `e8fc9b17`) + Portal ; contient
+  `IaConfig.parseRepairEnabled` (vérifié par `javap`).
+* `runner-gradle` adopte 0.0.174 + propriété `-PiaParseRepairEnabled=true`
+  (mappée sur `bakery { ia { parseRepairEnabled = true } }`).
+* `cheroliv.com` forwarde `iaParseRepairEnabled` au runner.
+
+== Livré (US-7 — dogfooding cheroliv.com)
+
+Cible : articles `0089`/`0092`/`0093` (blocs `[source]` commentés), langues `it`
+et `th`. Variantes supprimées + checksums pour forcer la re-traduction.
+
+* `it` : 19 fichiers traduits, 2 refus (0108, 0111), 1m39s.
+* `th` : 20 fichiers traduits, 6 refus (0108, 0118, 0105, 0111, 0105 pilot,
+  0082), 2m45s.
+* Commentaires traduits (`// Nel plugin`, `// ในปลั๊กอิน`, `// Invece di`,
+  `// แทนที่ด้วย`) ; code conservé (garde runtime).
+* Artefact : **528 défauts / 0 non documenté** (inchangé, zéro régression).
+  Arbre : articles BROKEN 325, diagrammes PENDING 498, convergence 12/21.
+* Suites site forcées : `test` 618/0, `cucumberTest` 72/0, `functionalTest`
+  69/0, `nodeTest` 10/0 — VERT 7m11s.
+
+== Incident / dette
+
+* Le tag bakery `v0.0.54` porte une CI **rouge** : garde locale de catalogue
+  (`bakery = "0.0.53"`) + 429 transitoire sur document 0.0.44. L'artefact est
+  publié et son contenu est correct ; le garde a été corrigé sur `main`
+  (`edf781e`, CI verte `48783652177`). Pas de republication (version servie).
+* Drift préexistant des vecteurs `variant-bake-vectors.json` (brand
+  `cccp.education`) : copie canonique resynchronisée côté site.
+
+== Preuves CI
+
+* document : `48780404053` (tag publish) — tests verts, publish success.
+* bakery : `48783652177` (main après fix) VERT ; tag `48778989834` rouge
+  test-only (voir dette).
+* MEMPHIS : `48778553905` re-run VERT.
+* runner : `48779233693` re-run VERT.
