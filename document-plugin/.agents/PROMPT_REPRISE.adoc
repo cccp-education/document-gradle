@@ -3,7 +3,7 @@
 :session: 310
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-11
-:etat: ✅ S-309 clôturée — DOC-TRANSLATION-PIPELINE US-6 ✅ + release 0.0.44 (Central + tag).
+:etat: Kotlin 2.5.0 aligné. ✅ S-309 clôturée — DOC-TRANSLATION-PIPELINE US-6 ✅ + release 0.0.44 (Central + tag).
 :epic_actif: aucun (US-0→US-8 ✅)
 :epic_suivant: DOC-ASCIIDOC-KERNEL (reader N1, renderer inchangé) + campagne de convergence cheroliv.
 
@@ -63,3 +63,8 @@
   `ktlintCheck` locaux uniquement.
 * Zéro Python ; English only code/tests/features.
 * Ne pas élargir la baseline ; ne jamais publier une sortie non validée.
+
+== Kotlin 2.5.0 alignment (cross-borough)
+
+* Toml + conventions alignés `2.5.0` / `0.0.28` ; compiles + CI du push.
+* Cadrage kernel : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
