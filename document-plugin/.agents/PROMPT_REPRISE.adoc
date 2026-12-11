@@ -1,6 +1,6 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
 
-:session: 310
+:session: 311
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-11
 :etat: Kotlin 2.5.0 aligné. ✅ S-309 clôturée — DOC-TRANSLATION-PIPELINE US-6 ✅ + release 0.0.44 (Central + tag).
