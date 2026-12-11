@@ -320,7 +320,7 @@ class DocumentTranslator(
                 // DOC-PARAGRAPH-LIST-REPAIR (S-107) — the provider sometimes
                 // reformats a paragraph as a bullet/numbered list; strip the
                 // introduced markers so the block kind stays a paragraph.
-                val repaired = ParagraphListMarkerRepair.repair(it.inline, inlines.inlines)
+                val repaired = ParagraphListMarkerRepair.repair(inlines.inlines)
                 BlockTranslation(it.copy(inline = repaired), inlines.trace)
             },
             listBlock = {

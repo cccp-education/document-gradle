@@ -27,18 +27,15 @@ internal object ParagraphListMarkerRepair {
         Regex("(?m)^[ \\t]*(?:\\*{1,3}[ \\t]+|\\.[ \\t]+|\\d+\\.[ \\t]+)")
 
     /**
-     * @param source the source paragraph inlines (a paragraph never starts a
-     *   line with a list marker; the guard is defensive).
      * @param translated the translated paragraph inlines.
-     * @return the translated inlines with any marker the model introduced at a
-     *   real line start removed, or the translated inlines unchanged when the
-     *   source already carries a marker (never rewrite a legitimate list).
+     * @return the translated inlines with any marker at a real line start
+     *   removed. An indented list continuation is parsed by [AsciiDocParser] as
+     *   a paragraph (its marker is preceded by whitespace), so it also reaches
+     *   this repair: stripping the marker keeps the parsed block kind a
+     *   paragraph instead of re-rendering it as a list and corrupting the
+     *   structure guard.
      */
-    fun repair(
-        source: List<PivotInline>,
-        translated: List<PivotInline>,
-    ): List<PivotInline> {
-        if (source.any { it.hasLineStartMarker() }) return translated
+    fun repair(translated: List<PivotInline>): List<PivotInline> {
         if (translated.none { it.hasLineStartMarker() }) return translated
         var atLineStart = true
         return translated.map { inline ->

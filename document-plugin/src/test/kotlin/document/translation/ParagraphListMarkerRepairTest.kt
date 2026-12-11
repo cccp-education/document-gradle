@@ -9,10 +9,9 @@ class ParagraphListMarkerRepairTest {
 
     @Test
     fun `strips unordered markers introduced at the start of every line`() {
-        val source = text("Le fichier définit la stratégie.\nIl est complet.")
         val translated = text("* Le fichier définit la stratégie.\n* Il est complet.")
 
-        val repaired = ParagraphListMarkerRepair.repair(source, translated)
+        val repaired = ParagraphListMarkerRepair.repair(translated)
 
         assertEquals("Le fichier définit la stratégie.", (repaired[0] as PivotInline.Text).text.lines()[0])
         assertEquals("Il est complet.", (repaired[0] as PivotInline.Text).text.lines()[1])
@@ -20,7 +19,6 @@ class ParagraphListMarkerRepairTest {
 
     @Test
     fun `strips ordered and dot markers`() {
-        val source = text("Un.\nDeux.")
         val translated =
             listOf(
                 PivotInline.Text("1. Un.", true),
@@ -28,7 +26,7 @@ class ParagraphListMarkerRepairTest {
                 PivotInline.Text(". Deux.", true),
             )
 
-        val repaired = ParagraphListMarkerRepair.repair(source, translated)
+        val repaired = ParagraphListMarkerRepair.repair(translated)
 
         assertEquals("Un.", (repaired[0] as PivotInline.Text).text)
         assertEquals("Deux.", (repaired[2] as PivotInline.Text).text)
@@ -36,28 +34,25 @@ class ParagraphListMarkerRepairTest {
 
     @Test
     fun `keeps the translated inlines untouched when no marker was introduced`() {
-        val source = text("Bonjour.")
         val translated = listOf(PivotInline.Text("Bonjour traduit.", true))
 
-        assertSame(translated[0], ParagraphListMarkerRepair.repair(source, translated)[0])
+        assertSame(translated[0], ParagraphListMarkerRepair.repair(translated)[0])
     }
 
     @Test
-    fun `never rewrites a source that already carries a marker`() {
-        val source = text("* Légitime.")
+    fun `strips a marker even when the parsed block is a paragraph (indented list continuation)`() {
+        // AsciiDocParser treats an indented bullet (`   * item`) as a paragraph;
+        // stripping the marker keeps the block kind stable on re-render.
         val translated = text("* Légitime traduit.")
 
-        assertEquals(translated, ParagraphListMarkerRepair.repair(source, translated))
+        assertEquals(
+            "Légitime traduit.",
+            (ParagraphListMarkerRepair.repair(translated)[0] as PivotInline.Text).text,
+        )
     }
 
     @Test
     fun `preserves non-text inlines and is idempotent`() {
-        val source =
-            listOf(
-                PivotInline.Text("Le ", true),
-                PivotInline.Code("code"),
-                PivotInline.Text(" est utile.", true),
-            )
         val translated =
             listOf(
                 PivotInline.Text("* Le ", true),
@@ -65,8 +60,8 @@ class ParagraphListMarkerRepairTest {
                 PivotInline.Text(" est utile.", true),
             )
 
-        val once = ParagraphListMarkerRepair.repair(source, translated)
-        val twice = ParagraphListMarkerRepair.repair(source, once)
+        val once = ParagraphListMarkerRepair.repair(translated)
+        val twice = ParagraphListMarkerRepair.repair(once)
 
         assertEquals("Le ", (once[0] as PivotInline.Text).text)
         assertEquals(translated[1], once[1])
