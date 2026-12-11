@@ -5,7 +5,7 @@
 :date: 2026-12-11
 :etat: ✅ S-309 clôturée — DOC-TRANSLATION-PIPELINE US-6 ✅ + release 0.0.44 (Central + tag).
 :epic_actif: aucun (US-0→US-8 ✅)
-:epic_suivant: la campagne de convergence reste pilotée par le site (cheroliv.com S-106/S-107)
+:epic_suivant: DOC-ASCIIDOC-KERNEL (reader N1, renderer inchangé) + campagne de convergence cheroliv.
 
 == Ordre du jour — prochaine session agentique (S-310)
 
