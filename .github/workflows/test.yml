@@ -197,13 +197,22 @@ jobs:
 
       - name: Configure Maven Central credentials
         run: |
-          mkdir -p ~/.gradle
-          cat >> ~/.gradle/gradle.properties <<EOF
-          ossrhUsername=${{ secrets.OSSRH_USERNAME }}
-          ossrhPassword=${{ secrets.OSSRH_PASSWORD }}
-          signing.useGpgCmd=true
-          signing.keyId=${{ steps.import-gpg.outputs.keyid }}
-          EOF
+          # The container sets HOME=/github/home but GRADLE_USER_HOME=/root/.gradle,
+          # while settings.gradle.kts reads $user.home/.gradle/gradle.properties.
+          # Write to the JVM user.home AND GRADLE_USER_HOME so the creds are found.
+          uh=$(java -XshowSettings:properties -version 2>&1 | sed -n 's/.*user.home = //p' | head -1)
+          [ -n "$uh" ] || uh="$HOME"
+          homes="$uh/.gradle ${GRADLE_USER_HOME:-$HOME/.gradle}"
+          for d in $homes; do
+            mkdir -p "$d"
+            {
+              echo "ossrhUsername=${{ secrets.OSSRH_USERNAME }}"
+              echo "ossrhPassword=${{ secrets.OSSRH_PASSWORD }}"
+              echo "signing.useGpgCmd=true"
+              echo "signing.keyId=${{ steps.import-gpg.outputs.keyid }}"
+            } >> "$d/gradle.properties"
+          done
+          echo "creds written to: $homes"
 
       - name: Publish to Maven Central
         run: ci/run.sh publish
