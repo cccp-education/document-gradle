@@ -653,3 +653,7 @@ Rapport `.agents/sessions/296-gbl-014-5-channel-rollout.adoc`.
 * Compiles + CI du push. Rapports `.agents/sessions/KOTLIN_2_5_0_ALIGNMENT.adoc` et cadrage `GBL-016`.
 
 '''
+
+== Session 388 — maintenance transverse (2026-12-12)
+
+BUMP-KLG-3 : `koog 1.3.0` + `langchain4j 1.22.0` ; CI verte.
