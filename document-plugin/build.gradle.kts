@@ -1,11 +1,11 @@
 import build.CucumberTaskSpec
 
 plugins {
-    id("education.cccp.build.gradle-plugin") version "0.0.28"
-    id("education.cccp.build.publishing") version "0.0.28"
-    id("education.cccp.build.functional-test") version "0.0.28"
-    id("education.cccp.build.cucumber") version "0.0.28"
-    id("education.cccp.build.lint") version "0.0.28"
+    id("education.cccp.build.gradle-plugin") version "0.0.29"
+    id("education.cccp.build.publishing") version "0.0.29"
+    id("education.cccp.build.functional-test") version "0.0.29"
+    id("education.cccp.build.cucumber") version "0.0.29"
+    id("education.cccp.build.lint") version "0.0.29"
     // Portal publication (fallback while Central quota is exhausted).
     id("com.gradle.plugin-publish") version "2.2.1"
 }
