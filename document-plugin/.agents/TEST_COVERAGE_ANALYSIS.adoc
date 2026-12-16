@@ -1798,8 +1798,8 @@ test livre existantes VERTES en ciblé.
 sans I/O. Aucun test fonctionnel (la logique est déterministe, pas de Gradle runtime).
 
 Tests ajoutés S213 :
-- `BookNumberingTest.kt` (+10 UT) : numérotation hiérarchique (ref→ref), ancres `[[ref]]`, navigation précédent/suivant.
-- `BookAssemblerStructuredTest.kt` (+10 UT) : émission niveaux (`==`/`===`), titre page, toc, ancres `[[ref]]`, ordre front/body/back, injection contenu, page break, multi-page.
+- `BookNumberingTest.kt` (+10 UT) : numérotation hiérarchique (ref→ref), ancres , navigation précédent/suivant.
+- `BookAssemblerStructuredTest.kt` (+10 UT) : émission niveaux (`==`/`===`), titre page, toc, ancres , ordre front/body/back, injection contenu, page break, multi-page.
 
 Non-régression (existants, VERTS) :
 - `BookAssemblerTest`, `BookValidatorTest`, `BookTocParserTest`, `BookTreeBuilderTest`, `BookDslTest`, `BookLayoutTest`.
