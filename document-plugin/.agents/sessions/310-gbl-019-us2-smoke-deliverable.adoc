@@ -1,0 +1,62 @@
+= Session 310 — GBL-019 US-2 : smoke de livrable `document` (pilote)
+:session: 310
+:date: 2026-12-16
+:epic: GBL-019 (owner MEMPHIS) — US-2 livrée
+:statut: ✅ TERMINÉ (smoke vert en CI)
+
+== Contexte
+
+GBL-019 (`MEM-SMOKE-LIVRABLE`) : la boucle s'arrête au build ; les étages
+**USAGE** et **SIGNAL** n'existent pas. La convention
+`education.cccp.build.smoke` (US-1, livrée par `conventions-gradle`, publiée
+`0.0.33`) fournit la mécanique ; l'assertion appartient au borough (D1 du
+cadrage). `document` est le premier pilote : le livrable est un couple
+PDF/EPUB — un artefact qui se *lit*, pas qui se produit.
+
+== Fait
+
+. `build.gradle.kts` : 5 conventions repinnées `0.0.32 → 0.0.33` +
+  `id("education.cccp.build.smoke") version "0.0.33"` ; bloc `smoke { deliverable = "pdf" }`
+  (active `verifySmokeCoverage` sur `check`).
+. `src/functionalTest/resources/smoke/smoke-book.adoc` — fixture réduite
+  **versionnée** (jamais `office/`) : titre, TOC, 2 sections, un tableau, et le
+  **défaut du domaine** : `image::ghost-diagram.png[]` (image fantôme — la
+  caption OCR existe, le fichier n'a jamais été matérialisé, défaut réel
+  `BookOcrFailureDetector.IMAGE_MISSING`).
+. `src/functionalTest/kotlin/document/smoke/DocumentSmokeTest.kt` —
+  `@Tag("smoke")`. Réparation par la **production** (`BookImageRewriter.repair`,
+  page sans scan → directive retirée), conversion par la **production**
+  (`DocumentConverter.convertToPdf` / `convertToEpub`), puis vérification par
+  les **vrais validateurs** (`PdfBoxValidatorAdapter`, `LibEpubCheckAdapter`).
+  Checks TSV : `image-ghost-repaired`, `pdf-pages` (≥ 2), `pdf-toc-title`,
+  `pdf-structure`, `epub-valid`.
+. Le fichier de checks est écrit **même quand le harness casse** (`finally` +
+  check `smoke-harness`), pour que `writeSmokeReport` produise toujours son
+  rapport (D7 de la convention).
+. `ci/run.sh smoke` + job CI **`Smoke (deliverable)`** dans `test.yml`
+  (`needs` du job de publication : le livrable gaté par sa preuve).
+
+== Découvertes (corrigées)
+
+* **`runtimeOnly` n'est pas hérité par un source set custom** : la conversion
+  PDF échouait in-process avec `no such file to load -- asciidoctor-pdf`
+  (les gems `asciidoctorj-pdf`/`epub3` étaient sur le runtime *main*
+  uniquement). Correctif : `functionalTestRuntimeOnly` explicite.
+* `smokeTest` reste **hors `check`** (vérifié `check --dry-run`) ;
+  `verifySmokeCoverage` y est bien câblée.
+
+== Preuves
+
+* CI document-gradle run **`49826139919`** (commit `f9d017b`) : **success** —
+  12 jobs dont `Smoke (deliverable)` **success** (Static, Unit, Functional a/b,
+  BDD a→e, POM).
+* Run intermédiaire `49824411620` : `Smoke` **failure** (gem PDF absent du
+  runtime) + `BDD shard d` **failure** (`429 Too Many Requests`, CDN
+  transitoire) — les deux causes traitées (voir Découvertes + rerun).
+
+== Écarts / limites
+
+* `epubcheck` est une **bibliothèque Java** (`org.w3c:epubcheck`) : elle est sur
+  le classpath, aucun binaire externe → la question « epubcheck absent de
+  l'image CI » ne se pose pas.
+* Commits : `1774c28` (livraison), `f9d017b` (correctif runtime gems).
