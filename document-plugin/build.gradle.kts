@@ -143,6 +143,15 @@ configurations.named("functionalTestImplementation") {
     dependencies.add(project.dependencies.create(project.files(sourceSets.main.get().output)))
 }
 
+// GBL-019 US-2 — the deliverable smoke converts in-process, so the AsciidoctorJ
+// converter gems must be on the *functional test runtime* too: `runtimeOnly`
+// is not inherited by a custom source set (the smoke silently failed with
+// `no such file to load -- asciidoctor-pdf`).
+dependencies {
+    add("functionalTestRuntimeOnly", libs.asciidoctorj.pdf.get())
+    add("functionalTestRuntimeOnly", libs.asciidoctorj.epub3.get())
+}
+
 cucumberConventions {
     // DOC-CI-ISOLATION — the dedicated runners below must run in `check` (and
     // therefore in CI). With conventions-plugin 0.0.7+ the additional Cucumber

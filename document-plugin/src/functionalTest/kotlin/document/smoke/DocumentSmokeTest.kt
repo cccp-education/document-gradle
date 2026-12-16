@@ -44,7 +44,24 @@ class DocumentSmokeTest {
     fun `repaired book converts to a usable PDF and a valid EPUB`() {
         val started = System.currentTimeMillis()
         val checks = mutableListOf<Check>()
+        var failure: Throwable? = null
+        try {
+            convertAndCheck(checks)
+        } catch (e: Throwable) {
+            // The checks file must exist even when the harness breaks: a report is
+            // the whole point of the convention (GBL-019 D7).
+            checks += Check(id = "smoke-harness", passed = false, detail = "${e.javaClass.simpleName}: ${e.message}")
+            failure = e
+        } finally {
+            writeChecks(checks, System.currentTimeMillis() - started)
+        }
+        failure?.let { throw it }
 
+        // Usage property — the reader can actually read the book: every check passed.
+        assertEquals(emptyList(), checks.filterNot { it.passed }, "every smoke check must pass")
+    }
+
+    private fun convertAndCheck(checks: MutableList<Check>) {
         val raw = fixture("smoke/smoke-book.adoc").readText()
         assertTrue(raw.contains("image::ghost-diagram.png"), "the fixture must carry the ghost image defect")
 
@@ -98,12 +115,9 @@ class DocumentSmokeTest {
                     },
             )
 
-        writeChecks(checks, System.currentTimeMillis() - started)
-
         // Usage property — the reader can actually read the book: the title is in
-        // the PDF, the section is named, and every check passed.
+        // the PDF and the section is named.
         assertTrue(pdfText.contains("Deliverable Smoke Book"), "the PDF must carry the book title")
-        assertEquals(emptyList(), checks.filterNot { it.passed }, "every smoke check must pass")
     }
 
     private fun fixture(path: String): File {
