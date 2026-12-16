@@ -1,11 +1,13 @@
 import build.CucumberTaskSpec
 
 plugins {
-    id("education.cccp.build.gradle-plugin") version "0.0.32"
-    id("education.cccp.build.publishing") version "0.0.32"
-    id("education.cccp.build.functional-test") version "0.0.32"
-    id("education.cccp.build.cucumber") version "0.0.32"
-    id("education.cccp.build.lint") version "0.0.32"
+    id("education.cccp.build.gradle-plugin") version "0.0.33"
+    id("education.cccp.build.publishing") version "0.0.33"
+    id("education.cccp.build.functional-test") version "0.0.33"
+    id("education.cccp.build.cucumber") version "0.0.33"
+    id("education.cccp.build.lint") version "0.0.33"
+    // GBL-019 US-2 — deliverable smoke (usable artefact, @Tag("smoke"), never in check).
+    id("education.cccp.build.smoke") version "0.0.33"
     // Portal publication (fallback while Central quota is exhausted).
     id("com.gradle.plugin-publish") version "2.2.1"
 }
@@ -369,6 +371,14 @@ publishingConventions {
     publicationType = "PLUGIN"
     pomName = gradlePlugin.plugins.getByName("document").displayName
     pomDescription = gradlePlugin.plugins.getByName("document").description
+}
+
+// GBL-019 US-2 — the deliverable is a *usable* PDF/EPUB pair, proven by the
+// @Tag("smoke") test in `functionalTest` (DocumentSmokeTest). Declaring the
+// deliverable also enables `verifySmokeCoverage` (wired to `check`): the
+// declaration can never outlive its proof.
+smoke {
+    deliverable = "pdf"
 }
 
 // RELOCATION : garde comme echappatoire future.

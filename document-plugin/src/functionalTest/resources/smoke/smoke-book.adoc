@@ -1,0 +1,34 @@
+= Deliverable Smoke Book
+:toc:
+:doctype: book
+
+== First Section
+
+The deliverable smoke proves the published artifact is *usable*, not merely
+produced: the pages are there, the table of contents names the sections, and the
+domain defect carried by this fixture never reaches the reader.
+
+[cols="2,1",options="header"]
+|===
+| Property | Value
+
+| Pages
+| at least two
+
+| TOC title
+| present
+
+| Ghost image
+| repaired
+|===
+
+== Second Section
+
+The OCR pass recognised the caption of a picture but never materialised the
+picture itself: the directive below dangles (a *ghost image*, the real corpus
+defect reported by `BookOcrFailureDetector.IMAGE_MISSING`).
+
+image::ghost-diagram.png[A ghost diagram]
+
+The deliverable must still be produced and remain conformant: the ghost is
+repaired by the production image rewriter before conversion.

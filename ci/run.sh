@@ -17,6 +17,13 @@ case "$job" in
   test)
     ./gradlew test verifyChannel -Pchannel="$channel" --no-daemon --console=plain
     ;;
+  smoke)
+    # GBL-019 US-2 — the deliverable smoke: converts the reduced fixture through
+    # the production converter and asserts the *usage* properties (PDFBox,
+    # epubcheck). Deliberately outside `check`: never a green build for an
+    # unusable artefact.
+    ./gradlew smokeTest -Pchannel="$channel" --no-daemon --console=plain
+    ;;
   publish)
     case "${PUBLISH_TARGET:-local}" in
       local)
@@ -35,7 +42,7 @@ case "$job" in
     ;;
   *)
     printf 'unsupported job for document-gradle: %s\n' "${job:-<none>}" >&2
-    printf 'supported: fast | test | publish\n' >&2
+    printf 'supported: fast | test | smoke | publish\n' >&2
     exit 2
     ;;
 esac
