@@ -1,11 +1,15 @@
 name: Test
 
 on:
-  push:
-    branches: [main, master]
-    tags: ['v*']
-  pull_request:
-    branches: [main, master]
+  # CI governance (S-430): validation is MANUAL, never a side effect of a commit.
+  # Documentation (.adoc, .md, .agents/**, .github/**, docs/**) never triggers it.
+  #   gh workflow run test.yml --repo cccp-education/document
+  workflow_dispatch:
+    inputs:
+      note:
+        description: "Why this validation run (visible in the run)"
+        required: false
+        default: "manual validation"
 
 # DOC-TEST-PERF (US-1) — measured on run 41745186552 (2026-11-04):
 #   * the 30 dedicated Cucumber runners ran from 00:15:37 to 00:23:24 (~8 min) ;
@@ -16,6 +20,7 @@ on:
 # (disjoint groups of the existing runners). `check` is not invoked, so the
 # duplicated aggregate no longer runs in CI; every scenario still runs exactly
 # once through its focused runner.
+
 jobs:
   static:
     name: Static (ktlint + validatePlugins)
