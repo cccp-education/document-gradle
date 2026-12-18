@@ -22,11 +22,19 @@ version =
 val centralChannel = providers.gradleProperty("channel").getOrElse("central") == "central"
 
 dependencies {
+    // Issue #5 — build-time only: publishing the platform pushed its
+    // kotlin-stdlib 2.5.0 constraint onto the consumer's buildscript classpath.
     if (centralChannel) {
-        implementation(platform("education.cccp:workspace-bom:0.0.248"))
+        compileOnly(platform("education.cccp:workspace-bom:0.0.248"))
+        testImplementation(platform("education.cccp:workspace-bom:0.0.248"))
     } else {
-        implementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
+        compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
+        testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
     }
+
+    // Issue #5 — suppress the Kotlin plugin's default `kotlin-stdlib` publishing
+    // (the Gradle runtime provides it).
+    compileOnly(kotlin("stdlib"))
 
     // kotlin-stdlib is pulled transitively (and pinned by the BOM). The
     // kotlin-stdlib-jdk8 shim is an empty 953-byte artifact since Kotlin 1.8
@@ -58,7 +66,13 @@ dependencies {
     compileOnly(ws.planner.plugin)
 
     // PlantUML — composition (contenant→contenu), implementation pour validation syntaxique post-traduction
-    implementation(ws.plantuml.plugin)
+    implementation(ws.plantuml.plugin) {
+        // Issue #5 — plantuml-plugin publishes kotlin-stdlib-jdk8:2.5.0; exclude it
+        // so document consumers keep the Gradle-embedded Kotlin.
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk7")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk8")
+    }
 
     // N0 contract — PlantUML diagram block types (EPIC PLT-DIAGRAM-OWNERSHIP).
     // The validation type (SyntaxValidationResult) lives in the contract, not the
