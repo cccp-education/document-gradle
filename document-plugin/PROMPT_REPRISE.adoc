@@ -1,6 +1,6 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
 
-:session: 311
+:session: 316
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-16
 :etat: ✅ S-310 clôturée — GBL-019 **US-2** : smoke de livrable (PDF/EPUB) livré et **vert en CI** (`49826139919`).
@@ -29,3 +29,8 @@
 == Règles dures
 
 * Local = Build, Tests = CI. Aucun `git add -A`. Zéro secret.
+
+== Clôture S-316 — Release 0.0.47 (train 0.0.250)
+
+Correctif issue #5 publié Central + Portal (bundle b377e24d), tag v0.0.47 ; CI 50277471238 et guards 50283431480 vertes.
+Rapport : `.agents/sessions/316-release-0.0.47-train-0.0.250.adoc`.

@@ -1,0 +1,21 @@
+= Session 316 — Release 0.0.47 (train 0.0.250)
+:session: 316
+:borough: New Orleans — document-gradle
+:date: 2026-12-18
+
+== Mission
+Publier le correctif issue #5 (frontière `kotlin-stdlib`) au train `0.0.250`,
+après `plantuml 0.0.24` (DAG).
+
+== Livré
+* Re-pin catalogue/BOM `0.0.249 → 0.0.250` ; toml local `document 0.0.46 → 0.0.47`.
+* `document-plugin 0.0.47` publié **Central** (bundle `b377e24d`) + **Portal**,
+  tag `v0.0.47`.
+* POM : aucune dépendance `kotlin-stdlib`, aucun `dependencyManagement`.
+
+== Preuves
+* `compileKotlin`/`compileTestKotlin` VERTS.
+* CI `test.yml` `50277471238` ✅ ; `scope=guards` `50283431480` ✅.
+
+== Reste
+* Adopter `0.0.250` côté consommateurs (bakerie faite).

@@ -1,5 +1,8 @@
 = INDEX — Document Gradle (New Orleans 🟢)
+
 :toc:
+
+_Derniere mise a jour_ : 2026-12-18 — Session 316 — Release 0.0.47 (train 0.0.250). Correctif issue #5 publié Central + Portal (bundle b377e24d), tag v0.0.47 ; CI 50277471238 et guards 50283431480 vertes.
 _Derniere mise a jour_ : 2026-12-16 — Session **312** — hygiène AsciiDoc (0 ERROR/0 WARNING sur `INDEX.adoc`, `SESSIONS_HISTORY.adoc`, `TEST_COVERAGE_ANALYSIS.adoc`)._
 _Derniere mise a jour_ : 2026-12-16 — Session **310** — **GBL-019 US-2** : smoke de livrable (`@Tag("smoke")`) sur fixture versionnée à défaut réel (image fantôme), réparation + conversion + validation par la production (PDFBox, epubcheck), job CI `Smoke (deliverable)` **vert** (`49826139919`), `smokeTest` hors `check`. Rapport `.agents/sessions/310-gbl-019-us2-smoke-deliverable.adoc`.
 
