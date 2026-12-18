@@ -1,0 +1,15 @@
+= Session 315 — CI scopée : guards (GBL-021-4)
+:session: 315
+:borough: New Orleans — document-gradle
+:date: 2026-12-18
+
+== Livré
+* `.github/workflows/test.yml` : `scope=all|guards` (défaut `all`) ; `guards`
+  saute functional/bdd/smoke/publish-local/publish.
+* `guardsTest` (Jupiter-only) : le moteur Cucumber Suite ignore `--tests` ;
+  filtre `*PluginPublicationTest` + `*PublishedKotlinStdBoundaryTest`.
+* `ci/run.sh guards` (+ `verifyChannel` séparé, `--tests` n'étant pas une option
+  de `verifyChannel`).
+
+== Preuves
+* `guardsTest --dry-run` VERT ; CI `scope=guards` `50283431480` **success**.
