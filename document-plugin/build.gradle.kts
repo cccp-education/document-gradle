@@ -149,6 +149,32 @@ tasks.named<Test>("test") {
     maxParallelForks = Runtime.getRuntime().availableProcessors().coerceIn(1, 2)
 }
 
+// GBL-021-4 — fast guard scope: Jupiter tests only (the Cucumber suite engine
+// ignores the `--tests` selector and would run every BDD suite).
+val guardsTest =
+    tasks.register<Test>("guardsTest") {
+        group = "verification"
+        description = "GBL-021-4 — publication and stdlib boundary guards only."
+        testClassesDirs = sourceSets["test"].output.classesDirs
+        classpath = sourceSets["test"].runtimeClasspath
+        useJUnitPlatform { includeEngines("junit-jupiter") }
+        filter {
+            includeTestsMatching("*PluginPublicationTest")
+            includeTestsMatching("*PublishedKotlinStdBoundaryTest")
+        }
+        systemProperty("content.book.publish", System.getProperty("content.book.publish") ?: "false")
+        systemProperty(
+            "document.publishedCatalog.documentVersion",
+            ws.versions.document.plugin
+                .get(),
+        )
+        systemProperty(
+            "document.publishedCatalog.bomVersion",
+            ws.versions.workspace.bom
+                .get(),
+        )
+    }
+
 // DOC-TRANSLATE-RESILIENCE — the resilience proof runs the production
 // ContentTranslationService (real files, real parser, real renderer) with a
 // controllable failing LLM, so it needs the plugin's own classes on the

@@ -19,8 +19,8 @@ case "$job" in
     ;;
   guards)
     # GBL-021-4 — fast scope: publication + stdlib boundary guards only.
-    ./gradlew test verifyChannel -Pchannel="$channel" --no-daemon --console=plain \
-      --tests '*PluginPublicationTest' --tests '*PublishedKotlinStdBoundaryTest'
+    ./gradlew guardsTest -Pchannel="$channel" --no-daemon --console=plain
+    ./gradlew verifyChannel -Pchannel="$channel" --no-daemon --console=plain
     ;;
   smoke)
     # GBL-019 US-2 — the deliverable smoke: converts the reduced fixture through
