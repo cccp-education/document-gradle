@@ -3106,3 +3106,5 @@ bump, zéro publication. **Réserve** : l'artefact JitPack `document 0.0.30` ≠
 `0.0.30` Central (consommation traitée côté bakery, US-3c). Rapport
 `.agents/sessions/294-cnv-17-jitpack-channel.adoc`. EPIC transversal :
 `conventions-plugin/.agents/CADRAGE_EPIC_CNV_17_JITPACK_PRIMARY.adoc`.
+
+* [x] Re-pin catalogue/BOM `0.0.251` (train bakery `0.0.85`) — ✅ S-317.

@@ -1,4 +1,5 @@
 = INDEX — Document Gradle (New Orleans 🟢)
+_Derniere mise a jour_ : 2026-12-19 — Session 317 — Re-pin catalogue 0.0.251 (train bakery 0.0.85) ; `help` VERT. Rapport `.agents/sessions/317-catalog-0.0.251.adoc`._
 
 :toc:
 
