@@ -1,11 +1,26 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
 
-:session: 318
+:session: 319
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
-:date: 2026-12-19
-:etat: ✅ S-317 — re-pin catalogue/BOM 0.0.251 (train bakery 0.0.85) ; `help` VERT ; aucune publication.
-:epic_actif: aucun (US-0→US-8 ✅)
-:epic_suivant: DOC-ASCIIDOC-KERNEL (reader N1, renderer inchangé) + campagne de convergence cheroliv.
+:date: 2026-12-22
+:etat: ✅ S-318 — **DOC-SLD-1 IMPLÉMENTÉ** (GBL-035) : `exportDeckHandout` (deck AsciiDoc → support PDF/HTML) ; 5 UT ; compiles + ktlint + validatePlugins VERTS ; preuve CI à pousser.
+:epic_actif: GBL-035 (SLD-MATURITY) — livrable N2 `DOC-SLD-1` implémenté
+:epic_suivant: `RUN-SLD-1` (runner N3 orchestratio slider → document + multi-cible) ; publication `document` via train sur demande pilote.
+
+== Session 318 — DOC-SLD-1 : exportDeckHandout (2026-12-22)
+
+* `DeckHandoutPlanner` pur : formats supportés PDF/HTML, `parseFormat`
+  (`pdf|html|html5`, défaut `pdf`), `resolve` (nommage
+  `<source>.<ext>`, sortie explicite, validation `.adoc`).
+* `ExportDeckHandoutTask` (`exportDeckHandout`, groupe `document`) : conversion
+  du deck AsciiDoc en handout PDF/HTML via `DocumentConverter`, thème PDF/HTML
+  et logo, idempotence source-hash, notes d'orateur déjà présentes dans le deck
+  rendues, **aucun import slider** (N2→N2 interdit).
+* Propriétés : `-Pdocument.deckSource=<adoc>`, `-Pdocument.deckFormat=pdf|html`,
+  `-Pdocument.deckOutput=<path>` (défaut `build/docs/document/handout/`).
+* 5 UT `DeckHandoutPlannerTest` ; compiles + `ktlintCheck` + `validatePlugins`
+  VERTS ; aucun test local, aucune publication, zéro secret.
+* Rapport `.agents/sessions/318-doc-sld-1-export-deck-handout.adoc`.
 
 == Session 312 — Hygiène AsciiDoc (2026-12-16)
 * Réparation documentaire : 0 ERROR / 0 WARNING (`INDEX.adoc`, `SESSIONS_HISTORY.adoc`, `TEST_COVERAGE_ANALYSIS.adoc`).

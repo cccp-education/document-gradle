@@ -1,4 +1,6 @@
 = INDEX — Document Gradle (New Orleans 🟢)
+_Derniere mise a jour_ : 2026-12-22 — Session **318** — **`DOC-SLD-1` IMPLÉMENTÉ** (GBL-035) : `DeckHandoutPlanner` pur (format PDF/HTML, nommage de sortie, validation) + tâche `exportDeckHandout` (`ExportDeckHandoutTask`, conversion deck AsciiDoc → support PDF/HTML via `DocumentConverter`, idempotence source-hash, `-Pdocument.deckSource`/`deckFormat`/`deckOutput`, zéro import slider) ; 5 UT `DeckHandoutPlannerTest` ; compiles + `ktlintCheck` + `validatePlugins` VERTS (preuve CI à pousser). Rapport `.agents/sessions/318-doc-sld-1-export-deck-handout.adoc`._
+_Derniere mise a jour_ : 2026-12-22 — **DOC-SLD-1 ajouté au backlog** (cadrage cross-borough GBL-035 / slider S-103) : `exportDeckHandout` (deck AsciiDoc → support PDF/HTML, notes d'orateur, orchestré runner N3) ; aucun code, aucun test._
 _Derniere mise a jour_ : 2026-12-19 — Session 317 — Re-pin catalogue 0.0.251 (train bakery 0.0.85) ; `help` VERT. Rapport `.agents/sessions/317-catalog-0.0.251.adoc`._
 
 :toc:

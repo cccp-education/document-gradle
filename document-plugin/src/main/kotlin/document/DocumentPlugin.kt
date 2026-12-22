@@ -283,6 +283,7 @@ class DocumentPlugin : Plugin<Project> {
         registerGenerateDocument(project, ext)
         registerEnrichDocument(project, ext)
         registerConvertTasks(project, ext)
+        registerExportDeckHandout(project, ext)
         registerCollectDocumentRetrieve(project, ext)
         registerAssembleBook(project, ext)
         registerTranslateBook(project, ext)
@@ -393,6 +394,46 @@ class DocumentPlugin : Plugin<Project> {
                 task.epubStylesheetFile.set(cliFile(project, "epubStylesheet").orElse(ext.epubStylesheet))
                 task.logoFile.set(cliFile(project, "logo").orElse(ext.logo))
             }
+        }
+    }
+
+    private fun registerExportDeckHandout(
+        project: Project,
+        ext: DocumentExtension,
+    ) {
+        project.tasks.register("exportDeckHandout", ExportDeckHandoutTask::class.java) { task ->
+            val format =
+                cliProp(project, "deckFormat")
+                    .map { DeckHandoutPlanner.parseFormat(it) }
+                    .orElse(DocumentFormat.PDF)
+            task.description =
+                "Exports a slide deck AsciiDoc source as a trainer handout (PDF or HTML). " +
+                "Properties: -Pdocument.deckSource=<adoc>, -Pdocument.deckFormat=pdf|html, " +
+                "-Pdocument.deckOutput=<path> (optional). — GBL-035 / DOC-SLD-1"
+            task.sourceFile.set(
+                cliProp(project, "deckSource")
+                    .map { project.layout.projectDirectory.file(it) }
+                    .orElse(ext.source),
+            )
+            task.format.set(format)
+            task.safeMode.set(
+                cliProp(project, "safeMode")
+                    .map { SafeMode.valueOf(it.uppercase()) }
+                    .orElse(ext.safeMode),
+            )
+            val defaultOutputDir = project.layout.buildDirectory.dir("docs/document/handout")
+            val computedOutput =
+                task.sourceFile.zip(format) { source, fmt ->
+                    defaultOutputDir.get().file("${source.asFile.nameWithoutExtension}.${fmt.extension}")
+                }
+            task.outputFile.set(
+                cliProp(project, "deckOutput")
+                    .map { project.layout.projectDirectory.file(it) }
+                    .orElse(computedOutput),
+            )
+            task.pdfThemeFile.set(cliFile(project, "pdfTheme").orElse(ext.pdfTheme))
+            task.htmlStylesheetFile.set(cliFile(project, "htmlStylesheet").orElse(ext.htmlStylesheet))
+            task.logoFile.set(cliFile(project, "logo").orElse(ext.logo))
         }
     }
 

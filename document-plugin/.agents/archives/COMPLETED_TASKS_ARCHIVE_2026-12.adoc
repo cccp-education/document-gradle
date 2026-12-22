@@ -29,3 +29,8 @@
 * `TranslationResilienceTest` +2 ; CI `47148010978`/`47163735201` vertes.
 * `document-plugin 0.0.36` Central + Portal ; catalogue/BOM `0.0.158`.
 * Rapport `.agents/sessions/300-rebuild-block-pending-0.0.36.adoc`.
+
+== Session 318 (2026-12-22) — DOC-SLD-1 : exportDeckHandout (GBL-035)
+
+* `DeckHandoutPlanner` + tâche `exportDeckHandout` (PDF/HTML) ; 5 UT.
+* Rapport `.agents/sessions/318-doc-sld-1-export-deck-handout.adoc`.

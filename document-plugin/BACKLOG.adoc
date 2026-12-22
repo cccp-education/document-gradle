@@ -3108,3 +3108,27 @@ bump, zéro publication. **Réserve** : l'artefact JitPack `document 0.0.30` ≠
 `conventions-plugin/.agents/CADRAGE_EPIC_CNV_17_JITPACK_PRIMARY.adoc`.
 
 * [x] Re-pin catalogue/BOM `0.0.251` (train bakery `0.0.85`) — ✅ S-317.
+
+== 🟡 DOC-SLD-1 — `exportDeckHandout` : support de formation depuis un deck (GBL-035) — 2026-12-22
+
+*Origine* : cadrage `slider-gradle/slider-plugin/.agents/CADRAGE_EPIC_SLD_MATURITY.adoc`
+(S-103, GBL-035). Slider produit le deck AsciiDoc/HTML ; document produit le
+support PDF/HTML pour l'animateur, sans dépendance N2→N2 : l'orchestration est
+portée par runner N3 (`RUN-SLD-1`).
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Livrable | Pts | Statut
+
+| DOC-SLD-1
+| `exportDeckHandout` : conversion deck AsciiDoc → support PDF/HTML (notes
+  d'orateur incluses, langue et RTL respectés, options déclaratives), contrat
+  d'entrée/sortie explicite, tâche `document` appelée par runner N3, tests
+  unit/functional/BDD, zéro import slider dans le build document
+| 4
+| 🟡 IMPLÉMENTÉ S-318 — `DeckHandoutPlanner` + `ExportDeckHandoutTask` (`exportDeckHandout`, PDF/HTML, `-Pdocument.deckSource`/`deckFormat`/`deckOutput`, idempotence source-hash) + 5 UT ; compiles + ktlint + validatePlugins VERTS, preuve CI à pousser
+
+|===
+
+*Limite assumée* : le PDF reste non balisé (limite déclarée GBL-011) ; le
+support accessible ciblé est HTML (EPUB selon le besoin).

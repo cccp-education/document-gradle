@@ -1,0 +1,54 @@
+= Session 318 — DOC-SLD-1 : exportDeckHandout
+:session: 318
+:date: 2026-12-22
+:borough: New Orleans — document-gradle (N2)
+:type: implémentation (domaine + tâche + tests)
+
+== Mission
+
+`DOC-SLD-1` (cadrage GBL-035 / slider S-103) : produire un support de formation
+(handout) PDF/HTML depuis un deck AsciiDoc, sans dépendance N2→N2.
+
+== Livré
+
+* `document.DeckHandoutPlanner` (pur) : `SUPPORTED_FORMATS = {PDF, HTML}`,
+  `parseFormat` (`pdf|html|html5`, défaut PDF, erreur actionnable sinon),
+  `resolve` (source `.adoc` obligatoire, sortie explicite ou
+  `<outputDir>/<source>.<ext>`).
+* `document.ExportDeckHandoutTask` (`exportDeckHandout`, groupe `document`) :
+  conversion via `DocumentConverter` (`convertToHtml` + métadonnées / `convertToPdf`
+  + métadonnées binaires), thème PDF/HTML + logo, idempotence source-hash
+  (`shouldSkipConversion`/`shouldSkipBinaryConversion`), notes d'orateur du deck
+  incluses, source read-only, **zéro import slider**.
+* Enregistrement `registerExportDeckHandout` dans `DocumentPlugin` :
+  `-Pdocument.deckSource`, `-Pdocument.deckFormat=pdf|html`,
+  `-Pdocument.deckOutput` (défaut `build/docs/document/handout/`), thème/logo
+  via l'extension `document`.
+* Tests : `DeckHandoutPlannerTest` (5 UT : défaut/HTML/parse, format refusé,
+  nommage dérivé, sortie explicite, source non-`.adoc`/format non supporté).
+
+== Preuves locales (Local = Build, Tests = CI)
+
+* `./gradlew compileKotlin compileTestKotlin` → BUILD SUCCESSFUL.
+* `./gradlew ktlintCheck` → BUILD SUCCESSFUL.
+* `./gradlew validatePlugins` → BUILD SUCCESSFUL.
+* Aucun test local lancé ; aucune publication ; zéro secret.
+
+== Limites / suite
+
+* `DOC-SLD-1` est `🟡 IMPLÉMENTÉ` : preuve CI à obtenir après push.
+* Le PDF reste non balisé (limite déclarée GBL-011) ; le support accessible
+  ciblé est HTML.
+* Prochaine étape : `RUN-SLD-1` (orchestration N3 slider → document + livraison
+  multi-cible) puis `SLD-MATURITY-3`/`SLD-MATURITY-5`.
+
+== Fichiers touchés
+
+* `src/main/kotlin/document/DeckHandoutPlanner.kt` (créé)
+* `src/main/kotlin/document/ExportDeckHandoutTask.kt` (créé)
+* `src/main/kotlin/document/DocumentPlugin.kt`
+* `src/test/kotlin/document/DeckHandoutPlannerTest.kt` (créé)
+* `BACKLOG.adoc`, `.agents/INDEX.adoc`, `.agents/PROMPT_REPRISE.adoc`,
+  `.agents/SESSIONS_HISTORY.adoc`, `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc`
+* `.agents/sessions/318-doc-sld-1-export-deck-handout.adoc` (créé)
+* `BACKLOG.adoc` racine (GBL-035 / DOC-SLD-1)

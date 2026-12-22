@@ -1,0 +1,122 @@
+package document
+
+import org.asciidoctor.SafeMode
+import org.gradle.api.DefaultTask
+import org.gradle.api.GradleException
+import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.provider.Property
+import org.gradle.api.tasks.Input
+import org.gradle.api.tasks.InputFile
+import org.gradle.api.tasks.Optional
+import org.gradle.api.tasks.OutputFile
+import org.gradle.api.tasks.PathSensitive
+import org.gradle.api.tasks.PathSensitivity
+import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
+import org.slf4j.LoggerFactory
+
+/**
+ * Converts a slide deck AsciiDoc source into a trainer handout (PDF or HTML)
+ * without importing or depending on `slider-gradle` (N2 boundary).
+ *
+ * The source deck is read-only; speaker notes already present in the deck
+ * (`[NOTE.speaker]`) are rendered as part of the handout. Idempotence follows
+ * the same source-hash contract as [ConvertDocumentTask].
+ */
+@DisableCachingByDefault(because = "Idempotence is applicative — source hash is stored in generated metadata")
+abstract class ExportDeckHandoutTask : DefaultTask() {
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    abstract val sourceFile: RegularFileProperty
+
+    @get:Input
+    abstract val format: Property<DocumentFormat>
+
+    @get:Input
+    abstract val safeMode: Property<SafeMode>
+
+    @get:OutputFile
+    abstract val outputFile: RegularFileProperty
+
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    @get:Optional
+    abstract val pdfThemeFile: RegularFileProperty
+
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    @get:Optional
+    abstract val htmlStylesheetFile: RegularFileProperty
+
+    @get:InputFile
+    @get:PathSensitive(PathSensitivity.NONE)
+    @get:Optional
+    abstract val logoFile: RegularFileProperty
+
+    init {
+        group = "document"
+        description = "Exports a slide deck AsciiDoc source as a trainer handout (PDF or HTML). — GBL-035 / DOC-SLD-1"
+    }
+
+    @TaskAction
+    fun export() {
+        val source = sourceFile.get().asFile
+        if (!source.exists()) {
+            throw GradleException("handout source not found: ${source.absolutePath}")
+        }
+        val target =
+            DeckHandoutPlanner.resolve(
+                source = source,
+                format = format.get(),
+                explicitOutput = outputFile.get().asFile,
+                defaultOutputDir = outputFile.get().asFile.parentFile,
+            )
+        val logger = LoggerFactory.getLogger(ExportDeckHandoutTask::class.java)
+        val theme =
+            DocumentTheme(
+                pdfTheme = pdfThemeFile.orNull?.asFile,
+                htmlStylesheet = htmlStylesheetFile.orNull?.asFile,
+                logo = logoFile.orNull?.asFile,
+            )
+        val docSource = DocumentSource(target.source)
+        val safe = safeMode.get()
+        when (target.format) {
+            DocumentFormat.HTML -> exportHtml(docSource, target.output, theme, safe, logger)
+            DocumentFormat.PDF -> exportPdf(docSource, target.output, theme, safe, logger)
+            else -> throw GradleException("unsupported handout format ${target.format.name}")
+        }
+    }
+
+    private fun exportHtml(
+        source: DocumentSource,
+        output: java.io.File,
+        theme: DocumentTheme,
+        safeMode: SafeMode,
+        logger: org.slf4j.Logger,
+    ) {
+        if (DocumentConverter.shouldSkipConversion(source, output)) {
+            logger.info("{} skip — existing handout for unchanged source: {}", name, output.absolutePath)
+            return
+        }
+        val content = DocumentConverter.convertToHtml(source, theme, safeMode)
+        output.parentFile.mkdirs()
+        output.writeText(DocumentConverter.buildMetadataHeader(source) + content)
+        logger.info("{} — handout HTML -> {}", name, output.absolutePath)
+    }
+
+    private fun exportPdf(
+        source: DocumentSource,
+        output: java.io.File,
+        theme: DocumentTheme,
+        safeMode: SafeMode,
+        logger: org.slf4j.Logger,
+    ) {
+        if (DocumentConverter.shouldSkipBinaryConversion(source, output)) {
+            logger.info("{} skip — existing handout for unchanged source: {}", name, output.absolutePath)
+            return
+        }
+        DocumentConverter.convertToPdf(source, output, theme, safeMode)
+        DocumentConverter.writeBinaryMetadataHeader(source, output)
+        logger.info("{} — handout PDF -> {}", name, output.absolutePath)
+    }
+}
