@@ -34,3 +34,8 @@
 
 * `DeckHandoutPlanner` + tâche `exportDeckHandout` (PDF/HTML) ; 5 UT.
 * Rapport `.agents/sessions/318-doc-sld-1-export-deck-handout.adoc`.
+
+== Session 319 (2026-12-22) — Release 0.0.48 + clôture DOC-SLD-1
+
+* Release Central + Portal, tag v0.0.48, CI verte, train 0.257.
+* Rapport `.agents/sessions/319-release-0.0.48-train-0.0.257.adoc`.

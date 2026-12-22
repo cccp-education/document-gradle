@@ -3126,7 +3126,7 @@ portée par runner N3 (`RUN-SLD-1`).
   d'entrée/sortie explicite, tâche `document` appelée par runner N3, tests
   unit/functional/BDD, zéro import slider dans le build document
 | 4
-| 🟡 IMPLÉMENTÉ S-318 — `DeckHandoutPlanner` + `ExportDeckHandoutTask` (`exportDeckHandout`, PDF/HTML, `-Pdocument.deckSource`/`deckFormat`/`deckOutput`, idempotence source-hash) + 5 UT ; compiles + ktlint + validatePlugins VERTS, preuve CI à pousser
+| ✅ TERMINÉ (S-319, CI verte, release 0.0.48)
 
 |===
 

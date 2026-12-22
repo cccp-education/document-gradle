@@ -1,0 +1,13 @@
+= Session 319 — Release 0.0.48 + train 0.0.257 (clôture DOC-SLD-1)
+:session: 319
+:date: 2026-12-22
+:borough: New Orleans — document-gradle (N2)
+:type: release / clôture
+
+== Livré
+
+* CI `Test` `51043839924` verte (commit `3db8a5e`).
+* Tag annoté `v0.0.48` poussé.
+* Publication `document-plugin 0.0.48` : Maven Central bundle `b72e6551-527a-46e7-95c9-301a81dcf637`, Gradle Plugin Portal `publishPlugins` OK, propagation 200.
+* Train `0.0.257` : catalogue/BOM `0.0.257`, lock + `sources.lock.yml`, gardes tags/identité/provenance VERTS.
+* `DOC-SLD-1` (`exportDeckHandout` PDF/HTML) fermé.

@@ -680,3 +680,9 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
 * 5 UT `DeckHandoutPlannerTest` ; compiles + `ktlintCheck` + `validatePlugins`
   VERTS ; aucun test local, aucune publication, zéro secret.
 * Rapport `.agents/sessions/318-doc-sld-1-export-deck-handout.adoc`.
+
+== Session 319 (2026-12-22) — Release 0.0.48 + train 0.0.257 ✅ TERMINÉ (DOC-SLD-1 clos)
+
+* CI verte `51043839924` ; tag `v0.0.48` ; Central `b72e6551` + Portal ; propagation 200.
+* Train 0.0.257 ; `DOC-SLD-1` clos.
+* Rapport `.agents/sessions/319-release-0.0.48-train-0.0.257.adoc`.
