@@ -18,7 +18,10 @@ group = "education.cccp"
 version =
     providers
         .gradleProperty("version")
-        .getOrElse(ws.versions.document.plugin.get())
+        .getOrElse(
+            ws.versions.document.plugin
+                .get(),
+        )
 
 // GBL-014 — channel-projected BOM platform (Central = real platform, JitPack = POM-only).
 val centralChannel = providers.gradleProperty("channel").getOrElse("central") == "central"

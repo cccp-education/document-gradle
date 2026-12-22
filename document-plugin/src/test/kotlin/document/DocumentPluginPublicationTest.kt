@@ -42,7 +42,7 @@ class DocumentPluginPublicationTest {
         // (with an explicit `-Pversion` override for tag-driven releases before the catalog bump).
         assertThat(compactBuildScript)
             .withFailMessage("build.gradle.kts version must derive from the published workspace catalog (ws.versions.document.plugin)")
-            .contains("providers.gradleProperty(\"version\").getOrElse(ws.versions.document.plugin.get())")
+            .contains("providers.gradleProperty(\"version\").getOrElse(ws.versions.document.plugin.get()")
 
         // Hygiene (D5): local toml self version must match the published ws catalog version —
         // the ws catalog (workspace-bom repo) is the cross-borough source of truth.
