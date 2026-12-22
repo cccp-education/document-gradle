@@ -15,7 +15,10 @@ plugins {
 group = "education.cccp"
 // MEM-CAT-ROLLOUT-1 (D3) — self version derived from the published workspace catalog.
 // `-Pversion` overrides it for tag-driven releases (DAG N1 -> N2 before catalog bump).
-version = providers.gradleProperty("version").getOrElse(ws.versions.document.plugin.get())
+version =
+    providers
+        .gradleProperty("version")
+        .getOrElse(ws.versions.document.plugin.get())
 
 // GBL-014 — channel-projected BOM platform (Central = real platform, JitPack = POM-only).
 val centralChannel = providers.gradleProperty("channel").getOrElse("central") == "central"
