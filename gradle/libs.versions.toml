@@ -1,6 +1,6 @@
 [versions]
 document = "0.0.49"
-epubcheck = "5.2.1"
+epubcheck = "5.4.0"
 
 [libraries]
 epubcheck = { module = "org.w3c:epubcheck", version.ref = "epubcheck" }
