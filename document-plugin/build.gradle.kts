@@ -403,6 +403,13 @@ cucumberConventions {
                 tags = listOf("@article-tree"),
                 runnerClass = "document.translation.tree.ArticleTreeCucumberRunner",
             ),
+            // DOC-A11Y / GBL-011-3 — accessible render + producer report.
+            CucumberTaskSpec(
+                name = "a11yCucumberTest",
+                features = listOf("src/test/resources/features/a11y.feature"),
+                tags = listOf("@a11y"),
+                runnerClass = "document.a11y.A11yCucumberRunner",
+            ),
         )
 }
 

@@ -205,7 +205,11 @@ class DocumentConverterTest {
         assertTrue(request.standalone, "la conversion standalone doit etre demandee")
         assertTrue(request.sourcemap, "la sourcemap doit etre demandee")
         assertEquals(output, request.outputFile, "le fichier de sortie doit etre transporte")
-        assertTrue(request.attributes.isEmpty(), "un theme vide n'injecte aucun attribut")
+        assertEquals(
+            mapOf("lang" to "fr"),
+            request.attributes,
+            "un theme vide n'injecte que l'attribut d'accessibilite lang (DOC-A11Y)",
+        )
     }
 
     @Test
@@ -224,6 +228,7 @@ class DocumentConverterTest {
 
         assertEquals(
             mapOf(
+                "lang" to "fr",
                 "pdf-theme" to File(dir, "theme.yml").absolutePath,
                 "pdf-front-cover-image" to File(dir, "logo.png").absolutePath,
             ),

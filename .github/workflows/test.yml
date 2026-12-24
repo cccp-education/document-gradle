@@ -135,7 +135,7 @@ jobs:
               pdfCheckCucumberTest epubCheckCucumberTest documentValidationCucumberTest
               ocrQualityCucumberTest htmlLinkLintCucumberTest tableValidationCucumberTest
               plantumlValidationCucumberTest crossBoroughCucumberTest
-              translationResilienceCucumberTest
+              translationResilienceCucumberTest a11yCucumberTest
           - shard: e
             tasks: >-
               coreDocumentCucumberTest

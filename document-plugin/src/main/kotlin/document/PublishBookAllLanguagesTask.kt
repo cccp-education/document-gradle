@@ -173,7 +173,7 @@ abstract class PublishBookAllLanguagesTask : DefaultTask() {
                 return@forEach
             }
 
-            publish(DocumentSource(sourceFile), outputFile, target.format, docTheme, logger)
+            publish(DocumentSource(sourceFile), outputFile, target.format, docTheme, logger, target.language)
             published++
         }
 
@@ -192,6 +192,7 @@ abstract class PublishBookAllLanguagesTask : DefaultTask() {
         format: DocumentFormat,
         docTheme: DocumentTheme,
         logger: org.slf4j.Logger,
+        language: String,
     ) {
         when (format) {
             DocumentFormat.PDF, DocumentFormat.EPUB -> {
@@ -200,7 +201,7 @@ abstract class PublishBookAllLanguagesTask : DefaultTask() {
                     return
                 }
                 output.parentFile.mkdirs()
-                DocumentConverter.convertToFile(source, format.backend, output, docTheme, safeMode.get())
+                DocumentConverter.convertToFile(source, format.backend, output, docTheme, safeMode.get(), language)
                 DocumentConverter.writeBinaryMetadataHeader(source, output)
             }
             else -> {
@@ -208,7 +209,7 @@ abstract class PublishBookAllLanguagesTask : DefaultTask() {
                     logger.info("{} skip — '{}' exists for unchanged source", name, output.name)
                     return
                 }
-                val content = DocumentConverter.convert(source, format.backend, docTheme, safeMode.get())
+                val content = DocumentConverter.convert(source, format.backend, docTheme, safeMode.get(), language)
                 output.parentFile.mkdirs()
                 output.writeText(DocumentConverter.buildMetadataHeader(source) + content)
             }

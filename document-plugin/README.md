@@ -94,6 +94,26 @@ report is written).
 | `collectDocumentRetrieve` | N3 `metadata.json` (+ `validationStatus`) |
 | `serializeDocumentConfig` / `deserializeDocumentConfig` | DSL round-trip |
 | `releaseNotesGenerate` | git log → AsciiDoc/Markdown/JSON |
+| `reportDocumentAccessibility` | Producer accessibility report (`a11y-report.json`) consumed by academy |
+
+## Accessibility (DOC-A11Y / GBL-011-3)
+
+The accessible text deliverables are **HTML** and **EPUB**; the **PDF is not
+PDF/UA** and this limit is declared in every report (`pdf-not-tagged` +
+`deliverables[].limits`) — never claim the PDF accessible.
+
+- `:lang:` is injected from `metadata.language` (default `fr`) into HTML
+  (`<html lang>`), EPUB XHTML (`xml:lang`/`lang`) and the OPF `dc:language`.
+- After EPUB conversion, the producer guarantees every `<img>` carries an `alt`
+  attribute (`alt=""` for a decorative image) and the OPF declares the EPUB 3
+  accessibility metadata (`schema:accessMode`, `schema:accessibilityFeature`,
+  `schema:accessibilityHazard`). The pass is idempotent.
+- Tables with a header must be authored with Asciidoctor's `options="header"`
+  so the `<th>` header cells exist; the audit reports `html-table-header-missing`
+  / `epub-table-header-missing` as a warning otherwise.
+- `reportDocumentAccessibility` scans `build/docs/document` and writes
+  `a11y-report.json` (advisory by default; `-Pdocument.a11yStrict=true` fails on
+  `ERROR` findings).
 
 ## Precedence
 

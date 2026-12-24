@@ -379,6 +379,7 @@ class DocumentPlugin : Plugin<Project> {
                 task.format.set(format)
                 task.outputFileName.set(cliProp(project, "outputFileName").orElse("document"))
                 task.safeMode.set(cliProp(project, "safeMode").map { SafeMode.valueOf(it.uppercase()) }.orElse(ext.safeMode))
+                task.metaLanguage.set(cliProp(project, "metaLanguage").orElse(ext.metadata.language))
                 task.includeGuard.set(cliProp(project, "includeGuard").map { IncludeGuardMode.valueOf(it.uppercase()) }.orElse(ext.includeGuard))
                 task.xrefValidation.set(cliProp(project, "xrefValidation").map { XrefValidationMode.valueOf(it.uppercase()) }.orElse(ext.xrefValidation))
                 // S-235 (Option B) — the knob becomes live: the output file derives from
@@ -421,6 +422,7 @@ class DocumentPlugin : Plugin<Project> {
                     .map { SafeMode.valueOf(it.uppercase()) }
                     .orElse(ext.safeMode),
             )
+            task.metaLanguage.set(cliProp(project, "metaLanguage").orElse(ext.metadata.language))
             val defaultOutputDir = project.layout.buildDirectory.dir("docs/document/handout")
             val computedOutput =
                 task.sourceFile.zip(format) { source, fmt ->

@@ -1,5 +1,7 @@
 package document
 
+import document.a11y.DocumentA11yAttributes
+import document.a11y.EpubAccessibilityEnhancer
 import org.asciidoctor.Attributes
 import org.asciidoctor.Options
 import org.asciidoctor.SafeMode
@@ -36,7 +38,8 @@ object DocumentConverter {
         source: DocumentSource,
         theme: DocumentTheme = DocumentTheme(),
         safeMode: SafeMode = SafeMode.UNSAFE,
-    ): String = convert(source, "html5", theme, safeMode)
+        language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
+    ): String = convert(source, "html5", theme, safeMode, language)
 
     /**
      * Convertit un [DocumentSource] en PDF (backend pdf d'AsciidoctorJ) et ecrit
@@ -54,8 +57,9 @@ object DocumentConverter {
         output: java.io.File,
         theme: DocumentTheme = DocumentTheme(),
         safeMode: SafeMode = SafeMode.UNSAFE,
+        language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
     ) {
-        convertToFile(source, "pdf", output, theme, safeMode)
+        convertToFile(source, "pdf", output, theme, safeMode, language)
     }
 
     /**
@@ -75,8 +79,9 @@ object DocumentConverter {
         output: java.io.File,
         theme: DocumentTheme = DocumentTheme(),
         safeMode: SafeMode = SafeMode.UNSAFE,
+        language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
     ) {
-        convertToFile(source, "epub3", output, theme, safeMode)
+        convertToFile(source, "epub3", output, theme, safeMode, language)
     }
 
     /**
@@ -90,7 +95,8 @@ object DocumentConverter {
     fun convertToDocBook(
         source: DocumentSource,
         safeMode: SafeMode = SafeMode.UNSAFE,
-    ): String = convert(source, "docbook5", safeMode = safeMode)
+        language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
+    ): String = convert(source, "docbook5", safeMode = safeMode, language = language)
 
     /**
      * Convertit un [DocumentSource] en page de manuel UNIX (backend manpage d'AsciidoctorJ).
@@ -104,7 +110,8 @@ object DocumentConverter {
     fun convertToManPage(
         source: DocumentSource,
         safeMode: SafeMode = SafeMode.UNSAFE,
-    ): String = convert(source, "manpage", safeMode = safeMode)
+        language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
+    ): String = convert(source, "manpage", safeMode = safeMode, language = language)
 
     /**
      * Convertit un [DocumentSource] vers le backend AsciidoctorJ demande.
@@ -119,9 +126,10 @@ object DocumentConverter {
         backend: String,
         theme: DocumentTheme = DocumentTheme(),
         safeMode: SafeMode = SafeMode.UNSAFE,
+        language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
     ): String {
         val format = DocumentFormat.ALL.firstOrNull { it.backend == backend }
-        val options = buildOptions(backend, theme, format, outputFile = null, safeMode = safeMode)
+        val options = buildOptions(backend, theme, format, outputFile = null, safeMode = safeMode, language = language)
         return AsciidoctorHolder.convertFile(source.file, options)
             ?: throw IllegalStateException("AsciidoctorJ a produit une sortie nulle pour ${source.file.name} (backend=$backend)")
     }
@@ -144,11 +152,15 @@ object DocumentConverter {
         output: java.io.File,
         theme: DocumentTheme = DocumentTheme(),
         safeMode: SafeMode = SafeMode.UNSAFE,
+        language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
     ) {
         output.parentFile.mkdirs()
         val format = DocumentFormat.ALL.firstOrNull { it.backend == backend }
-        val options = buildOptions(backend, theme, format, outputFile = output, safeMode = safeMode)
+        val options = buildOptions(backend, theme, format, outputFile = output, safeMode = safeMode, language = language)
         AsciidoctorHolder.convertFile(source.file, options)
+        if (backend == "epub3") {
+            EpubAccessibilityEnhancer.enhance(output, language)
+        }
     }
 
     /**
@@ -170,8 +182,9 @@ object DocumentConverter {
         format: DocumentFormat?,
         outputFile: java.io.File?,
         safeMode: SafeMode = SafeMode.UNSAFE,
+        language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
     ): Options {
-        val request = conversionRequest(backend, theme, format, outputFile, safeMode)
+        val request = conversionRequest(backend, theme, format, outputFile, safeMode, language)
         val builder =
             Options
                 .builder()
@@ -215,12 +228,15 @@ object DocumentConverter {
         format: DocumentFormat?,
         outputFile: java.io.File?,
         safeMode: SafeMode = SafeMode.UNSAFE,
+        language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
     ): AsciidoctorConversionRequest =
         AsciidoctorConversionRequest(
             backend = backend,
             safeMode = safeMode,
             outputFile = outputFile,
-            attributes = if (format != null && !theme.isEmpty()) theme.toAttributes(format) else emptyMap(),
+            attributes =
+                DocumentA11yAttributes.forLanguage(language) +
+                    if (format != null && !theme.isEmpty()) theme.toAttributes(format) else emptyMap(),
         )
 
     /**

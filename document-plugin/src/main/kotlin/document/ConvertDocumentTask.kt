@@ -1,5 +1,6 @@
 package document
 
+import document.a11y.DocumentA11yAttributes
 import document.security.DocumentIncludeGuard
 import document.security.DocumentSecurityPolicy
 import document.security.IncludeGuardMode
@@ -68,6 +69,14 @@ abstract class ConvertDocumentTask : DefaultTask() {
     @get:Optional
     abstract val outputFileName: Property<String>
 
+    /**
+     * DOC-A11Y / GBL-011-3 — document language injected as the `:lang:`
+     * AsciidoctorJ attribute (`<html lang>`, EPUB `xml:lang`/`dc:language`).
+     */
+    @get:Input
+    @get:Optional
+    abstract val metaLanguage: Property<String>
+
     @get:OutputFile
     abstract val outputFile: RegularFileProperty
 
@@ -93,6 +102,7 @@ abstract class ConvertDocumentTask : DefaultTask() {
 
     init {
         group = "document"
+        metaLanguage.convention(DocumentA11yAttributes.DEFAULT_LANGUAGE)
     }
 
     @get:Internal
@@ -112,6 +122,7 @@ abstract class ConvertDocumentTask : DefaultTask() {
         val output = outputFile.get().asFile
         val logger = LoggerFactory.getLogger(ConvertDocumentTask::class.java)
         val docTheme = theme
+        val language = metaLanguage.getOrElse(DocumentA11yAttributes.DEFAULT_LANGUAGE)
 
         if (!source.exists()) {
             logger.warn("{} — source absente : {}", name, source.absolutePath)
@@ -170,17 +181,17 @@ abstract class ConvertDocumentTask : DefaultTask() {
 
         val content =
             when (fmt) {
-                DocumentFormat.HTML -> DocumentConverter.convertToHtml(docSource, docTheme, safeMode.get())
+                DocumentFormat.HTML -> DocumentConverter.convertToHtml(docSource, docTheme, safeMode.get(), language)
                 DocumentFormat.PDF -> {
-                    convertBinary(docSource, output, logger, "pdf", docTheme, safeMode.get())
+                    convertBinary(docSource, output, logger, "pdf", docTheme, safeMode.get(), language)
                     return
                 }
                 DocumentFormat.EPUB -> {
-                    convertBinary(docSource, output, logger, "epub3", docTheme, safeMode.get())
+                    convertBinary(docSource, output, logger, "epub3", docTheme, safeMode.get(), language)
                     return
                 }
-                DocumentFormat.DOCBOOK -> DocumentConverter.convertToDocBook(docSource, safeMode.get())
-                DocumentFormat.MANPAGE -> DocumentConverter.convertToManPage(docSource, safeMode.get())
+                DocumentFormat.DOCBOOK -> DocumentConverter.convertToDocBook(docSource, safeMode.get(), language)
+                DocumentFormat.MANPAGE -> DocumentConverter.convertToManPage(docSource, safeMode.get(), language)
             }
 
         if (DocumentConverter.shouldSkipConversion(docSource, output)) {
@@ -200,13 +211,14 @@ abstract class ConvertDocumentTask : DefaultTask() {
         backend: String,
         docTheme: DocumentTheme,
         safeMode: SafeMode,
+        language: String,
     ) {
         if (DocumentConverter.shouldSkipBinaryConversion(docSource, output)) {
             logger.info("{} skip — sortie {} existante pour source inchangee : {}", name, backend, output.absolutePath)
             return
         }
         logger.info("{} — {} -> {} ({} backend)", name, docSource.file.name, output.name, backend)
-        DocumentConverter.convertToFile(docSource, backend, output, docTheme, safeMode)
+        DocumentConverter.convertToFile(docSource, backend, output, docTheme, safeMode, language)
         DocumentConverter.writeBinaryMetadataHeader(docSource, output)
         logger.info("{} — converti -> {} ({} octets)", name, output.absolutePath, output.length())
     }
