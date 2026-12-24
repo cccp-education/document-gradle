@@ -6,7 +6,7 @@ buildscript {
     configurations.all {
         resolutionStrategy {
             force("org.jetbrains.kotlin:kotlin-stdlib:2.5.0")
-            force("org.jetbrains:annotations:26.0.2-1")
+            force("org.jetbrains:annotations:26.1.0")
         }
     }
 }
