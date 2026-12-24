@@ -717,3 +717,11 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
   `v0.0.49`, CI tag `51594809666` verte, propagation 200) ; train
   `workspace-bom 0.0.261` (bundle `dbf01e3c`, locks `16ff266`, gardes verts).
 * Rapport `.agents/sessions/321-dogfooding-academy-release-0.0.49.adoc`.
+
+== Session 322 (2026-12-24) — READMEs consommateur + plugin ✅ TERMINÉ
+
+* Ajout `document-gradle/README.md` (guide consommateur) ; réécriture
+  `document-plugin/README.md` (Plugin Internals) à l'image des autres boroughs.
+* Consommateur racine aligné `document 0.0.49` + force buildscript
+  (`annotations` 26.0.2-1, `kotlin-stdlib` 2.5.0) ; `./gradlew help` VERT.
+* Rapport `.agents/sessions/322-readme-consumer-plugin.adoc`.

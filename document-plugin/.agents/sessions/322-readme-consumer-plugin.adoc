@@ -1,0 +1,22 @@
+= Session 322 — READMEs consommateur + plugin (à l'image des autres boroughs)
+:session: 322
+:date: 2026-12-24
+:statut: ✅ TERMINÉ
+
+== Fait
+
+* Création de `document-gradle/README.md` (guide consommateur) : badges, version
+  `0.0.49`, toolchain, layout consommateur + build autonome, quick start,
+  note Gradle 9.9.4 (`annotations` 26.0.2-1 + `kotlin-stdlib` 2.5.0), configuration
+  `document { }` minimale, tableau des tâches, gardes typées, accessibilité
+  (DOC-A11Y / GBL-011-3), pipeline livre, précédence, liens.
+* Réécriture de `document-plugin/README.md` en « Plugin Internals » : badges,
+  contrat de version dérivée (`ws.versions.document.plugin`), layout des
+  packages `document.*`, artefacts consommés (`workspace-catalog`/`bom` 0.0.261,
+  contrats 0.0.136), dépendances clés, tableau des tâches, contrats d'exécution
+  (boundary, économie d'encre, gardes, Book, traduction, tables sémantiques,
+  a11y, Ollama), matrice de tests/CI et processus de release.
+* Consommateur racine réaligné : `gradle/libs.versions.toml` `document 0.0.17 →
+  0.0.49` + bloc `buildscript` force (`annotations` 26.0.2-1, `kotlin-stdlib`
+  2.5.0) dans `build.gradle.kts` ; `./gradlew help` VERT.
+* Aucun code de plugin modifié, aucun test, aucune publication, zéro secret.
