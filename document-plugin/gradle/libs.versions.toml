@@ -23,7 +23,7 @@ opencode-session-contracts = "0.0.136"
 pipeline-contracts = "0.0.136"
 epubcheck = "5.2.1"
 coroutines = "1.10.2"
-jackson = "2.21.2"
+jackson = "2.23.1"
 pdfbox = "3.0.4"
 
 [libraries]
