@@ -1,4 +1,19 @@
 
+== ✅ DOC-A11Y / GBL-011-3 — rendu accessible HTML/EPUB + rapport producteur (S-291 socle, S-320 rendu)
+
+* Socle (S-291) : domaine `document.a11y` (`DocumentA11yReport`, inspecteurs
+  HTML/EPUB), tâche `reportDocumentAccessibility` (`a11y-report.json`, advisory
+  ou `-Pdocument.a11yStrict=true`).
+* Rendu (S-320) : `:lang:` injecté depuis `metadata.language` (défaut `fr`) ;
+  `EpubAccessibilityEnhancer` idempotent (`alt=""` sur images sans alt,
+  métadonnées OPF `schema:accessMode`/`accessibilityFeature`, `mimetype`
+  premier non compressé) ; limites PDF déclarées (README + rapport
+  `pdf-not-tagged` + `deliverables[].limits`).
+* BDD `@a11y` (3 scénarios, 34e runner, shard d) ; CI verte `51583825164`.
+* Reste (optionnel, sur demande pilote) : dogfooding FPA + consommation academy
+  (`producer-report-missing`) ; en-têtes de tableau restent la responsabilité
+  de l'auteur (`options="header"`, signalé en `WARNING`).
+
 == ✅ DOC-SOURCE-FALLBACK — garde write-time langue/source (S-298, 2026-12-01)
 
 * Incident cheroliv `ar` : un run a écrit le texte source français (front matter
@@ -7,27 +22,30 @@
   n'est jamais écrite (variante préservée, bloc `PENDING`).
 * 5 UT + 1 test write-path ; release `document-plugin 0.0.31` (Central + Portal,
   tag `v0.0.31`, catalogue `0.0.146`). CI verte `46723033447`.
-* Reste : généraliser le contrôle aux scripts non latins (au-delà du
-  byte-identique) et à la préservation des attributs front matter locaux.
+* Suite ✅ S-306 : scripts non latins (`NON_LATIN_SCRIPTS` + `isScriptMismatch`)
+  + front matter local couvert ; CI `48540112437`.
 
-== Reste (hors traduction) — état S-305
+== Reste (hors traduction) — état S-320
 
 [cols="3,2,4", options="header"]
 |===
 | Item | Statut | Détail
 
-| **DOC-SOURCE-FALLBACK (suite)** — scripts non latins + front matter locaux
-| ✅ S-306
-| Fait : `NON_LATIN_SCRIPTS` (ar/fa/ur/zh/ko/ru/hi/bn/th/el) + `isScriptMismatch`
-  — une feuille latine multi-mots sans caractère du script cible est un fallback
-  même non byte-identique ; front matter (title/summary/description) couvert ;
-  marques 1 mot / code / PlantUML non-prose jamais flaggés. CI `48540112437`.
-
 | **CI `publish`** — `Nmcp: username missing`
-| 🟡 À FAIRE (P1, infra)
-| Le job `publish` (tag `v*`) échoue faute de secret nmcp sur ce dépôt ; les
-  releases `0.0.39→0.0.42` ont été publiées **localement**. Réparer le secret CI
-  pour reprendre la publication pilotée par tag.
+| ✅ S-308
+| Résolu : creds écrits dans `$user.home/.gradle` + `GRADLE_USER_HOME`
+  (workflow), prouvé par les releases `0.0.43`→`0.0.48` publiées par CI sur
+  tag. Marqueur `🟡` périmé corrigé S-320.
+
+| **DOC-A11Y / GBL-011-3** — rendu HTML/EPUB accessible
+| ✅ S-320
+| Rendu + BDD + limite PDF déclarée ; CI verte `51583825164`. Reste optionnel :
+  dogfooding FPA + consommation academy.
+
+| **DOC-FPA-PUBLISH-0**
+| 🟡 STANDBY
+| Republication post-corpus A1 (16 `ILLISIBLE`) — en attente de la convergence
+  du corpus.
 |===
 
 *Note* : `DOC-SEMANTIC-TABLE` est **TERMINÉ** (6/6 US, S-279) et `PUB 0.0.20`

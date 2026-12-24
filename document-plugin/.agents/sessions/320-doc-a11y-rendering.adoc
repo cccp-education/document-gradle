@@ -1,0 +1,70 @@
+= Session 320 — DOC-A11Y / GBL-011-3 : rendu accessible HTML/EPUB + BDD
+
+:session: 320
+:date: 2026-12-24
+:epic: GBL-011-3 (accessibilité du livrable — rendu texte, owner document)
+:statut: ✅ TERMINÉ (CI verte `51583825164`)
+
+== Contexte
+
+Reprise du borough `document` sur le seul reliquat fonctionnel identifié au
+backlog : `GBL-011-3` (rendu HTML/EPUB accessible + déclaration des limites PDF).
+Le socle producteur `document.a11y` (`DocumentA11yReport`, inspecteurs HTML/EPUB,
+`reportDocumentAccessibility`) était livré (S-291) ; restaient les correctifs de
+rendu, la BDD `@a11y` et la déclaration des limites PDF dans la documentation.
+
+== Fait
+
+- `document.a11y.DocumentA11yAttributes` (domaine pur) : normalisation de la
+  langue documentaire (défaut `fr`) → attribut AsciidoctorJ `lang`.
+- `DocumentConverter` : paramètre `language` (défaut `fr`) injecté en attribut
+  `:lang:` pour tous les backends (`<html lang>`, EPUB `xml:lang`/`lang` et
+  `dc:language`) ; l'EPUB est post-traité après conversion.
+- `document.a11y.EpubAccessibilityEnhancer` (domaine pur, idempotent) :
+  - ajoute `alt=""` aux `<img>` sans attribut `alt` (image décorative) ;
+  - garanti `lang`/`xml:lang` sur un XHTML qui en serait dépourvu ;
+  - injecte les métadonnées d'accessibilité EPUB 3 dans l'OPF
+    (`schema:accessMode`, `schema:accessModeSufficient`,
+    `schema:accessibilityFeature` ×2, `schema:accessibilityHazard`) ;
+  - préserve le conteneur (`mimetype` en premier, non compressé), n'écrit jamais
+    un EPUB déjà conforme (Loi de l'Économie d'Encre).
+- Câblage de la langue : `ConvertDocumentTask.metaLanguage` (défaut `fr`,
+  alimenté par `metadata.language` / `-Pdocument.metaLanguage`),
+  `ExportDeckHandoutTask.metaLanguage`, `PublishBookAllLanguagesTask` (langue
+  cible du livre publié).
+- `README.md` : section Accessibility — HTML/EPUB livrables accessibles, PDF non
+  PDF/UA déclaré (`pdf-not-tagged` + `deliverables[].limits`), en-têtes de
+  tableau via `options="header"`, `reportDocumentAccessibility`
+  (`-Pdocument.a11yStrict=true`).
+- Tests : `DocumentA11yAttributesTest` (2 UT), `EpubAccessibilityEnhancerTest`
+  (5 UT — alt/lang/OPF, mimetype, non-réécriture, idempotence, alt préservé),
+  `DocumentConverterA11yTest` (3 UT — attribut `lang`, HTML, EPUB post-traité) ;
+  `DocumentConverterTest` aligné (2 assertions).
+- BDD `@a11y` : `a11y.feature` (3 scénarios : HTML langue, EPUB alt+metadata,
+  limite PDF), `A11ySteps`, `A11yCucumberRunner` (**34e runner)** câblé
+  `build.gradle.kts` + shard BDD `d` du workflow.
+
+== Gates (Local = Build, Tests = CI)
+
+- `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`,
+  `ktlintCheck`, `validatePlugins`, `assemble` : VERTS en local.
+- Aucun test local.
+- **CI verte** `51583825164` (commit `dfc480b`, `workflow_dispatch`) : Static,
+  Unit, Functional ×2, Smoke, BDD a/b/c/d/e, POM check — tous verts ; Publish
+  skipped (pas de tag).
+- Zéro secret ; zéro publication.
+
+== Surface consommateur
+
+Oui : `DocumentConverter` gagne un paramètre optionnel `language` (défaut `fr`),
+`ConvertDocumentTask` gagne l'input `metaLanguage` (défaut `fr`). Rétro-compatibles.
+Candidat train/release sur instruction pilote (surface modifiée, version non bumpée
+cette session).
+
+== Reste GBL-011-3
+
+- Dogfooding réel du rapport sur le livre FPA et consommation par `academy`
+  (sortie du `WARNING` `producer-report-missing`), à la demande pilote.
+- Correctifs de rendu des tableaux sans `options="header"` : signalés en
+  `WARNING` (l'auteur reste propriétaire de la sémantique, le producteur
+  n'invente pas d'en-tête).

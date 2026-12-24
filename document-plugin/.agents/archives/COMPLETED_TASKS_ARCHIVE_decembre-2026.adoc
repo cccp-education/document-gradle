@@ -18,3 +18,20 @@
 === Prochaine session
 * US-2 adapters Kotlin/Java/Groovy ; US-3 `TranslationPlan` ; câblage `gemma4`.
 * Traduction (US-6/7/8, campagne refus/PENDING) : session dédiée.
+
+== Session 320 — 2026-12-24 — DOC-A11Y / GBL-011-3 rendu accessible HTML/EPUB ✅
+
+=== Fait
+* `DocumentA11yAttributes` (lang, défaut `fr`) injecté par `DocumentConverter`
+  dans tous les backends ; câbler `metadata.language` dans `ConvertDocumentTask`,
+  `ExportDeckHandoutTask`, `PublishBookAllLanguagesTask`.
+* `EpubAccessibilityEnhancer` idempotent : `alt=""` sur images sans alt,
+  `lang`/`xml:lang` de secours, métadonnées d'accessibilité OPF, `mimetype`
+  premier non compressé.
+* Limite PDF (non PDF/UA) déclarée dans README + rapport (`pdf-not-tagged`).
+* 10 UT + BDD `@a11y` 3 scénarios (runner `a11yCucumberTest`, shard d) ;
+  CI verte `51583825164`.
+
+=== Prochaine session
+* Dogfooding FPA + consommation academy (sur demande pilote) ; release
+  `document` via train sur instruction pilote (surface modifiée).

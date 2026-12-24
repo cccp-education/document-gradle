@@ -686,3 +686,21 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
 * CI verte `51043839924` ; tag `v0.0.48` ; Central `b72e6551` + Portal ; propagation 200.
 * Train 0.0.257 ; `DOC-SLD-1` clos.
 * Rapport `.agents/sessions/319-release-0.0.48-train-0.0.257.adoc`.
+
+== Session 320 (2026-12-24) — DOC-A11Y / GBL-011-3 : rendu accessible HTML/EPUB + BDD ✅ TERMINÉ
+
+* `DocumentA11yAttributes` (lang normalisé, défaut `fr`) ; `:lang:` injecté dans
+  `DocumentConverter` (HTML/EPUB/DocBook/ManPage) et câblé depuis
+  `metadata.language` (`ConvertDocumentTask.metaLanguage`,
+  `ExportDeckHandoutTask.metaLanguage`, `PublishBookAllLanguagesTask` langue cible).
+* `EpubAccessibilityEnhancer` idempotent : `alt=""` sur `<img>` sans alt,
+  `lang`/`xml:lang` de secours, métadonnées OPF `schema:accessMode`/
+  `schema:accessModeSufficient`/`schema:accessibilityFeature`/
+  `schema:accessibilityHazard`, `mimetype` premier non compressé.
+* Limites PDF déclarées (README + rapport `pdf-not-tagged` + `limits`).
+* Tests : 10 UT (`DocumentA11yAttributesTest`, `EpubAccessibilityEnhancerTest`,
+  `DocumentConverterA11yTest`, ajustements `DocumentConverterTest`) + BDD `@a11y`
+  3 scénarios (34e runner `a11yCucumberTest`, shard BDD d).
+* CI verte `51583825164` (commit `dfc480b`) ; Zéro test local, zéro secret,
+  zéro publication. Surface consommateur modifiée (candidat release/train).
+* Rapport `.agents/sessions/320-doc-a11y-rendering.adoc`.

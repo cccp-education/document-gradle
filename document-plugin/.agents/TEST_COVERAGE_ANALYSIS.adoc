@@ -1,6 +1,20 @@
 = TEST_COVERAGE_ANALYSIS — document-gradle (New Orleans 🟢)
-:date: 2026-12-11
-:session: 309
+:date: 2026-12-24
+:session: 320
+
+== Session 320 — DOC-A11Y / GBL-011-3 rendu accessible ✅
+
+* Tests ajoutés : `DocumentA11yAttributesTest` (2 UT : défaut/normalisation) ;
+  `EpubAccessibilityEnhancerTest` (5 UT : lang/alt/OPF, `mimetype` premier
+  STORED, non-réécriture d'un EPUB conforme, idempotence, alt préservé) ;
+  `DocumentConverterA11yTest` (3 UT : attribut `lang` de la requête, HTML,
+  EPUB post-traité) ; `DocumentConverterTest` aligné (2 assertions `lang`).
+* BDD : `a11y.feature` (3 scénarios `@a11y`) + `A11ySteps` +
+  `A11yCucumberRunner` (34e runner), câblé au shard BDD `d`
+  (garde `CucumberShardPartitionTest`).
+* CI : `51583825164` (commit `dfc480b`) — Unit, BDD a→e, Functional, Smoke,
+  Static VERTS.
+* Compiles + `ktlintCheck` locaux uniquement (pas de tests locaux).
 
 == Session 309 — DOC-TRANSLATION-PIPELINE US-6 ✅
 
