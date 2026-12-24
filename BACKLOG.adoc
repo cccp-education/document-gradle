@@ -39,9 +39,9 @@
   tag. Marqueur `🟡` périmé corrigé S-320.
 
 | **DOC-A11Y / GBL-011-3** — rendu HTML/EPUB accessible
-| ✅ S-320
-| Rendu + BDD + limite PDF déclarée ; CI verte `51583825164`. Reste optionnel :
-  dogfooding FPA + consommation academy.
+| ✅ S-320/S-321
+| Rendu + BDD + limite PDF déclarée ; CI verte `51583825164` ; dogfooding FPA +
+  consommation academy ✅ S-321 ; release `0.0.49` / train `0.0.261`.
 
 | **DOC-FPA-PUBLISH-0**
 | 🟡 STANDBY
