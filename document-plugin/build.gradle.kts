@@ -4,7 +4,7 @@ plugins {
     id("education.cccp.build.gradle-plugin") version "0.0.33"
     id("education.cccp.build.publishing") version "0.0.33"
     id("education.cccp.build.functional-test") version "0.0.33"
-    id("education.cccp.build.cucumber") version "0.0.33"
+    id("education.cccp.build.cucumber") version "0.0.54"
     id("education.cccp.build.lint") version "0.0.33"
     // GBL-019 US-2 — deliverable smoke (usable artefact, @Tag("smoke"), never in check).
     id("education.cccp.build.smoke") version "0.0.33"
