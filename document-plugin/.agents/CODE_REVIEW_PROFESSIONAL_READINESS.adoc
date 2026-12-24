@@ -1,0 +1,348 @@
+= Code Review — Document Gradle : maturité professionnelle OSS
+:toc: left
+:toclevels: 3
+:icons: font
+:date: 2026-12-24
+:session: 323
+:statut: REVUE COMPLÈTE — mesures + propositions priorisées (aucun code modifié)
+
+[abstract]
+--
+Revue de code et d'ingénierie du borough `document-gradle` (`document-plugin`
+0.0.49, commit `88a0c77`) avec l'objectif : **amener ce projet OSS à un niveau
+professionnel** (qualité, sécurité, DX, gouvernance, distribution).
+
+Méthode : mesures statiques sur le dépôt (fichiers, LOC, grep ciblés, build/CI),
+lecture des fichiers clés (`DocumentPlugin`, `DocumentConverter`, `DocumentExtension`,
+`AsciidoctorHolder`, `build.gradle.kts`, workflow CI, `.agents/`). Aucun test
+exécuté (Local = Build), aucun code modifié.
+--
+
+== 1. Photographie mesurée
+
+[cols="3,2,5", options="header"]
+|===
+| Indicateur | Valeur | Lecture
+
+| Code principal (`src/main/kotlin`) | **209 fichiers / 19 684 LOC** | produit substantiel
+| Tests unitaires (`src/test/kotlin`) | **203 fichiers / 27 398 LOC** | bon volume
+| Tests fonctionnels (`src/functionalTest`) | **35 fichiers / 7 472 LOC** | TestKit réel + smoke
+| Features Cucumber | **34** (34 runners dédiés, 5 shards CI) | couverture BDD large
+| Ratio tests/main | **~1,77×** | sain en volume
+| Couverture mesurée | **aucune** (pas de Kover/JaCoCo) | angle mort n°1
+| Commits | 406 | historique riche et tracé
+| CI | **1 workflow** (`test.yml`), 12 jobs, `workflow_dispatch` seul | complet mais non automatique
+| `DocumentPlugin.kt` | **1 301 lignes** (27 registrations) | God class
+| `DocumentExtension.kt` | 336 lignes (legacy flat + nested mirror) | duplication de surface
+| `TODO/FIXME` en `src/main` | 0 | propre
+| `catch (Exception)` en `src/main` | 19 | à resserrer
+| `!!` en `src/main` | 10 | à éliminer
+| Chemins personnels en dur (`/home/cheroliv`) | **13 fichiers de test** | fuite vie privée + portabilité
+| Commentaires/KDes français en `src/main` | ~139 lignes (descriptions de tâches incluses) | règle « English only » non respectée
+| `@Suppress` | 2 | faible
+| KDoc / Dokka | KDoc partiel, **Dokka absent** | pas de référence API publiée
+| Fichiers OSS standards | README ✅ (S-322), **CHANGELOG/CONTRIBUTING/CODE_OF_CONDUCT/SECURITY/CODEOWNERS/templates absents**
+| Fichier parasite | `pense-bete.txt` (178 lignes de notes brutes) versionné à la racine | à retirer
+| JitPack legacy | `jitpack.yml` + branche morte dans `settings.gradle.kts` | canal abandonné, source de confusion
+| `gradlePlugin.compatibility` | non déclaré | métadonnées Portal incomplètes
+| Verification/lock de dépendances | absent | supply-chain à durcir
+| Répertoire `examples/` ou docs-site | absent | adoption freinée
+|=
+---
+
+== 2. Constats — forces à préserver
+
+* **Domaine riche et testé** : `document.a11y`, `document.semantic`,
+  `document.translation.*` (parser pivot, garde de fallback, commentaires de
+  code), domaine `Book` (arbre, mise en page, numérotation, images, navigation)
+  — 236 types publics, 34 scénarios BDD dédiés, tests TestKit réels + smoke
+  `@Tag("smoke")`.
+* **Discipline d'ingénierie** : Ink Economy (hash source + sidecar), gardes
+  typées (`IncludeGuardMode`, `XrefValidationMode`, `HtmlLinkLintMode`,
+  `EpubValidationMode`, `PdfValidationMode`, `SafeMode`), rapports JSON
+  déterministes, `Local = Build / Tests = CI`, ktlint + `validatePlugins`,
+  configuration cache + isolated projects activés.
+* **Documentation d'entrée** : README consommateur + README plugin (S-322),
+  gouvernance `.agents/` très riche (sessions, cadrages, archives).
+* **Distribution** : Maven Central (nmcp, bundle de signature) + Gradle Plugin
+  Portal depuis le même tag, version dérivée du catalogue (zéro littéral),
+  canal `-Pchannel` propriété du build.
+* **Accessibilité** : rapport producteur `a11y-report.json` consommé par
+  `academy`, limite PDF déclarée, BDD `@a11y`, dogfooding FPA réel.
+
+== 3. Constats — écarts au niveau professionnel
+
+[[P0]]
+=== P0 — bloquants de crédibilité OSS / sécurité
+
+[cols="1,3,4,2", options="header"]
+|===
+| # | Constat (preuve) | Risque | Proposition
+
+| P0-1
+| **Chemins personnels en dur** `/home/cheroliv/workspace/office/metiers/FPA`
+  dans 13 fichiers de test/fonctionnel (ex.
+  `BookPipelineContentFunctionalTest.kt:32`,
+  `ContentBookArtifactGenerationTest.kt:27`, `TableSemanticContentFunctionalTest.kt:27`).
+  `assumeTrue` les skippe, mais le chemin absolu reste versionné dans un dépôt public.
+| Fuite de vie privée, tests non portables, corpus non reproductible en CI
+| Lire le répertoire depuis `-Ddocument.corpus.dir` / env var, tagger les
+  tests `@Tag("corpus")`, fournir une fixture réduite versionnée pour les
+  chemins non couverts.
+| P0-2
+| **Aucune mesure de couverture** (ni Kover ni JaCoCo dans
+  `build.gradle.kts`) sur 19,7 kLOC de prod et 34,9 kLOC de tests.
+| Impossible de prouver la non-régression ni de tenir un seuil professionnel.
+| Brancher `education.cccp.build.kover` ou Kover en local, seuil ≥ 85 %,
+  rapport agrégé CI, exclusion des classes Gradle-only documentée.
+| P0-3
+| **Défauts de sécurité par défaut** : `SafeMode.UNSAFE` et
+  `IncludeGuardMode.OFF` par défaut (`ConvertDocumentTask`, `DocumentConverter`).
+| Conversion d'un AsciiDoc non fiable (OCR/LLM) → accès fichiers possible.
+| Documenter le modèle de menace + `SECURITY.md` ; passe majeure : défaut
+  `SafeMode.SAFE`/`SERVER` ou garde `LENIENT` par défaut avec opt-out explicite.
+| P0-4
+| **Supply-chain non vérifiée** : pas de `verification-metadata.xml`, pas de
+  lockfiles, pas de SBOM publié pour le plugin, pas de scan CVE/CodeQL.
+| Régression silencieuse d'une dépendance ; exigence OSS/entreprise.
+| Gradle dependency verification + dependency locking ; SBOM CycloneDX en
+  release ; CodeQL + Dependabot + OpenSSF Scorecard.
+| P0-5
+| **Publication Portal non reproductible** : `publishPlugins` est exécuté
+  localement (le job CI `publish` ne fait que Central) ; aucun
+  `gradlePlugin.compatibility` déclaré.
+| Un tag ne reproduit pas la publication complète ; métadonnées Portal pauvres.
+| Ajouter un job CI `publishPlugins` (secrets Portal) dans le workflow de tag,
+  ou cible `publish target=portal` dans `ci/run.sh` ; déclarer
+  `compatibility { configurationCache; isolatedProjects }` prouvé.
+|===
+
+[[P1]]
+=== P1 — qualité de code, architecture, documentation
+
+[cols="1,3,4,2", options="header"]
+|===
+| # | Constat (preuve) | Risque | Proposition
+
+| P1-1
+| **`DocumentPlugin.kt` = 1 301 lignes**, 27 tâches enregistrées dans un seul
+  objet ; `whenReady` pour l'ordre du `bookPipeline` (lignes 780+) et
+  `afterEvaluate` dans `build.gradle.kts` (dés-enregistrement de `cucumberTest`).
+| God class, testabilité faible, fragilité configuration-cache/isolated-projects.
+| Découper en registrars par domaine (pattern capsule `CapsuleManager` →
+  `ConversionRegistrar`, `BookRegistrar`, `TranslationRegistrar`,
+  `ValidationRegistrar`, `A11yRegistrar`, `ConfigRegistrar`), wiring par
+  providers (`flatMap`/`dependsOn` lazy) au lieu de `taskGraph.whenReady`.
+| P1-2
+| **Surface DSL dupliquée** : `DocumentExtension` porte les propriétés flat
+  legacy ET les blocs imbriqués miroir (`enrich`, `outputs`, `metadata`,
+  `converter`, `book`, `semantic`, `template`, `verification`).
+| Deux sources de vérité, maintenance ×2, ambiguïté consommateur.
+| Déprécier les propriétés flat (`@Deprecated` + message de migration),
+  documenter le seul DSL imbriqué, retirer dans la prochaine majeure.
+| P1-3
+| **`AsciidoctorHolder` singleton global** avec `synchronized(lock)` et provider
+  mutable de test (`setProviderForTest`/`resetProvider`).
+| Sérialise toutes les conversions parallèles ; état global de test.
+| `BuildService<Params>` Gradle (instance par build, lifecycle propre) ou pool
+  borné ; retirer le provider mutable de l'API prod (injection test seam).
+| P1-4
+| **Gestion d'erreurs grossière** : 19 `catch (Exception)` et 10 `!!` en prod
+  (ex. `EpubAccessibilityInspector.kt:84`, `DocumentTranslator.kt:517`,
+  `BookTreeBuilder.kt:68-81`, `AsciiDocParser.kt:283`).
+| Masquage de bugs, NPE résiduelles, diagnostic difficile.
+| Attraper des exceptions typées (`IOException`/`JsonProcessingException`),
+  résultats scellés (pattern Arrow déjà adopté dans le workspace),
+  `requireNotNull`/`let`/`elvis` à la place de `!!`.
+| P1-5
+| **API publique non stabilisée** : `DocumentConverter` est un `object` public
+  avec surcharges positionnelles ; l'ajout de `language` en 0.0.49 a changé la
+  signature JVM (les default args Kotlin ne génèrent pas de surcharge Java) ;
+  236 déclarations publiques sans `explicitApi()`.
+| Ruptures binaires pour les consommateurs Java/programmatiques ; surface non
+  maîtrisée.
+| `kotlin { explicitApi() }`, `binary-compatibility-validator` (API dump
+  versionné), option data class `ConversionOptions` + `@JvmOverloads`, ou
+  marquer `DocumentConverter` `internal` si seul le plugin est le contrat.
+| P1-6
+| **Langue du code** : ~139 lignes de commentaires/KDoc/tâches en français en
+  `src/main` (ex. `DocumentConverter.kt`, `DocumentExtension.kt`,
+  `ReportDocumentAccessibilityTask.kt`) alors que la règle transverse est
+  « English only » pour le code et les commentaires.
+| Incohérence avec la charte OSS et l'audience internationale.
+| Traduire KDoc/commentaires/descriptions de tâches en anglais ; option
+  i18n des messages de tâches via `Messages_*.properties` (pattern des autres
+  boroughs) si la localisation des logs est souhaitée.
+| P1-7
+| **Documentation incomplète** : pas de `docs/` ou docs-site, pas de Dokka,
+  pas d'exemples exécutables (le consommateur racine applique le plugin sans
+  `document { }`), pas de guide de migration, pas de `CHANGELOG`.
+| Courbe d'adoption élevée, pas de référence API consultable.
+| Site de doc généré (AsciiDoc, pattern slider) + Dokka API + dossier
+  `examples/` (livre, traduction, a11y, guards) + `CHANGELOG.md` alimenté par
+  `releaseNotesGenerate` + guide de migration par version.
+| P1-8
+| **Fichiers OSS standards manquants** : `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`,
+  `SECURITY.md`, `CODEOWNERS`, templates Issue/PR, `SUPPORT.md` ;
+  `pense-bete.txt` (notes brutes) versionné à la racine ;
+  `jitpack.yml` et branche morte JitPack encore présents.
+| Première impression non professionnelle ; contributions non guidées ;
+  confusion de canal de publication.
+| Ajouter ces fichiers (modèles éprouvés GitHub) ; supprimer `pense-bete.txt`
+  et `jitpack.yml` (ou déplacer en `.agents/legacy/`) ; nettoyer les branches
+  mortes `jitpack` de `settings.gradle.kts`/`build.gradle.kts`.
+| P1-9
+| **Couverture de tests aveugle sur le corpus** : les tests de contenu réel
+  s'auto-skippent (`assumeTrue`) en CI ; les skips ne sont pas comptés ni
+  seuillés ; `src/test/scenarios` et `src/test/kotlin` coexistent (deux
+  conventions de packages).
+| Une régression sur les chemins corpus peut passer inaperçue.
+| Remplacer les skips silencieux par une fixture réduite versionnée (comme
+  `smoke-book.adoc`) + tag `@corpus` local ; unifier la convention de packages
+  des steps ; publier le décompte tests/skips dans le rapport CI.
+| P1-10
+| **Warnings de compilation** : `Unused return value of 'readText'` dans
+  plusieurs tests (`CliGitLogParserTest`, `DocumentWorld`, `ReleaseNotesFunctionalTest`).
+| Bruit, dérive à la marge.
+| Nettoyer et activer `allWarningsAsErrors` sur `compileKotlin` (main) puis
+  `compileTestKotlin`.
+|===
+
+[[P2]]
+=== P2 — gouvernance, DX, exploitation
+
+[cols="1,3,4,2", options="header"]
+|===
+| # | Constat (preuve) | Risque | Proposition
+
+| P2-1
+| **Gouvernance split-brain** : `document-plugin/BACKLOG.adoc` déclare encore
+  `EPIC DOC-ASCIIDOC-KERNEL` `DOC-AK-1/2` 🟡 À FAIRE alors que le cadrage
+  `asciidoc-kernel` marque l'US-6 document **CADUQUE** ; `AGENT.adoc` cite
+  AsciidoctorJ 2.x et « toute modification DOIT passer `./gradlew check` »
+  (contredit Local = Build/Tests = CI) ; `SESSION_CHECKLIST.adoc` dit « Règle 2
+  — AUCUN publish sans permission » (contredit l'accord pilote permanent) et
+  « procédure 6 étapes » suivi de 7 étapes ; `PROMPT_REPRISE.adoc` dépasse les
+  70 lignes réglementaires.
+| Faux positif d'ouverture de session, décisions contradictoires.
+| Réconcilier les 4 documents (source unique de vérité), purger/archiver
+  l'historique de `PROMPT_REPRISE`, synchroniser `BACKLOG` plugin ↔ racine,
+  aligner les règles sur l'accord pilote.
+| P2-2
+| **CI non déclenchée par les PR/push** (choix de gouvernance interne :
+  validation manuelle) ; pas de protection de branche ni de checks requis
+  visibles côté GitHub ; pas de rapport de tests publié.
+| Un contributeur externe n'a aucun retour automatique ; régressions tardives.
+| Dérogation OSS documentée : PR gate léger (`static` + `unit` + `functional`)
+  sur `pull_request` avec `paths-ignore` docs, garder la matrice complète et
+  le publish en `workflow_dispatch`/tag ; publier les rapports JUnit.
+| P2-3
+| **Pas de politique de version/communication** : pas de `CHANGELOG`,
+  pas de GitHub Release sur tag, pas de notes de version publiées (le
+  générateur `releaseNotesGenerate` existe mais n'est pas branché au tag).
+| Consommateurs ne savent pas ce qui change ; pas de traçabilité.
+| Job `release` sur tag : `releaseNotesGenerate` → `CHANGELOG.md`/GitHub Release
+  + publication Central/Portal + SBOM ; documenter SemVer et la politique de
+  dépréciation (ex. flat DSL).
+| P2-4
+| **Absence de contrats de licence** : pas d'en-tête SPDX/Apache dans les
+  sources, pas d'audit de licences des dépendances, pas de `NOTICE`.
+| Conformité Apache 2.0 perfectible pour un usage commercial.
+| Plugin `com.diffplug.spotless`/licenser pour en-têtes SPDX (ou documenter
+  l'absence), audit de licences en CI, `NOTICE` si requis.
+| P2-5
+| **Observabilité du build** : rapports JSON écrits mais pas de dashboard ni
+  d'agrégat (durée, findings par garde) ; `check` local peut être long si le
+  consommateur l'invoque.
+| Dérive de qualité invisible dans le temps.
+| Agrégat CI (temps, tests, findings), publication de rapports en artefact,
+  éventuel lien avec le dashboard ALGER (`dashboard-data.json`).
+| P2-6
+| **Nommage Java** : package racine `document.*` alors que le `groupId` est
+  `education.cccp` (`education.cccp.document` attendu par convention OSS).
+| Collision potentielle et surprise pour les consommateurs Java.
+| Renommage en `education.cccp.document.*` dans une majeure (avec alias ou
+  guide de migration) — ou documenter explicitement le choix historique.
+|===
+
+== 4. Propositions d'EPICs (proposées, non engagées)
+
+[cols="1,3,2,3", options="header"]
+|===
+| EPIC candidat | Périmètre | Pts | Priorité
+
+| `DOC-PRO-SECURITY`
+| P0-1 (corpus configurable), P0-3 (défauts sûrs + `SECURITY.md`),
+  P0-4 (verification/lock/SBOM/CVE)
+| 8
+| P0
+
+| `DOC-PRO-QUALITY`
+| P0-2 (Kover + seuil), P1-10 (warnings-as-errors), P1-4 (`catch`/`!!`),
+  P1-5 (explicitApi + BCV)
+| 10
+| P0/P1
+
+| `DOC-PRO-RELEASE`
+| P0-5 (Portal en CI + compatibility), P2-3 (CHANGELOG/GitHub Release/SBOM),
+  P2-4 (licences)
+| 8
+| P0
+
+| `DOC-PRO-ARCH`
+| P1-1 (découpage registrars + suppression whenReady/afterEvaluate),
+  P1-2 (dépréciation flat DSL), P1-3 (`AsciidoctorHolder` BuildService)
+| 13
+| P1
+
+| `DOC-PRO-DOCS`
+| P1-7 (docs-site + Dokka + examples + migration), P1-8 (fichiers OSS
+  standards + nettoyage `pense-bete.txt`/JitPack), P1-6 (English only)
+| 11
+| P1
+
+| `DOC-PRO-CI`
+| P2-2 (PR gate + rapports), P2-5 (observabilité), P2-1 (gouvernance
+  réconciliée), P2-6 (package — optionnel/majeur)
+| 8
+| P1/P2
+|===
+
+*Total indicatif* : ~58 pts, dont ~26 pts P0 — réalisables en trains
+incrémentaux sans casser la surface consommateur (majeure réservée pour P2-6 et
+le retrait du DSL flat).
+
+== 5. Plan d'action recommandé (ordre)
+
+. **Sprint 1 (P0, 3 sessions)** — `DOC-PRO-SECURITY` + `DOC-PRO-QUALITY` :
+   Kover + seuil, corpus configurable sans chemin personnel, `SECURITY.md`,
+   verification/lock, nettoyage `catch`/`!!` ciblé, warnings-as-errors main.
+. **Sprint 2 (P0/P1, 2 sessions)** — `DOC-PRO-RELEASE` : job Portal en CI,
+   `compatibility`, CHANGELOG/GitHub Release sur tag, SBOM, licence headers.
+. **Sprint 3 (P1, 3 sessions)** — `DOC-PRO-ARCH` : découpage `DocumentPlugin`
+   en registrars, providers au lieu de `whenReady`, `AsciidoctorHolder`
+   BuildService, dépréciation flat DSL.
+. **Sprint 4 (P1/P2, 3 sessions)** — `DOC-PRO-DOCS` + `DOC-PRO-CI` :
+   docs-site/Dokka/examples, fichiers OSS standards, English only, PR gate,
+   réconciliation gouvernance (`BACKLOG`/`AGENT`/`CHECKLIST`/`PROMPT_REPRISE`).
+
+== 6. Indicateurs de réussite proposés
+
+[cols="3,4", options="header"]
+|===
+| Indicateur | Cible
+
+| Couverture lignes (Kover) | ≥ 85 % (gate `check` + CI)
+| Warnings compilation main | 0 (`allWarningsAsErrors`)
+| Chemins personnels versionnés | 0
+| Fichiers OSS standards | 100 % (README, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, CHANGELOG, templates, CODEOWNERS)
+| Publication sur tag | Central + Portal automatisés, SBOM + GitHub Release
+| Supply-chain | dependency verification + SBOM + CodeQL + Dependabot actifs
+| `DocumentPlugin.kt` | ≤ 300 lignes (registrars)
+| KDoc/commentaires `src/main` en français | 0
+| Tests corpus skippés silencieusement | 0 (fixture réduite versionnée + tag explicite)
+|===
+
+[.text-right]
+*Revue professionnelle — mesures sur commit `88a0c77`, propositions priorisées
+sans engagement de code.*

@@ -725,3 +725,9 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
 * Consommateur racine aligné `document 0.0.49` + force buildscript
   (`annotations` 26.0.2-1, `kotlin-stdlib` 2.5.0) ; `./gradlew help` VERT.
 * Rapport `.agents/sessions/322-readme-consumer-plugin.adoc`.
+
+== Session 323 (2026-12-24) — Code review professionnalisation OSS ✅ TERMINÉ
+
+* Revue complète `.agents/CODE_REVIEW_PROFESSIONAL_READINESS.adoc` : mesures
+  (19,7 kLOC main, 34,9 kLOC tests, 34 features), constats P0/P1/P2 et 6 EPICs
+  candidats (~58 pts) avec plan d'action et KPIs. Zéro code modifié.

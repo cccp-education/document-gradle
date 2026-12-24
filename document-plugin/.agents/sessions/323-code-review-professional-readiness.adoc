@@ -1,0 +1,37 @@
+= Session 323 — Code review professionnalisation OSS (document-gradle)
+:session: 323
+:date: 2026-12-24
+:statut: ✅ TERMINÉ (revue, zéro code modifié)
+
+== Objet
+
+Revue de code et d'ingénierie du borough en vue d'un niveau professionnel OSS :
+mesures statiques (209 fichiers / 19 684 LOC main, 203/27 398 tests,
+35/7 472 fonctionnels, 34 features, 406 commits), lecture des points chauds
+(`DocumentPlugin` 1 301 lignes, `DocumentConverter`, `DocumentExtension`,
+`AsciidoctorHolder`, build, CI, gouvernance).
+
+== Livrable
+
+* `.agents/CODE_REVIEW_PROFESSIONAL_READINESS.adoc` : constats mesurés
+  (P0/P1/P2), forces à préserver, 6 EPICs candidats (~58 pts, ~26 P0),
+  plan en 4 sprints, indicateurs de réussite.
+
+== Points clés
+
+* P0 : chemins personnels dans 13 tests (`/home/cheroliv/...`), aucune
+  couverture (pas de Kover), défauts `SafeMode.UNSAFE` + `IncludeGuard OFF`,
+  supply-chain non vérifiée (pas de verification/lock/SBOM/CVE), Portal non
+  automatisé en CI + `compatibility` absent.
+* P1 : `DocumentPlugin.kt` God class (1 301 l.) + `taskGraph.whenReady` +
+  `afterEvaluate`, DSL dupliqué flat/imbriqué, `AsciidoctorHolder` singleton
+  sérialisant, 19 `catch (Exception)` + 10 `!!`, 236 types publics sans
+  `explicitApi`, ~139 lignes de commentaires français en `src/main`, docs
+  incomplètes (pas de docs-site/Dokka/examples/CHANGELOG), fichiers OSS
+  standards absents, `pense-bete.txt` + `jitpack.yml` résiduels.
+* P2 : gouvernance split-brain (`document-plugin/BACKLOG.adoc` DOC-AK-1/2 🟡
+  vs US-6 CADUQUE ; `AGENT.adoc` AsciidoctorJ 2.x + `./gradlew check`
+  obligatoire ; `SESSION_CHECKLIST` Règle 2 obsolète), CI non déclenchée sur PR
+  (choix interne à documenter), package `document.*` vs groupId.
+
+Aucun code, aucun test, aucune publication. Rapport : ce fichier.
