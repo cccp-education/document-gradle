@@ -30,8 +30,8 @@ dependencies {
     // Issue #5 — build-time only: publishing the platform pushed its
     // kotlin-stdlib 2.5.0 constraint onto the consumer's buildscript classpath.
     if (centralChannel) {
-        compileOnly(platform("education.cccp:workspace-bom:0.0.251"))
-        testImplementation(platform("education.cccp:workspace-bom:0.0.251"))
+        compileOnly(platform("education.cccp:workspace-bom:0.0.261"))
+        testImplementation(platform("education.cccp:workspace-bom:0.0.261"))
     } else {
         compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
         testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
