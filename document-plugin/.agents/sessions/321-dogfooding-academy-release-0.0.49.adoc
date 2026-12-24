@@ -1,0 +1,64 @@
+= Session 321 — Dogfooding FPA + consommation academy + release 0.0.49 / train 0.0.261
+
+:session: 321
+:date: 2026-12-24
+:epic: GBL-011-3 (accessibilité du livrable — rendu texte) — clôture optionnelle
+:statut: ✅ TERMINÉ
+
+== Contexte
+
+Autorisation pilote : enchaîner le reste optionnel de `GBL-011-3` — dogfooding
+réel sur le corpus FPA, consommation par `academy` (sortie du `WARNING`
+`producer-report-missing`), puis release `document-plugin 0.0.49` et train
+`workspace-bom 0.0.261` (surface consommateur modifiée en S-320).
+
+== Dogfooding FPA (lecture seule)
+
+- Consommateur transitoire `/tmp/opencode/doc-a11y-dogfood-fpa` (règle Règle 2/7,
+  aucun fichier du corpus muté) appliquant `education.cccp.document 0.0.49`,
+  source le vrai livre `office/metiers/FPA/Devenir_Formateur_Professionnel_d_Adultes_FPA_II/livre-navigable/livre.adoc`
+  (249 Ko, 4 600 lignes), `metadata.language = fr`.
+- `convertDocumentToHtml`, `convertDocumentToEpub`, `convertDocumentToPdf`,
+  `reportDocumentAccessibility` : **BUILD SUCCESSFUL** (38 s).
+- `document.html` : `<html lang="fr">` ; rapport `deliverables` = HTML (0
+  finding), EPUB (1 `epub-table-header-missing` WARNING — 6 tableaux FPA sans
+  `options="header"`, responsabilité d'auteur), PDF (`pdf-not-tagged` + limite
+  déclarée).
+- Le défaut « producteur » (lang / alt / métadonnées OPF) est soldé ; le seul
+  finding restant est un finding d'**authoring** légitime.
+
+== Consommation academy (`ProducerReportInspector`, ACADEMY-15)
+
+- Consommateur transitoire `/tmp/opencode/academy-a11y-dogfood` appliquant
+  `education.cccp.academy 0.0.3`, `materialDir` = répertoire des artefacts FPA.
+- **Avec** le `a11y-report.json` produit : `auditTrainingAccessibility` →
+  `DEGRADED` (2 findings producteur `epub-table-header-missing` +
+  `pdf-not-tagged`), **0 `producer-report-missing`**.
+- **Sans** le rapport (preuve négative) : `DEGRADED` (3 findings
+  `producer-report-missing`) — le warning disparaît bien grâce au rapport.
+
+== Release `document-plugin 0.0.49`
+
+- Re-pin `workspace-catalog`/`workspace-bom` `0.0.251 → 0.0.261`, toml local
+  `document = "0.0.49"` (commit `6a05cf2`), CI `main` verte `51593499710`.
+- Tag annoté `v0.0.49` ; CI `Test` sur tag `51594809666` **verte** (12/12 jobs
+  dont `Publish to Maven Central`).
+- Maven Central bundle `29cde2a4-6762-4e54-9acf-22c2207d4197`, propagation
+  repo1 HTTP 200 (POM, JAR, marker) après ~7 min.
+- Gradle Plugin Portal `publishPlugins` OK (marker 200) — publication locale
+  autorisée (accord pilote permanent).
+
+== Train `workspace-bom 0.0.261`
+
+- `workspaceBump` : `document-plugin 0.0.48 → 0.0.49`, `workspace-bom
+  0.0.260 → 0.0.261` ; commit `d0b41e1`, tag `v0.0.261` ; Central BOM +
+  catalogue bundle `dbf01e3c-d29f-45e9-81c7-8a2f8ba50784`, propagation 200.
+- `workspaceLock` + `workspaceTrainPlan` + `ci/train-tags.sh` ; locks commités
+  (`16ff266`) ; gardes vertes : `verifyTrainLockMatchesTags` 28/28,
+  `verifyTagCommitIdentity` 18 repos, `verifySourceManifest` 28,
+  `verifySourceRefsPinned` 28, `verifyVersionPinned` OK.
+
+== Notes
+
+- Zéro test local (Local = Build, Tests = CI), zéro secret.
+- `release/pending.yml` déclare document-plugin 0.0.49 + workspace-bom 0.0.261.

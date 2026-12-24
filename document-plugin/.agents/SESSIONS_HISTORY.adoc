@@ -704,3 +704,16 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
 * CI verte `51583825164` (commit `dfc480b`) ; Zéro test local, zéro secret,
   zéro publication. Surface consommateur modifiée (candidat release/train).
 * Rapport `.agents/sessions/320-doc-a11y-rendering.adoc`.
+
+== Session 321 (2026-12-24) — Dogfooding FPA + academy + release 0.0.49 / train 0.0.261 ✅ TERMINÉ
+
+* Dogfooding `/tmp` (livre FPA `livre.adoc`, 249 Ko) : HTML 0 finding, EPUB 1
+  warning authoring (`epub-table-header-missing`, 6 tableaux sans
+  `options="header"`), PDF limite déclarée ; HTML `<html lang="fr">`.
+* Academy `0.0.3` `auditTrainingAccessibility` : avec rapport 0
+  `producer-report-missing` (2 findings producteur) ; sans rapport preuve
+  négative 3 `producer-report-missing`.
+* Release `document-plugin 0.0.49` (Central bundle `29cde2a4`, Portal OK, tag
+  `v0.0.49`, CI tag `51594809666` verte, propagation 200) ; train
+  `workspace-bom 0.0.261` (bundle `dbf01e3c`, locks `16ff266`, gardes verts).
+* Rapport `.agents/sessions/321-dogfooding-academy-release-0.0.49.adoc`.

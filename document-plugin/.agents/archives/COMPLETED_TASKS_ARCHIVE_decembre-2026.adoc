@@ -35,3 +35,16 @@
 === Prochaine session
 * Dogfooding FPA + consommation academy (sur demande pilote) ; release
   `document` via train sur instruction pilote (surface modifiée).
+
+== Session 321 — 2026-12-24 — Dogfooding FPA + academy + release 0.0.49 ✅
+
+=== Fait
+* Dogfooding réel FPA : `livre.adoc` converti HTML/EPUB/PDF + rapport ;
+  HTML/EPUB sans défaut producteur ; academy consomme le rapport (0
+  `producer-report-missing`, preuve négative 3).
+* Release `document-plugin 0.0.49` (Central `29cde2a4` + Portal, tag `v0.0.49`).
+* Train `workspace-bom 0.0.261` (bundle `dbf01e3c`, locks `16ff266`, gardes
+  tags/identité/provenance/version verts).
+
+=== Prochaine session
+* Aucun item actionnable ; `DOC-FPA-PUBLISH-0` reste STANDBY (corpus A1).

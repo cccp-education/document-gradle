@@ -1,4 +1,14 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
+== Session 321 — Dogfooding FPA + academy + release 0.0.49 / train 0.0.261 (2026-12-24)
+
+* Dogfooding réel FPA (`livre.adoc`, `/tmp` consommateur) : HTML/EPUB producteur
+  sans défaut a11y (reste 1 warning authoring `epub-table-header-missing`) ;
+  académie consomme le rapport (0 `producer-report-missing`, preuve négative
+  3 sans rapport).
+* Release `document-plugin 0.0.49` (Central bundle `29cde2a4` + Portal, tag
+  `v0.0.49`) ; train `workspace-bom 0.0.261` (bundle `dbf01e3c`), locks et
+  gardes verts. Rapport `.agents/sessions/321-dogfooding-academy-release-0.0.49.adoc`.
+
 == Session 320 — DOC-A11Y / GBL-011-3 : rendu accessible HTML/EPUB + BDD (2026-12-24)
 
 * `GBL-011-3` : `:lang:` injecté depuis `metadata.language` (défaut `fr`) dans
@@ -11,12 +21,12 @@
   `metaLanguage` d'input) → candidat release/train sur instruction pilote.
 
 
-:session: 320
+:session: 321
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-24
-:etat: ✅ S-320 — **GBL-011-3 rendu accessible livré** (lang, EPUB enhancer, BDD, limite PDF déclarée) ; CI verte.
-:epic_actif: GBL-011 (accessibilité du livrable) — US-3 document livrée
-:epic_suivant: dogfooding FPA + consommation academy (sur demande pilote) ; release `document` via train sur instruction pilote.
+:etat: ✅ S-321 — **GBL-011-3 clos** (dogfooding FPA + academy + release 0.0.49 / train 0.0.261).
+:epic_actif: GBL-011 (accessibilité du livrable) — US-3 document ✅ TERMINÉE
+:epic_suivant: aucun item actionnable côté document ; backlog restant = DOC-FPA-PUBLISH-0 (STANDBY corpus A1) ; prochaine release sur nouvelle US.
 
 == Session 318 — DOC-SLD-1 : exportDeckHandout (2026-12-22)
 

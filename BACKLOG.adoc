@@ -10,9 +10,10 @@
   premier non compressé) ; limites PDF déclarées (README + rapport
   `pdf-not-tagged` + `deliverables[].limits`).
 * BDD `@a11y` (3 scénarios, 34e runner, shard d) ; CI verte `51583825164`.
-* Reste (optionnel, sur demande pilote) : dogfooding FPA + consommation academy
-  (`producer-report-missing`) ; en-têtes de tableau restent la responsabilité
-  de l'auteur (`options="header"`, signalé en `WARNING`).
+* Dogfooding ✅ S-321 : livre FPA réel (`livre.adoc`) converti + rapport ;
+  academy consomme le rapport (0 `producer-report-missing`, preuve négative 3).
+  En-têtes de tableau restent la responsabilité de l'auteur (`options="header"`,
+  signalé en `WARNING`). Release `0.0.49` / train `0.0.261` livrés S-321.
 
 == ✅ DOC-SOURCE-FALLBACK — garde write-time langue/source (S-298, 2026-12-01)
 
