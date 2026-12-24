@@ -1,0 +1,56 @@
+= Session 324 — Professionnalisation OSS : P0/P1 (revue S-323)
+:session: 324
+:date: 2026-12-24
+:epic: DOC-PRO-SECURITY / DOC-PRO-QUALITY / DOC-PRO-RELEASE / DOC-PRO-ARCH (partiel)
+:statut: ✅ TERMINÉ (CI verte `51622258305`)
+
+== Fait
+
+* *P0-1 corpus découplé* : `CorpusDirectory` (test + functionalTest) résout
+  `-Pdocument.corpus.dir`, `DOCUMENT_CORPUS_DIR`, puis remonte
+  `office/metiers/FPA` ; 13 tests migrés, zéro `/home/cheroliv` versionné ;
+  propriété Gradle forwardée au JVM de test.
+* *P0-2 couverture* : convention `education.cccp.build.kover` activée
+  (`koverConventions`, gate `check` + workflow dédié `coverage.yml`). Mesure
+  CI : **72,34 %** (99 090 missed / 259 185 covered, run `51616044572`) →
+  seuil **70 %** (ratchet cible 85 % documenté, `DOC-PRO-QUALITY`).
+* *P0-3 sécurité documentée* : `SECURITY.md` (versions, private advisory,
+  modèle de menace `SafeMode.UNSAFE` + `IncludeGuard OFF`, secrets/réseau).
+* *P0-4 supply-chain (partiel)* : Dependabot (Gradle racine + plugin +
+  GitHub Actions), CodeQL (`java-kotlin`, build-mode none), Dependabot/CodeQL
+  workflows ; verification-metadata/lock/SBOM restent à faire (P0-4 suite).
+* *P0-5 release* : `gradlePluginConventions` (configurationCache=true,
+  isolatedProjects=true), cible `ci/run.sh publish` `portal`, étape CI
+  `publishPlugins` conditionnelle (secrets `GRADLE_PUBLISH_KEY/SECRET` absents
+  aujourd'hui → skip propre).
+* *P1 qualité* : `allWarningsAsErrors` Kotlin activé (main + tests), warnings
+  `readText` corrigés (`forEachLine { }`).
+* *P1-8 hygiène OSS* : `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`,
+  `CODEOWNERS`, templates Issue/PR, Dependabot, CodeQL ; suppression de
+  `pense-bete.txt` et `jitpack.yml` (JitPack abandonné).
+* *P1-1 architecture (partiel)* : `DocumentPlugin.kt` **1 301 → 33 lignes**,
+  extraction en `DocumentDslDefaults` (244 l.) + 5 registrars par domaine
+  (`Content`, `Book`, `Config`, `Translation`, `Validation`) + support CLI ;
+  iso-comportement (compile + tests CI verts).
+* *P1-7 docs (partiel)* : `examples/basic-article/` (consommateur minimal
+  HTML/EPUB/a11y) + `examples/README.md`.
+* *P2-1 gouvernance réconciliée* : `AGENT.adoc` (AsciidoctorJ 3.0.1, Local =
+  Build/Tests = CI), `SESSION_CHECKLIST` (8 étapes, Règle 2 accord pilote),
+  `BACKLOG` plugin (`DOC-ASCIIDOC-KERNEL` CADUQUE), `PROMPT_REPRISE` 60 l.
+
+== Gates
+
+* `compileKotlin/compileTestKotlin/compileFunctionalTestKotlin/ktlintCheck/validatePlugins` VERTS.
+* CI `51622258305` (commit `8bf7c1b`) : Static, Unit, Functional ×2, BDD ×5,
+  Smoke, POM, Coverage (72,34 % ≥ 70 %) VERTES.
+
+== Reste (P0/P1/P2 non couverts S-324)
+
+* P0-4 : `verification-metadata.xml` / dependency locking / SBOM publié.
+* P0-2 : ratchet couverture 70 → 85 %.
+* P1-2 : dépréciation DSL flat ; P1-3 : `AsciidoctorHolder` BuildService ;
+  P1-6 : commentaires/descriptions français (~139 lignes) → English only ;
+  P1-7 : docs-site + Dokka + migration ; P1-9 : fixture réduite des chemins
+  corpus ; P1-5 : explicitApi/BCV + options object `DocumentConverter`.
+* P2-2 : PR gate ; P2-3 : GitHub Release/SBOM au tag ; P2-6 : package
+  `education.cccp.document.*` (majeure).

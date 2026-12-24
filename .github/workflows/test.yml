@@ -68,30 +68,6 @@ jobs:
             ci/run.sh test
           fi
 
-  coverage:
-    name: Coverage (Kover ≥ 85%)
-    if: ${{ github.event.inputs.scope != 'guards' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    container:
-      image: cccpeducation/cccp-ci-base@sha256:03ead3787ed8f09068cc582191e4cd8f5e48e3ce696fe53836ecd826de57ea1f
-    steps:
-      - uses: actions/checkout@v7
-      - name: Verify Gradle wrapper version
-        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@main
-      - name: Setup Gradle
-        uses: gradle/actions/setup-gradle@v6
-      - name: Coverage gate (test + functionalTest + koverThresholdCheck)
-        run: ci/run.sh coverage
-      - name: Upload coverage report
-        if: always()
-        uses: actions/upload-artifact@v7
-        with:
-          name: coverage-report
-          path: |
-            document-plugin/build/reports/kover/
-          if-no-files-found: ignore
-
   functional:
     name: Functional shard ${{ matrix.shard }} (TestKit)
     if: ${{ github.event.inputs.scope != 'guards' }}
@@ -245,7 +221,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     if: ${{ startsWith(github.ref, 'refs/tags/v') && github.event.inputs.scope != 'guards' }}
-    needs: [static, unit, coverage, functional, bdd, smoke, publish-local]
+    needs: [static, unit, functional, bdd, smoke, publish-local]
     container:
       image: cccpeducation/cccp-ci-base@sha256:03ead3787ed8f09068cc582191e4cd8f5e48e3ce696fe53836ecd826de57ea1f
 

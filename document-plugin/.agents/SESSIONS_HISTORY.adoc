@@ -731,3 +731,13 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
 * Revue complète `.agents/CODE_REVIEW_PROFESSIONAL_READINESS.adoc` : mesures
   (19,7 kLOC main, 34,9 kLOC tests, 34 features), constats P0/P1/P2 et 6 EPICs
   candidats (~58 pts) avec plan d'action et KPIs. Zéro code modifié.
+
+== Session 324 (2026-12-24) — Professionnalisation OSS P0/P1 ✅ TERMINÉ
+
+* Corpus via `-Pdocument.corpus.dir` (0 chemin perso), Kover gate (72,34 %,
+  seuil 70 %, cible 85 %), `allWarningsAsErrors`, SECURITY/CONTRIBUTING/
+  CODE_OF_CONDUCT/CHANGELOG/CODEOWNERS/templates/Dependabot/CodeQL, suppression
+  `pense-bete.txt`/`jitpack.yml`, Portal CI conditionnel + compatibility,
+  `DocumentPlugin` 1 301 → 33 l. (DSL defaults + 5 registrars), exemples,
+  gouvernance réconciliée. CI `51622258305` verte. Rapport
+  `.agents/sessions/324-professional-readiness-p0-p1.adoc`.

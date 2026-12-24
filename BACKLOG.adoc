@@ -1,4 +1,19 @@
 
+== 🟡 DOC-PRO-* — professionnalisation OSS (revue S-323, exécution S-324)
+
+*Cadrage* : `.agents/CODE_REVIEW_PROFESSIONAL_READINESS.adoc` (6 EPICs, ~58 pts).
+
+[cols="2,6,2", options="header"]
+|===
+| EPIC | Livré / reste | Statut
+| `DOC-PRO-SECURITY` | Corpus `-Pdocument.corpus.dir` ✅ ; `SECURITY.md` ✅ ; Dependabot/CodeQL ✅ ; reste verification-metadata/lock/SBOM | 🟡 partiel
+| `DOC-PRO-QUALITY` | Kover gate 70 % (mesure 72,34 %) ✅ ; `allWarningsAsErrors` ✅ ; reste ratchet 85 %, `catch`/`!!`, explicitApi/BCV | 🟡 partiel
+| `DOC-PRO-RELEASE` | `compatibility` CC+IP ✅ ; cible `portal` + étape CI conditionnelle ✅ ; CHANGELOG ✅ ; reste SBOM/release GitHub/licence headers | 🟡 partiel
+| `DOC-PRO-ARCH` | `DocumentPlugin` 1301 → 33 l. (DSL + 5 registrars) ✅ ; reste dépréciation flat DSL, `AsciidoctorHolder` BuildService | 🟡 partiel
+| `DOC-PRO-DOCS` | READMEs ✅, exemples ✅, fichiers OSS standards ✅ ; reste docs-site, Dokka, English only (~139 l. FR), migration | 🟡 partiel
+| `DOC-PRO-CI` | Gouvernance réconciliée ✅, coverage workflow ✅ ; reste PR gate, observabilité, package `education.cccp` | 🟡 partiel
+|===
+
 == ✅ DOC-A11Y / GBL-011-3 — rendu accessible HTML/EPUB + rapport producteur (S-291 socle, S-320 rendu)
 
 * Socle (S-291) : domaine `document.a11y` (`DocumentA11yReport`, inspecteurs
