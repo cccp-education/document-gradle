@@ -1130,7 +1130,7 @@ class DocumentWorld {
         pb.environment()["GIT_AUTHOR_DATE"] = "2026-07-05T10:00:00"
         pb.environment()["GIT_COMMITTER_DATE"] = "2026-07-05T10:00:00"
         val p = pb.start()
-        p.inputStream.bufferedReader().readText()
+        p.inputStream.bufferedReader().forEachLine { }
         p.waitFor()
     }
 
@@ -1141,7 +1141,7 @@ class DocumentWorld {
                 .directory(dir)
                 .redirectErrorStream(true)
                 .start()
-        p.inputStream.bufferedReader().readText()
+        p.inputStream.bufferedReader().forEachLine { }
         p.waitFor()
     }
 

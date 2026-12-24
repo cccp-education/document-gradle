@@ -1,0 +1,34 @@
+name: Bug report
+description: Report a defect in document-gradle
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      placeholder: "0.0.49"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Describe the behaviour and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproducer
+    attributes:
+      label: Minimal reproducer
+      description: AsciiDoc source, build.gradle.kts and task invocation.
+      render: kotlin
+  - type: textarea
+    id: logs
+    attributes:
+      label: Gradle output / stacktrace
+      render: text
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, JDK, Gradle version

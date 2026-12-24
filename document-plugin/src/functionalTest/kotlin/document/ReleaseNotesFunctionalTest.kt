@@ -47,13 +47,13 @@ class ReleaseNotesFunctionalTest {
         pb.environment()["GIT_COMMITTER_DATE"] = "2026-07-05T10:00:00"
         runGit("add", ".")
         val p = pb.start()
-        p.inputStream.bufferedReader().readText()
+        p.inputStream.bufferedReader().forEachLine { }
         p.waitFor()
     }
 
     private fun tag(name: String) {
         val p = ProcessBuilder("git", "tag", name).directory(projectDir).start()
-        p.inputStream.bufferedReader().readText()
+        p.inputStream.bufferedReader().forEachLine { }
         p.waitFor()
     }
 

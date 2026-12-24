@@ -24,8 +24,8 @@ class TableSemanticContentFunctionalTest {
     companion object {
         private val CONTENT_PAGE =
             File(
-                "/home/cheroliv/workspace/office/metiers/FPA/" +
-                    "Devenir_Formateur_Professionnel_d_Adultes_FPA_II/scans/110.adoc",
+                CorpusDirectory.resolve(),
+                "Devenir_Formateur_Professionnel_d_Adultes_FPA_II/scans/110.adoc",
             )
 
         private fun sha256(file: File): String = MessageDigest.getInstance("SHA-256").digest(file.readBytes()).joinToString("") { "%02x".format(it) }

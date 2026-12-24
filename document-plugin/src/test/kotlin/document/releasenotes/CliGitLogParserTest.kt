@@ -38,14 +38,14 @@ class CliGitLogParserTest {
         pb.environment()["GIT_AUTHOR_DATE"] = "2026-07-05T10:00:00"
         pb.environment()["GIT_COMMITTER_DATE"] = "2026-07-05T10:00:00"
         val p = pb.start()
-        p.inputStream.bufferedReader().readText()
+        p.inputStream.bufferedReader().forEachLine { }
         p.waitFor()
     }
 
     private fun tag(name: String) {
         val pb = ProcessBuilder("git", "tag", name).directory(repoDir)
         val p = pb.start()
-        p.inputStream.bufferedReader().readText()
+        p.inputStream.bufferedReader().forEachLine { }
         p.waitFor()
     }
 

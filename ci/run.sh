@@ -29,6 +29,11 @@ case "$job" in
     # unusable artefact.
     ./gradlew smokeTest -Pchannel="$channel" --no-daemon --console=plain
     ;;
+  coverage)
+    # DOC-PRO-QUALITY — Kover gate: unit + functional tests instrumented, XML
+    # report generated, threshold enforced by the conventions task.
+    ./gradlew test functionalTest koverThresholdCheck -Pchannel="$channel" --no-daemon --console=plain
+    ;;
   publish)
     case "${PUBLISH_TARGET:-local}" in
       local)
@@ -38,16 +43,19 @@ case "$job" in
         # GBL-014 — the nmcp aggregation is a central-channel task only.
         ./gradlew publishAggregationToCentralPortal -Pchannel=central --no-daemon --console=plain
         ;;
+      portal)
+        ./gradlew publishPlugins -Pchannel=central --no-daemon --console=plain
+        ;;
       *)
         printf 'unsupported publish target for document-gradle: %s\n' "$PUBLISH_TARGET" >&2
-        printf 'supported: local | central\n' >&2
+        printf 'supported: local | central | portal\n' >&2
         exit 2
         ;;
     esac
     ;;
   *)
     printf 'unsupported job for document-gradle: %s\n' "${job:-<none>}" >&2
-    printf 'supported: fast | test | smoke | publish\n' >&2
+    printf 'supported: fast | test | guards | smoke | coverage | publish\n' >&2
     exit 2
     ;;
 esac

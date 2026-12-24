@@ -28,7 +28,7 @@ class EpubCheckContentFunctionalTest {
     companion object {
         private val CONTENT_BOOK_EPUB =
             File(
-                "/home/cheroliv/workspace/office/metiers/FPA",
+                CorpusDirectory.resolve(),
                 "Devenir_Formateur_Professionnel_d_Adultes_FPA_II/livre-navigable/book.epub",
             )
     }

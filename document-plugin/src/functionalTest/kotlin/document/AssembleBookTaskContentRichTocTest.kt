@@ -32,7 +32,7 @@ import java.io.File
  */
 class AssembleBookTaskContentRichTocTest {
     companion object {
-        private val CONTENT_DIR = File("/home/cheroliv/workspace/office/metiers/FPA")
+        private val CONTENT_DIR = CorpusDirectory.resolve()
         private val CONTENT_RICH_TOC =
             File(
                 CONTENT_DIR,

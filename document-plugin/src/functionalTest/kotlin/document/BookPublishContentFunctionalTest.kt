@@ -27,7 +27,7 @@ import java.io.File
  */
 class BookPublishContentFunctionalTest {
     companion object {
-        private val CONTENT_DIR = File("/home/cheroliv/workspace/office/metiers/FPA")
+        private val CONTENT_DIR = CorpusDirectory.resolve()
         private val CONTENT_TOC = File(CONTENT_DIR, "toc.adoc")
         private val CONTENT_SCANS =
             File(

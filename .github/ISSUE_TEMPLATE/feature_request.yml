@@ -1,0 +1,20 @@
+name: Feature request
+description: Suggest an improvement for document-gradle
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What problem are you trying to solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: API, DSL or task behaviour you would expect.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered

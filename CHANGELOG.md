@@ -1,0 +1,49 @@
+# Changelog
+
+All notable changes to `education.cccp:document-plugin` are documented here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
+and the project adheres to [Semantic Versioning](https://semver.org/).
+
+## [0.0.49] — 2026-12-24
+
+### Added
+- **DOC-A11Y / GBL-011-3** — accessible text deliverables:
+  - `:lang:` injected from `metadata.language` (default `fr`) in HTML, EPUB,
+    DocBook and ManPage conversions.
+  - `EpubAccessibilityEnhancer` (idempotent) adds `alt=""` on images without
+    alt, fallback `lang`/`xml:lang`, and EPUB 3 accessibility metadata in the
+    OPF (`schema:accessMode`, `schema:accessModeSufficient`,
+    `schema:accessibilityFeature`, `schema:accessibilityHazard`).
+  - PDF limits declared in the report (`pdf-not-tagged` + `limits`).
+  - BDD `@a11y` scenarios (`a11yCucumberTest`, shard d).
+- `ConvertDocumentTask.metaLanguage` input (default `fr`, driven by
+  `metadata.language` / `-Pdocument.metaLanguage`); `ExportDeckHandoutTask`
+  and `PublishBookAllLanguagesTask` propagate the book language.
+- README consumer guide and plugin internals guide.
+
+### Changed
+- Consumer root example aligned to `0.0.49` with the Gradle 9.9.4 buildscript
+  force (`annotations` 26.0.2-1, `kotlin-stdlib` 2.5.0).
+
+## [0.0.48] — 2026-12-22
+
+### Added
+- `exportDeckHandout` (`ExportDeckHandoutTask`, `DeckHandoutPlanner`): slide
+  deck AsciiDoc → trainer handout PDF/HTML, no slider dependency.
+
+## [0.0.47] — 2026-12-18
+
+### Fixed
+- Issue #5 — build-time platform no longer leaks `kotlin-stdlib` onto the
+  consumer buildscript classpath (`compileOnly` platform).
+
+## [0.0.44] — 2026-12-11
+
+### Added
+- DOC-TRANSLATION-PIPELINE phase 3 — code-comment translation: only comments
+  of `[source]` blocks are sent to the model, code reinjected byte-identically
+  with a reinjection guard; unsupported language keeps `PRESERVED`.
+
+For earlier releases see the session reports in
+`document-plugin/.agents/sessions/` and the release notes generator
+(`releaseNotesGenerate`).

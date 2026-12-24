@@ -188,6 +188,7 @@ CLI (`-Pdocument.xxx`) > DSL (`document { }` block) > convention (default).
 
 ## Contributing and links
 
+- [Contributing guide](CONTRIBUTING.md) · [Code of Conduct](CODE_OF_CONDUCT.md) · [Security policy](SECURITY.md) · [Changelog](CHANGELOG.md)
 - [Plugin internals guide](document-plugin/README.md) — module layout, contracts, release process
 - Borough governance (`.adoc`): `document-plugin/.agents/` (`INDEX.adoc`, `BACKLOG.adoc`, `PROMPT_REPRISE.adoc`, `ARCHITECTURE_BOUNDARY.adoc`)
 - Issues: <https://github.com/cccp-education/document-gradle/issues>

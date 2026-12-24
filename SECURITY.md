@@ -1,0 +1,52 @@
+# Security Policy
+
+## Supported versions
+
+Security fixes are applied to the latest published `0.0.x` line of
+`education.cccp:document-plugin` (and the matching `workspace-bom` catalog).
+
+## Reporting a vulnerability
+
+Please **do not open a public issue** for a security problem. Use GitHub's
+private vulnerability reporting: repository **Security → Advisories → Report a
+vulnerability** (or `gh security-advisory`). Include the affected version, a
+minimal AsciiDoc reproducer when relevant, and the impact you observed.
+
+We aim to acknowledge reports within 5 working days and to ship a fix in the
+next patch release; a security advisory is published once a fixed version is
+available on Maven Central and the Gradle Plugin Portal.
+
+## Threat model — document conversion
+
+`document-plugin` converts **untrusted AsciiDoc** (OCR output, LLM-generated
+content, user-supplied files) through AsciidoctorJ. Two defaults are
+**permissive for backward compatibility** and must be configured explicitly
+when converting untrusted input:
+
+- `safeMode` defaults to `SafeMode.UNSAFE` (AsciidoctorJ filesystem access).
+- `includeGuard` defaults to `IncludeGuardMode.OFF` (`include::` audit off).
+
+Recommended configuration for untrusted sources (see the consumer README):
+
+```kotlin
+converter {
+    safeMode     = SafeMode.SAFE     // or SERVER when includes are not needed
+    includeGuard = IncludeGuardMode.STRICT
+    xrefValidation = XrefValidationMode.LENIENT
+}
+```
+
+The `includeGuard` audit, `DocumentSecurityPolicy` coherence check, xref and
+HTML link validators are defense-in-depth signals, **not a sandbox**. Do not
+convert untrusted AsciiDoc on a host holding sensitive files without a safe
+mode.
+
+## Secrets and network
+
+- The plugin never commits or logs credentials. LLM adapters read provider
+  configuration from the consumer environment / gitignored files only.
+- No telemetry, no network calls during conversion. Network calls happen only
+  when the consumer explicitly enables an LLM-backed task (generation,
+  translation) against their configured provider.
+- Published artefacts are GPG-signed on Maven Central; the Gradle Plugin Portal
+  distribution is built from the same tagged commit.

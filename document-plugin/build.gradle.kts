@@ -8,6 +8,8 @@ plugins {
     id("education.cccp.build.lint") version "0.0.33"
     // GBL-019 US-2 — deliverable smoke (usable artefact, @Tag("smoke"), never in check).
     id("education.cccp.build.smoke") version "0.0.33"
+    // DOC-PRO-QUALITY — Kover coverage instrumentation + threshold gate.
+    id("education.cccp.build.kover") version "0.0.33"
     // Portal publication (fallback while Central quota is exhausted).
     id("com.gradle.plugin-publish") version "2.2.1"
 }
@@ -122,6 +124,23 @@ dependencies {
     testImplementation("io.cucumber:cucumber-junit-platform-engine")
     testImplementation("io.cucumber:cucumber-picocontainer")
     testImplementation("org.junit.platform:junit-platform-suite")
+}
+
+// DOC-PRO-SECURITY — the private content corpus is opt-in and never a hardcoded
+// developer path: `-Pdocument.corpus.dir=<path>` (or the DOCUMENT_CORPUS_DIR
+// environment variable read by CorpusDirectory) is forwarded to the test JVM.
+tasks.withType<Test>().configureEach {
+    providers.gradleProperty("document.corpus.dir").orNull?.takeIf { it.isNotBlank() }?.let {
+        systemProperty("document.corpus.dir", it)
+    }
+}
+
+// DOC-PRO-QUALITY — treat every Kotlin warning as an error (main and tests are
+// warning-free; prevents silent drift).
+kotlin {
+    compilerOptions {
+        allWarningsAsErrors.set(true)
+    }
 }
 
 // Forward the dogfooding publish flag to the test JVM so the BOOK-4
@@ -432,6 +451,19 @@ publishingConventions {
     publicationType = "PLUGIN"
     pomName = gradlePlugin.plugins.getByName("document").displayName
     pomDescription = gradlePlugin.plugins.getByName("document").description
+}
+
+// DOC-PRO-QUALITY — coverage gate (Kover) wired into `check` and the CI coverage job.
+koverConventions {
+    enabled = true
+    threshold = 85.0
+}
+
+// DOC-PRO-RELEASE — Plugin Portal compatibility declaration (proven in CI with
+// Configuration Cache + Isolated Projects enabled in the build).
+gradlePluginConventions {
+    configurationCache = true
+    isolatedProjects = true
 }
 
 // GBL-019 US-2 — the deliverable is a *usable* PDF/EPUB pair, proven by the
