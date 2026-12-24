@@ -1,0 +1,21 @@
+= Sample Article
+:author: CCCP Education
+
+== Introduction
+
+This minimal document demonstrates the `education.cccp.document` plugin:
+HTML and EPUB conversion plus the producer accessibility report.
+
+== Table
+
+[options="header"]
+|===
+| Column | Meaning
+| `lang` | document language injected on `<html>` and the OPF
+| `alt` | image alternative text (empty = decorative)
+|===
+
+[NOTE]
+====
+Run `../../gradlew -p . convertDocumentToHtml convertDocumentToEpub reportDocumentAccessibility`.
+====

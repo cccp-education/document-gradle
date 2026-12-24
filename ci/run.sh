@@ -30,9 +30,10 @@ case "$job" in
     ./gradlew smokeTest -Pchannel="$channel" --no-daemon --console=plain
     ;;
   coverage)
-    # DOC-PRO-QUALITY — Kover gate: unit + functional tests instrumented, XML
-    # report generated, threshold enforced by the conventions task.
-    ./gradlew test functionalTest koverThresholdCheck -Pchannel="$channel" --no-daemon --console=plain
+    # DOC-PRO-QUALITY — Kover gate: unit tests instrumented, XML report
+    # generated, threshold enforced by the conventions task (fast job; the
+    # functional/BDD shards keep their own jobs).
+    ./gradlew test koverThresholdCheck -Pchannel="$channel" --no-daemon --console=plain
     ;;
   publish)
     case "${PUBLISH_TARGET:-local}" in

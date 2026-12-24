@@ -1,20 +1,12 @@
 = BACKLOG — Document Gradle (New Orleans 🟢)
 :toc:
 
-== 🟡 EPIC DOC-ASCIIDOC-KERNEL — reader neutre partagé (renderer inchangé)
+== ✅ EPIC DOC-ASCIIDOC-KERNEL — CADUQUE (S-324)
 
-*Contexte* : le N1 `asciidoc-kernel` (modèle neutre + `AsciiDocEngine` +
-resolver) est livré (US-0→US-4). `document` est le second consommateur du
-**reader** (structure, métadonnées, locations, includes) ; le renderer
-AsciidoctorJ (HTML/PDF/EPUB) reste la référence et n'est pas remplacé.
-
-[cols="1,4,1,2", options="header"]
-|===
-| US | Description | Pts | Statut
-| DOC-AK-1 | Consommer `AsciiDocReader` pour les diagnostics/structure (sans toucher au renderer) | 2 | 🟡 À FAIRE
-| DOC-AK-2 | Tests de contrat du kernel + fixture document ; capacité PDF/EPUB non déclarée par KMP | 2 | 🟡 À FAIRE
-| *Total* | | *4* |
-|===
+*Arbitrage* : l'US-6 amont (`GBL-016`, adoption document du reader) est marquée
+**CADUQUE** dans le cadrage `asciidoc-kernel` (« `document` n'a qu'un renderer
+AsciidoctorJ »). `DOC-AK-1` et `DOC-AK-2` (descendants de cette US) sont donc
+**CADUQUES** — aucun code, aucun test.
 
 *Cadrage* : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
 

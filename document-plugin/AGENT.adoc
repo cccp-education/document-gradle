@@ -144,18 +144,21 @@ L'AsciiDoc sur disque est le seul pont. Runner-gradle (N3) orchestre.
   ./gradlew convertDocumentToDocBook  → AsciiDoc → DocBook (AsciidoctorJ docbook5)
   ./gradlew convertDocumentToManPage  → AsciiDoc → ManPage (AsciidoctorJ manpage)
   ./gradlew collectDocumentRetrieve   → metadata.json pour N3 runner-gradle
-  ./gradlew check                     → tous les tests (unitaire + fonctionnel)
+  ./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins
 
-== Tests
+== Tests (règle EAGER Local = Build, Tests = CI)
 
-Le projet utilise JUnit5 et GradleTestKit.
-Toute modification de code source DOIT passer `./gradlew check`
-(sauf permission contraire).
+Le projet utilise JUnit5, GradleTestKit et Cucumber. En local on ne fait que
+compiler / builder (`compileKotlin`, `compileTestKotlin`,
+`compileFunctionalTestKotlin`, `ktlintCheck`, `validatePlugins`,
+`build -x test`). Les suites (`test`, `functionalTest`, `smokeTest`, runners
+Cucumber, `koverThresholdCheck`) s'exécutent **en CI** (`.github/workflows/test.yml`,
+déclenchement manuel `workflow_dispatch` ou tag pour la publication).
 
 == Stack
 
 - Kotlin — DSL Gradle
-- AsciidoctorJ 2.x — conversion multi-format (implementation directe, pas via codex)
+- AsciidoctorJ 3.0.1 — conversion multi-format (implementation directe, pas via codex)
 - Asciidoctor Diagram — extension PlantUML inline (implementation)
 - langchain4j — LLM prompting (gpt-oss:120b-cloud)
 - planner-gradle — dependance compileOnly, partage LLM bridge (evite duplication)

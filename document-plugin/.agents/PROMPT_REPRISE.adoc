@@ -1,119 +1,44 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
-== Session 321 — Dogfooding FPA + academy + release 0.0.49 / train 0.0.261 (2026-12-24)
-
-* Dogfooding réel FPA (`livre.adoc`, `/tmp` consommateur) : HTML/EPUB producteur
-  sans défaut a11y (reste 1 warning authoring `epub-table-header-missing`) ;
-  académie consomme le rapport (0 `producer-report-missing`, preuve négative
-  3 sans rapport).
-* Release `document-plugin 0.0.49` (Central bundle `29cde2a4` + Portal, tag
-  `v0.0.49`) ; train `workspace-bom 0.0.261` (bundle `dbf01e3c`), locks et
-  gardes verts. Rapport `.agents/sessions/321-dogfooding-academy-release-0.0.49.adoc`.
-
-== Session 320 — DOC-A11Y / GBL-011-3 : rendu accessible HTML/EPUB + BDD (2026-12-24)
-
-* `GBL-011-3` : `:lang:` injecté depuis `metadata.language` (défaut `fr`) dans
-  HTML/EPUB ; `EpubAccessibilityEnhancer` idempotent (alt="" sur images sans
-  alt, métadonnées OPF `schema:accessMode`/`accessibilityFeature`, `mimetype`
-  premier non compressé) ; limites PDF déclarées (README + rapport).
-* BDD `@a11y` (3 scénarios, 34e runner, shard d) ; CI verte `51583825164`
-  (commit `dfc480b`). Rapport `.agents/sessions/320-doc-a11y-rendering.adoc`.
-* Surface consommateur modifiée (paramètre optionnel `language` +
-  `metaLanguage` d'input) → candidat release/train sur instruction pilote.
-
-
-:session: 321
+:session: 324
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-24
-:etat: ✅ S-321 — **GBL-011-3 clos** (dogfooding FPA + academy + release 0.0.49 / train 0.0.261).
-:epic_actif: GBL-011 (accessibilité du livrable) — US-3 document ✅ TERMINÉE
-:epic_suivant: aucun item actionnable côté document ; backlog restant = DOC-FPA-PUBLISH-0 (STANDBY corpus A1) ; prochaine release sur nouvelle US.
+:etat: ✅ S-324 — **Professionnalisation OSS P0/P1** (voir rapport de session)
+:epic_actif: DOC-PRO-* (revue `CODE_REVIEW_PROFESSIONAL_READINESS.adoc`) — Sprints 1→4
+:epic_suivant: poursuite des EPICs DOC-PRO-* (couverture ≥ 85 %, découpage `DocumentPlugin`, docs-site/Dokka, gouvernance).
 
-== Session 318 — DOC-SLD-1 : exportDeckHandout (2026-12-22)
+== Session 324 — Professionnalisation OSS (2026-12-24)
 
-* `DeckHandoutPlanner` pur : formats supportés PDF/HTML, `parseFormat`
-  (`pdf|html|html5`, défaut `pdf`), `resolve` (nommage
-  `<source>.<ext>`, sortie explicite, validation `.adoc`).
-* `ExportDeckHandoutTask` (`exportDeckHandout`, groupe `document`) : conversion
-  du deck AsciiDoc en handout PDF/HTML via `DocumentConverter`, thème PDF/HTML
-  et logo, idempotence source-hash, notes d'orateur déjà présentes dans le deck
-  rendues, **aucun import slider** (N2→N2 interdit).
-* Propriétés : `-Pdocument.deckSource=<adoc>`, `-Pdocument.deckFormat=pdf|html`,
-  `-Pdocument.deckOutput=<path>` (défaut `build/docs/document/handout/`).
-* 5 UT `DeckHandoutPlannerTest` ; compiles + `ktlintCheck` + `validatePlugins`
-  VERTS ; aucun test local, aucune publication, zéro secret.
-* Rapport `.agents/sessions/318-doc-sld-1-export-deck-handout.adoc`.
+* Corpus privé découplé : `CorpusDirectory` (`-Pdocument.corpus.dir` /
+  `DOCUMENT_CORPUS_DIR` / remontée `office/metiers/FPA`), 13 tests migrés,
+  zéro chemin personnel versionné.
+* Qualité : Kover branché (`koverConventions`, gate CI `coverage`), warnings
+  Kotlin en erreurs (`allWarningsAsErrors`), warnings de tests corrigés.
+* OSS : `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`,
+  `CODEOWNERS`, templates Issue/PR, Dependabot, CodeQL ; `pense-bete.txt` et
+  `jitpack.yml` supprimés.
+* Release : `gradlePluginConventions` (compatibility CC+IP), cible
+  `ci/run.sh publish` `portal`, étape Portal conditionnelle dans le job tag.
+* Gouvernance : `AGENT.adoc`, `SESSION_CHECKLIST.adoc` (8 étapes, Règle 2),
+  `BACKLOG` plugin (`DOC-ASCIIDOC-KERNEL` CADUQUE), ce prompt ≤ 70 lignes.
 
-== Session 312 — Hygiène AsciiDoc (2026-12-16)
-* Réparation documentaire : 0 ERROR / 0 WARNING (`INDEX.adoc`, `SESSIONS_HISTORY.adoc`, `TEST_COVERAGE_ANALYSIS.adoc`).
-* Aucun code/test/build modifié ; étapes 5/6/7 sans objet.
+== Jalons antérieurs (détails dans `.agents/sessions/`)
 
-== Ordre du jour — prochaine session agentique (S-310)
-
-1. **Suivre la campagne de convergence** (côté site, pas document) : refus /
-   blocs `PENDING`, lots de langues, mesure artefact.
-2. Aucun changement N0/N2 prévu ; prochaine release seulement sur besoin
-   consommateur (jamais republier 0.0.44).
-
-== Session 309 (CLÔTURÉE)
-
-* **US-6 orchestration phase 3** : `CodeCommentSanitizer` +
-  `CodeReinjectionIntegrity` + `DocumentTranslator.translateSourceComments` —
-  seuls les commentaires des blocs `[source]` partent au modèle, code
-  réinjecté par spans et vérifié byte-identique hors commentaires. Langue sans
-  adaptateur = `PRESERVED` (zéro appel LLM). Échec de commentaire → bloc
-  `PENDING`.
-* Tests : 8 UT garde/sanitizer + 5 UT orchestration + BDD `@code-comments`
-  (3 scénarios, runner dédié, shard BDD `a`).
-* **US-8 release** : MEMPHIS catalogue `0.0.174` (document 0.0.44 + bakery
-  0.0.54) → `document-plugin 0.0.44` Central (bundle `61c198bb`, tag
-  `v0.0.44`, marqueur 200) ; runner adopté.
-* **US-7 dogfooding** `it`/`th` sur 0089/0092/0093 : commentaires traduits,
-  code conservé ; 528 défauts / 0 non documenté ; suites site 618/72/69/10
-  VERTES.
-* Rapport `.agents/sessions/309-translation-us6-code-comments.adoc`.
-
-== Session 308 (CLÔTURÉE)
-
-* Dette CI `publish` résolue (creds dans `$user.home/.gradle` +
-  `GRADLE_USER_HOME`). Rapport `.agents/sessions/308-ci-publish-creds-path-fix.adoc`.
-
-== Session 307 (CLÔTURÉE)
-
-* Release `0.0.43` (Central `87245b46` + Portal) ; job CI `publish` alors KO.
-  Rapport `.agents/sessions/307-release-0.0.43-central-portal.adoc`.
-
-== Session 306 (CLÔTURÉE)
-
-* DOC-SOURCE-FALLBACK non-latin : une feuille latine sans caractère du script
-  cible est un fallback. Rapport `.agents/sessions/306-source-fallback-nonlatin.adoc`.
-
-== Session 305 (CLÔTURÉE)
-
-* Hook opt-in `parseRepair` + release 0.0.42.
-  Rapport `.agents/sessions/305-parse-repair-hook-release-0.0.42.adoc`.
-
-== Session 304 (CLÔTURÉE)
-
-* US-2 adapters JVM + US-3 `TranslationPlan`.
-  Rapport `.agents/sessions/304-translation-us2-us3.adoc`.
+* **S-323** — Code review `CODE_REVIEW_PROFESSIONAL_READINESS.adoc` (6 EPICs
+  candidats `DOC-PRO-*`, ~58 pts).
+* **S-321** — Dogfooding FPA + academy + release `0.0.49` / train `0.0.261`.
+* **S-320** — `GBL-011-3` : `:lang:`, `EpubAccessibilityEnhancer`, BDD `@a11y`,
+  limite PDF déclarée.
+* **S-319** — Release `0.0.48` + train `0.0.257` (DOC-SLD-1 `exportDeckHandout`).
+* **S-309** — DOC-TRANSLATION-PIPELINE US-6 (commentaires de code) + release `0.0.44`.
+* **S-291** — Socle DOC-A11Y (`a11y-report.json`, `reportDocumentAccessibility`).
+* **S-279** — DOC-SEMANTIC-TABLE terminé (6/6).
+* **S-273/274** — DOC-CI-ISOLATION (CI testable + release gate).
 
 == Règles
 
-* `foundry/public` : tests + publication via GitHub Actions ; compiles +
-  `ktlintCheck` locaux uniquement.
-* Zéro Python ; English only code/tests/features.
-* Ne pas élargir la baseline ; ne jamais publier une sortie non validée.
-
-== Kotlin 2.5.0 alignment (cross-borough)
-
-* Toml + conventions alignés `2.5.0` / `0.0.28` ; compiles + CI du push.
-* Cadrage kernel : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
-
-== Cloture session — catalogue 0.0.249 (2026-12-18)
-* Re-pin catalogue/BOM `0.0.248 -> 0.0.249` (commit `4bbc96e`), CI verte. Surface consommateur modifiee ? oui (build pin).
-* Prochaine session : vague de release des plugins stdlib (codex/document/plantuml/hyperframes/youtube-auth/container-provision/bakery).
-
-== Clôture S-316 — Release 0.0.47 (train 0.0.250)
-
-Correctif issue #5 publié Central + Portal (bundle b377e24d), tag v0.0.47 ; CI 50277471238 et guards 50283431480 vertes.
-Rapport : `.agents/sessions/316-release-0.0.47-train-0.0.250.adoc`.
+* `foundry/public` : Local = Build (compiles, ktlint, validatePlugins,
+  `build -x test`), Tests = CI (workflow_dispatch / tag).
+* Zéro Python ; English only code/tests/features ; zéro secret ; zéro chemin
+  personnel (corpus via `-Pdocument.corpus.dir`).
+* Backlog restant : `DOC-FPA-PUBLISH-0` STANDBY (corpus A1) ; `DOC-PRO-*` en
+  cours (cf. `CODE_REVIEW_PROFESSIONAL_READINESS.adoc`).

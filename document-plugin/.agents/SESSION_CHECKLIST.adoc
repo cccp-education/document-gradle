@@ -12,20 +12,21 @@
 == Pendant la session
 
 . [ ] Respecter la Règle — Git autorisé (décision 2026-09-17), zéro secret commité
-. [ ] Respecter Règle 2 — AUCUN publish sans permission
+. [ ] Respecter Règle 2 — PUBLISH autorisé (accord pilote permanent 2026-10-31/11-11), invariants DAG/tag/propagation
 . [ ] Respecter Règle 7 — DOCUMENT CONSOMME ASCIIDOC sans modifier la source
 . [ ] Respecter Règle 6 — ZERO secret en dur
 . [ ] Vérifier que chaque modification compile
 
-== Hook de Fermeture — Procédure 6 étapes
+== Hook de Fermeture — Procédure 8 étapes
 
 . [ ] 1. Rapport de session → `.agents/sessions/NNN-sujet.adoc`
-. [ ] 2. Mise à jour `PROMPT_REPRISE.adoc`
+. [ ] 2. Mise à jour `PROMPT_REPRISE.adoc` (≤ 70 lignes)
 . [ ] 3. Mise à jour `INDEX.adoc`
 . [ ] 4. Archivage `archives/COMPLETED_TASKS_ARCHIVE.adoc`
 . [ ] 5. Vérification — `git status`, absence de secrets, build compile
 . [ ] 6. Tests — `.agents/TEST_COVERAGE_ANALYSIS.adoc` (si tests modifiés)
 . [ ] 7. Synchronisation backlog — `BACKLOG.adoc` + `TODO.adoc` (voir detail ci-dessous)
+. [ ] 8. Candidat train — ligne « surface consommateur modifiée ? oui/non » au rapport
 
 == Etape 7 — Synchronisation backlog (detail obligatoire)
 
