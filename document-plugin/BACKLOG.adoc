@@ -1,6 +1,19 @@
 = BACKLOG — Document Gradle (New Orleans 🟢)
 :toc:
 
+== ✅ DOC-PRO-DOCS (P1-6) — English only `src/main` (S-327, 2026-12-25)
+
+* 39 fichiers `src/main/kotlin` : KDoc/commentaires, descriptions de tâches,
+  logs, messages d'erreur/`require`, prompt par défaut et fixture
+  `FakeDocumentLlmProvider` traduits en anglais ; 2 assertions de test alignées.
+* Conservé volontairement (données) : gabarits `releaseNotes` FR, stopwords FR
+  (`TranslationSourceFallbackGuard`/`TextTranslatableClassifier`), diagnostics
+  `AsciiDocStructureDiagnoser`, en-têtes TOC `BookTocParser`, labels cités.
+* Vérification statique : 0 commentaire/KDes/description FR dans `src/main`
+  (hors labels cités). CI `51802176609` verte (12/12 jobs).
+* Reste `DOC-PRO-DOCS` : Dokka + build/publish docs-site ; optionnel : noms de
+  tests/commentaires FR dans `src/test`/`src/functionalTest`.
+
 == ✅ DOC-PRO-SECURITY (P0-4) — supply-chain (S-326, 2026-12-25)
 
 * `document-plugin/gradle/verification-metadata.xml` — SHA-256 de chaque

@@ -2017,3 +2017,10 @@ refusée, traduction arabe acceptée, code identique autorisé, label PlantUML F
 refusé, titre marque seule autorisé) + `ContentTranslationStructureGuardTest`
 1 test write-path (service LLM identité → aucun fichier cible). Preuve : CI
 `46723033447` verte ; 0 test supprimé.
+
+== Session 327 (2026-12-25) — English only src/main
+
+2 assertions alignées sur la fixture `FakeDocumentLlmProvider` traduite
+(`= Generated Document`) : `DocumentGenerationGraphTest` (UT) et
+`DocumentPluginFunctionalTest` (FT). Aucun test ajouté/supprimé, aucune
+couverture retirée. Preuve : CI `51802176609` verte (12/12 jobs).

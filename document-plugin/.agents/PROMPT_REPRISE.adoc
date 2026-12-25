@@ -1,36 +1,32 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
-:session: 326
+:session: 327
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-25
-:etat: ✅ S-326 — **DOC-PRO-SECURITY P0-4 : supply-chain** (verification + locks + SBOM, CI `51789593482` verte)
+:etat: ✅ S-327 — **DOC-PRO-DOCS P1-6 : English only `src/main`** (39 fichiers, CI `51802176609` verte)
 :epic_actif: DOC-PRO-* (revue `CODE_REVIEW_PROFESSIONAL_READINESS.adoc`) — Sprints 1→4
-:epic_suivant: poursuite DOC-PRO-* (SafeMode defaults majeure, GitHub Release au tag, English only, Dokka, ratchet couverture, DSL flat)
+:epic_suivant: poursuite DOC-PRO-* (Dokka + docs-site build/publish, GitHub Release + licence headers, SafeMode defaults majeure, ratchet couverture, DSL flat)
 
-== Session 326 — Supply-chain : verification, lockfiles, SBOM (2026-12-25)
+== Session 327 — English only `src/main` (2026-12-25)
 
-* `gradle/verification-metadata.xml` SHA-256 (855 composants,
-  `verify-metadata=false`), `gradle.lockfile` (643 entrées) +
-  `settings-gradle.lockfile` (`lockAllConfigurations()`).
-* SBOM CycloneDX `org.cyclonedx.bom 3.6.1` (`cyclonedxDirectBom`,
-  `runtimeClasspath`, 409 composants) → `build/reports/sbom/document-plugin.cdx.{json,xml}` ;
-  `ci/run.sh sbom`, job CI `SBOM`, requis avant `publish`.
-* Fix P0-5 : publication Portal sur tag via `ci/run.sh publish`
-  (`PUBLISH_TARGET=portal`) depuis le build plugin.
-* Docs : CONTRIBUTING (§ Supply chain + commandes refresh), SECURITY, CHANGELOG.
-* BACKLOG synchronisé (DOC-A11Y ✅, DOC-SLD-1 ✅, PUB 0.0.20 caduque,
-  DOC-TEST-PERF US-5 ✅, DOC-PRO-SECURITY/RELEASE).
-* Local : `~/.m2` planner-plugin 0.0.2 stale remplacé par l'artefact Central
-  (backup `/tmp/opencode/backup-planner-plugin-0.0.2/`).
+* 39 fichiers `src/main/kotlin` traduits (KDoc/commentaires, descriptions de
+  tâches, logs, erreurs/`require`, prompt par défaut, fixture fake LLM
+  `= Generated Document`) ; 2 assertions de test alignées.
+* Données conservées : gabarits `releaseNotes` FR, stopwords FR
+  (`TranslationSourceFallbackGuard`/`TextTranslatableClassifier`), diagnostics
+  `AsciiDocStructureDiagnoser`, en-têtes TOC `BookTocParser`, labels cités.
+* Vérification statique : 0 commentaire/KDes/description français dans
+  `src/main` (hors labels cités).
+* CI `51802176609` verte (12/12 jobs).
 
 == Jalons antérieurs (détails dans `.agents/sessions/`)
 
+* S-326 — DOC-PRO-SECURITY P0-4 : verification SHA-256, lockfiles, SBOM
+  CycloneDX, fix Portal CI, PR #10 fermée ; CI `51789593482` verte.
 * S-325 — Dependabot + docs-site + CorpusDirectoryTest (CI `51780901382`).
 * S-324 — Professionnalisation OSS P0/P1 (corpus, Kover 70 %, OSS files,
   registrars, gouvernance réconciliée ; CI `51622258305`).
 * S-323 — Code review `CODE_REVIEW_PROFESSIONAL_READINESS.adoc` (6 EPICs DOC-PRO-*).
 * S-321 — Dogfooding FPA + academy + release `0.0.49` / train `0.0.261`.
-* S-320 — `GBL-011-3` : `:lang:`, `EpubAccessibilityEnhancer`, BDD `@a11y`.
-* S-319 — Release `0.0.48` + train `0.0.257` (DOC-SLD-1 `exportDeckHandout`).
 
 == Règles
 

@@ -761,3 +761,12 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
   DOC-SLD-1 ✅, PUB 0.0.20 caduque, DOC-TEST-PERF US-5 ✅).
 * CI `51789593482` verte (12/12 jobs). Rapport
   `.agents/sessions/326-supply-chain-hardening.adoc`.
+
+== Session 327 (2026-12-25) — DOC-PRO-DOCS P1-6 : English only src/main ✅ TERMINÉ
+
+* 39 fichiers `src/main/kotlin` traduits (KDoc/commentaires, descriptions de
+  tâches, logs, erreurs, prompt par défaut, fixture fake LLM) ; 2 assertions de
+  test alignées ; données FR conservées (releaseNotes, stopwords, diagnostics,
+  en-têtes TOC).
+* CI `51802176609` verte (12/12 jobs). Rapport
+  `.agents/sessions/327-english-only-src-main.adoc`.

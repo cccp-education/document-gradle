@@ -1,0 +1,58 @@
+= Session 327 — DOC-PRO-DOCS P1-6 : English only dans `src/main` (KDoc, commentaires, tâches, logs)
+:session: 327
+:date: 2026-12-25
+:epic: DOC-PRO-DOCS (P1-6)
+:statut: ✅ TERMINÉ (CI `51802176609` verte)
+
+== Fait
+
+* *Périmètre* : 39 fichiers `src/main/kotlin` (41 fichiers touchés avec 2 tests)
+  — traduction en anglais des KDoc/commentaires français, des descriptions de
+  tâches Gradle, des logs, des messages d'erreur/`require`, du prompt par défaut
+  de `DocumentGenerationGraph` et de la fixture `FakeDocumentLlmProvider`
+  (`= Generated Document`).
+* *Contenu conservé volontairement (données, pas prose)* :
+  - gabarits de sortie `releaseNotes` français (`Nouveautés`, `Téléchargement`,
+    `Résumé`, `Lien Maven Central…`) — contrat produit testé ;
+  - listes de mots-outils français de `TranslationSourceFallbackGuard` /
+    `TextTranslatableClassifier` — données linguistiques ;
+  - diagnostics de réparation `AsciiDocStructureDiagnoser` — pinnés par
+    `ParseRepairPromptTest` ;
+  - en-têtes d'entrée TOC français de `BookTocParser` (`Référence | Sujet /
+    Titre | Page | Fichier`) — format du corpus ;
+  - noms de sections cités entre guillemets dans les KDoc des renderers.
+* *Tests* : 2 assertions alignées sur la fixture anglaise
+  (`DocumentGenerationGraphTest`, `DocumentPluginFunctionalTest`) ; aucun test
+  ajouté/supprimé.
+* *Vérification statique* : `src/main` — 0 commentaire/KDes en français
+  (hors labels cités) ; 0 description de tâche française ; logs/messages
+  français résiduels = 0 hors données listées ci-dessus.
+
+== Gates (Local = Build, Tests = CI)
+
+* `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`,
+  `ktlintCheck`, `validatePlugins` VERTS.
+* **CI `51802176609`** (commit `38e0af0`, 12/12 jobs) : VERTE — Static, Unit,
+  Functional a/b, BDD a/b/c/d/e, Smoke, POM check, SBOM (`publish` skipped car
+  branche `main`).
+
+== Surface consommateur
+
+* Non modifiée (commentaires, descriptions, logs, fixture de test) — aucun bump,
+  aucune publication. Candidat train : non.
+
+== Reste sur DOC-PRO-DOCS
+
+* `dokka` (référence API publiée) + build/publish du docs-site
+  (`docs-site/*.adoc` versionnés S-325, pas encore de tâche/workflow).
+* Hors indicateur de la revue (P1-6 `src/main`) : noms de tests backticks et
+  commentaires français dans `src/test` / `src/functionalTest` (~30-80
+  candidats) — à traiter dans une passe `test` dédiée si souhaité.
+
+== Prochaine session
+
+* `DOC-PRO-DOCS` : Dokka + build/publish docs-site (ou English only `test`).
+* `DOC-PRO-RELEASE` : GitHub Release au tag (jointure SBOM) + en-têtes de licence.
+* `DOC-PRO-SECURITY` : bascule `SafeMode`/`IncludeGuardMode` par défaut (majeure).
+* `DOC-PRO-QUALITY` : ratchet couverture 70→85 %, `catch`/`!!`, `explicitApi`/BCV.
+* `DOC-PRO-ARCH` : dépréciation DSL flat, `AsciidoctorHolder` BuildService.
