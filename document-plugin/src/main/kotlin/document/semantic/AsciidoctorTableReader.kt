@@ -36,6 +36,7 @@ class AsciidoctorTableReader(
             Options
                 .builder()
                 .safe(safeMode)
+                .baseDir(source.absoluteFile.normalize().parentFile)
                 .option("sourcemap", "true")
                 .build()
         val document = AsciidoctorHolder.load(source, options)

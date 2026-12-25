@@ -130,7 +130,16 @@ object DocumentConverter {
         language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
     ): String {
         val format = DocumentFormat.ALL.firstOrNull { it.backend == backend }
-        val options = buildOptions(backend, theme, format, outputFile = null, safeMode = safeMode, language = language)
+        val options =
+            buildOptions(
+                backend,
+                theme,
+                format,
+                outputFile = null,
+                safeMode = safeMode,
+                language = language,
+                sourceFile = source.file,
+            )
         return AsciidoctorHolder.convertFile(source.file, options)
             ?: throw IllegalStateException("AsciidoctorJ produced a null output for ${source.file.name} (backend=$backend)")
     }
@@ -157,7 +166,16 @@ object DocumentConverter {
     ) {
         output.parentFile.mkdirs()
         val format = DocumentFormat.ALL.firstOrNull { it.backend == backend }
-        val options = buildOptions(backend, theme, format, outputFile = output, safeMode = safeMode, language = language)
+        val options =
+            buildOptions(
+                backend,
+                theme,
+                format,
+                outputFile = output,
+                safeMode = safeMode,
+                language = language,
+                sourceFile = source.file,
+            )
         AsciidoctorHolder.convertFile(source.file, options)
         if (backend == "epub3") {
             EpubAccessibilityEnhancer.enhance(output, language)
@@ -184,6 +202,7 @@ object DocumentConverter {
         outputFile: java.io.File?,
         safeMode: SafeMode = SafeMode.SAFE,
         language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
+        sourceFile: java.io.File? = null,
     ): Options {
         val request = conversionRequest(backend, theme, format, outputFile, safeMode, language)
         val builder =
@@ -193,6 +212,11 @@ object DocumentConverter {
                 .safe(request.safeMode)
                 .standalone(request.standalone)
                 .option("sourcemap", request.sourcemap.toString())
+
+        // SafeMode.SAFE jails filesystem access to a base directory: anchor it
+        // on the common ancestor of the source and output so conversions to a
+        // build/ output directory work while includes stay confined to the tree.
+        computeSafeBaseDir(sourceFile, request.outputFile)?.let { builder.baseDir(it) }
 
         if (request.outputFile != null) {
             builder.toFile(request.outputFile)
@@ -223,6 +247,20 @@ object DocumentConverter {
      * @param outputFile the output file (null -> in-memory String conversion)
      * @param safeMode the AsciidoctorJ safe-mode guard (UNSAFE/SERVER/SECURE)
      */
+    private fun computeSafeBaseDir(
+        sourceFile: java.io.File?,
+        outputFile: java.io.File?,
+    ): java.io.File? {
+        val sourceDir = sourceFile?.absoluteFile?.normalize()?.parentFile ?: return outputFile?.absoluteFile?.normalize()?.parentFile
+        val outputDir = outputFile?.absoluteFile?.normalize()?.parentFile ?: return sourceDir
+        var common = sourceDir.toPath()
+        val target = outputDir.toPath()
+        while (!target.startsWith(common)) {
+            common = common.parent ?: return null
+        }
+        return common.toFile()
+    }
+
     internal fun conversionRequest(
         backend: String,
         theme: DocumentTheme,
