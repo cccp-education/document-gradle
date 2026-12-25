@@ -1,6 +1,17 @@
 = BACKLOG — Document Gradle (New Orleans 🟢)
 :toc:
 
+== ✅ DOC-PRO-RELEASE (P2-4) — SPDX/Apache + Spotless + NOTICE (S-331, 2026-12-25)
+
+* `// SPDX-License-Identifier: Apache-2.0` sur 463 sources Kotlin
+  (`src/**/*.kt`) + 4 scripts Gradle ; aucun autre changement.
+* Spotless `8.12.0` (`licenseHeaderFile` `gradle/license-header.txt`),
+  `spotlessCheck` câblé dans `check` et `ci/run.sh fast` (job Static).
+* `NOTICE` créé ; `CONTRIBUTING.md` § License ; CHANGELOG `[Unreleased]` ;
+  lockfiles (668 entrées) + verification-metadata rafraîchis (Spotless).
+* CI `51821250152` verte (14/14 jobs).
+* Reste `DOC-PRO-RELEASE` : audit automatisé des licences de dépendances en CI.
+
 == ✅ DOC-PRO-RELEASE (P2-3) — GitHub Release au tag + SBOM + SemVer (S-330, 2026-12-25)
 
 * Job `publish` (tag `v*`) : `permissions: contents: write` ; étape API REST

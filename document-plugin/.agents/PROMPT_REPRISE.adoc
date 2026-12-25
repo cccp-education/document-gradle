@@ -1,38 +1,38 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
-:session: 330
+:session: 331
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-25
-:etat: ✅ S-330 — **DOC-PRO-RELEASE P2-3 : GitHub Release au tag + SBOM + SemVer** (CI `51816451797` verte 14/14)
+:etat: ✅ S-331 — **DOC-PRO-RELEASE P2-4 : SPDX/Apache + Spotless + NOTICE** (CI `51821250152` verte 14/14)
 :epic_actif: DOC-PRO-* (revue `CODE_REVIEW_PROFESSIONAL_READINESS.adoc`) — Sprints 2→4
-:epic_suivant: poursuite DOC-PRO-* (P2-4 licences, SafeMode defaults majeure, ratchet couverture, `explicitApi`/BCV, DSL flat, observabilité CI)
+:epic_suivant: DOC-PRO-CI observabilité + DOC-TEST-PERF US-6 KPI ; puis licence audit, SafeMode defaults, couverture, DSL flat
 
-== Session 330 — GitHub Release au tag + SBOM (2026-12-25)
+== Session 331 — SPDX headers + Spotless + NOTICE (2026-12-25)
 
-* Job `publish` (tag `v*`) : `permissions: contents: write` + étape API REST
-  (`curl` + `jq`) qui crée/actualise la GitHub Release (corps = section
-  `CHANGELOG.md` de la version) et joint le SBOM
-  `document-plugin-X.Y.Z.cdx.json` (idempotent : PATCH release existante,
-  remplacement de l'asset).
-* `CONTRIBUTING.md` § Releasing and versioning (SemVer, procédure tag,
-  `releaseNotesGenerate`, migration/dépréciation DSL flat) ; CHANGELOG
-  `[Unreleased]`.
-* CI `51816451797` verte (14/14 jobs).
+* `// SPDX-License-Identifier: Apache-2.0` sur 463 sources Kotlin + 4 scripts
+  Gradle (diff = +1 ligne/fichier) ; enforcement Spotless 8.12.0
+  (`licenseHeaderFile` `gradle/license-header.txt`), `spotlessCheck` dans
+  `check` et `ci/run.sh fast`.
+* `NOTICE` créé ; `CONTRIBUTING.md` § License ; CHANGELOG `[Unreleased]`.
+* Lockfiles (668 entrées) + `verification-metadata.xml` rafraîchis (Spotless) ;
+  `~/.m2` `okio:3.6.0` retiré (backup `/tmp/opencode/backup-m2/okio-3.6.0`)
+  pour aligner la résolution locale sur CI.
+* CI `51821250152` verte (14/14 jobs).
 
 == Jalons antérieurs (détails dans `.agents/sessions/`)
 
-* S-329 — DOC-PRO-DOCS TERMINÉ : docs-site `buildDocsSite`, Dokka, fix réel
+* S-330 — DOC-PRO-RELEASE P2-3 : GitHub Release au tag + SBOM + SemVer
+  (CI `51816451797`).
+* S-329 — DOC-PRO-DOCS TERMINÉ : docs-site, Dokka, fix réel
   `batchConvertDocuments` (CI `51813720566`, 14/14).
-* S-328 — DOC-PRO-QUALITY P1-4 : `!!` 10→0, `catch(Exception)` 19→9
-  (CI `51812077821`).
+* S-328 — DOC-PRO-QUALITY P1-4 : `!!` 10→0, `catch(Exception)` 19→9 (CI `51812077821`).
 * S-327 — DOC-PRO-DOCS P1-6 : English only `src/main` (CI `51802176609`).
 * S-326 — DOC-PRO-SECURITY P0-4 : verification, lockfiles, SBOM, fix Portal CI
   (CI `51789593482`) ; PR #10 fermée.
-* S-325 — Dependabot durci + docs-site sources + CorpusDirectoryTest.
 
 == Règles
 
-* `foundry/public` : Local = Build (compiles, ktlint, validatePlugins,
-  `build -x test`), Tests = CI (workflow_dispatch / tag).
+* `foundry/public` : Local = Build (compiles, ktlint, spotlessCheck,
+  validatePlugins, `build -x test`), Tests = CI (workflow_dispatch / tag).
 * Zéro Python ; English only code/tests/features ; zéro secret ; zéro chemin
   personnel (corpus via `-Pdocument.corpus.dir`).
 * Supply-chain : ne jamais désactiver la vérification ; après bump de

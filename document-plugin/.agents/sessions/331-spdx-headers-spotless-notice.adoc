@@ -1,0 +1,52 @@
+= Session 331 — DOC-PRO-RELEASE P2-4 : en-têtes SPDX/Apache-2.0 + Spotless + NOTICE
+:session: 331
+:date: 2026-12-25
+:epic: DOC-PRO-RELEASE (P2-4)
+:statut: ✅ TERMINÉ (CI `51821250152` verte, 14/14 jobs)
+
+== Fait
+
+* *En-têtes SPDX/Apache-2.0* : `// SPDX-License-Identifier: Apache-2.0` en tête
+  des **463 sources Kotlin** (`src/**/*.kt`) + 4 scripts Gradle
+  (`build.gradle.kts`, `settings.gradle.kts` racine et plugin) ; aucun autre
+  changement (`git diff` = +1 ligne par fichier, 0 suppression).
+* *Enforcement* : plugin `com.diffplug.spotless 8.12.0`, format `kotlin`,
+  `licenseHeaderFile("gradle/license-header.txt")` ; `spotlessCheck` câblé dans
+  `check` et dans `ci/run.sh fast` (job CI `static`) ; `spotlessApply` disponible.
+* *`NOTICE`* créé (Apache-2.0, inventaire SBOM par release).
+* *Documentation* : `CONTRIBUTING.md` § License (politique en-têtes + commande
+  Spotless), `CHANGELOG.md` `[Unreleased]` (P2-4).
+* *Supply-chain* : lockfiles (668 entrées) + `verification-metadata.xml`
+  (414 Ko, résolution CI-fidèle `mavenLocal` vide, `verify-metadata=false`)
+  rafraîchis pour le plugin Spotless ; `~/.m2` `okio:3.6.0` (POM-only sans
+  `.module`, divergent de la résolution CI) sauvegardé
+  `/tmp/opencode/backup-m2/okio-3.6.0` puis retiré de `mavenLocal`.
+
+== Gates (Local = Build, Tests = CI)
+
+* `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`,
+  `ktlintCheck`, `spotlessCheck`, `validatePlugins`,
+  `dokkaGeneratePublicationHtml`, `cyclonedxDirectBom` VERTS.
+* **CI `51821250152`** (commit `83b2b2c`, 14/14 jobs) : VERTE — Static (dont
+  `spotlessCheck`), Unit, Functional a/b, BDD a/b/c/d/e, Smoke, POM check,
+  SBOM, API docs, Docs site.
+
+== Surface consommateur
+
+* Non modifiée (en-têtes/build/CI/docs) — aucun bump, aucune publication.
+  Candidat train : non.
+
+== Reste sur DOC-PRO-RELEASE
+
+* Audit automatisé des licences des dépendances en CI (allowlist / rapport) —
+  seule piste P2-4 non traitée ; l'inventaire de dépendances est le SBOM joint
+  aux releases et les versions suivent le train `workspace-bom`.
+
+== Prochaine session
+
+* `DOC-PRO-CI` P2-5 + `DOC-TEST-PERF` US-6 : observabilité (rapports JUnit +
+  summaries) / KPI.
+* `DOC-PRO-RELEASE` : audit licences dépendances (optionnel).
+* `DOC-PRO-SECURITY` : bascule `SafeMode`/`IncludeGuardMode` par défaut (majeure).
+* `DOC-PRO-QUALITY` : ratchet couverture 70→85 %, `explicitApi`/BCV.
+* `DOC-PRO-ARCH` : dépréciation DSL flat, `AsciidoctorHolder` BuildService.
