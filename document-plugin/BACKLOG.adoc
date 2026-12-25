@@ -1,6 +1,28 @@
 = BACKLOG — Document Gradle (New Orleans 🟢)
 :toc:
 
+== ✅ DOC-PRO-ARCH (P1-3) — Runtime AsciidoctorJ en Gradle BuildService (S-335, 2026-12-25)
+
+* `AsciidoctorHolder` (object singleton, lock `synchronized`, provider mutable de
+  test) supprimé ; remplacé par `AsciidoctorOperations` (port public) +
+  `AsciidoctorRuntime` (factory injectée par constructeur, `close()` →
+  `shutdown()`) + `AsciidoctorBuildService` (`BuildService<Params>`,
+  `AutoCloseable`, `SERVICE_NAME=documentAsciidoctor`, `maxParallelUsages=1`).
+* `DocumentPlugin` enregistre le service ; les 5 tâches consommatrices
+  (`ConvertDocumentTask`, `ExportDeckHandoutTask`, `PublishBookAllLanguagesTask`,
+  `BatchConvertDocumentsTask`, `CollectTableSemanticsTask`) portent
+  `@ServiceReference(AsciidoctorBuildService.SERVICE_NAME)` — auto-injection
+  Gradle (fallback standalone pour une tâche enregistrée manuellement).
+* `DocumentConverter` API publique inchangée ; surcharges `internal` avec
+  `AsciidoctorOperations` ; `AsciidoctorTableReader` constructeur
+  `internal (safeMode, service)`.
+* Tests : `AsciidoctorRuntimeTest` (3 UT) + `AsciidoctorBuildServiceFunctionalTest`
+  (2 FT) ; `AsciidoctorHolderTest` supprimé. TestKit : `~/.gradle-testkit` +
+  heap 1 GiB (configuration time, config-cache safe).
+* `CHANGELOG.md` (`[Unreleased]` / Changed).
+* CI `51839275948` verte (14/14 jobs). **DOC-PRO-ARCH TERMINÉ** (P1-2 S-333,
+  P1-3 S-335).
+
 == ✅ DOC-PRO-ARCH (P1-2) — Dépréciation DSL plat, blocs imbriqués canoniques (S-333, 2026-12-25)
 
 * Conventions inversées (`DocumentDslDefaults`) : les tâches lisent
@@ -10,7 +32,8 @@
 * `docs-site/migration.adoc` (Unreleased + plan de retrait majeure),
   `CONTRIBUTING.md`, `CHANGELOG.md` (`Changed`).
 * CI `51823676989` verte (14/14 jobs).
-* Reste `DOC-PRO-ARCH` (P1-3) : `AsciidoctorHolder` singleton → `BuildService`.
+* `DOC-PRO-ARCH` (P1-3) ✅ TERMINÉ (S-335) : `AsciidoctorHolder` singleton →
+  `AsciidoctorBuildService`.
 
 == ✅ DOC-PRO-CI (P2-5) — Observabilité JUnit + KPI (S-332, 2026-12-25)
 

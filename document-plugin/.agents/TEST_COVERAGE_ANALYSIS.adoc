@@ -2041,3 +2041,13 @@ Tests alignés sur les nouveaux défauts :
 explicite en `SafeMode.UNSAFE`), `DocumentConverterTest` (SAFE),
 `ValidateDocumentTaskFunctionalTest` (scénario OFF explicite). Aucun test
 supprimé. Preuve : CI `51826458539` verte (14/14 jobs).
+
+== Session 335 (2026-12-25) — DOC-PRO-ARCH P1-3 : AsciidoctorJ runtime BuildService
+
+Tests modifiés : `AsciidoctorHolderTest` (1 UT) supprimé et remplacé par
+`AsciidoctorRuntimeTest` (3 UT : réutilisation de l'instance, `close()` →
+`shutdown()` → récréation, délégation du BuildService) + nouveau
+`AsciidoctorBuildServiceFunctionalTest` (2 FT TestKit : service enregistré sous
+`documentAsciidoctor` + injection `@ServiceReference` sur la tâche, conversion
+HTML de bout en bout). Aucune couverture retirée (net +4 tests). Preuve : CI
+`51839275948` verte (14/14 jobs).

@@ -1,23 +1,33 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
-:session: 334
+:session: 335
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-25
-:etat: ✅ S-334 — **DOC-PRO-SECURITY TERMINÉ : défauts sûrs SafeMode.SAFE + IncludeGuardMode.LENIENT** (CI `51826458539` verte 14/14)
+:etat: ✅ S-335 — **DOC-PRO-ARCH P1-3 TERMINÉ : runtime AsciidoctorJ en Gradle BuildService** (CI `51839275948` verte 14/14 jobs)
 :epic_actif: DOC-PRO-* (revue `CODE_REVIEW_PROFESSIONAL_READINESS.adoc`) — Sprint 3→4
-:epic_suivant: DOC-PRO-ARCH P1-3 (AsciidoctorHolder BuildService) ; puis couverture/BCV, audit licences, package majeure, DOC-I18N-OUTPUT, DOC-PLANTUML-DELEGATE
+:epic_suivant: DOC-PRO-QUALITY (ratchet couverture 70→85 %, `explicitApi`/BCV, `ConversionOptions`) ; puis DOC-PRO-CI, DOC-PRO-RELEASE, DOC-I18N-OUTPUT, DOC-PLANTUML-DELEGATE
 
-== Session 334 — Défauts sûrs SafeMode/IncludeGuard (2026-12-25)
+== Session 335 — AsciidoctorJ runtime en BuildService (2026-12-25)
 
-* Défauts : `SafeMode.SAFE` (ex UNSAFE), `IncludeGuardMode.LENIENT` (ex OFF),
-  opt-out explicite documenté ; `baseDir` de jail ancré sur l'ancêtre commun
-  source ↔ sortie (`DocumentConverter.computeSafeBaseDir`) et sur le dossier
-  source (`AsciidoctorTableReader`).
-* Docs `SECURITY.md`, `validation.adoc`, `migration.adoc`, README plugin,
-  CHANGELOG ; tests features/FT/UT alignés (défauts + opt-out explicite).
-* CI `51826458539` verte (14/14 jobs). **DOC-PRO-SECURITY TERMINÉ.**
+* `AsciidoctorHolder` (singleton, provider mutable) supprimé ; `DocumentPlugin`
+  enregistre `AsciidoctorBuildService` (`SERVICE_NAME=documentAsciidoctor`,
+  `maxParallelUsages=1`) ; les 5 tâches consommatrices portent
+  `@ServiceReference(AsciidoctorBuildService.SERVICE_NAME)` (auto-injection
+  Gradle, fallback standalone pour tâche manuelle).
+* `AsciidoctorOperations` (port public) + `AsciidoctorRuntime` (factory injectée
+  par constructeur, `close()` → `shutdown()`) ; `DocumentConverter` garde son
+  API publique (surcharges `internal` avec `AsciidoctorOperations`).
+* Tests : `AsciidoctorRuntimeTest` (3 UT) + `AsciidoctorBuildServiceFunctionalTest`
+  (2 FT) ; `AsciidoctorHolderTest` supprimé.
+* TestKit : `org.gradle.testkit.dir=~/.gradle-testkit` +
+  `gradle.properties` (`org.gradle.jvmargs=-Xmx1g`) écrit au configuration time
+  (le JRuby par build démarre à froid dans chaque nested build ; un `doFirst`
+  cassait le configuration cache).
+* CI `51839275948` verte (commit `afb5e66`, 14/14 jobs). Docs : CHANGELOG.
 
 == Jalons antérieurs (détails dans `.agents/sessions/`)
 
+* S-334 — DOC-PRO-SECURITY P0-3 : défauts sûrs `SafeMode.SAFE` +
+  `IncludeGuardMode.LENIENT` (CI `51826458539`).
 * S-333 — DOC-PRO-ARCH P1-2 : DSL plat déprécié, blocs imbriqués canoniques
   (CI `51823676989`).
 * S-332 — DOC-PRO-CI P2-5 + DOC-TEST-PERF US-6 : observabilité JUnit + KPI
@@ -28,11 +38,6 @@
   (CI `51816451797`).
 * S-329 — DOC-PRO-DOCS TERMINÉ : docs-site, Dokka, fix réel
   `batchConvertDocuments` (CI `51813720566`).
-* S-328 — DOC-PRO-QUALITY P1-4 : `!!` 10→0, `catch(Exception)` 19→9
-  (CI `51812077821`).
-* S-327 — DOC-PRO-DOCS P1-6 : English only `src/main` (CI `51802176609`).
-* S-326 — DOC-PRO-SECURITY P0-4 : verification, lockfiles, SBOM, fix Portal CI
-  (CI `51789593482`) ; PR #10 fermée.
 
 == Règles
 
@@ -42,5 +47,7 @@
   personnel (corpus via `-Pdocument.corpus.dir`).
 * Supply-chain : ne jamais désactiver la vérification ; après bump de
   dépendance/BOM, rafraîchir locks + metadata (voir `CONTRIBUTING.md`).
-* Backlog restant : `DOC-FPA-PUBLISH-0` STANDBY (corpus A1) ; `DOC-PRO-*`
-  partiels (cf. `BACKLOG.adoc` et `CODE_REVIEW_PROFESSIONAL_READINESS.adoc`).
+* Backlog restant : `DOC-PRO-QUALITY` (couverture/BCV), `DOC-PRO-CI` (PR gate,
+  package majeure), `DOC-PRO-RELEASE` (audit licences), `DOC-I18N-OUTPUT` US-3/4
+  (bloqué `CB-I18N-SAFETY`), `DOC-PLANTUML-DELEGATE` US-4/5 (cross-borough),
+  `DOC-FPA-PUBLISH-0` STANDBY (corpus A1), `GBL-010` cross-borough.

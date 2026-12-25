@@ -161,3 +161,23 @@
 * DOC-PRO-ARCH P1-3 : AsciidoctorHolder BuildService.
 * DOC-PRO-RELEASE : audit licences dépendances.
 * DOC-PRO-QUALITY : ratchet couverture 70→85 %, explicitApi/BCV.
+
+== Session 335 — 2026-12-25 — DOC-PRO-ARCH P1-3 : runtime AsciidoctorJ en BuildService ✅
+
+=== Fait
+* `AsciidoctorHolder` supprimé au profit de `AsciidoctorBuildService` (Gradle
+  `BuildService` + `AutoCloseable`, `SERVICE_NAME=documentAsciidoctor`,
+  `maxParallelUsages=1`) ; `@ServiceReference` sur les 5 tâches consommatrices
+  (fallback standalone pour tâche manuelle).
+* `AsciidoctorOperations` + `AsciidoctorRuntime` (factory injectée, `close()` →
+  `shutdown()`) ; `DocumentConverter` API publique préservée ; tests
+  `AsciidoctorRuntimeTest` (3 UT) + `AsciidoctorBuildServiceFunctionalTest` (2 FT).
+* TestKit home `~/.gradle-testkit` + heap 1 GiB (configuration time, config-cache
+  safe). CI `51839275948` verte (14/14 jobs). Rapport
+  `.agents/sessions/335-asciidoctor-build-service.adoc`.
+
+=== Prochaine session
+* DOC-PRO-QUALITY : ratchet couverture 70→85 %, explicitApi/BCV, ConversionOptions.
+* DOC-PRO-CI : PR gate (validation manuelle conservée par gouvernance), package
+  `education.cccp.document` (majeure).
+* DOC-PRO-RELEASE : audit automatisé des licences de dépendances.

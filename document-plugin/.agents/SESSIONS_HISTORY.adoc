@@ -829,3 +829,21 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
   validation, migration, README, CHANGELOG ; tests alignés.
 * CI `51826458539` verte (14/14 jobs). Rapport
   `.agents/sessions/334-secure-defaults-safemode-includeguard.adoc`.
+
+== Session 335 (2026-12-25) — DOC-PRO-ARCH P1-3 : runtime AsciidoctorJ en BuildService ✅ TERMINÉ
+
+* `AsciidoctorHolder` (singleton + provider mutable) supprimé ;
+  `AsciidoctorBuildService` (`BuildService<Params>`, `AutoCloseable`,
+  `SERVICE_NAME=documentAsciidoctor`, `maxParallelUsages=1`) injecté par
+  `@ServiceReference` dans `ConvertDocumentTask`, `ExportDeckHandoutTask`,
+  `PublishBookAllLanguagesTask`, `BatchConvertDocumentsTask`,
+  `CollectTableSemanticsTask` (fallback standalone pour tâche manuelle).
+* `AsciidoctorOperations` (port public) + `AsciidoctorRuntime` (factory injectée
+  par constructeur, `close()` → `shutdown()`) ; `DocumentConverter` API publique
+  préservée (surcharges `internal`) ; `AsciidoctorTableReader` constructeur
+  `internal (safeMode, service)`.
+* Tests : `AsciidoctorRuntimeTest` (3 UT) + `AsciidoctorBuildServiceFunctionalTest`
+  (2 FT) ; `AsciidoctorHolderTest` supprimé. TestKit home `~/.gradle-testkit`
+  + heap 1 GiB (configuration time, config-cache safe).
+* CI `51839275948` verte (14/14 jobs). Rapport
+  `.agents/sessions/335-asciidoctor-build-service.adoc`.

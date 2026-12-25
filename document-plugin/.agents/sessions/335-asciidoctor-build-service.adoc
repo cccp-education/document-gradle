@@ -1,0 +1,69 @@
+= Session 335 — DOC-PRO-ARCH P1-3 : runtime AsciidoctorJ en Gradle BuildService
+:session: 335
+:date: 2026-12-25
+:epic: DOC-PRO-ARCH (P1-3)
+:statut: ✅ TERMINÉ (CI `51839275948` verte, 14/14 jobs)
+
+== Fait
+
+* *Fin du singleton global* : `AsciidoctorHolder` (object `internal`, lock
+  `synchronized`, provider mutable de test) est supprimé.
+* *Nouveau port + runtime* :
+  - `document.AsciidoctorOperations` (interface publique : `convertFile`, `load`) ;
+  - `document.AsciidoctorRuntime` (instance `Asciidoctor` lazy, `close()` →
+    `shutdown()` best-effort, factory injectée par constructeur = seam de test) ;
+  - `document.AsciidoctorBuildService` (`BuildService<Params>`, `AutoCloseable`,
+    `SERVICE_NAME = "documentAsciidoctor"`, runtime lazy par build, `close()` en
+    fin de build).
+* *Injection Gradle* : `DocumentPlugin` enregistre le service
+  (`registerAsciidoctorService`, `maxParallelUsages = 1`). Les cinq tâches
+  consommatrices portent `@get:ServiceReference(AsciidoctorBuildService.SERVICE_NAME)`
+  (`ConvertDocumentTask`, `ExportDeckHandoutTask`, `PublishBookAllLanguagesTask`,
+  `BatchConvertDocumentsTask`, `CollectTableSemanticsTask`) — auto-injection
+  Gradle, fallback runtime standalone pour une tâche enregistrée manuellement.
+* *API publique préservée* : `DocumentConverter` garde ses signatures ; les
+  surcharges `internal` acceptent `AsciidoctorOperations` et les tâches passent
+  le service. `AsciidoctorTableReader` : constructeur public `(safeMode)` +
+  constructeur `internal (safeMode, service)`.
+* *Tests* : `AsciidoctorRuntimeTest` (3 UT : réutilisation de l'instance,
+  `close()` → shutdown → recréation, délégation du BuildService) ;
+  `AsciidoctorBuildServiceFunctionalTest` (2 FT TestKit : service enregistré +
+  injection `@ServiceReference` sur la tâche, conversion de bout en bout) ;
+  `AsciidoctorHolderTest` supprimé (remplacé).
+* *TestKit* : le runtime par build démarre JRuby à froid dans chaque build
+  imbriqué ; `org.gradle.testkit.dir` pointe sur `~/.gradle-testkit` avec
+  `gradle.properties` (`org.gradle.jvmargs=-Xmx1g`, metaspace 512m) écrit au
+  configuration time (un `doFirst` cassait la sérialisation configuration cache).
+* `CHANGELOG.md` (`[Unreleased]` / Changed).
+
+== Gates (Local = Build, Tests = CI)
+
+* `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`,
+  `ktlintCheck`, `spotlessCheck`, `validatePlugins`, `assemble` VERTS.
+* **CI `51839275948`** (commit `afb5e66`) : **VERTE 14/14 jobs** (Static, Unit,
+  Functional a/b, BDD a/b/c/d/e, Smoke, POM check, SBOM, API docs, Docs site ;
+  Publish skipped sans tag).
+* Runs intermédiaires rouges (diagnostic conservé) : `51834452114` — résolution
+  transitive du plugin nmcp en échec + thrash GC/OOM du daemon TestKit (heap
+  512 MiB) dû au JRuby froid par build ; `51838697648` — échec de stockage
+  configuration cache (lambda `doFirst`). Corrigés : auto-injection
+  `@ServiceReference` pure, heap TestKit 1 GiB, écriture au configuration time.
+
+== Surface consommateur
+
+* *Modifiée (additive)* : nouveaux types publics `AsciidoctorOperations`,
+  `AsciidoctorRuntime`, `AsciidoctorBuildService` ; propriété
+  `asciidoctorService` (`@ServiceReference`) sur les tâches de conversion et
+  `collectTableSemantics` ; runtime par build fermé en fin de build.
+  Candidat train : oui (release `0.0.50` avec note). Aucun bump/publication
+  exécuté (décision pilote).
+
+== Prochaine session
+
+* `DOC-PRO-QUALITY` : ratchet couverture 70 → 85 %, `explicitApi`/BCV, option
+  `ConversionOptions`.
+* Puis `DOC-PRO-CI` (PR gate, package `education.cccp.document` — majeure),
+  `DOC-PRO-RELEASE` (audit licences dépendances), `DOC-I18N-OUTPUT` US-3/4
+  (bloqué par `CB-I18N-SAFETY` absent côté codebase),
+  `DOC-PLANTUML-DELEGATE` US-4/5 (cross-borough bakery + corpus),
+  `DOC-FPA-PUBLISH-0` STANDBY (corpus A1), `GBL-010` cross-borough.
