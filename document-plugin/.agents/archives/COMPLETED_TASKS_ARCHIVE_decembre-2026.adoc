@@ -204,3 +204,22 @@
   ordre pilote).
 * DOC-PRO-RELEASE : audit automatisé des licences de dépendances en CI.
 * DOC-PRO-DOCS (reliquat) : déploiement Pages hébergé, English only tests.
+
+== Session 337 — 2026-12-25 — DOC-PRO-RELEASE TERMINÉ : audit licences dépendances ✅
+
+=== Fait
+* SBOM CycloneDX enrichi des licences (`includeMetadataResolution = true`,
+  `verification-metadata.xml` +18 lignes de POM de métadonnées).
+* `ci/license-allowlist.txt` + `ci/license-exceptions.txt` (2 exemptions
+  revues : isorelax sans licence POM, plantuml GPL runtime de validation) +
+  `ci/license-audit.sh` : 409 composants, 407 autorisés, 2 exemptés,
+  0 violation.
+* CI : étape `Audit dependency licenses` dans le job `SBOM`
+  (`ci/run.sh licenseAudit`) ; `51863680584` verte (14/14). CONTRIBUTING +
+  CHANGELOG. Rapport `.agents/sessions/337-dependency-license-audit.adoc`.
+
+=== Prochaine session
+* DOC-PRO-CI : PR gate (validation manuelle conservée par gouvernance),
+  renommage `education.cccp.document` (majeure — publier 0.0.50 avant sur
+  ordre pilote).
+* DOC-PRO-DOCS (reliquat) : déploiement Pages hébergé, English only tests.

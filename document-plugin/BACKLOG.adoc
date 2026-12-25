@@ -1,6 +1,23 @@
 = BACKLOG — Document Gradle (New Orleans 🟢)
 :toc:
 
+== ✅ DOC-PRO-RELEASE (P2-4) — Audit automatisé des licences de dépendances (S-337, 2026-12-25)
+
+* SBOM CycloneDX enrichi des licences POM
+  (`includeMetadataResolution = true`) ; `verification-metadata.xml` +18 lignes
+  (POM de métadonnées, `verify-metadata=false` conservé).
+* `ci/license-allowlist.txt` (Apache-2.0, MIT, BSD-2/3/4, 0BSD, ISC, CC0-1.0,
+  EPL-1.0/2.0, LGPL-2.1, LGPL-2.1-or-later, GPL-2.0-with-classpath-exception,
+  MPL-2.0, W3C, SAX-PD, Unicode/ICU, Bouncy Castle) + `ci/license-exceptions.txt`
+  (2 revues explicites : `isorelax` sans licence POM ; `net.sourceforge.plantuml:plantuml`
+  GPL runtime de validation — revue conformité avant distribution commerciale).
+* `ci/license-audit.sh` (jq) : 409 composants — 407 autorisés, 2 exemptés,
+  0 violation ; `ci/run.sh licenseAudit` + étape `Audit dependency licenses` du
+  job CI `SBOM` (bloque `publish` via `needs`).
+* `CONTRIBUTING.md` + `CHANGELOG.md`.
+* CI `51863680584` verte (14/14 jobs). **DOC-PRO-RELEASE TERMINÉ** (P0-5 S-326,
+  P2-3 S-330, P2-4 S-331 + S-337).
+
 == ✅ DOC-PRO-QUALITY (P0-2/P1-5) — Ratchet couverture 85 %, explicitApi/ABI, ConversionOptions (S-336, 2026-12-25)
 
 * *Explicit API strict* : `compileKotlin` (main) en `-Xexplicit-api=strict` —
@@ -83,7 +100,8 @@
 * `NOTICE` créé ; `CONTRIBUTING.md` § License ; CHANGELOG `[Unreleased]` ;
   lockfiles (668 entrées) + verification-metadata rafraîchis (Spotless).
 * CI `51821250152` verte (14/14 jobs).
-* Reste `DOC-PRO-RELEASE` : audit automatisé des licences de dépendances en CI.
+* `DOC-PRO-RELEASE` ✅ TERMINÉ (S-337) : audit automatisé des licences de
+  dépendances en CI.
 
 == ✅ DOC-PRO-RELEASE (P2-3) — GitHub Release au tag + SBOM + SemVer (S-330, 2026-12-25)
 

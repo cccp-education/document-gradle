@@ -864,3 +864,14 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
   corrigé + shard functional b.
 * CI `51861194015` (14/14) + coverage `51861197920` vertes. Rapport
   `.agents/sessions/336-doc-pro-quality-explicit-api-coverage.adoc`.
+
+== Session 337 (2026-12-25) — DOC-PRO-RELEASE TERMINÉ : audit licences dépendances ✅ TERMINÉ
+
+* `cyclonedxDirectBom` active `includeMetadataResolution` (licences dans le
+  SBOM) ; `verification-metadata.xml` +18 lignes (POM de métadonnées).
+* `ci/license-allowlist.txt` + `ci/license-exceptions.txt` (isorelax sans
+  licence POM ; plantuml GPL runtime de validation) + `ci/license-audit.sh` —
+  409 composants, 407 autorisés, 2 exemptés, 0 violation.
+* Job CI `SBOM` : étape `Audit dependency licenses` (`ci/run.sh licenseAudit`).
+  CI `51863680584` verte (14/14). Rapport
+  `.agents/sessions/337-dependency-license-audit.adoc`.

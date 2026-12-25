@@ -1,0 +1,53 @@
+= Session 337 — DOC-PRO-RELEASE P2-4 : audit automatisé des licences de dépendances
+:session: 337
+:date: 2026-12-25
+:epic: DOC-PRO-RELEASE (P2-4)
+:statut: ✅ TERMINÉ (CI `51863680584` verte, 14/14 jobs)
+
+== Fait
+
+* *SBOM enrichi* : `cyclonedxDirectBom` active `includeMetadataResolution =
+  true` — chaque composant CycloneDX porte désormais ses licences (issues des
+  POM). `verification-metadata.xml` complété (+18 lignes : 6 POM de BOM/metadata
+  résolus par l'enrichissement, `verify-metadata=false` conservé).
+* *Politique* : `ci/license-allowlist.txt` (Apache-2.0, MIT, BSD-2/3/4, 0BSD,
+  ISC, CC0-1.0, EPL-1.0/2.0, LGPL-2.1, LGPL-2.1-or-later,
+  GPL-2.0-with-classpath-exception, MPL-2.0, W3C, SAX-PD, Unicode/ICU, Bouncy
+  Castle) + `ci/license-exceptions.txt` (2 revues explicites : `isorelax`
+  sans licence POM ; `net.sourceforge.plantuml:plantuml` GPL, dépendance
+  transitive runtime de plantuml-plugin pour la validation DOC-PLANTUML-VALIDATE,
+  revue conformité avant distribution commerciale).
+* *Audit* : `ci/license-audit.sh` lit le SBOM (jq), accepte un composant si au
+  moins une de ses licences est autorisée, sinon exempté explicitement, sinon
+  violation (licence absente ou non autorisée) → exit 1. Câblé dans
+  `ci/run.sh licenseAudit` et dans le job CI `SBOM` (`Audit dependency
+  licenses`, bloque `publish` via `needs`).
+* *Résultat* : **409 composants — 407 autorisés, 2 exemptés, 0 violation**.
+* `CONTRIBUTING.md` (supply-chain) et `CHANGELOG.md` (`[Unreleased]`).
+
+== Gates (Local = Build, Tests = CI)
+
+* `bash -n ci/license-audit.sh` + `ci/run.sh licenseAudit` VERTS ;
+  `cyclonedxDirectBom` VERT (SBOM avec licences).
+* **CI `51863680584`** (commit `378fde8`, `test.yml`) : **VERTE 14/14 jobs** —
+  le job `SBOM (CycloneDX)` inclut l'étape d'audit des licences.
+
+== Surface consommateur
+
+* *Non modifiée* (outillage CI/release uniquement ; `gradle/verification-metadata.xml`
+  complété pour les POM de métadonnées). Candidat train : non (pas de bump).
+
+== Bilan DOC-PRO-RELEASE
+
+* P0-5 Portal en CI ✅ (S-326), P2-3 GitHub Release + SBOM + SemVer ✅ (S-330),
+  P2-4 SPDX/Spotless/NOTICE ✅ (S-331) + audit licences ✅ (S-337).
+  **EPIC DOC-PRO-RELEASE TERMINÉ.**
+
+== Prochaine session
+
+* `DOC-PRO-CI` : PR gate (validation manuelle conservée par gouvernance),
+  renommage `education.cccp.document` (majeure — publier `0.0.50` avant, sur
+  ordre pilote).
+* `DOC-PRO-DOCS` (reliquat) : déploiement hébergé Pages, English only tests.
+* `DOC-PLANTUML-DELEGATE` US-4/5 (cross-borough bakery + corpus), `GBL-010`,
+  `DOC-I18N-OUTPUT` US-3/4 (`CB-I18N-SAFETY`), `DOC-FPA-PUBLISH-0` STANDBY.
