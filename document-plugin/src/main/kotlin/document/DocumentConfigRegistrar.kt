@@ -4,20 +4,18 @@ package document
 import document.batch.BatchConvertDocumentsTask
 import document.template.ApplyDocumentTemplateTask
 import org.gradle.api.Project
-import org.gradle.api.provider.Provider
 
 /** DOC-PRO-ARCH — configuration, templates, notes and batch registrations. */
 internal object DocumentConfigRegistrar {
     fun register(
         project: Project,
         ext: DocumentExtension,
-        asciidoctorService: Provider<AsciidoctorBuildService>,
     ) {
         registerSerializeDocumentConfig(project, ext)
         registerDeserializeDocumentConfig(project, ext)
         registerReleaseNotesGenerate(project, ext)
         registerApplyDocumentTemplate(project, ext)
-        registerBatchConvertDocuments(project, ext, asciidoctorService)
+        registerBatchConvertDocuments(project, ext)
     }
 
     fun registerSerializeDocumentConfig(
@@ -206,7 +204,6 @@ internal object DocumentConfigRegistrar {
     fun registerBatchConvertDocuments(
         project: Project,
         ext: DocumentExtension,
-        asciidoctorService: Provider<AsciidoctorBuildService>,
     ) {
         project.tasks.register("batchConvertDocuments", BatchConvertDocumentsTask::class.java) { task ->
             task.group = "document"
@@ -227,8 +224,6 @@ internal object DocumentConfigRegistrar {
                     .map { it.toBoolean() }
                     .orElse(ext.batch.recursive),
             )
-            task.asciidoctorService.set(asciidoctorService)
-            task.usesService(asciidoctorService)
         }
     }
 }

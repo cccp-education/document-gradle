@@ -3,19 +3,17 @@ package document
 
 import org.asciidoctor.SafeMode
 import org.gradle.api.Project
-import org.gradle.api.provider.Provider
 
 /** DOC-PRO-ARCH — structured book registrations (assemble, translate, publish, pipeline). */
 internal object DocumentBookRegistrar {
     fun register(
         project: Project,
         ext: DocumentExtension,
-        asciidoctorService: Provider<AsciidoctorBuildService>,
     ) {
         registerAssembleBook(project, ext)
         registerTranslateBook(project, ext)
         registerTranslateBookAllLanguages(project, ext)
-        registerPublishBookAllLanguages(project, ext, asciidoctorService)
+        registerPublishBookAllLanguages(project, ext)
         registerBookPipeline(project, ext)
     }
 
@@ -192,7 +190,6 @@ internal object DocumentBookRegistrar {
     fun registerPublishBookAllLanguages(
         project: Project,
         ext: DocumentExtension,
-        asciidoctorService: Provider<AsciidoctorBuildService>,
     ) {
         project.tasks.register("publishBookAllLanguages", PublishBookAllLanguagesTask::class.java) { task ->
             task.description = "Publishes every translated book (book-<lang>.adoc) into each requested format. — DOC-BOOK-PUBLISH"
@@ -241,8 +238,6 @@ internal object DocumentBookRegistrar {
             task.htmlStylesheetFile.set(cliFile(project, "htmlStylesheet").orElse(ext.htmlStylesheet))
             task.epubStylesheetFile.set(cliFile(project, "epubStylesheet").orElse(ext.epubStylesheet))
             task.logoFile.set(cliFile(project, "logo").orElse(ext.logo))
-            task.asciidoctorService.set(asciidoctorService)
-            task.usesService(asciidoctorService)
             val baseName = cliProp(project, "outputFileName").orElse("book")
             val outputDir = project.layout.buildDirectory.dir("docs/document")
             task.outputFileName.set(baseName)

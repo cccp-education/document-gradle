@@ -103,7 +103,7 @@ abstract class ConvertDocumentTask : DefaultTask() {
     abstract val logoFile: RegularFileProperty
 
     /** Gradle-managed AsciidoctorJ runtime (DOC-PRO-ARCH P1-3). */
-    @get:ServiceReference
+    @get:ServiceReference(AsciidoctorBuildService.SERVICE_NAME)
     abstract val asciidoctorService: Property<AsciidoctorBuildService>
 
     init {

@@ -137,9 +137,18 @@ dependencies {
 // DOC-PRO-SECURITY — the private content corpus is opt-in and never a hardcoded
 // developer path: `-Pdocument.corpus.dir=<path>` (or the DOCUMENT_CORPUS_DIR
 // environment variable read by CorpusDirectory) is forwarded to the test JVM.
+// DOC-PRO-ARCH P1-3 — the AsciidoctorJ runtime is now a per-build BuildService:
+// every Gradle TestKit build starts a cold JRuby runtime, so the shared TestKit
+// daemon needs more headroom than the 512 MiB default.
+val testKitHome = File(System.getProperty("user.home"), ".gradle-testkit")
 tasks.withType<Test>().configureEach {
     providers.gradleProperty("document.corpus.dir").orNull?.takeIf { it.isNotBlank() }?.let {
         systemProperty("document.corpus.dir", it)
+    }
+    systemProperty("org.gradle.testkit.dir", testKitHome.absolutePath)
+    doFirst {
+        testKitHome.mkdirs()
+        File(testKitHome, "gradle.properties").writeText("org.gradle.jvmargs=-Xmx1g -XX:MaxMetaspaceSize=512m\n")
     }
 }
 

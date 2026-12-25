@@ -24,11 +24,13 @@ class DocumentPlugin : Plugin<Project> {
         val ext = project.extensions.create("document", DocumentExtension::class.java)
         configureDocumentDsl(project, ext)
 
-        val asciidoctorService = registerAsciidoctorService(project)
-        DocumentContentRegistrar.register(project, ext, asciidoctorService)
-        DocumentBookRegistrar.register(project, ext, asciidoctorService)
-        DocumentConfigRegistrar.register(project, ext, asciidoctorService)
+        // DOC-PRO-ARCH P1-3 — per-build AsciidoctorJ runtime, auto-injected into
+        // every task that declares a @ServiceReference property.
+        registerAsciidoctorService(project)
+        DocumentContentRegistrar.register(project, ext)
+        DocumentBookRegistrar.register(project, ext)
+        DocumentConfigRegistrar.register(project, ext)
         DocumentTranslationRegistrar.register(project, ext)
-        DocumentValidationRegistrar.register(project, ext, asciidoctorService)
+        DocumentValidationRegistrar.register(project, ext)
     }
 }

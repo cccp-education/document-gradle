@@ -21,6 +21,8 @@ class AsciidoctorBuildServiceFunctionalTest {
         projectDir.resolve("settings.gradle.kts").writeText("rootProject.name = \"doc-asciidoctor-service\"\n")
         projectDir.resolve("build.gradle.kts").writeText(
             """
+            import document.ConvertDocumentTask
+
             plugins {
                 id("education.cccp.document")
             }
@@ -28,6 +30,8 @@ class AsciidoctorBuildServiceFunctionalTest {
             document {
                 source.set(file("doc.adoc"))
             }
+
+            val htmlTask = tasks.named("convertDocumentToHtml", ConvertDocumentTask::class.java)
 
             tasks.register("printAsciidoctorServices") {
                 doLast {
@@ -37,6 +41,7 @@ class AsciidoctorBuildServiceFunctionalTest {
                             .filter { it.contains("asciidoctor") }
                             .sorted()
                     println("ASCIIDOCTOR_SERVICES=" + names.joinToString(","))
+                    println("TASK_SERVICE_PRESENT=" + (htmlTask.get().asciidoctorService.orNull != null))
                 }
             }
             """.trimIndent(),
@@ -59,6 +64,10 @@ class AsciidoctorBuildServiceFunctionalTest {
         assertTrue(
             result.output.contains("ASCIIDOCTOR_SERVICES=${AsciidoctorBuildService.SERVICE_NAME}"),
             "the shared service must be registered under ${AsciidoctorBuildService.SERVICE_NAME}",
+        )
+        assertTrue(
+            result.output.contains("TASK_SERVICE_PRESENT=true"),
+            "the conversion task must receive the service through @ServiceReference",
         )
     }
 

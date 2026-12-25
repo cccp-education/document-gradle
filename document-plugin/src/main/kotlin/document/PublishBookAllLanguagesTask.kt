@@ -109,7 +109,7 @@ abstract class PublishBookAllLanguagesTask : DefaultTask() {
     abstract val outputFiles: ConfigurableFileCollection
 
     /** Gradle-managed AsciidoctorJ runtime (DOC-PRO-ARCH P1-3). */
-    @get:ServiceReference
+    @get:ServiceReference(AsciidoctorBuildService.SERVICE_NAME)
     abstract val asciidoctorService: Property<AsciidoctorBuildService>
 
     init {

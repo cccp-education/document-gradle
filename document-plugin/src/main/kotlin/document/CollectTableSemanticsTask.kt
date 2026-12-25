@@ -67,7 +67,7 @@ abstract class CollectTableSemanticsTask : DefaultTask() {
     abstract val reportFile: RegularFileProperty
 
     /** Gradle-managed AsciidoctorJ runtime (DOC-PRO-ARCH P1-3). */
-    @get:ServiceReference
+    @get:ServiceReference(AsciidoctorBuildService.SERVICE_NAME)
     abstract val asciidoctorService: Property<AsciidoctorBuildService>
 
     private val log = LoggerFactory.getLogger(CollectTableSemanticsTask::class.java)

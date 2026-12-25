@@ -5,19 +5,17 @@ import document.security.IncludeGuardMode
 import document.xref.XrefValidationMode
 import org.asciidoctor.SafeMode
 import org.gradle.api.Project
-import org.gradle.api.provider.Provider
 
 /** DOC-PRO-ARCH — content conversion registrations (generate, enrich, convert, handout, collect). */
 internal object DocumentContentRegistrar {
     fun register(
         project: Project,
         ext: DocumentExtension,
-        asciidoctorService: Provider<AsciidoctorBuildService>,
     ) {
         registerGenerateDocument(project, ext)
         registerEnrichDocument(project, ext)
-        registerConvertTasks(project, ext, asciidoctorService)
-        registerExportDeckHandout(project, ext, asciidoctorService)
+        registerConvertTasks(project, ext)
+        registerExportDeckHandout(project, ext)
         registerCollectDocumentRetrieve(project, ext)
     }
 
@@ -60,7 +58,6 @@ internal object DocumentContentRegistrar {
     fun registerConvertTasks(
         project: Project,
         ext: DocumentExtension,
-        asciidoctorService: Provider<AsciidoctorBuildService>,
     ) {
         val conversions =
             listOf(
@@ -100,8 +97,6 @@ internal object DocumentContentRegistrar {
                 task.htmlStylesheetFile.set(cliFile(project, "htmlStylesheet").orElse(ext.htmlStylesheet))
                 task.epubStylesheetFile.set(cliFile(project, "epubStylesheet").orElse(ext.epubStylesheet))
                 task.logoFile.set(cliFile(project, "logo").orElse(ext.logo))
-                task.asciidoctorService.set(asciidoctorService)
-                task.usesService(asciidoctorService)
             }
         }
     }
@@ -109,7 +104,6 @@ internal object DocumentContentRegistrar {
     fun registerExportDeckHandout(
         project: Project,
         ext: DocumentExtension,
-        asciidoctorService: Provider<AsciidoctorBuildService>,
     ) {
         project.tasks.register("exportDeckHandout", ExportDeckHandoutTask::class.java) { task ->
             val format =
@@ -145,8 +139,6 @@ internal object DocumentContentRegistrar {
             task.pdfThemeFile.set(cliFile(project, "pdfTheme").orElse(ext.pdfTheme))
             task.htmlStylesheetFile.set(cliFile(project, "htmlStylesheet").orElse(ext.htmlStylesheet))
             task.logoFile.set(cliFile(project, "logo").orElse(ext.logo))
-            task.asciidoctorService.set(asciidoctorService)
-            task.usesService(asciidoctorService)
         }
     }
 
