@@ -98,3 +98,19 @@
 * DOC-PRO-DOCS : Dokka + build/publish docs-site.
 * DOC-PRO-RELEASE : GitHub Release au tag + licence headers.
 * DOC-PRO-QUALITY : ratchet couverture 70→85 %, explicitApi/BCV.
+
+== Session 329 — 2026-12-25 — DOC-PRO-DOCS TERMINÉ : docs-site + Dokka + fix batch ✅
+
+=== Fait
+* Dokka `org.jetbrains.dokka 2.3.1` → `build/dokka/html` (job CI `API docs`,
+  artifact `dokka-html`) ; docs-site `buildDocsSite` racine (8 pages → vrai
+  HTML, job CI `Docs site`, artifact `docs-site-html`).
+* Correctif réel `batchConvertDocuments` (conversion AsciidoctorJ réelle +
+  idempotence hash, FT renforcé) ; lockfiles/metadata rafraîchis.
+* CI `51813720566` verte (14/14 jobs). Rapport
+  `.agents/sessions/329-docs-site-dokka-batch-fix.adoc`.
+
+=== Prochaine session
+* DOC-PRO-RELEASE : GitHub Release au tag + licence headers.
+* DOC-PRO-SECURITY : SafeMode/IncludeGuard defaults (majeure).
+* DOC-PRO-QUALITY : ratchet couverture 70→85 %, explicitApi/BCV.

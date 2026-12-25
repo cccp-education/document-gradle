@@ -14,18 +14,25 @@
 * Reste `DOC-PRO-QUALITY` : ratchet couverture 70→85 %, `explicitApi`/BCV,
   option `ConversionOptions`.
 
-== ✅ DOC-PRO-DOCS (P1-6) — English only `src/main` (S-327, 2026-12-25)
+== ✅ DOC-PRO-DOCS (P1-6/P1-7) — English only + docs-site + Dokka (S-327→S-329, TERMINÉ)
 
-* 39 fichiers `src/main/kotlin` : KDoc/commentaires, descriptions de tâches,
-  logs, messages d'erreur/`require`, prompt par défaut et fixture
-  `FakeDocumentLlmProvider` traduits en anglais ; 2 assertions de test alignées.
-* Conservé volontairement (données) : gabarits `releaseNotes` FR, stopwords FR
-  (`TranslationSourceFallbackGuard`/`TextTranslatableClassifier`), diagnostics
-  `AsciiDocStructureDiagnoser`, en-têtes TOC `BookTocParser`, labels cités.
-* Vérification statique : 0 commentaire/KDes/description FR dans `src/main`
-  (hors labels cités). CI `51802176609` verte (12/12 jobs).
-* Reste `DOC-PRO-DOCS` : Dokka + build/publish docs-site ; optionnel : noms de
-  tests/commentaires FR dans `src/test`/`src/functionalTest`.
+* *S-327 (P1-6)* : 39 fichiers `src/main/kotlin` traduits (KDoc/commentaires,
+  descriptions de tâches, logs, messages d'erreur/`require`, prompt par défaut,
+  fixture `FakeDocumentLlmProvider`) ; 2 assertions de test alignées. Conservé
+  volontairement (données) : gabarits `releaseNotes` FR, stopwords FR,
+  diagnostics `AsciiDocStructureDiagnoser`, en-têtes TOC `BookTocParser`,
+  labels cités.
+* *S-329 (P1-7)* : Dokka `org.jetbrains.dokka 2.3.1` (`dokkaGeneratePublicationHtml`,
+  `ci/run.sh dokka`, job CI `API docs (Dokka)`, artifact `dokka-html`) ;
+  docs-site `buildDocsSite` racine (8 pages `docs-site/*.adoc` → vrai HTML,
+  job CI `Docs site (HTML)`, artifact `docs-site-html`) ; section
+  `CONTRIBUTING.md` ; lockfiles/metadata rafraîchis (668 entrées).
+* *Correctif DOC-14 découvert* : `batchConvertDocuments` copiait le source
+  brut dans `.html`/`.pdf` → conversion AsciidoctorJ réelle + idempotence hash ;
+  FT renforcé (vrai HTML, titre, `%PDF`).
+* CI `51802176609` (S-327) et `51813720566` (S-329, 14/14 jobs) vertes.
+* **EPIC DOC-PRO-DOCS TERMINÉ** ; reste optionnel : déploiement hébergé Pages
+  (aucune branche `gh-pages`) et English only `src/test`/`src/functionalTest`.
 
 == ✅ DOC-PRO-SECURITY (P0-4) — supply-chain (S-326, 2026-12-25)
 

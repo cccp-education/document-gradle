@@ -1,30 +1,32 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
-:session: 328
+:session: 329
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-25
-:etat: ✅ S-328 — **DOC-PRO-QUALITY P1-4** : `!!` 10→0, `catch(Exception)` 19→9 (CI `51812077821` verte)
-:epic_actif: DOC-PRO-* (revue `CODE_REVIEW_PROFESSIONAL_READINESS.adoc`) — Sprints 1→4
-:epic_suivant: poursuite DOC-PRO-* (Dokka + docs-site, GitHub Release + licence headers, SafeMode defaults majeure, ratchet couverture, DSL flat)
+:etat: ✅ S-329 — **DOC-PRO-DOCS terminé** (docs-site + Dokka) + fix réel `batchConvertDocuments` (CI `51813720566` verte 14/14)
+:epic_actif: DOC-PRO-* (revue `CODE_REVIEW_PROFESSIONAL_READINESS.adoc`) — Sprints 2→4
+:epic_suivant: poursuite DOC-PRO-* (GitHub Release + licence headers, SafeMode defaults majeure, ratchet couverture, `explicitApi`/BCV, DSL flat)
 
-== Session 328 — P1-4 : `!!` éliminés + `catch` resserrés (2026-12-25)
+== Session 329 — docs-site + Dokka + fix `batchConvertDocuments` (2026-12-25)
 
-* `!!` `src/main` : 10 → 0 (`BookTreeBuilder`, `AsciiDocParser`, `Table`,
-  `DocumentTranslator` via `getValue`/`requireNotNull`/null-safe).
-* `catch (Exception)` : 19 → 9 — 7 occurrences resserrées (`IllegalArgumentException`,
-  `JsonProcessingException`, `IOException` ×3, `RuntimeException`) ; 9 conservées
-  comme frontières volontaires de dégradation (state résilient, échec par
-  fichier, adaptateurs LLM).
-* CI `51812077821` verte (12/12 jobs).
+* Dokka `org.jetbrains.dokka 2.3.1` → `build/dokka/html`, `ci/run.sh dokka`,
+  job CI `API docs (Dokka)` + artifact `dokka-html`.
+* Docs-site : tâche racine `buildDocsSite` (`ConvertDocumentTask` × 8 pages
+  `docs-site/*.adoc`, dogfooding plugin 0.0.49) → `build/docs-site/*.html`,
+  job CI `Docs site (HTML)` + artifact `docs-site-html`.
+* Bug réel : `batchConvertDocuments` copiait l'AsciiDoc brut → conversion
+  AsciidoctorJ réelle (HTML/PDF/EPUB/DocBook/ManPage) + idempotence hash ;
+  FT renforcé (vrai HTML, titre, `%PDF`).
+* Lockfiles (668 entrées) + `verification-metadata.xml` rafraîchis (Dokka).
+* CI `51813720566` verte (14/14 jobs).
 
 == Jalons antérieurs (détails dans `.agents/sessions/`)
 
+* S-328 — DOC-PRO-QUALITY P1-4 : `!!` 10→0, `catch(Exception)` 19→9 (CI `51812077821`).
 * S-327 — DOC-PRO-DOCS P1-6 : English only `src/main` (39 fichiers, CI `51802176609`).
-* S-326 — DOC-PRO-SECURITY P0-4 : verification SHA-256, lockfiles, SBOM
-  CycloneDX, fix Portal CI, PR #10 fermée ; CI `51789593482` verte.
-* S-325 — Dependabot + docs-site + CorpusDirectoryTest (CI `51780901382`).
-* S-324 — Professionnalisation OSS P0/P1 (corpus, Kover 70 %, OSS files,
-  registrars, gouvernance réconciliée ; CI `51622258305`).
-* S-323 — Code review `CODE_REVIEW_PROFESSIONAL_READINESS.adoc` (6 EPICs DOC-PRO-*).
+* S-326 — DOC-PRO-SECURITY P0-4 : verification, lockfiles, SBOM, fix Portal CI
+  (CI `51789593482`) ; PR #10 fermée.
+* S-325 — Dependabot durci + docs-site sources + CorpusDirectoryTest (CI `51780901382`).
+* S-324 — Professionnalisation OSS P0/P1 (CI `51622258305`).
 
 == Règles
 

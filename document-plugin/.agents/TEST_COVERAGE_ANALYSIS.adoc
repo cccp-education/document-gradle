@@ -2024,3 +2024,10 @@ refusé, titre marque seule autorisé) + `ContentTranslationStructureGuardTest`
 (`= Generated Document`) : `DocumentGenerationGraphTest` (UT) et
 `DocumentPluginFunctionalTest` (FT). Aucun test ajouté/supprimé, aucune
 couverture retirée. Preuve : CI `51802176609` verte (12/12 jobs).
+
+== Session 329 (2026-12-25) — docs-site + Dokka + fix batch
+
+Test fonctionnel renforcé : `DocumentPluginFunctionalTest.batchConvertDocuments`
+assert désormais un vrai HTML (`<html`, titre converti) et un en-tête `%PDF`
+(vs simple existence de fichiers). Aucun test supprimé. Preuve : CI
+`51813720566` verte (14/14 jobs, dont `API docs (Dokka)` et `Docs site (HTML)`).

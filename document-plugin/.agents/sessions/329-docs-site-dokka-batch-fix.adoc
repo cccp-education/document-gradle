@@ -1,0 +1,60 @@
+= Session 329 — DOC-PRO-DOCS P1-7 : docs-site + Dokka + correctif réel `batchConvertDocuments`
+:session: 329
+:date: 2026-12-25
+:epic: DOC-PRO-DOCS (P1-6/P1-7) + correctif DOC-14
+:statut: ✅ TERMINÉ (CI `51813720566` verte, 14/14 jobs)
+
+== Fait
+
+* *Dokka API* : plugin `org.jetbrains.dokka 2.3.1` (compatible Gradle 9.9.4),
+  tâche `dokkaGeneratePublicationHtml` → `document-plugin/build/dokka/html/` ;
+  `ci/run.sh dokka` ; job CI **`API docs (Dokka)`** + artifact `dokka-html`.
+* *Docs-site* : tâche racine `buildDocsSite` (dogfooding du plugin publié via
+  `ConvertDocumentTask` × 8 pages `document-plugin/docs-site/*.adoc`) →
+  `build/docs-site/*.html` (vrai HTML, `xref:` → `.html`, `lang="en"`) ;
+  job CI **`Docs site (HTML)`** + artifact `docs-site-html` ; section
+  `CONTRIBUTING.md` (docs-site + API reference).
+* *Bug réel corrigé (`batchConvertDocuments`)* : la tâche copiait le source
+  AsciiDoc brut dans `.html`/`.pdf` (stub DOC-14 jamais remplacé) → désormais
+  conversion AsciidoctorJ réelle (HTML/PDF/EPUB/DocBook/ManPage) via
+  `DocumentConverter`, idempotence par hash source (header/sidecar), formats
+  inconnus rejetés ; test fonctionnel renforcé (vrai `<html>`, titre, `%PDF`).
+* *Supply-chain* : lockfiles + `verification-metadata.xml` rafraîchis
+  (`dokka` plugin + résolveurs + générateur ; 668 entrées de lock, metadata
+  regénérée sur résolution CI-fidèle `mavenLocal` vide, `verify-metadata=false`).
+* *Docs* : `CHANGELOG.md` `[Unreleased]` (docs-site, Dokka, fix batch).
+
+== Gates (Local = Build, Tests = CI)
+
+* `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`,
+  `ktlintCheck`, `validatePlugins`, `cyclonedxDirectBom`,
+  `dokkaGeneratePublicationHtml` VERTS (2 violations ktlint corrigées :
+  `chain-method-continuation`, `import-ordering`).
+* Résolution CI simulée (`-Dmaven.repo.local=/tmp/.../empty-m2`) :
+  `compileKotlin validatePlugins dokkaGeneratePublicationHtml` et racine
+  `buildDocsSite` VERTS.
+* `ci/run.sh dokka` VERT ; YAML workflow + `bash -n` OK.
+* **CI `51813720566`** (commit `c10d9d9`, 14/14 jobs) : VERTE — Static, Unit,
+  Functional a/b, BDD a/b/c/d/e, Smoke, POM check, SBOM, **API docs (Dokka)**,
+  **Docs site (HTML)**.
+
+== Surface consommateur
+
+* *Modifiée* : correctif de comportement `batchConvertDocuments` (vraie
+  conversion au lieu d'une copie) + nouveaux livrables docs en CI.
+* Aucun bump, aucune publication en session — **candidat train** (release
+  `0.0.50` à planifier par le train).
+
+== Bilan DOC-PRO-DOCS
+
+* ✅ P1-6 English only `src/main` (S-327) ; ✅ P1-7 docs-site sources + build
+  + dokka + examples + migration guide + CHANGELOG ; ✅ P1-8 fichiers OSS
+  standards. **EPIC DOC-PRO-DOCS terminé.** Déploiement hébergé (GitHub Pages)
+  non configuré (aucune branche `gh-pages`) — les artefacts CI sont publiés.
+
+== Prochaine session
+
+* `DOC-PRO-RELEASE` : GitHub Release au tag (jointure SBOM) + en-têtes licence.
+* `DOC-PRO-SECURITY` : bascule `SafeMode`/`IncludeGuardMode` par défaut (majeure).
+* `DOC-PRO-QUALITY` : ratchet couverture 70→85 %, `explicitApi`/BCV.
+* `DOC-PRO-ARCH` : dépréciation DSL flat, `AsciidoctorHolder` BuildService.

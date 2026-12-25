@@ -778,3 +778,13 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
   conservées).
 * CI `51812077821` verte (12/12 jobs). Rapport
   `.agents/sessions/328-p1-4-no-bang-bang-narrow-catch.adoc`.
+
+== Session 329 (2026-12-25) — DOC-PRO-DOCS TERMINÉ : docs-site + Dokka + fix batch ✅ TERMINÉ
+
+* Dokka 2.3.1 (`dokkaGeneratePublicationHtml`, `ci/run.sh dokka`, job CI
+  `API docs`, artifact `dokka-html`) ; docs-site `buildDocsSite` racine
+  (8 pages → vrai HTML, job CI `Docs site`, artifact `docs-site-html`).
+* Correctif réel `batchConvertDocuments` (conversion AsciidoctorJ +
+  idempotence hash, FT renforcé) ; lockfiles/metadata rafraîchis (Dokka).
+* CI `51813720566` verte (14/14 jobs). Rapport
+  `.agents/sessions/329-docs-site-dokka-batch-fix.adoc`.
