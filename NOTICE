@@ -1,0 +1,9 @@
+document-gradle
+Copyright 2026 Cheroliv
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+All Kotlin sources carry the SPDX identifier `Apache-2.0`; the check is
+enforced by Spotless in CI. The CycloneDX SBOM attached to each release
+(`document-plugin-X.Y.Z.cdx.json`) inventories the published runtime
+components and their versions.

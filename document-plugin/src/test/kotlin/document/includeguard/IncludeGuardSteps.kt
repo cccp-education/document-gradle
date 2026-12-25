@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package document.includeguard
 
 import io.cucumber.java.en.Given

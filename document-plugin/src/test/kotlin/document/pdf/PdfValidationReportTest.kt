@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package document.pdf
 
 import org.assertj.core.api.Assertions.assertThat

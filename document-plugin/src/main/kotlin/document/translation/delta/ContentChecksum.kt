@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package document.translation.delta
 
 import java.io.File

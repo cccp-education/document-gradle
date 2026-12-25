@@ -126,4 +126,13 @@ graph (a stale lockfile fails resolution; a missing checksum fails verification)
 ## License
 
 By contributing you agree that your contributions are licensed under the
-Apache License 2.0 (see `LICENSE`).
+Apache License 2.0 (see `LICENSE` and `NOTICE`).
+
+Every Kotlin source file carries the SPDX header
+`// SPDX-License-Identifier: Apache-2.0` (header template in
+`document-plugin/gradle/license-header.txt`). The rule is enforced by Spotless:
+`./gradlew spotlessCheck` (CI `fast` job), auto-fixable with
+`./gradlew spotlessApply`. New source files must include the header. Dependency
+versions and licenses follow the workspace `workspace-bom` release train; the
+CycloneDX SBOM attached to each release inventories the published runtime
+components.

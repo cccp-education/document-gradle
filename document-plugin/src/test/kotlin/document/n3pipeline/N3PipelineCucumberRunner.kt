@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package document.n3pipeline
 
 import io.cucumber.junit.platform.engine.Constants.FEATURES_PROPERTY_NAME

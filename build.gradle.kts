@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 import document.ConvertDocumentTask
 import document.DocumentFormat
 import document.security.IncludeGuardMode

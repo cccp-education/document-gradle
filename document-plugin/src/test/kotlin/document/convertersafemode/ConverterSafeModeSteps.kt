@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package document.convertersafemode
 
 import io.cucumber.java.en.Given

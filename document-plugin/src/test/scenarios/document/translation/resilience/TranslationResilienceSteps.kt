@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package document.translation.resilience
 
 import contracts.i18n.TranslationRequest

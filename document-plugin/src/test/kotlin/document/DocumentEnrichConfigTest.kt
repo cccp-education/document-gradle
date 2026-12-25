@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package document
 
 import org.junit.jupiter.api.Assertions.assertFalse

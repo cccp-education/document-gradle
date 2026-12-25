@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package document.n3pipeline
 
 import io.cucumber.java.en.Given

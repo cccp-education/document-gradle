@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package document.xrefvalidation
 
 import io.cucumber.java.en.Given

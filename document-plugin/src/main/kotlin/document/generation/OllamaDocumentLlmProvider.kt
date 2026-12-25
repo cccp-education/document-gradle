@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package document.generation
 
 import dev.langchain4j.model.ollama.OllamaChatModel

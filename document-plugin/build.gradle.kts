@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 import build.CucumberTaskSpec
 
 plugins {
@@ -17,6 +18,8 @@ plugins {
     id("org.cyclonedx.bom") version "3.6.1"
     // DOC-PRO-DOCS (P1-7) — API reference (Dokka HTML).
     id("org.jetbrains.dokka") version "2.3.1"
+    // DOC-PRO-RELEASE (P2-4) — SPDX/Apache license header enforcement.
+    id("com.diffplug.spotless") version "8.12.0"
 }
 
 group = "education.cccp"
@@ -479,6 +482,18 @@ koverConventions {
 gradlePluginConventions {
     configurationCache = true
     isolatedProjects = true
+}
+
+// DOC-PRO-RELEASE (P2-4) — SPDX/Apache-2.0 header on every Kotlin source.
+spotless {
+    kotlin {
+        target("src/**/*.kt")
+        licenseHeaderFile(file("gradle/license-header.txt"))
+    }
+}
+
+tasks.named("check") {
+    dependsOn("spotlessCheck")
 }
 
 // DOC-PRO-SECURITY / DOC-PRO-RELEASE (P0-4, P2-3) — CycloneDX SBOM of the

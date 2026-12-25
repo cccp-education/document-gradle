@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 package document.translation.tree
 
 enum class TraversalOrder { PRE_ORDER, POST_ORDER }

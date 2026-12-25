@@ -17,6 +17,10 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   Release (body from `CHANGELOG.md`) and attaches the CycloneDX SBOM as
   `document-plugin-X.Y.Z.cdx.json`; SemVer and release procedure documented in
   `CONTRIBUTING.md`.
+- **DOC-PRO-RELEASE (P2-4)** — SPDX/Apache-2.0 header on every Kotlin source
+  (Spotless `spotlessCheck` in CI `fast`, header template in
+  `gradle/license-header.txt`), `NOTICE` file, license policy documented in
+  `CONTRIBUTING.md`.
 
 ### Fixed
 - **DOC-PRO-RELEASE (P0-5)** — the tag release job now publishes to the Gradle
