@@ -1,0 +1,55 @@
+= Session 333 — DOC-PRO-ARCH P1-2 : dépréciation du DSL plat, blocs imbriqués canoniques
+:session: 333
+:date: 2026-12-25
+:epic: DOC-PRO-ARCH (P1-2)
+:statut: ✅ TERMINÉ (CI `51823676989` verte, 14/14 jobs)
+
+== Fait
+
+* *Blocs imbriqués canoniques* : l'inversion des conventions est faite dans
+  `DocumentDslDefaults` — les tâches (registrars `Content`, `Book`, `Config`,
+  `Validation`) lisent désormais `ext.enrich.*`, `ext.book.*`, `ext.converter.*`,
+  `ext.semantic.tableSemantics` ; les propriétés flat deviennent des alias
+  d'entrée dépréciés (`nested.convention(flat)`), donc les deux écritures
+  continuent de fonctionner :
+  - `enrich { plantuml.set(true) }` (nested, canonique) ;
+  - `enrichPlantUml.set(true)` (flat legacy, déprécié, supporté jusqu'à la
+    prochaine majeure).
+* *`@Deprecated`* sur les **26 propriétés flat miroir** de `DocumentExtension`
+  (enrich ×3, book ×16, converter ×7) avec message de migration vers
+  `docs-site/migration.adoc` ; défauts déplacés sur les alias flat pour que
+  les conventions `nested.convention(flat)` portent les valeurs par défaut.
+* *Documentation* : `docs-site/migration.adoc` (section `Unreleased` + plan de
+  retrait majeur), `CONTRIBUTING.md` (règle DSL imbriqué), `CHANGELOG.md`
+  (`[Unreleased] Changed`).
+* Aucun test modifié ; `allWarningsAsErrors` reste vert (les tests/scripts
+  legacy n'utilisent pas les propriétés flat en Kotlin ; `DocumentDslDefaults`
+  porte un `@file:Suppress("DEPRECATION")` localisé pour le pont de migration).
+
+== Gates (Local = Build, Tests = CI)
+
+* `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`,
+  `ktlintCheck`, `spotlessCheck`, `validatePlugins` VERTS
+  (`ktlintMainSourceSetFormat` utilisé pour formater les 4 chaînes modifiées).
+* **CI `51823676989`** (commit `0fee0e9`, 14/14 jobs) : VERTE — Static, Unit,
+  Functional a/b (TestKit, dont scripts DSL), BDD a/b/c/d/e, Smoke, POM check,
+  SBOM, API docs, Docs site.
+
+== Surface consommateur
+
+* *Modifiée (avertissements de dépréciation)* : propriétés flat marquées
+  `@Deprecated` (avertissement de compilation Kotlin DSL/Java), comportement
+  inchangé. Candidat train : oui (release `0.0.50` à planifier).
+
+== Reste sur DOC-PRO-ARCH
+
+* **P1-3** : `AsciidoctorHolder` singleton → `BuildService` Gradle (instance par
+  build, pool borné, retrait du provider mutable de test).
+
+== Prochaine session
+
+* `DOC-PRO-ARCH` P1-3 : `AsciidoctorHolder` BuildService.
+* `DOC-PRO-SECURITY` : bascule `SafeMode`/`IncludeGuardMode` par défaut (majeure).
+* `DOC-PRO-QUALITY` : ratchet couverture 70→85 %, `explicitApi`/BCV.
+* `DOC-PRO-RELEASE` : audit licences dépendances.
+* `DOC-PRO-CI` : package `education.cccp.document` (majeure), PR gate.

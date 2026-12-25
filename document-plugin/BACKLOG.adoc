@@ -1,6 +1,17 @@
 = BACKLOG — Document Gradle (New Orleans 🟢)
 :toc:
 
+== ✅ DOC-PRO-ARCH (P1-2) — Dépréciation DSL plat, blocs imbriqués canoniques (S-333, 2026-12-25)
+
+* Conventions inversées (`DocumentDslDefaults`) : les tâches lisent
+  `ext.enrich.*`, `ext.book.*`, `ext.converter.*`, `ext.semantic.tableSemantics` ;
+  les 26 propriétés flat miroir sont `@Deprecated` et restent des alias
+  d'entrée (`nested.convention(flat)`) jusqu'à la prochaine majeure.
+* `docs-site/migration.adoc` (Unreleased + plan de retrait majeure),
+  `CONTRIBUTING.md`, `CHANGELOG.md` (`Changed`).
+* CI `51823676989` verte (14/14 jobs).
+* Reste `DOC-PRO-ARCH` (P1-3) : `AsciidoctorHolder` singleton → `BuildService`.
+
 == ✅ DOC-PRO-CI (P2-5) — Observabilité JUnit + KPI (S-332, 2026-12-25)
 
 * `ci/test-report.sh` agrège les JUnit XML → tableau markdown

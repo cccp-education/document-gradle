@@ -812,3 +812,12 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
   Smoke (`test.yml`) ; CONTRIBUTING/CHANGELOG.
 * CI `51822382260` verte (14/14 jobs). Rapport
   `.agents/sessions/332-ci-observability-junit-kpi.adoc`.
+
+== Session 333 (2026-12-25) — DOC-PRO-ARCH P1-2 : dépréciation DSL plat ✅ TERMINÉ
+
+* 26 propriétés flat miroir `@Deprecated` ; blocs imbriqués canoniques
+  (`DocumentDslDefaults` inversé, registrars content/book/config/validation
+  lisent `ext.enrich/book/converter/semantic`) ; docs migration/CONTRIBUTING/
+  CHANGELOG.
+* CI `51823676989` verte (14/14 jobs). Rapport
+  `.agents/sessions/333-flat-dsl-deprecation.adoc`.

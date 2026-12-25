@@ -1,31 +1,33 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
-:session: 332
+:session: 333
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-25
-:etat: ✅ S-332 — **DOC-PRO-CI P2-5 + DOC-TEST-PERF US-6** : rapports JUnit + résumés/KPI (CI `51822382260` verte 14/14)
+:etat: ✅ S-333 — **DOC-PRO-ARCH P1-2 : DSL plat déprécié, blocs imbriqués canoniques** (CI `51823676989` verte 14/14)
 :epic_actif: DOC-PRO-* (revue `CODE_REVIEW_PROFESSIONAL_READINESS.adoc`) — Sprints 3→4
-:epic_suivant: DOC-PRO-ARCH P1-2 (dépréciation DSL plat) + P1-3 (AsciidoctorHolder BuildService) ; puis couverture, SafeMode defaults, package majeure
+:epic_suivant: DOC-PRO-ARCH P1-3 (AsciidoctorHolder BuildService) ; puis SafeMode defaults, couverture/BCV, audit licences, package majeure
 
-== Session 332 — Observabilité JUnit + KPI (2026-12-25)
+== Session 333 — Dépréciation DSL plat (2026-12-25)
 
-* `ci/test-report.sh` agrège les JUnit XML → tableau markdown
-  tests/failures/errors/skipped/durée dans `$GITHUB_STEP_SUMMARY`.
-* Workflow `test.yml` : artefacts `test-reports-<job>` (XML + HTML) et
-  résumé de test sur Unit, Functional a/b, BDD a/b/c/d/e, Smoke.
-* `CONTRIBUTING.md` § Test reports and KPIs ; CHANGELOG `[Unreleased]`.
-* **DOC-TEST-PERF US-6 ✅** — KPI par job ; seuil PR non applicable
-  (validation manuelle, pas de PR gate).
-* CI `51822382260` verte (14/14 jobs).
+* Inversion des conventions dans `DocumentDslDefaults` : les tâches lisent les
+  blocs imbriqués (`enrich`, `book`, `converter`, `semantic`), les alias flat
+  sont `@Deprecated` (26 propriétés) et restent supportés via
+  `nested.convention(flat)`.
+* `docs-site/migration.adoc` (Unreleased + plan de retrait majeure),
+  `CONTRIBUTING.md`, `CHANGELOG.md` (`Changed`).
+* CI `51823676989` verte (14/14 jobs, dont Functional/BDD TestKit).
 
 == Jalons antérieurs (détails dans `.agents/sessions/`)
 
-* S-331 — DOC-PRO-RELEASE P2-4 : SPDX/Apache sur 463 sources + Spotless +
-  NOTICE (CI `51821250152`).
+* S-332 — DOC-PRO-CI P2-5 + DOC-TEST-PERF US-6 : observabilité JUnit + KPI
+  (CI `51822382260`).
+* S-331 — DOC-PRO-RELEASE P2-4 : SPDX/Apache + Spotless + NOTICE
+  (CI `51821250152`).
 * S-330 — DOC-PRO-RELEASE P2-3 : GitHub Release au tag + SBOM + SemVer
   (CI `51816451797`).
 * S-329 — DOC-PRO-DOCS TERMINÉ : docs-site, Dokka, fix réel
-  `batchConvertDocuments` (CI `51813720566`, 14/14).
-* S-328 — DOC-PRO-QUALITY P1-4 : `!!` 10→0, `catch(Exception)` 19→9 (CI `51812077821`).
+  `batchConvertDocuments` (CI `51813720566`).
+* S-328 — DOC-PRO-QUALITY P1-4 : `!!` 10→0, `catch(Exception)` 19→9
+  (CI `51812077821`).
 * S-327 — DOC-PRO-DOCS P1-6 : English only `src/main` (CI `51802176609`).
 * S-326 — DOC-PRO-SECURITY P0-4 : verification, lockfiles, SBOM, fix Portal CI
   (CI `51789593482`) ; PR #10 fermée.
