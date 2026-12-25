@@ -507,6 +507,23 @@ koverConventions {
 afterEvaluate {
     val kover = extensions.findByName("kover")
     if (kover is kotlinx.kover.gradle.plugin.dsl.KoverProjectExtension) {
+        // Only the `test` and `functionalTest` tasks feed coverage. The
+        // aggregate `cucumberTest` and the dedicated Cucumber runners re-run
+        // suites already covered by `test` (duplicated work + concurrent
+        // TestKit daemons in the coverage job).
+        kover.currentProject {
+            instrumentation {
+                disabledForTestTasks.set(
+                    tasks.names
+                        .filter {
+                            it == "cucumberTest" ||
+                                it.endsWith("CucumberTest") ||
+                                it == "smokeTest" ||
+                                it == "guardsTest"
+                        }.toSet(),
+                )
+            }
+        }
         kover.reports {
             filters {
                 excludes {
@@ -525,6 +542,12 @@ afterEvaluate {
             }
         }
     }
+}
+
+// Keep the two coverage test tasks sequential: they share the TestKit home,
+// and concurrent TestKit builds would contend on the same Gradle daemon.
+tasks.matching { it.name == "functionalTest" }.configureEach {
+    mustRunAfter("test")
 }
 
 // DOC-PRO-RELEASE — Plugin Portal compatibility declaration (proven in CI with
