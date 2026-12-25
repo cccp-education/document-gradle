@@ -1,0 +1,52 @@
+= Session 330 — DOC-PRO-RELEASE P2-3 : GitHub Release au tag + SBOM joint + procédure SemVer
+:session: 330
+:date: 2026-12-25
+:epic: DOC-PRO-RELEASE (P2-3)
+:statut: ✅ TERMINÉ (CI `51816451797` verte, 14/14 jobs)
+
+== Fait
+
+* *GitHub Release au tag* dans le job `publish` (`test.yml`) :
+  `permissions: contents: write` ; étape « Create GitHub Release and attach
+  SBOM » via l'API REST (`curl` + `jq`, présents dans `cccp-ci-base` — pas de
+  dépendance `gh`) :
+  - corps = section du `CHANGELOG.md` correspondant à la version du tag
+    (`## [X.Y.Z]`), fallback « Release vX.Y.Z » si section absente ;
+  - **idempotent** : PATCH si la release existe déjà (GET `/releases/tags/{tag}`),
+    POST sinon ;
+  - asset SBOM CycloneDX régénéré dans le job (`ci/run.sh sbom`) puis uploadé
+    comme `document-plugin-X.Y.Z.cdx.json` (remplacement si l'asset existe).
+* *Procédure de release documentée* (`CONTRIBUTING.md` § Releasing and
+  versioning) : SemVer, `CHANGELOG.md` Keep a Changelog, plan de dépréciation
+  DSL flat dans `migration.adoc`, procédure tag `vX.Y.Z` (Central + Portal +
+  GitHub Release + SBOM), `releaseNotesGenerate` mentionné.
+* *CHANGELOG* `[Unreleased]` : entrée DOC-PRO-RELEASE P2-3.
+* Scripts validés localement : extraction `awk` d'une section (0.0.49 OK,
+  fallback version absente), payload `jq`, YAML workflow valide.
+
+== Gates (Local = Build, Tests = CI)
+
+* `ruby -ryaml` workflow OK ; extraction CHANGELOG + payload `jq` testés ;
+  `git diff --check` propre.
+* **CI `51816451797`** (commit `7743139`, 14/14 jobs) : VERTE — Static, Unit,
+  Functional a/b, BDD a/b/c/d/e, Smoke, POM check, SBOM, API docs, Docs site
+  (`publish` skipped car branche `main` ; l'étape release ne s'exécute que sur
+  tag `v*`, non testable sans créer un tag réel).
+
+== Surface consommateur
+
+* Non modifiée (CI/docs uniquement) — aucun bump, aucune publication. Candidat
+  train : non.
+
+== Reste sur DOC-PRO-RELEASE
+
+* **P2-4** : en-têtes de licence SPDX/Apache dans les sources, audit des
+  licences de dépendances en CI, `NOTICE` si requis (ou documenter l'absence).
+
+== Prochaine session
+
+* `DOC-PRO-RELEASE` : P2-4 contrats de licence (en-têtes SPDX / audit / NOTICE).
+* `DOC-PRO-SECURITY` : bascule `SafeMode`/`IncludeGuardMode` par défaut (majeure).
+* `DOC-PRO-QUALITY` : ratchet couverture 70→85 %, `explicitApi`/BCV.
+* `DOC-PRO-ARCH` : dépréciation DSL flat, `AsciidoctorHolder` BuildService.
+* `DOC-PRO-CI` : observabilité (rapports JUnit/summaries), PR gate éventuelle.

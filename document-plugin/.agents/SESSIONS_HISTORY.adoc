@@ -788,3 +788,11 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
   idempotence hash, FT renforcé) ; lockfiles/metadata rafraîchis (Dokka).
 * CI `51813720566` verte (14/14 jobs). Rapport
   `.agents/sessions/329-docs-site-dokka-batch-fix.adoc`.
+
+== Session 330 (2026-12-25) — DOC-PRO-RELEASE P2-3 : GitHub Release au tag + SBOM ✅ TERMINÉ
+
+* Job `publish` (tag `v*`) : GitHub Release créée/actualisée (corps =
+  `CHANGELOG.md`, idempotent) + SBOM joint `document-plugin-X.Y.Z.cdx.json` ;
+  procédure SemVer dans `CONTRIBUTING.md`.
+* CI `51816451797` verte (14/14 jobs). Rapport
+  `.agents/sessions/330-github-release-tag-sbom.adoc`.

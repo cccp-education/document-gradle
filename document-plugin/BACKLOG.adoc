@@ -1,6 +1,18 @@
 = BACKLOG — Document Gradle (New Orleans 🟢)
 :toc:
 
+== ✅ DOC-PRO-RELEASE (P2-3) — GitHub Release au tag + SBOM + SemVer (S-330, 2026-12-25)
+
+* Job `publish` (tag `v*`) : `permissions: contents: write` ; étape API REST
+  (`curl`+`jq`) crée/actualise la GitHub Release (corps = section
+  `CHANGELOG.md` de la version) et joint le SBOM CycloneDX
+  (`document-plugin-X.Y.Z.cdx.json`), idempotente (PATCH/replace asset).
+* `CONTRIBUTING.md` § Releasing and versioning (SemVer, procédure tag,
+  `releaseNotesGenerate`, migration/dépréciation DSL flat) ; `CHANGELOG.md`.
+* CI `51816451797` verte (14/14 jobs).
+* Reste `DOC-PRO-RELEASE` (P2-4) : en-têtes SPDX/Apache, audit licences
+  dépendances en CI, `NOTICE` si requis.
+
 == ✅ DOC-PRO-QUALITY (P1-4) — `!!` éliminés + `catch` resserrés (S-328, 2026-12-25)
 
 * `!!` en `src/main` : 10 → 0 (`BookTreeBuilder` ×5 via `getValue`,
