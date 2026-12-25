@@ -21,6 +21,10 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   (Spotless `spotlessCheck` in CI `fast`, header template in
   `gradle/license-header.txt`), `NOTICE` file, license policy documented in
   `CONTRIBUTING.md`.
+- **DOC-PRO-CI (P2-5) / DOC-TEST-PERF (US-6)** — observability: every test
+  job uploads JUnit XML + HTML reports (`test-reports-<job>`) and appends a
+  markdown test summary (tests, failures, errors, skipped, duration) to the
+  GitHub run summary (`ci/test-report.sh`).
 
 ### Fixed
 - **DOC-PRO-RELEASE (P0-5)** — the tag release job now publishes to the Gradle

@@ -67,6 +67,19 @@ jobs:
           else
             ci/run.sh test
           fi
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports-unit
+          path: |
+            document-plugin/build/test-results/
+            document-plugin/build/reports/tests/
+          if-no-files-found: ignore
+      - name: Test summary
+        if: always()
+        shell: bash
+        run: ci/test-report.sh document-plugin/build/test-results "Unit"
 
   functional:
     name: Functional shard ${{ matrix.shard }} (TestKit)
@@ -104,6 +117,19 @@ jobs:
       - name: Functional tests (shard ${{ matrix.shard }})
         run: ./gradlew functionalTest ${{ matrix.tests }}
         working-directory: document-plugin
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports-functional-${{ matrix.shard }}
+          path: |
+            document-plugin/build/test-results/
+            document-plugin/build/reports/tests/
+          if-no-files-found: ignore
+      - name: Test summary
+        if: always()
+        shell: bash
+        run: ci/test-report.sh document-plugin/build/test-results "Functional shard ${{ matrix.shard }}"
 
   bdd:
     name: BDD shard ${{ matrix.shard }}
@@ -153,6 +179,19 @@ jobs:
       - name: Cucumber scenarios (shard ${{ matrix.shard }})
         run: ./gradlew ${{ matrix.tasks }}
         working-directory: document-plugin
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports-bdd-${{ matrix.shard }}
+          path: |
+            document-plugin/build/test-results/
+            document-plugin/build/reports/tests/
+          if-no-files-found: ignore
+      - name: Test summary
+        if: always()
+        shell: bash
+        run: ci/test-report.sh document-plugin/build/test-results "BDD shard ${{ matrix.shard }}"
       - name: Report failing tests
         if: failure()
         working-directory: document-plugin
@@ -191,6 +230,19 @@ jobs:
       # external binary is needed by this job). Deliberately kept out of `check`.
       - name: Deliverable smoke (smokeTest)
         run: ci/run.sh smoke
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-reports-smoke
+          path: |
+            document-plugin/build/test-results/
+            document-plugin/build/reports/tests/
+          if-no-files-found: ignore
+      - name: Test summary
+        if: always()
+        shell: bash
+        run: ci/test-report.sh document-plugin/build/test-results "Smoke"
 
   publish-local:
     name: POM check (publishToMavenLocal)

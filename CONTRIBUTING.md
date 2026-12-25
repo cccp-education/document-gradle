@@ -36,6 +36,14 @@ To run them locally, point the build at your corpus:
 # or export DOCUMENT_CORPUS_DIR=/path/to/office/metiers/FPA
 ```
 
+## Test reports and KPIs
+
+Every test job (`Unit`, `Functional`, `BDD`, `Smoke`) uploads its JUnit XML
+and HTML reports as workflow artifacts (`test-reports-<job>`) and appends a
+markdown summary (tests, failures, errors, skipped, duration) to the GitHub
+run summary via `ci/test-report.sh <results-dir> <label>`. The script can be
+run locally on any `build/test-results` directory.
+
 ## Documentation site and API reference
 
 - **Documentation site** — AsciiDoc sources live in `document-plugin/docs-site/`.
