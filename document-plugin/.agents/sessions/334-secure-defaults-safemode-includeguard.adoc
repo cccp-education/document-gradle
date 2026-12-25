@@ -1,0 +1,61 @@
+= Session 334 — DOC-PRO-SECURITY P0-3 : défauts sûrs SafeMode.SAFE + IncludeGuardMode.LENIENT
+:session: 334
+:date: 2026-12-25
+:epic: DOC-PRO-SECURITY (P0-3)
+:statut: ✅ TERMINÉ (CI `51826458539` verte, 14/14 jobs)
+
+== Fait
+
+* *Défauts sûrs* (passe de rupture documentée) :
+  - `SafeMode` par défaut : `UNSAFE` → **`SAFE`** (`DocumentDslDefaults`,
+    `DocumentConverter` (9 défauts), `CollectTableSemanticsTask`,
+    `AsciidoctorTableReader`, `PublishBookAllLanguagesTask`) ;
+  - `IncludeGuardMode` par défaut : `OFF` → **`LENIENT`** (audit + rapport +
+    warning ; `STRICT` fail-fast, `OFF` opt-out explicite).
+  - opt-out documenté : `converter { safeMode = SafeMode.UNSAFE;
+    includeGuard = IncludeGuardMode.OFF }`.
+* *`baseDir` de jail* : `DocumentConverter` ancre le `baseDir` AsciidoctorJ sur
+  l'ancêtre commun source ↔ sortie (`computeSafeBaseDir`) — `SafeMode.SAFE`
+  autorise ainsi les conversions vers `build/…` tout en confinant les includes ;
+  `AsciidoctorTableReader` ancre `baseDir` sur le dossier source. Sans cela,
+  `SAFE` refusait `to_dir` hors CWD (découvert par la CI).
+* *Documentation* : `SECURITY.md` (défauts sûrs + opt-out), `docs-site/validation.adoc`,
+  `docs-site/migration.adoc` (rupture + migration), `document-plugin/README.md`,
+  `CHANGELOG.md` (`Changed`).
+* *Tests alignés* : `converter_safe_mode.feature` et
+  `ConvertDocumentTaskSafeModeFunctionalTest` (défaut SAFE),
+  `converter_include_guard.feature` et
+  `ConvertDocumentTaskIncludeGuardFunctionalTest` (défaut LENIENT ; scénario
+  LENIENT-escape explicite en `SafeMode.UNSAFE` pour tester l'opt-out),
+  `DocumentConverterTest` (défaut SAFE), `ValidateDocumentTaskFunctionalTest`
+  (`OFF` explicite pour le scénario OFF).
+
+== Gates (Local = Build, Tests = CI)
+
+* `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`,
+  `ktlintCheck`, `spotlessCheck`, `validatePlugins` VERTS.
+* **CI `51826458539`** (commit `5883c44`, 14/14 jobs) : VERTE — Static, Unit,
+  Functional a/b, BDD a/b/c/d/e, Smoke, POM check, SBOM, API docs, Docs site.
+  *(1er run `51824679269` rouge : `SAFE` sans `baseDir` bloquait `to_dir` hors
+  CWD ; 2e run `51825552294` : 2 tests legacy dépendant des défauts permissifs ;
+  corrigés.)*
+
+== Surface consommateur
+
+* *Modifiée (rupture de défaut)* : conversions par défaut en `SafeMode.SAFE` +
+  `IncludeGuardMode.LENIENT` ; opt-out explicite pour l'ancien comportement.
+  Candidat train : oui (release `0.0.50` avec note de migration).
+
+== Bilan DOC-PRO-SECURITY
+
+* P0-1 corpus configurable ✅, P0-3 défauts sûrs + `SECURITY.md` ✅ (S-334),
+  P0-4 supply-chain (verification/locks/SBOM/CodeQL/Dependabot) ✅ (S-326),
+  P0-5 release Portal CI ✅ (S-326). **EPIC DOC-PRO-SECURITY TERMINÉ.**
+
+== Prochaine session
+
+* `DOC-PRO-ARCH` P1-3 : `AsciidoctorHolder` singleton → `BuildService`.
+* `DOC-PRO-QUALITY` : ratchet couverture 70→85 %, `explicitApi`/BCV.
+* `DOC-PRO-RELEASE` : audit licences dépendances (optionnel).
+* `DOC-PRO-CI` : package `education.cccp.document` (majeure), PR gate.
+* `DOC-I18N-OUTPUT` US-3/4 ; `DOC-PLANTUML-DELEGATE` US-4/5.

@@ -80,6 +80,17 @@
 * **EPIC DOC-PRO-DOCS TERMINÉ** ; reste optionnel : déploiement hébergé Pages
   (aucune branche `gh-pages`) et English only `src/test`/`src/functionalTest`.
 
+== ✅ DOC-PRO-SECURITY (P0-3) — défauts sûrs SafeMode + IncludeGuard (S-334, 2026-12-25)
+
+* Défauts : `SafeMode.SAFE` (ex UNSAFE), `IncludeGuardMode.LENIENT` (ex OFF) ;
+  opt-out explicite `converter { safeMode = SafeMode.UNSAFE; includeGuard = IncludeGuardMode.OFF }`.
+* `baseDir` de jail ancré sur l'ancêtre commun source ↔ sortie
+  (`DocumentConverter.computeSafeBaseDir`) et sur le dossier source
+  (`AsciidoctorTableReader`) pour que SAFE autorise `build/…`.
+* Docs `SECURITY.md`, `validation.adoc`, `migration.adoc`, README plugin,
+  CHANGELOG ; tests features/FT/UT alignés.
+* CI `51826458539` verte (14/14 jobs). **EPIC DOC-PRO-SECURITY TERMINÉ.**
+
 == ✅ DOC-PRO-SECURITY (P0-4) — supply-chain (S-326, 2026-12-25)
 
 * `document-plugin/gradle/verification-metadata.xml` — SHA-256 de chaque

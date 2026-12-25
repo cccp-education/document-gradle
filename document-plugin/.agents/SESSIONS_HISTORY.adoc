@@ -821,3 +821,11 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
   CHANGELOG.
 * CI `51823676989` verte (14/14 jobs). Rapport
   `.agents/sessions/333-flat-dsl-deprecation.adoc`.
+
+== Session 334 (2026-12-25) — DOC-PRO-SECURITY TERMINÉ : défauts sûrs SafeMode + IncludeGuard ✅ TERMINÉ
+
+* Défauts `SafeMode.SAFE` + `IncludeGuardMode.LENIENT` (opt-out explicite) ;
+  `baseDir` jail ancré source↔sortie / dossier source ; docs SECURITY,
+  validation, migration, README, CHANGELOG ; tests alignés.
+* CI `51826458539` verte (14/14 jobs). Rapport
+  `.agents/sessions/334-secure-defaults-safemode-includeguard.adoc`.

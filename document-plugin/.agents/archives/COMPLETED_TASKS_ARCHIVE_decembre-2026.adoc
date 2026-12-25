@@ -148,8 +148,16 @@
 * CI `51823676989` verte (14/14 jobs). Rapport
   `.agents/sessions/333-flat-dsl-deprecation.adoc`.
 
+== Session 334 — 2026-12-25 — DOC-PRO-SECURITY TERMINÉ : défauts sûrs ✅
+
+=== Fait
+* `SafeMode.SAFE` + `IncludeGuardMode.LENIENT` par défaut (opt-out explicite),
+  `baseDir` jail ancré source↔sortie (`DocumentConverter`) + source
+  (`AsciidoctorTableReader`) ; SECURITY/validation/migration/README/CHANGELOG ;
+  tests alignés. CI `51826458539` verte (14/14 jobs).
+* Rapport `.agents/sessions/334-secure-defaults-safemode-includeguard.adoc`.
+
 === Prochaine session
 * DOC-PRO-ARCH P1-3 : AsciidoctorHolder BuildService.
 * DOC-PRO-RELEASE : audit licences dépendances.
-* DOC-PRO-SECURITY : SafeMode/IncludeGuard defaults (majeure).
 * DOC-PRO-QUALITY : ratchet couverture 70→85 %, explicitApi/BCV.

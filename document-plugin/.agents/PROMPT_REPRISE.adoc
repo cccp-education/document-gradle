@@ -1,23 +1,25 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
-:session: 333
+:session: 334
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-25
-:etat: ✅ S-333 — **DOC-PRO-ARCH P1-2 : DSL plat déprécié, blocs imbriqués canoniques** (CI `51823676989` verte 14/14)
-:epic_actif: DOC-PRO-* (revue `CODE_REVIEW_PROFESSIONAL_READINESS.adoc`) — Sprints 3→4
-:epic_suivant: DOC-PRO-ARCH P1-3 (AsciidoctorHolder BuildService) ; puis SafeMode defaults, couverture/BCV, audit licences, package majeure
+:etat: ✅ S-334 — **DOC-PRO-SECURITY TERMINÉ : défauts sûrs SafeMode.SAFE + IncludeGuardMode.LENIENT** (CI `51826458539` verte 14/14)
+:epic_actif: DOC-PRO-* (revue `CODE_REVIEW_PROFESSIONAL_READINESS.adoc`) — Sprint 3→4
+:epic_suivant: DOC-PRO-ARCH P1-3 (AsciidoctorHolder BuildService) ; puis couverture/BCV, audit licences, package majeure, DOC-I18N-OUTPUT, DOC-PLANTUML-DELEGATE
 
-== Session 333 — Dépréciation DSL plat (2026-12-25)
+== Session 334 — Défauts sûrs SafeMode/IncludeGuard (2026-12-25)
 
-* Inversion des conventions dans `DocumentDslDefaults` : les tâches lisent les
-  blocs imbriqués (`enrich`, `book`, `converter`, `semantic`), les alias flat
-  sont `@Deprecated` (26 propriétés) et restent supportés via
-  `nested.convention(flat)`.
-* `docs-site/migration.adoc` (Unreleased + plan de retrait majeure),
-  `CONTRIBUTING.md`, `CHANGELOG.md` (`Changed`).
-* CI `51823676989` verte (14/14 jobs, dont Functional/BDD TestKit).
+* Défauts : `SafeMode.SAFE` (ex UNSAFE), `IncludeGuardMode.LENIENT` (ex OFF),
+  opt-out explicite documenté ; `baseDir` de jail ancré sur l'ancêtre commun
+  source ↔ sortie (`DocumentConverter.computeSafeBaseDir`) et sur le dossier
+  source (`AsciidoctorTableReader`).
+* Docs `SECURITY.md`, `validation.adoc`, `migration.adoc`, README plugin,
+  CHANGELOG ; tests features/FT/UT alignés (défauts + opt-out explicite).
+* CI `51826458539` verte (14/14 jobs). **DOC-PRO-SECURITY TERMINÉ.**
 
 == Jalons antérieurs (détails dans `.agents/sessions/`)
 
+* S-333 — DOC-PRO-ARCH P1-2 : DSL plat déprécié, blocs imbriqués canoniques
+  (CI `51823676989`).
 * S-332 — DOC-PRO-CI P2-5 + DOC-TEST-PERF US-6 : observabilité JUnit + KPI
   (CI `51822382260`).
 * S-331 — DOC-PRO-RELEASE P2-4 : SPDX/Apache + Spotless + NOTICE

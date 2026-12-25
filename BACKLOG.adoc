@@ -6,7 +6,7 @@
 [cols="2,6,2", options="header"]
 |===
 | EPIC | Livré / reste | Statut
-| `DOC-PRO-SECURITY` | Corpus `-Pdocument.corpus.dir` ✅ ; `SECURITY.md` ✅ ; Dependabot/CodeQL ✅ ; verification-metadata + lockfiles + SBOM CycloneDX (CI `SBOM`) ✅ S-326 ; reste bascule defaults sûrs (SafeMode/IncludeGuard, majeure) | 🟡 partiel
+| `DOC-PRO-SECURITY` | Corpus `-Pdocument.corpus.dir` ✅ ; `SECURITY.md` ✅ ; Dependabot/CodeQL ✅ ; verification-metadata + lockfiles + SBOM CycloneDX (CI `SBOM`) ✅ S-326 ; défauts sûrs `SafeMode.SAFE` + `IncludeGuardMode.LENIENT` + `baseDir` jail ✅ S-334 | ✅ TERMINÉ (S-324→S-334)
 | `DOC-PRO-QUALITY` | Kover gate 70 % (mesure 72,34 %) ✅ ; `allWarningsAsErrors` ✅ ; `!!` 10→0 + `catch(Exception)` 19→9 ✅ S-328 ; reste ratchet 85 %, `explicitApi`/BCV | 🟡 partiel
 | `DOC-PRO-RELEASE` | `compatibility` CC+IP ✅ ; cible `portal` + étape CI conditionnelle ✅ ; CHANGELOG ✅ ; Portal CI corrigé (`ci/run.sh publish`) + SBOM ✅ S-326 ; GitHub Release au tag + SBOM joint + procédure SemVer ✅ S-330 ; SPDX/Apache sur 463 sources + Spotless + NOTICE ✅ S-331 ; reste audit automatisé licences dépendances | 🟡 partiel
 | `DOC-PRO-ARCH` | `DocumentPlugin` 1301 → 33 l. (DSL + 5 registrars) ✅ ; dépréciation DSL plat + blocs imbriqués canoniques (26 propriétés `@Deprecated`, conventions inversées) ✅ S-333 ; reste `AsciidoctorHolder` BuildService | 🟡 partiel
