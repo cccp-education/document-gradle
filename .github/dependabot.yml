@@ -1,17 +1,62 @@
 version: 2
+# DOC-PRO-SECURITY — dependency updates are proposed monthly and grouped.
+# Internal `education.cccp.*` artefacts and Kotlin/annotations are owned by the
+# workspace release train (`workspace-bom`/catalogue), never bumped here; major
+# bumps are ignored (deliberate upgrade only).
 updates:
-  - package-ecosystem: gradle
-    directory: /
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
-  - package-ecosystem: gradle
-    directory: /document-plugin
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 5
   - package-ecosystem: github-actions
     directory: /.github/workflows
     schedule:
-      interval: weekly
+      interval: monthly
     open-pull-requests-limit: 5
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+    ignore:
+      - dependency-name: "github/codeql-action"
+      - dependency-name: "crazy-max/ghaction-import-gpg"
+
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    groups:
+      gradle-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      - dependency-name: "education.cccp.*"
+      - dependency-name: "org.jetbrains:annotations"
+      - dependency-name: "org.jetbrains.kotlin*"
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
+
+  - package-ecosystem: gradle
+    directory: /document-plugin
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 3
+    groups:
+      gradle-minor-patch:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+    ignore:
+      - dependency-name: "education.cccp.*"
+      - dependency-name: "org.jetbrains:annotations"
+      - dependency-name: "org.jetbrains.kotlin*"
+      - dependency-name: "com.fasterxml.jackson*"
+      - dependency-name: "org.slf4j*"
+      - dependency-name: "io.cucumber*"
+      - dependency-name: "org.w3c:epubcheck"
+      - dependency-name: "*"
+        update-types:
+          - "version-update:semver-major"
