@@ -2051,3 +2051,16 @@ Tests modifiés : `AsciidoctorHolderTest` (1 UT) supprimé et remplacé par
 `documentAsciidoctor` + injection `@ServiceReference` sur la tâche, conversion
 HTML de bout en bout). Aucune couverture retirée (net +4 tests). Preuve : CI
 `51839275948` verte (14/14 jobs).
+
+== Session 336 (2026-12-25) — DOC-PRO-QUALITY : ratchet 85 %, explicitApi/ABI, ConversionOptions
+
+Tests ajoutés : `ConversionOptionsTest` (3 UT : défauts sûrs, surcharge HTML
+par options, surcharge fichier par options), `DocumentLlmProviderFactoryTest`
+(4 UT), `DocumentIncludeGuardTest` (4 UT), `BookImageMaterializerTest`
+(4 UT). Correction du filtre de service (`documentAsciidoctor`) dans
+`AsciidoctorBuildServiceFunctionalTest` + ajout du pattern
+`--tests "document.Asciidoctor*"` au shard functional b (`test.yml`).
+Couverture Kover main-only : **86,51 %** (`missed=26150, covered=167755`),
+seuil 85 % — exclusions Gradle-only documentées (`*Task`, `*Registrar`,
+`DocumentPlugin*`, `*Dsl`, `DocumentDslDefaults*`, `DocumentExtension*`).
+Preuves : CI `51861194015` (14/14) + coverage `51861197920` vertes.

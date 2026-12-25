@@ -1,53 +1,54 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
-:session: 335
+:session: 336
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-25
-:etat: ✅ S-335 — **DOC-PRO-ARCH P1-3 TERMINÉ : runtime AsciidoctorJ en Gradle BuildService** (CI `51839275948` verte 14/14 jobs)
-:epic_actif: DOC-PRO-* (revue `CODE_REVIEW_PROFESSIONAL_READINESS.adoc`) — Sprint 3→4
-:epic_suivant: DOC-PRO-QUALITY (ratchet couverture 70→85 %, `explicitApi`/BCV, `ConversionOptions`) ; puis DOC-PRO-CI, DOC-PRO-RELEASE, DOC-I18N-OUTPUT, DOC-PLANTUML-DELEGATE
+:etat: ✅ S-336 — **DOC-PRO-QUALITY TERMINÉ : ratchet couverture 85 % (86,51 %), explicitApi/ABI, ConversionOptions** (CI `51861194015` 14/14 + coverage `51861197920`)
+:epic_actif: DOC-PRO-* (revue `CODE_REVIEW_PROFESSIONAL_READINESS.adoc`) — Sprint 4
+:epic_suivant: DOC-PRO-CI (PR gate + package `education.cccp.document` majeure) ; puis DOC-PRO-RELEASE (audit licences), DOC-PRO-DOCS (reliquat)
 
-== Session 335 — AsciidoctorJ runtime en BuildService (2026-12-25)
+== Session 336 — DOC-PRO-QUALITY (2026-12-25)
 
-* `AsciidoctorHolder` (singleton, provider mutable) supprimé ; `DocumentPlugin`
-  enregistre `AsciidoctorBuildService` (`SERVICE_NAME=documentAsciidoctor`,
-  `maxParallelUsages=1`) ; les 5 tâches consommatrices portent
-  `@ServiceReference(AsciidoctorBuildService.SERVICE_NAME)` (auto-injection
-  Gradle, fallback standalone pour tâche manuelle).
-* `AsciidoctorOperations` (port public) + `AsciidoctorRuntime` (factory injectée
-  par constructeur, `close()` → `shutdown()`) ; `DocumentConverter` garde son
-  API publique (surcharges `internal` avec `AsciidoctorOperations`).
-* Tests : `AsciidoctorRuntimeTest` (3 UT) + `AsciidoctorBuildServiceFunctionalTest`
-  (2 FT) ; `AsciidoctorHolderTest` supprimé.
-* TestKit : `org.gradle.testkit.dir=~/.gradle-testkit` +
-  `gradle.properties` (`org.gradle.jvmargs=-Xmx1g`) écrit au configuration time
-  (le JRuby par build démarre à froid dans chaque nested build ; un `doFirst`
-  cassait le configuration cache).
-* CI `51839275948` verte (commit `afb5e66`, 14/14 jobs). Docs : CHANGELOG.
+* `compileKotlin` en `-Xexplicit-api=strict` (main only) : 1 048 visibilités +
+  24 types de retour explicites ; aucun changement binaire.
+* `api/document-plugin.api` versionné par la validation ABI Kotlin 2.5
+  (`abiValidation()`, `updateKotlinAbi` / `checkKotlinAbi`, câblé `check` +
+  `ci/run.sh fast`) — remplace `binary-compatibility-validator` 0.18.2
+  incompatible Java 25 (major 69) ; zéro nouvelle dépendance.
+* `ConversionOptions` + `@JvmOverloads` / surcharges sur `DocumentConverter`.
+* Couverture : `includedSourceSets = main`, seuil **85 %**, exclusions
+  Gradle-only documentées (`*Task`, `*Registrar`, `DocumentPlugin*`, `*Dsl`,
+  `DocumentDslDefaults*`, `DocumentExtension*`) ; Kover scopé `test` +
+  `functionalTest` séquentiels (`disabledForTestTasks` pour `cucumberTest`,
+  `*CucumberTest`, `smokeTest`, `guardsTest`). **86,51 %** (missed=26150,
+  covered=167755).
+* Tests : `ConversionOptionsTest` (3 UT), `DocumentLlmProviderFactoryTest` (4),
+  `DocumentIncludeGuardTest` (4), `BookImageMaterializerTest` (4) ; filtre
+  `documentAsciidoctor` corrigé dans `AsciidoctorBuildServiceFunctionalTest` +
+  shard functional b `--tests "document.Asciidoctor*"`.
+* CI `51861194015` (test.yml 14/14) + `51861197920` (coverage 86,51 %) vertes.
+  Docs : CONTRIBUTING, CHANGELOG.
 
 == Jalons antérieurs (détails dans `.agents/sessions/`)
 
-* S-334 — DOC-PRO-SECURITY P0-3 : défauts sûrs `SafeMode.SAFE` +
-  `IncludeGuardMode.LENIENT` (CI `51826458539`).
-* S-333 — DOC-PRO-ARCH P1-2 : DSL plat déprécié, blocs imbriqués canoniques
-  (CI `51823676989`).
-* S-332 — DOC-PRO-CI P2-5 + DOC-TEST-PERF US-6 : observabilité JUnit + KPI
-  (CI `51822382260`).
-* S-331 — DOC-PRO-RELEASE P2-4 : SPDX/Apache + Spotless + NOTICE
-  (CI `51821250152`).
-* S-330 — DOC-PRO-RELEASE P2-3 : GitHub Release au tag + SBOM + SemVer
-  (CI `51816451797`).
-* S-329 — DOC-PRO-DOCS TERMINÉ : docs-site, Dokka, fix réel
-  `batchConvertDocuments` (CI `51813720566`).
+* S-335 — DOC-PRO-ARCH P1-3 : `AsciidoctorBuildService` Gradle (CI `51839275948`).
+* S-334 — DOC-PRO-SECURITY P0-3 : défauts sûrs SafeMode/IncludeGuard (CI `51826458539`).
+* S-333 — DOC-PRO-ARCH P1-2 : DSL plat déprécié (CI `51823676989`).
+* S-332 — DOC-PRO-CI P2-5 : observabilité JUnit + KPI (CI `51822382260`).
+* S-331 — DOC-PRO-RELEASE P2-4 : SPDX/Apache + Spotless + NOTICE (CI `51821250152`).
+* S-330 — DOC-PRO-RELEASE P2-3 : GitHub Release + SBOM (CI `51816451797`).
 
 == Règles
 
 * `foundry/public` : Local = Build (compiles, ktlint, spotlessCheck,
-  validatePlugins, `build -x test`), Tests = CI (workflow_dispatch / tag).
+  validatePlugins, checkKotlinAbi, `build -x test`), Tests = CI
+  (workflow_dispatch / tag). `coverage.yml` = gate Kover (lent ~18 min).
+* Ne pas lancer le release train sans ordre explicite du pilote (0.0.50
+  candidate avec P1-3 + P1-5 ; publier avant le renommage de package majeur).
 * Zéro Python ; English only code/tests/features ; zéro secret ; zéro chemin
   personnel (corpus via `-Pdocument.corpus.dir`).
-* Supply-chain : ne jamais désactiver la vérification ; après bump de
-  dépendance/BOM, rafraîchir locks + metadata (voir `CONTRIBUTING.md`).
-* Backlog restant : `DOC-PRO-QUALITY` (couverture/BCV), `DOC-PRO-CI` (PR gate,
-  package majeure), `DOC-PRO-RELEASE` (audit licences), `DOC-I18N-OUTPUT` US-3/4
-  (bloqué `CB-I18N-SAFETY`), `DOC-PLANTUML-DELEGATE` US-4/5 (cross-borough),
-  `DOC-FPA-PUBLISH-0` STANDBY (corpus A1), `GBL-010` cross-borough.
+* Supply-chain : après bump, rafraîchir locks + metadata (voir `CONTRIBUTING.md`).
+  Après changement d'API publique : `./gradlew updateKotlinAbi` + commit dump.
+* Backlog restant : `DOC-PRO-CI` (PR gate + package majeure), `DOC-PRO-RELEASE`
+  (audit licences), `DOC-PRO-DOCS` (Pages, English tests), `DOC-I18N-OUTPUT`
+  US-3/4 (`CB-I18N-SAFETY`), `DOC-PLANTUML-DELEGATE` US-4/5 (bakery/corpus),
+  `GBL-010` cross-borough, `DOC-FPA-PUBLISH-0` STANDBY (corpus A1).

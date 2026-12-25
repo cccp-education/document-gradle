@@ -1,6 +1,33 @@
 = BACKLOG — Document Gradle (New Orleans 🟢)
 :toc:
 
+== ✅ DOC-PRO-QUALITY (P0-2/P1-5) — Ratchet couverture 85 %, explicitApi/ABI, ConversionOptions (S-336, 2026-12-25)
+
+* *Explicit API strict* : `compileKotlin` (main) en `-Xexplicit-api=strict` —
+  1 048 visibilités + 24 types de retour explicites sur 210 fichiers ; aucun
+  changement binaire.
+* *ABI versionnée* : `api/document-plugin.api` (4 250 lignes) par la validation
+  ABI Kotlin 2.5 (`abiValidation()`, `updateKotlinAbi` / `checkKotlinAbi` dans
+  `check` + `ci/run.sh fast`) ; `binary-compatibility-validator` 0.18.2 écarté
+  (class files Java 25 major 69 illisibles) — zéro nouvelle dépendance.
+* *`ConversionOptions`* : data class publique (theme, safeMode, language) +
+  `@JvmOverloads` sur les 7 points d'entrée `DocumentConverter` + surcharges
+  options (appel Java sans défauts Kotlin).
+* *Couverture* : `koverConventions { includedSourceSets = listOf("main");
+  threshold = 85.0 }` ; exclusions Gradle-only documentées (`*Task`,
+  `*Registrar`, `DocumentPlugin*`, `*Dsl`, `DocumentDslDefaults*`,
+  `DocumentExtension*`) ; report Kover scopé `test` + `functionalTest`
+  séquentiels (`disabledForTestTasks` pour `cucumberTest`, `*CucumberTest`,
+  `smokeTest`, `guardsTest`). Mesure CI **86,51 %** (`missed=26150,
+  covered=167755`).
+* Tests : `ConversionOptionsTest` (3 UT), `DocumentLlmProviderFactoryTest` (4),
+  `DocumentIncludeGuardTest` (4), `BookImageMaterializerTest` (4) ; filtre
+  `documentAsciidoctor` corrigé dans `AsciidoctorBuildServiceFunctionalTest` +
+  shard functional b `--tests "document.Asciidoctor*"`.
+* `CONTRIBUTING.md` (public API contract, PR checklist) + `CHANGELOG.md`.
+* CI `51861194015` (test.yml 14/14) + `51861197920` (coverage 86,51 %) vertes.
+* **DOC-PRO-QUALITY TERMINÉ** (P1-4 S-328, P0-2/P1-5 S-336, P1-10 S-324).
+
 == ✅ DOC-PRO-ARCH (P1-3) — Runtime AsciidoctorJ en Gradle BuildService (S-335, 2026-12-25)
 
 * `AsciidoctorHolder` (object singleton, lock `synchronized`, provider mutable de
@@ -80,7 +107,7 @@
   `RuntimeException`). 9 conservées comme frontières volontaires de dégradation
   (state résilient, échec par fichier, adaptateurs LLM).
 * CI `51812077821` verte (12/12 jobs).
-* Reste `DOC-PRO-QUALITY` : ratchet couverture 70→85 %, `explicitApi`/BCV,
+* `DOC-PRO-QUALITY` ✅ TERMINÉ (S-336) : ratchet couverture 70→85 %, `explicitApi`/ABI,
   option `ConversionOptions`.
 
 == ✅ DOC-PRO-DOCS (P1-6/P1-7) — English only + docs-site + Dokka (S-327→S-329, TERMINÉ)

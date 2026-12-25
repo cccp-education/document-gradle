@@ -1,0 +1,78 @@
+= Session 336 — DOC-PRO-QUALITY : ratchet couverture 85 %, explicitApi/ABI, ConversionOptions
+:session: 336
+:date: 2026-12-25
+:epic: DOC-PRO-QUALITY (P0-2, P1-5)
+:statut: ✅ TERMINÉ (CI `51861194015` 14/14 + coverage `51861197920` 86,51 %)
+
+== Fait
+
+* *Explicit API strict (P1-5)* : `compileKotlin` active
+  `-Xexplicit-api=strict` (compilation `main` uniquement). 1 048 déclarations
+  publiques rendues explicites (visibilité) + 24 types de retour ajoutés sur
+  210 fichiers ; aucun changement de comportement ni de binaire.
+* *ABI versionnée* : `api/document-plugin.api` (4 250 lignes, 250 Ko) générée par
+  la validation ABI intégrée à Kotlin 2.5 (`kotlin { abiValidation() }`,
+  `updateKotlinAbi` / `checkKotlinAbi`). `checkKotlinAbi` est câblé dans
+  `check` et dans `ci/run.sh fast` (job CI `Static`). Remplacement documenté :
+  `binary-compatibility-validator` 0.18.2 ne lit pas les class files Java 25
+  (major 69) ; tentative avec la 0.18.2 + dépendance ASM écartée, plugin et
+  `verification-metadata.xml` inchangés (zéro nouvelle dépendance).
+* *`ConversionOptions`* : data class publique (`theme`, `safeMode`, `language`)
+  + `@JvmOverloads` sur les 7 points d'entrée de `DocumentConverter` et
+  surcharges `ConversionOptions` (appel Java sans défauts Kotlin). API publique
+  additive, `DocumentConverterTest`/`ConversionOptionsTest` (3 UT) ajoutés.
+* *Ratchet couverture 70 → 85 % (P0-2)* :
+  - `koverConventions { includedSourceSets = listOf("main"); threshold = 85.0 }` ;
+  - exclusions documentées des classes Gradle-only (`*Task`, `*Registrar`,
+    `DocumentPlugin*`, `*Dsl`, `DocumentDslDefaults*`, `DocumentExtension*`) ;
+  - `disabledForTestTasks` : `cucumberTest`, `*CucumberTest`, `smokeTest`,
+    `guardsTest` (suites dupliquées du `test` task) et `functionalTest` en
+    `mustRunAfter("test")` (TestKit home partagé séquentiel) — coverage scoped
+    `test` + `functionalTest` (~18 min au lieu de 39 min) ;
+  - **mesure CI : 86,51 %** (`missed=26150, covered=167755`, run `51861197920`),
+    seuil 85 % vert.
+* *Tests ajoutés* : `ConversionOptionsTest` (3 UT), `DocumentLlmProviderFactoryTest`
+  (4 UT), `DocumentIncludeGuardTest` (4 UT), `BookImageMaterializerTest` (4 UT) ;
+  correction du filtre `documentAsciidoctor` dans
+  `AsciidoctorBuildServiceFunctionalTest` + ajout du pattern
+  `--tests "document.Asciidoctor*"` au shard functional b de `test.yml`.
+* `CONTRIBUTING.md` (§ public API contract, PR checklist) et `CHANGELOG.md`
+  (`[Unreleased]`) mis à jour.
+
+== Gates (Local = Build, Tests = CI)
+
+* `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`,
+  `ktlintCheck`, `spotlessCheck`, `validatePlugins`, `checkKotlinAbi`,
+  `assemble` VERTS.
+* **CI `51861194015`** (commit `3131f2d`, `test.yml`) : **VERTE 14/14 jobs**
+  (Static inclut `checkKotlinAbi`, Unit, Functional a/b, BDD a/b/c/d/e, Smoke,
+  POM, SBOM, API docs, Docs site ; Publish skipped).
+* **CI `51861197920`** (commit `3131f2d`, `coverage.yml`) : **VERTE** —
+  `Instruction coverage: 86.51% (missed=26150, covered=167755)` ≥ 85 %.
+* Runs intermédiaires : `51844323928` test.yml verte (P1-5 initial) ;
+  `51844347006` coverage rouge (filtre `asciidoctor` sensible à la casse dans
+  le nouveau FT) ; `51855174728` test.yml verte ; `51855178605` coverage
+  annulée (agrégat `cucumberTest` dupliqué + contention daemons TestKit) →
+  scope Kover `test` + `functionalTest` ; `51861194015` + `51861197920` verts.
+
+== Surface consommateur
+
+* *Modifiée (additive)* : `ConversionOptions` + surcharges `@JvmOverloads` sur
+  `DocumentConverter` ; `api/document-plugin.api` versionné (aucun retrait ni
+  rupture binaire). Candidat train : oui (avec P1-3 → `0.0.50`).
+
+== Bilan DOC-PRO-QUALITY
+
+* P0-2 couverture ≥ 85 % ✅, P1-4 `!!`/`catch` ✅ (S-328), P1-5
+  `explicitApi`/ABI/`ConversionOptions` ✅ (S-336), P1-10
+  `allWarningsAsErrors` ✅ (S-324). **EPIC DOC-PRO-QUALITY TERMINÉ.**
+
+== Prochaine session
+
+* `DOC-PRO-CI` : PR gate (validation manuelle conservée par gouvernance),
+  renommage `education.cccp.document` (rupture majeure — publier `0.0.50`
+  avant, sur ordre pilote).
+* `DOC-PRO-RELEASE` : audit automatisé des licences de dépendances en CI.
+* `DOC-PRO-DOCS` (reliquat) : Pages hébergé, English only tests.
+* `DOC-I18N-OUTPUT` US-3/4 (bloqué `CB-I18N-SAFETY`), `DOC-PLANTUML-DELEGATE`
+  US-4/5, `GBL-010`, `DOC-FPA-PUBLISH-0` STANDBY.

@@ -7,6 +7,13 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **DOC-PRO-QUALITY (P0-2)** — coverage gate ratcheted **70 % → 85 %** on
+  production code only (`includedSourceSets = main`); CI measured **86.51 %**
+  (missed=26 150, covered=167 755, run `51861197920`). Gradle-only classes
+  (tasks, plugin/registrar wiring, DSL extensions) are explicitly excluded from
+  the report, and the Kover report is scoped to the `test` + `functionalTest`
+  tasks (sequential) so the aggregate/dedicated Cucumber tasks are not
+  duplicated.
 - **DOC-PRO-QUALITY (P1-5)** — public API contract: the `main` compilation runs
   in explicit API mode (`-Xexplicit-api=strict`: explicit visibility on every
   public declaration and explicit return types), and the published ABI is

@@ -181,3 +181,26 @@
 * DOC-PRO-CI : PR gate (validation manuelle conservée par gouvernance), package
   `education.cccp.document` (majeure).
 * DOC-PRO-RELEASE : audit automatisé des licences de dépendances.
+
+== Session 336 — 2026-12-25 — DOC-PRO-QUALITY TERMINÉ : ratchet 85 %, explicitApi/ABI, ConversionOptions ✅
+
+=== Fait
+* `compileKotlin` en `-Xexplicit-api=strict` (main) : 1 048 visibilités + 24
+  types de retour ; `api/document-plugin.api` versionnée via validation ABI
+  Kotlin 2.5 (`abiValidation()`, `updateKotlinAbi`/`checkKotlinAbi`, câblé
+  `check` + `ci/run.sh fast`) — remplace BCV 0.18.2 incompatible Java 25.
+* `ConversionOptions` + `@JvmOverloads`/surcharges `DocumentConverter`.
+* Kover ratchet 70 → 85 % main-only, exclusions Gradle-only documentées,
+  report scopé `test` + `functionalTest` séquentiels : **86,51 %**
+  (`missed=26150, covered=167755`). Tests ajoutés : `ConversionOptionsTest`,
+  `DocumentLlmProviderFactoryTest`, `DocumentIncludeGuardTest`,
+  `BookImageMaterializerTest` ; FT BuildService corrigé + shard functional b.
+* CI `51861194015` (test.yml 14/14) + `51861197920` (coverage) vertes. Rapport
+  `.agents/sessions/336-doc-pro-quality-explicit-api-coverage.adoc`.
+
+=== Prochaine session
+* DOC-PRO-CI : PR gate (validation manuelle conservée par gouvernance),
+  renommage `education.cccp.document` (majeure — publier 0.0.50 avant sur
+  ordre pilote).
+* DOC-PRO-RELEASE : audit automatisé des licences de dépendances en CI.
+* DOC-PRO-DOCS (reliquat) : déploiement Pages hébergé, English only tests.
