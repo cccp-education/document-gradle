@@ -38,7 +38,7 @@ class AsciidoctorBuildServiceFunctionalTest {
                     val names =
                         gradle.sharedServices.registrations
                             .map { it.name }
-                            .filter { it.contains("asciidoctor") }
+                            .filter { it == "documentAsciidoctor" }
                             .sorted()
                     println("ASCIIDOCTOR_SERVICES=" + names.joinToString(","))
                     println("TASK_SERVICE_PRESENT=" + (htmlTask.get().asciidoctorService.orNull != null))

@@ -97,6 +97,7 @@ jobs:
               --tests "document.Collect*"
           - shard: b
             tests: >-
+              --tests "document.Asciidoctor*"
               --tests "document.Convert*"
               --tests "document.Document*"
               --tests "document.ReleaseNotes*"
