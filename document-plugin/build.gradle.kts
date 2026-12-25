@@ -141,15 +141,13 @@ dependencies {
 // every Gradle TestKit build starts a cold JRuby runtime, so the shared TestKit
 // daemon needs more headroom than the 512 MiB default.
 val testKitHome = File(System.getProperty("user.home"), ".gradle-testkit")
+testKitHome.mkdirs()
+File(testKitHome, "gradle.properties").writeText("org.gradle.jvmargs=-Xmx1g -XX:MaxMetaspaceSize=512m\n")
 tasks.withType<Test>().configureEach {
     providers.gradleProperty("document.corpus.dir").orNull?.takeIf { it.isNotBlank() }?.let {
         systemProperty("document.corpus.dir", it)
     }
     systemProperty("org.gradle.testkit.dir", testKitHome.absolutePath)
-    doFirst {
-        testKitHome.mkdirs()
-        File(testKitHome, "gradle.properties").writeText("org.gradle.jvmargs=-Xmx1g -XX:MaxMetaspaceSize=512m\n")
-    }
 }
 
 // DOC-PRO-QUALITY — treat every Kotlin warning as an error (main and tests are
