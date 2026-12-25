@@ -2031,3 +2031,13 @@ Test fonctionnel renforcé : `DocumentPluginFunctionalTest.batchConvertDocuments
 assert désormais un vrai HTML (`<html`, titre converti) et un en-tête `%PDF`
 (vs simple existence de fichiers). Aucun test supprimé. Preuve : CI
 `51813720566` verte (14/14 jobs, dont `API docs (Dokka)` et `Docs site (HTML)`).
+
+== Session 334 (2026-12-25) — défauts sûrs SafeMode.SAFE + IncludeGuardMode.LENIENT
+
+Tests alignés sur les nouveaux défauts :
+`converter_safe_mode.feature` (défaut SAFE) et `converter_include_guard.feature`
+(défaut LENIENT), `ConvertDocumentTaskSafeModeFunctionalTest` (SAFE),
+`ConvertDocumentTaskIncludeGuardFunctionalTest` (LENIENT ; scénario d'échappement
+explicite en `SafeMode.UNSAFE`), `DocumentConverterTest` (SAFE),
+`ValidateDocumentTaskFunctionalTest` (scénario OFF explicite). Aucun test
+supprimé. Preuve : CI `51826458539` verte (14/14 jobs).
