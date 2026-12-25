@@ -796,3 +796,11 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
   procédure SemVer dans `CONTRIBUTING.md`.
 * CI `51816451797` verte (14/14 jobs). Rapport
   `.agents/sessions/330-github-release-tag-sbom.adoc`.
+
+== Session 331 (2026-12-25) — DOC-PRO-RELEASE P2-4 : SPDX + Spotless + NOTICE ✅ TERMINÉ
+
+* `// SPDX-License-Identifier: Apache-2.0` sur 463 sources Kotlin + 4 scripts
+  Gradle ; Spotless 8.12.0 `spotlessCheck` dans `check` et `ci/run.sh fast` ;
+  `NOTICE` ; CONTRIBUTING § License ; lockfiles/metadata rafraîchis.
+* CI `51821250152` verte (14/14 jobs). Rapport
+  `.agents/sessions/331-spdx-headers-spotless-notice.adoc`.
