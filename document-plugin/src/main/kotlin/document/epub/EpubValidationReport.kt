@@ -1,6 +1,7 @@
 package document.epub
 
 import com.fasterxml.jackson.annotation.JsonInclude
+import com.fasterxml.jackson.core.JsonProcessingException
 import com.fasterxml.jackson.databind.ObjectMapper
 
 /**
@@ -66,7 +67,7 @@ data class EpubValidationReport(
                         ).readValue(json, EpubValidationReport::class.java)
                 }
             } catch (
-                @Suppress("unused") e: Exception,
+                @Suppress("unused") e: JsonProcessingException,
             ) {
                 null
             }

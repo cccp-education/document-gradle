@@ -514,7 +514,9 @@ class DocumentTranslator(
                 sourceLanguage = sourceLanguage,
                 targetLanguage = targetLanguage,
             )
-        val outcome = plantUmlPort!!.translate(request)
+        val outcome =
+            requireNotNull(plantUmlPort) { "PlantUML port is required for a [plantuml] block" }
+                .translate(request)
         return when (outcome) {
             is PlantUmlTranslationOutcome.Translated -> {
                 val translated = localized.copy(content = outcome.block.raw)

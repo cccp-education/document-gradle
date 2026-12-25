@@ -1,6 +1,7 @@
 package document.pdf
 
 import com.fasterxml.jackson.annotation.JsonInclude
+import com.fasterxml.jackson.core.JsonProcessingException
 import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.module.kotlin.KotlinModule
 import com.fasterxml.jackson.module.kotlin.readValue
@@ -62,7 +63,7 @@ data class PdfValidationReport(
                         .readValue(json)
                 }
             } catch (
-                @Suppress("unused") e: Exception,
+                @Suppress("unused") e: JsonProcessingException,
             ) {
                 null
             }

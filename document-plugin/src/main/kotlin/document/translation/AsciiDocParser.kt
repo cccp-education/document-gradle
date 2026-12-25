@@ -280,7 +280,7 @@ class AsciiDocParser {
     private fun isAdmonitionDelimiter(line: String): Boolean = line.length >= 4 && line.all { it == '=' }
 
     private fun parseHeading(line: String): PivotBlock.Heading {
-        val match = HEADING_PATTERN.find(line)!!
+        val match = requireNotNull(HEADING_PATTERN.find(line)) { "Not a heading: $line" }
         val level = match.groupValues[1].length
         val text = match.groupValues[2].trim()
         return PivotBlock.Heading(level, text, translatable = true)
@@ -730,7 +730,12 @@ class AsciiDocParser {
             line.startsWith("** ") -> 3
             line.startsWith("* ") -> 2
             line.startsWith(". ") -> 2
-            isNumberedListMarker(line) -> Regex("^\\d+\\.").find(line)!!.value.length + 1
+            isNumberedListMarker(line) ->
+                Regex("^\\d+\\.")
+                    .find(line)
+                    ?.value
+                    ?.length
+                    ?.plus(1) ?: 0
             else -> 0
         }
 

@@ -39,7 +39,7 @@ data class Table(
                             cell.inline.mapIndexed { inlineIdx, node ->
                                 val key = segmentKey(rowIdx, cellIdx, inlineIdx)
                                 if (key in translations && node is PivotInline.Text && node.translatable) {
-                                    node.copy(text = translations[key]!!)
+                                    node.copy(text = translations.getValue(key))
                                 } else {
                                     node
                                 }

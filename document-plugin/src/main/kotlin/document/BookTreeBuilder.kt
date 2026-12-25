@@ -65,20 +65,20 @@ object BookTreeBuilder {
         for (ref in skeleton.keys) {
             val parent = parentRefOf(ref)
             if (parent == null) {
-                childrenByParent[""]!!.add(ref)
+                childrenByParent.getValue("").add(ref)
             } else {
-                childrenByParent[parent]!!.add(ref)
+                childrenByParent.getValue(parent).add(ref)
             }
         }
         for (list in childrenByParent.values) list.sort()
 
         // 5. build immutable nodes bottom-up (children resolved recursively)
         fun build(ref: String): BookNode {
-            val base = skeleton[ref]!!
-            val kids = childrenByParent[ref]!!.map { build(it) }
+            val base = skeleton.getValue(ref)
+            val kids = childrenByParent.getValue(ref).map { build(it) }
             return base.copy(children = kids)
         }
-        val rootChildren = childrenByParent[""]!!.map { build(it) }
+        val rootChildren = childrenByParent.getValue("").map { build(it) }
         val root = BookNode(ref = "", title = "Book", children = rootChildren)
 
         // 6. index every node (real + synthetic) by ref

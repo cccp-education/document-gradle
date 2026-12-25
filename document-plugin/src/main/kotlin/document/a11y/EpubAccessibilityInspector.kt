@@ -1,6 +1,7 @@
 package document.a11y
 
 import java.io.File
+import java.io.IOException
 import java.util.zip.ZipFile
 
 /**
@@ -81,7 +82,7 @@ object EpubAccessibilityInspector {
                         )
                 }
             }
-        } catch (exception: Exception) {
+        } catch (exception: IOException) {
             findings +=
                 a11yFinding(
                     DocumentA11yRules.EPUB_UNREADABLE,

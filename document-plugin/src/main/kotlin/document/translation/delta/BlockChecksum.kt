@@ -18,7 +18,7 @@ data class BlockChecksumEntry(
                 if (parts.size > 1) {
                     try {
                         BlockTranslationStatus.valueOf(parts[1])
-                    } catch (_: Exception) {
+                    } catch (_: IllegalArgumentException) {
                         BlockTranslationStatus.PENDING
                     }
                 } else {

@@ -80,7 +80,7 @@ class LibEpubCheckAdapter : EpubCheckRunner {
             } else {
                 EpubValidationResult.Invalid(report.messages.distinct().sorted())
             }
-        } catch (e: Exception) {
+        } catch (e: RuntimeException) {
             EpubValidationResult.Invalid(
                 listOf("<epub-check-failed> ${e.javaClass.simpleName}: ${e.message}"),
             )

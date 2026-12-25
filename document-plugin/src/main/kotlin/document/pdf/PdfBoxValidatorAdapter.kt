@@ -5,6 +5,7 @@ import org.apache.pdfbox.pdmodel.PDDocument
 import org.apache.pdfbox.pdmodel.encryption.InvalidPasswordException
 import org.apache.pdfbox.text.PDFTextStripper
 import java.io.File
+import java.io.IOException
 
 /**
  * Adapter bridging the real Apache PDFBox library (3.x, BOM-constrained) to
@@ -18,7 +19,7 @@ import java.io.File
  *    the finding `page N: no extractable text`.
  *
  * Findings are sorted and deduplicated (mirror of the epub adapter). Any
- * PDFBox exception is caught as an [PdfValidationResult.Invalid], never
+ * PDFBox I/O exception is caught as an [PdfValidationResult.Invalid], never
  * propagated — the port contract. A missing/unreadable file is a finding,
  * not an exception.
  */
@@ -34,7 +35,7 @@ class PdfBoxValidatorAdapter : PdfValidator {
                 return PdfValidationResult.Invalid(
                     listOf("<pdf-load-failed> encrypted PDF: ${e.message}"),
                 )
-            } catch (e: Exception) {
+            } catch (e: IOException) {
                 return PdfValidationResult.Invalid(
                     listOf("<pdf-load-failed> ${e.javaClass.simpleName}: ${e.message}"),
                 )
@@ -70,7 +71,7 @@ class PdfBoxValidatorAdapter : PdfValidator {
                     endPage = page
                 }.getText(doc)
                 .trim()
-        } catch (e: Exception) {
+        } catch (e: IOException) {
             // A page that cannot be stripped is textless for audit purposes.
             ""
         }
