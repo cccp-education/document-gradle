@@ -35,6 +35,12 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   Release (body from `CHANGELOG.md`) and attaches the CycloneDX SBOM as
   `document-plugin-X.Y.Z.cdx.json`; SemVer and release procedure documented in
   `CONTRIBUTING.md`.
+- **DOC-PRO-RELEASE (P2-4)** — automated dependency license audit in CI:
+  `ci/license-audit.sh` reads the runtime CycloneDX SBOM (license metadata
+  resolution enabled), enforces `ci/license-allowlist.txt` and reviewed
+  no-license exemptions (`ci/license-exceptions.txt`), and fails on any
+  disallowed or missing license. Wired as the `Audit dependency licenses` step
+  of the `SBOM` CI job (`ci/run.sh licenseAudit`).
 - **DOC-PRO-RELEASE (P2-4)** — SPDX/Apache-2.0 header on every Kotlin source
   (Spotless `spotlessCheck` in CI `fast`, header template in
   `gradle/license-header.txt`), `NOTICE` file, license policy documented in

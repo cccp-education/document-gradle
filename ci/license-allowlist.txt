@@ -1,0 +1,23 @@
+# DOC-PRO-RELEASE (P2-4) — allowed dependency licenses for the license audit.
+# One CycloneDX license id or license name per line. A dependency with several
+# licenses is compliant when at least one of them is listed here.
+Apache-2.0
+MIT
+BSD-2-Clause
+BSD-3-Clause
+BSD-4-Clause
+BSD License 3
+0BSD
+ISC
+CC0-1.0
+EPL-1.0
+EPL-2.0
+LGPL-2.1
+LGPL-2.1-or-later
+GPL-2.0-with-classpath-exception
+MPL-2.0
+W3C
+The W3C License
+SAX-PD
+Unicode/ICU License
+Bouncy Castle Licence

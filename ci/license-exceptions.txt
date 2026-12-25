@@ -1,0 +1,10 @@
+# DOC-PRO-RELEASE (P2-4) — reviewed exceptions for dependencies whose POM
+# carries no license metadata or whose license is accepted with review.
+# Format: group:name
+# isorelax publishes no POM license (transitive via Saxon-HE / AsciidoctorJ
+# PDF); its upstream source headers carry permissive RELAX NG terms.
+isorelax:isorelax
+# PlantUML (GPL) is pulled transitively by plantuml-plugin for diagram syntax
+# validation (DOC-PLANTUML-VALIDATE) and is required at runtime; keep as an
+# explicit reviewed exception (compliance review before commercial distribution).
+net.sourceforge.plantuml:plantuml

@@ -580,8 +580,8 @@ tasks.named<org.cyclonedx.gradle.CyclonedxDirectTask>("cyclonedxDirectBom") {
     jsonOutput.set(layout.buildDirectory.file("reports/sbom/document-plugin.cdx.json"))
     xmlOutput.set(layout.buildDirectory.file("reports/sbom/document-plugin.cdx.xml"))
     includeBuildSystem.set(false)
-    // Offline-friendly: no extra POM resolution for license metadata enrichment.
-    includeMetadataResolution.set(false)
+    // License metadata resolution enabled for the dependency license audit (DOC-PRO-RELEASE).
+    includeMetadataResolution.set(true)
 }
 
 // GBL-019 US-2 — the deliverable is a *usable* PDF/EPUB pair, proven by the

@@ -66,8 +66,14 @@ The `document-plugin` build is hardened for supply-chain integrity:
   catalog), so a build cannot silently pick a different transitive version.
 - `cyclonedxDirectBom` generates a CycloneDX SBOM of the published runtime
   surface (`build/reports/sbom/document-plugin.cdx.json` + `.xml`, CI job
-  `SBOM`). Run it locally with `cd document-plugin && ../ci/run.sh sbom` or
+  `SBOM`). License metadata resolution is enabled so each component carries its
+  POM licenses. Run it locally with `cd document-plugin && ../ci/run.sh sbom` or
   `./gradlew cyclonedxDirectBom`.
+- `ci/license-audit.sh` (CI job `SBOM`, `ci/run.sh licenseAudit`) audits the
+  SBOM against `ci/license-allowlist.txt`; reviewed no-license exemptions live
+  in `ci/license-exceptions.txt`. The audit fails on any disallowed or missing
+  license. Run it locally after generating the SBOM with
+  `cd document-plugin && ../ci/run.sh licenseAudit`.
 
 `<verify-metadata>false</verify-metadata>` is intentional: artifact checksums
 are enforced, metadata files (POM / Gradle Module Metadata) are not, so the
