@@ -18,6 +18,14 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 - **DOC-PRO-RELEASE (P0-5)** — the tag release job now publishes to the Gradle
   Plugin Portal through `ci/run.sh publish` (the plugin build) instead of
   invoking `publishPlugins` on the consumer root build.
+- **`batchConvertDocuments`** now performs real AsciidoctorJ conversions
+  (HTML/PDF/EPUB/DocBook/ManPage) with source-hash idempotence instead of
+  copying the AsciiDoc source into `.html`/`.pdf` files. Functional test
+  asserts real HTML and `%PDF` output.
+- **DOC-PRO-DOCS (P1-7)** — documentation site build (`buildDocsSite` in the
+  root consumer build, CI job `Docs site`, artifact `docs-site-html`) and
+  Dokka API reference (`dokkaGeneratePublicationHtml`, CI job `API docs`,
+  artifact `dokka-html`).
 
 ## [0.0.49] — 2026-12-24
 

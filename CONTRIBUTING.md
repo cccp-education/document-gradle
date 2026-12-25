@@ -36,6 +36,16 @@ To run them locally, point the build at your corpus:
 # or export DOCUMENT_CORPUS_DIR=/path/to/office/metiers/FPA
 ```
 
+## Documentation site and API reference
+
+- **Documentation site** — AsciiDoc sources live in `document-plugin/docs-site/`.
+  The root consumer build converts them to HTML (dogfooding the plugin):
+  `./gradlew buildDocsSite` → `build/docs-site/*.html` (CI job `Docs site`,
+  artifact `docs-site-html`).
+- **API reference** — Dokka HTML: `cd document-plugin &&
+  ./gradlew dokkaGeneratePublicationHtml` → `document-plugin/build/dokka/html/`
+  (CI job `API docs`, artifact `dokka-html`). Run it via `ci/run.sh dokka`.
+
 ## Supply chain (verification, locking, SBOM)
 
 The `document-plugin` build is hardened for supply-chain integrity:

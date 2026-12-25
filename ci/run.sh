@@ -39,6 +39,10 @@ case "$job" in
     # DOC-PRO-SECURITY (P0-4) — CycloneDX SBOM of the published runtime surface.
     ./gradlew cyclonedxDirectBom -Pchannel="$channel" --no-daemon --console=plain
     ;;
+  dokka)
+    # DOC-PRO-DOCS (P1-7) — API reference (Dokka HTML).
+    ./gradlew dokkaGeneratePublicationHtml -Pchannel="$channel" --no-daemon --console=plain
+    ;;
   publish)
     case "${PUBLISH_TARGET:-local}" in
       local)
@@ -60,7 +64,7 @@ case "$job" in
     ;;
   *)
     printf 'unsupported job for document-gradle: %s\n' "${job:-<none>}" >&2
-    printf 'supported: fast | test | guards | smoke | coverage | sbom | publish\n' >&2
+    printf 'supported: fast | test | guards | smoke | coverage | sbom | dokka | publish\n' >&2
     exit 2
     ;;
 esac

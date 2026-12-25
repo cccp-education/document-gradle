@@ -236,6 +236,52 @@ jobs:
           path: document-plugin/build/reports/sbom/
           if-no-files-found: ignore
 
+  dokka:
+    name: API docs (Dokka)
+    if: ${{ github.event.inputs.scope != 'guards' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: cccpeducation/cccp-ci-base@sha256:03ead3787ed8f09068cc582191e4cd8f5e48e3ce696fe53836ecd826de57ea1f
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verify Gradle wrapper version
+        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@main
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+      - name: Generate Dokka HTML
+        run: ci/run.sh dokka
+      - name: Upload Dokka HTML
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: dokka-html
+          path: document-plugin/build/dokka/html/
+          if-no-files-found: ignore
+
+  docs-site:
+    name: Docs site (HTML)
+    if: ${{ github.event.inputs.scope != 'guards' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: cccpeducation/cccp-ci-base@sha256:03ead3787ed8f09068cc582191e4cd8f5e48e3ce696fe53836ecd826de57ea1f
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verify Gradle wrapper version
+        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@main
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+      - name: Build docs-site HTML
+        run: ./gradlew buildDocsSite --no-daemon --console=plain
+      - name: Upload docs-site HTML
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: docs-site-html
+          path: build/docs-site/
+          if-no-files-found: ignore
+
   # DOC-CI-ISOLATION-4 — release gate. Publishing to Maven Central happens only
   # from a `v*` tag, after every test job is green, and only when a GPG key is
   # imported: Central rejects unsigned artefacts and a plain test job has no key

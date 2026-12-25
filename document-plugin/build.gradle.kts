@@ -15,6 +15,8 @@ plugins {
     // DOC-PRO-SECURITY / DOC-PRO-RELEASE (P0-4, P2-3) — CycloneDX SBOM of the
     // published runtime surface (CI job `SBOM`, required before release).
     id("org.cyclonedx.bom") version "3.6.1"
+    // DOC-PRO-DOCS (P1-7) — API reference (Dokka HTML).
+    id("org.jetbrains.dokka") version "2.3.1"
 }
 
 group = "education.cccp"

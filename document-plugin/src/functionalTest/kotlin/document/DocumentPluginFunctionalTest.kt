@@ -2104,6 +2104,12 @@ class DocumentPluginFunctionalTest {
         assertTrue(outDir.resolve("chapter1.pdf").exists())
         assertTrue(outDir.resolve("chapter2.html").exists())
         assertTrue(outDir.resolve("chapter2.pdf").exists())
+        val html = outDir.resolve("chapter1.html").readText()
+        assertTrue(html.contains("<html"), "HTML batch output must be real HTML, got:\n$html")
+        assertTrue(html.contains("Chapter 1"), "HTML batch output must contain the converted title")
+        val pdfBytes = outDir.resolve("chapter1.pdf").readBytes()
+        val pdfHeader = pdfBytes.decodeToString(startIndex = 0, endIndex = 4)
+        assertTrue(pdfHeader.startsWith("%PDF"), "PDF batch output must be a real PDF, got header: $pdfHeader")
     }
 
     @Test

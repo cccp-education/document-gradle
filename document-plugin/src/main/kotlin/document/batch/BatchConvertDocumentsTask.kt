@@ -1,5 +1,8 @@
 package document.batch
 
+import document.DocumentConverter
+import document.DocumentFormat
+import document.DocumentSource
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.provider.ListProperty
@@ -12,9 +15,11 @@ import org.gradle.api.tasks.PathSensitive
 import org.gradle.api.tasks.PathSensitivity
 import org.gradle.api.tasks.TaskAction
 import org.gradle.work.DisableCachingByDefault
+import org.slf4j.Logger
 import org.slf4j.LoggerFactory
+import java.io.File
 
-@DisableCachingByDefault(because = "Batch conversion depends on source file timestamps")
+@DisableCachingByDefault(because = "Idempotence is applicative — source hash is stored in generated file metadata")
 abstract class BatchConvertDocumentsTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
@@ -57,23 +62,53 @@ abstract class BatchConvertDocumentsTask : DefaultTask() {
 
         for (adocFile in adocFiles) {
             val relPath = adocFile.relativeTo(src)
+            val targetDir = out.resolve(relPath.parent ?: "")
+            targetDir.mkdirs()
             val baseName = adocFile.nameWithoutExtension
+            val docSource = DocumentSource(adocFile)
             for (fmt in fmtList) {
-                val ext =
-                    when (fmt) {
-                        "html" -> "html"
-                        "pdf" -> "pdf"
-                        "epub" -> "epub"
-                        "docbook" -> "xml"
-                        "manpage" -> "man"
-                        else -> fmt
-                    }
-                val targetDir = out.resolve(relPath.parent ?: "")
-                targetDir.mkdirs()
-                val targetFile = targetDir.resolve("$baseName.$ext")
-                targetFile.writeText("// batch-converted: ${adocFile.name} -> $fmt\n${adocFile.readText()}")
-                logger.info("  {} -> {}", adocFile.name, targetFile.absolutePath)
+                val format = parseFormat(fmt)
+                val targetFile = targetDir.resolve("$baseName.${format.extension}")
+                convert(adocFile, docSource, format, targetFile, logger)
             }
         }
+    }
+
+    private fun parseFormat(raw: String): DocumentFormat =
+        when (raw.trim().lowercase()) {
+            "html", "html5" -> DocumentFormat.HTML
+            "pdf" -> DocumentFormat.PDF
+            "epub", "epub3" -> DocumentFormat.EPUB
+            "docbook", "docbook5" -> DocumentFormat.DOCBOOK
+            "manpage" -> DocumentFormat.MANPAGE
+            else -> throw IllegalArgumentException(
+                "Unsupported batch format '$raw' (expected html, pdf, epub, docbook or manpage)",
+            )
+        }
+
+    private fun convert(
+        adocFile: File,
+        docSource: DocumentSource,
+        format: DocumentFormat,
+        targetFile: File,
+        logger: Logger,
+    ) {
+        val binary = format == DocumentFormat.PDF || format == DocumentFormat.EPUB
+        if (binary) {
+            if (DocumentConverter.shouldSkipBinaryConversion(docSource, targetFile)) {
+                logger.info("  {} skip — existing {} for unchanged source: {}", adocFile.name, targetFile.name, targetFile.absolutePath)
+                return
+            }
+            DocumentConverter.convertToFile(docSource, format.backend, targetFile)
+            DocumentConverter.writeBinaryMetadataHeader(docSource, targetFile)
+        } else {
+            if (DocumentConverter.shouldSkipConversion(docSource, targetFile)) {
+                logger.info("  {} skip — existing {} for unchanged source: {}", adocFile.name, targetFile.name, targetFile.absolutePath)
+                return
+            }
+            val content = DocumentConverter.convert(docSource, format.backend)
+            targetFile.writeText(DocumentConverter.buildMetadataHeader(docSource) + content)
+        }
+        logger.info("  {} -> {}", adocFile.name, targetFile.absolutePath)
     }
 }
