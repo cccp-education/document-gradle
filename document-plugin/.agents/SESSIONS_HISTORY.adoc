@@ -770,3 +770,11 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
   en-têtes TOC).
 * CI `51802176609` verte (12/12 jobs). Rapport
   `.agents/sessions/327-english-only-src-main.adoc`.
+
+== Session 328 (2026-12-25) — DOC-PRO-QUALITY P1-4 : !! éliminés + catch resserrés ✅ TERMINÉ
+
+* `!!` `src/main` : 10 → 0 (`getValue`/`requireNotNull`/null-safe) ;
+  `catch (Exception)` : 19 → 9 (7 resserrés, 9 frontières de dégradation
+  conservées).
+* CI `51812077821` verte (12/12 jobs). Rapport
+  `.agents/sessions/328-p1-4-no-bang-bang-narrow-catch.adoc`.
