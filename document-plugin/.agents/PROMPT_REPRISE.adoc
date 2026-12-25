@@ -1,25 +1,26 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
-:session: 331
+:session: 332
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-25
-:etat: ✅ S-331 — **DOC-PRO-RELEASE P2-4 : SPDX/Apache + Spotless + NOTICE** (CI `51821250152` verte 14/14)
-:epic_actif: DOC-PRO-* (revue `CODE_REVIEW_PROFESSIONAL_READINESS.adoc`) — Sprints 2→4
-:epic_suivant: DOC-PRO-CI observabilité + DOC-TEST-PERF US-6 KPI ; puis licence audit, SafeMode defaults, couverture, DSL flat
+:etat: ✅ S-332 — **DOC-PRO-CI P2-5 + DOC-TEST-PERF US-6** : rapports JUnit + résumés/KPI (CI `51822382260` verte 14/14)
+:epic_actif: DOC-PRO-* (revue `CODE_REVIEW_PROFESSIONAL_READINESS.adoc`) — Sprints 3→4
+:epic_suivant: DOC-PRO-ARCH P1-2 (dépréciation DSL plat) + P1-3 (AsciidoctorHolder BuildService) ; puis couverture, SafeMode defaults, package majeure
 
-== Session 331 — SPDX headers + Spotless + NOTICE (2026-12-25)
+== Session 332 — Observabilité JUnit + KPI (2026-12-25)
 
-* `// SPDX-License-Identifier: Apache-2.0` sur 463 sources Kotlin + 4 scripts
-  Gradle (diff = +1 ligne/fichier) ; enforcement Spotless 8.12.0
-  (`licenseHeaderFile` `gradle/license-header.txt`), `spotlessCheck` dans
-  `check` et `ci/run.sh fast`.
-* `NOTICE` créé ; `CONTRIBUTING.md` § License ; CHANGELOG `[Unreleased]`.
-* Lockfiles (668 entrées) + `verification-metadata.xml` rafraîchis (Spotless) ;
-  `~/.m2` `okio:3.6.0` retiré (backup `/tmp/opencode/backup-m2/okio-3.6.0`)
-  pour aligner la résolution locale sur CI.
-* CI `51821250152` verte (14/14 jobs).
+* `ci/test-report.sh` agrège les JUnit XML → tableau markdown
+  tests/failures/errors/skipped/durée dans `$GITHUB_STEP_SUMMARY`.
+* Workflow `test.yml` : artefacts `test-reports-<job>` (XML + HTML) et
+  résumé de test sur Unit, Functional a/b, BDD a/b/c/d/e, Smoke.
+* `CONTRIBUTING.md` § Test reports and KPIs ; CHANGELOG `[Unreleased]`.
+* **DOC-TEST-PERF US-6 ✅** — KPI par job ; seuil PR non applicable
+  (validation manuelle, pas de PR gate).
+* CI `51822382260` verte (14/14 jobs).
 
 == Jalons antérieurs (détails dans `.agents/sessions/`)
 
+* S-331 — DOC-PRO-RELEASE P2-4 : SPDX/Apache sur 463 sources + Spotless +
+  NOTICE (CI `51821250152`).
 * S-330 — DOC-PRO-RELEASE P2-3 : GitHub Release au tag + SBOM + SemVer
   (CI `51816451797`).
 * S-329 — DOC-PRO-DOCS TERMINÉ : docs-site, Dokka, fix réel

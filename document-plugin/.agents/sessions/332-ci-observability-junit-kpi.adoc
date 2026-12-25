@@ -1,0 +1,41 @@
+= Session 332 — DOC-PRO-CI P2-5 + DOC-TEST-PERF US-6 : observabilité JUnit + KPI
+:session: 332
+:date: 2026-12-25
+:epic: DOC-PRO-CI (P2-5) / DOC-TEST-PERF (US-6)
+:statut: ✅ TERMINÉ (CI `51822382260` verte, 14/14 jobs)
+
+== Fait
+
+* Script `ci/test-report.sh <results-dir> <label>` : agrège les JUnit XML
+  (`TEST-*.xml`), calcule tests/failures/errors/skipped/durée (`LC_ALL=C awk`),
+  écrit un tableau markdown dans `$GITHUB_STEP_SUMMARY` (ou stdout en local) ;
+  sortie propre si répertoire absent/vide. Testé localement sur XML de synthèse
+  (15 tests / 2 failures / 1 error / 1 skipped / 4.656 s) et répertoire vide.
+* Workflow `test.yml` : chaque job de test (`Unit`, `Functional a/b`, `BDD a/b/c/d/e`,
+  `Smoke`) **téléverse** ses artefacts `test-reports-<job>` (JUnit XML +
+  rapports HTML) et ajoute le résumé de test au run summary (`if: always()`).
+* `CONTRIBUTING.md` § Test reports and KPIs ; `CHANGELOG.md` `[Unreleased]`.
+* **DOC-TEST-PERF US-6 clos** : KPI durée/tests/failures par job dans le run
+  summary ; seuil PR > 10 min non applicable envalidation manuelle (pas de
+  PR gate, gouvernance CI manuelle).
+
+== Gates (Local = Build, Tests = CI)
+
+* `ci/test-report.sh` : `bash -n` OK, sortie XML de synthèse validée
+  (décimales point après `LC_ALL=C`), cas vide OK ; YAML workflow OK.
+* **CI `51822382260`** (commit `b7c8f65`, 14/14 jobs) : VERTE — les jobs de
+  test exécutent `Upload test reports` + `Test summary` (étapes vertes).
+
+== Surface consommateur
+
+* Non modifiée (CI/script/docs) — aucun bump, aucune publication.
+  Candidat train : non.
+
+== Prochaine session
+
+* `DOC-PRO-ARCH` P1-2 : dépréciation du DSL plat (`@Deprecated` + migration
+  nested blocks) et P1-3 `AsciidoctorHolder` BuildService.
+* `DOC-PRO-CI` : package `education.cccp.document` (majeure), PR gate éventuelle.
+* `DOC-PRO-SECURITY` : bascule `SafeMode`/`IncludeGuardMode` par défaut (majeure).
+* `DOC-PRO-QUALITY` : ratchet couverture 70→85 %, `explicitApi`/BCV.
+* `DOC-PRO-RELEASE` : audit licences dépendances (optionnel).

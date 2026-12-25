@@ -1,6 +1,18 @@
 = BACKLOG — Document Gradle (New Orleans 🟢)
 :toc:
 
+== ✅ DOC-PRO-CI (P2-5) — Observabilité JUnit + KPI (S-332, 2026-12-25)
+
+* `ci/test-report.sh` agrège les JUnit XML → tableau markdown
+  tests/failures/errors/skipped/durée dans `$GITHUB_STEP_SUMMARY`.
+* Workflow `test.yml` : artefacts `test-reports-<job>` (XML + HTML) + résumé
+  sur Unit, Functional a/b, BDD a/b/c/d/e, Smoke (`if: always()`).
+* `CONTRIBUTING.md` § Test reports and KPIs ; CHANGELOG `[Unreleased]`.
+* **DOC-TEST-PERF US-6 ✅** (KPI par job ; seuil PR non applicable).
+* CI `51822382260` verte (14/14 jobs).
+* Reste `DOC-PRO-CI` : PR gate (validation manuelle conservée par gouvernance),
+  package `education.cccp.document` (majeure).
+
 == ✅ DOC-PRO-RELEASE (P2-4) — SPDX/Apache + Spotless + NOTICE (S-331, 2026-12-25)
 
 * `// SPDX-License-Identifier: Apache-2.0` sur 463 sources Kotlin
@@ -150,7 +162,7 @@ restant byte-identique.
 | *Total* | | *25* |
 |===
 
-== 🟡 EPIC DOC-TEST-PERF — Temps d'exécution des tests (séparation + parallélisation)
+== ✅ EPIC DOC-TEST-PERF — Temps d'exécution des tests (séparation + parallélisation) — TERMINÉ (S-028→S-332)
 
 *Demande pilote* (2026-11-04) : « le temps de test de document est trop
 important, lançons l'EPIC qui vise à casser ce temps d'exécution, que ce soit
@@ -170,7 +182,7 @@ les mêmes 30 suites (~15m58) — séquentiellement.
 | US-3 | Garde de partition : `CucumberShardPartitionTest` (job `unit`) — chaque runner exactement une fois dans le workflow, `publish.needs` complet, dé-câblage de l agrégat présent | 2 | ✅ S-028
 | US-4 | Trou de couverture : `CoreDocumentCucumberRunner` (`@document or @doc8`, glue `document.scenarios`) + spec `coreDocumentCucumberTest` (shard `e`) — **73 scénarios restaurés, tous verts** ; garde « chaque `.feature` sélectionnée » | 3 | ✅ S-028
 | US-5 | Parallélisme intra-Gradle (`maxParallelForks`, cache home TestKit) si gain mesuré | 3 | ✅ S-028 (`maxParallelForks` 2 forks sur `test`, cf. `build.gradle.kts`)
-| US-6 | KPI & veille : durée par job, seuil PR > 10 min | 1 | 🟡 À FAIRE
+| US-6 | KPI & veille : durée par job, seuil PR > 10 min | 1 | ✅ S-332 (`ci/test-report.sh` + artefact/résumé par job ; seuil PR non applicable, validation manuelle)
 | *Total* | | *14* |
 |===
 

@@ -804,3 +804,11 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
   `NOTICE` ; CONTRIBUTING § License ; lockfiles/metadata rafraîchis.
 * CI `51821250152` verte (14/14 jobs). Rapport
   `.agents/sessions/331-spdx-headers-spotless-notice.adoc`.
+
+== Session 332 (2026-12-25) — DOC-PRO-CI P2-5 + DOC-TEST-PERF US-6 : observabilité JUnit + KPI ✅ TERMINÉ
+
+* `ci/test-report.sh` (agrégat JUnit → résumé markdown) ; artefacts
+  `test-reports-<job>` + résumés/KPI sur Unit, Functional a/b, BDD a/b/c/d/e,
+  Smoke (`test.yml`) ; CONTRIBUTING/CHANGELOG.
+* CI `51822382260` verte (14/14 jobs). Rapport
+  `.agents/sessions/332-ci-observability-junit-kpi.adoc`.

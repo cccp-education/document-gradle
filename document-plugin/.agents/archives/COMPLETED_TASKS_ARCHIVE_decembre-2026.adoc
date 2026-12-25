@@ -130,8 +130,17 @@
   rafraîchis (Spotless). CI `51821250152` verte (14/14 jobs).
 * Rapport `.agents/sessions/331-spdx-headers-spotless-notice.adoc`.
 
+== Session 332 — 2026-12-25 — DOC-PRO-CI P2-5 + DOC-TEST-PERF US-6 : observabilité ✅
+
+=== Fait
+* `ci/test-report.sh` (agrégat JUnit → résumé markdown) ; artefacts
+  `test-reports-<job>` + résumés/KPI sur Unit, Functional a/b, BDD a/b/c/d/e,
+  Smoke (`test.yml`) ; CONTRIBUTING § Test reports and KPIs ; CHANGELOG.
+* CI `51822382260` verte (14/14 jobs). Rapport
+  `.agents/sessions/332-ci-observability-junit-kpi.adoc`.
+
 === Prochaine session
-* DOC-PRO-CI observabilité + DOC-TEST-PERF US-6 KPI.
+* DOC-PRO-ARCH P1-2 : dépréciation DSL plat ; P1-3 AsciidoctorHolder BuildService.
 * DOC-PRO-RELEASE : audit licences dépendances.
 * DOC-PRO-SECURITY : SafeMode/IncludeGuard defaults (majeure).
 * DOC-PRO-QUALITY : ratchet couverture 70→85 %, explicitApi/BCV.
