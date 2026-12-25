@@ -9,8 +9,8 @@ package document.translation
  * [PivotYamlRenderer]. This parser is the round-trip counterpart used by the
  * tree translation mode (whole-article single LLM call).
  */
-class PivotYamlParser {
-    fun parse(yaml: String): PivotArticle {
+public class PivotYamlParser {
+    public fun parse(yaml: String): PivotArticle {
         val lines = yaml.lines().filter { it.isNotBlank() }
         var i = 0
         require(lines.isNotEmpty() && lines[0].trim() == "article:") {

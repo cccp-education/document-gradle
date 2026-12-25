@@ -23,7 +23,7 @@ import java.time.Duration
  * - OLLAMA_BASE_URL: Ollama base URL (default http://localhost:11437)
  * - OLLAMA_MODEL: model name (default gemma4:31b-cloud)
  */
-class OllamaDocumentLlmProvider(
+public class OllamaDocumentLlmProvider(
     private val baseUrl: String = System.getenv("OLLAMA_BASE_URL") ?: DEFAULT_BASE_URL,
     private val model: String = System.getenv("OLLAMA_MODEL") ?: DEFAULT_MODEL,
     private val timeout: Duration = Duration.ofMinutes(5),
@@ -47,8 +47,8 @@ class OllamaDocumentLlmProvider(
         return response
     }
 
-    companion object {
-        const val DEFAULT_BASE_URL = "http://localhost:11437"
-        const val DEFAULT_MODEL = "gemma4:31b-cloud"
+    public companion object {
+        public const val DEFAULT_BASE_URL: String = "http://localhost:11437"
+        public const val DEFAULT_MODEL: String = "gemma4:31b-cloud"
     }
 }

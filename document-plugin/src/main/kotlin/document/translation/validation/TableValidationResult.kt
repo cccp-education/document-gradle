@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 package document.translation.validation
 
-sealed class TableValidationResult {
-    data object Valid : TableValidationResult()
+public sealed class TableValidationResult {
+    public data object Valid : TableValidationResult()
 
-    data class Invalid(
+    public data class Invalid(
         val articleTitle: String,
         val tableIndex: Int,
         val reason: String,

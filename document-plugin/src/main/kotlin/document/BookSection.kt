@@ -12,7 +12,7 @@ package document
  * section has a corresponding non-empty AsciiDoc page, and that every
  * referenced PDF exists.
  */
-data class BookSection(
+public data class BookSection(
     val ref: String,
     val title: String,
     val page: Int,

@@ -20,7 +20,7 @@ import java.io.File
  * Ink Economy Law: the assembly is deterministic — the same set of pages
  * in the same order always produces the same AsciiDoc book.
  */
-object BookAssembler {
+public object BookAssembler {
     private const val DOUBLE_NEWLINE = "\n\n"
     private const val PAGE_SEPARATOR = "\n\n"
 
@@ -34,7 +34,7 @@ object BookAssembler {
      *   reference as illustrations (image:: directives)
      * @return the [BookAssemblyResult] containing the merged AsciiDoc content
      */
-    fun assemble(
+    public fun assemble(
         pagesDir: File,
         title: String,
         author: String,
@@ -110,7 +110,7 @@ object BookAssembler {
      *   OCR-ed AsciiDoc text; multi-page sections are concatenated in order
      * @return the [BookAssemblyResult] with the structured AsciiDoc content
      */
-    fun assemble(
+    public fun assemble(
         tree: BookTree,
         layout: BookLayout,
         title: String,
@@ -155,7 +155,7 @@ object BookAssembler {
      * the ghost-image repair performed by [BookPageRenderer] (fixes S-258
      * B4/B5). `null` keeps the previous behaviour exactly (non-regression).
      */
-    fun pageContentResolver(
+    public fun pageContentResolver(
         pagesDir: File,
         photosDir: File? = null,
     ): (BookSection) -> String {
@@ -182,7 +182,7 @@ object BookAssembler {
      * the ghost-image repair performed by [ContentPageResolver] (fixes S-258
      * B4/B5). `null` keeps the previous behaviour exactly (non-regression).
      */
-    fun contentAwareResolver(
+    public fun contentAwareResolver(
         pagesDir: File,
         photosDir: File? = null,
     ): (BookSection) -> String {

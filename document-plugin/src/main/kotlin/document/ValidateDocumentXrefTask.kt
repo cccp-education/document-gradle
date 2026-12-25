@@ -34,21 +34,21 @@ import org.slf4j.LoggerFactory
  * only side-effect-bearing branch.
  */
 @DisableCachingByDefault(because = "Xref validation severity branches are side-effect-bearing (fail-fast vs report)")
-abstract class ValidateDocumentXrefTask : DefaultTask() {
+public abstract class ValidateDocumentXrefTask : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
-    abstract val sourceFile: RegularFileProperty
+    public abstract val sourceFile: RegularFileProperty
 
     @get:Input
-    abstract val xrefValidation: Property<XrefValidationMode>
+    public abstract val xrefValidation: Property<XrefValidationMode>
 
     @get:OutputFile
-    abstract val reportFile: RegularFileProperty
+    public abstract val reportFile: RegularFileProperty
 
     private val log = LoggerFactory.getLogger(ValidateDocumentXrefTask::class.java)
 
     @TaskAction
-    fun validate() {
+    public fun validate() {
         val mode = xrefValidation.get()
         if (mode == XrefValidationMode.OFF) {
             log.info("{} — xref validation disabled (OFF), skipping", name)

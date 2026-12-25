@@ -13,22 +13,22 @@ import com.fasterxml.jackson.databind.SerializationFeature
  * produces it, a task persists it; no side effect inside the report itself.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-data class XrefValidationReportEntry(
+public data class XrefValidationReportEntry(
     val ref: String,
     val status: String,
     val reason: String? = null,
 )
 
-data class XrefValidationReport(
+public data class XrefValidationReport(
     val entries: List<XrefValidationReportEntry>,
 ) {
-    fun toJson(): String {
+    public fun toJson(): String {
         val mapper = ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT)
         return mapper.writeValueAsString(this)
     }
 
-    companion object {
-        fun fromResult(result: XrefValidationResult): XrefValidationReport {
+    public companion object {
+        public fun fromResult(result: XrefValidationResult): XrefValidationReport {
             val entries =
                 when (result) {
                     is XrefValidationResult.Valid ->
@@ -45,6 +45,6 @@ data class XrefValidationReport(
             return XrefValidationReport(entries)
         }
 
-        fun empty(): XrefValidationReport = XrefValidationReport(emptyList())
+        public fun empty(): XrefValidationReport = XrefValidationReport(emptyList())
     }
 }

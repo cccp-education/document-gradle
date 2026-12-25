@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 package document.translation.tree
 
-data class ThemeConfig(
+public data class ThemeConfig(
     val mode: String = "auto",
     val primaryColor: String = "#0d6efd",
     val secondaryColor: String = "#6c757d",

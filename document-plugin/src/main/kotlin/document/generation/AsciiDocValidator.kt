@@ -10,13 +10,13 @@ package document.generation
  * Used by [DocumentGenerationGraph] (`validateAsciiDoc` node) to validate the
  * LLM output before accepting it as the final document.
  */
-object AsciiDocValidator {
+public object AsciiDocValidator {
     private val level0TitleRegex = Regex("(?m)^\\s*=\\s+.+")
 
     /**
      * An AsciiDoc document is valid if it contains at least one level-0 title.
      */
-    fun isValid(text: String): Boolean {
+    public fun isValid(text: String): Boolean {
         val trimmed = text.trim()
         if (trimmed.isEmpty()) return false
         return level0TitleRegex.containsMatchIn(trimmed)

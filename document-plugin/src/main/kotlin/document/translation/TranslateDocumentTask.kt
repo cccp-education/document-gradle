@@ -17,33 +17,33 @@ import org.gradle.work.DisableCachingByDefault
 import org.slf4j.LoggerFactory
 
 @DisableCachingByDefault(because = "Translation output depends on LLM which is non-deterministic")
-abstract class TranslateDocumentTask : DefaultTask() {
+public abstract class TranslateDocumentTask : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
-    abstract val sourceFile: RegularFileProperty
+    public abstract val sourceFile: RegularFileProperty
 
     @get:Input
     @get:Optional
-    abstract val sourceLanguage: Property<String>
+    public abstract val sourceLanguage: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val targetLanguage: Property<String>
+    public abstract val targetLanguage: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val llmMode: Property<String>
+    public abstract val llmMode: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val tableValidationMode: Property<String>
+    public abstract val tableValidationMode: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val plantUmlValidationMode: Property<String>
+    public abstract val plantUmlValidationMode: Property<String>
 
     @get:OutputFile
-    abstract val outputFile: RegularFileProperty
+    public abstract val outputFile: RegularFileProperty
 
     init {
         group = "document"
@@ -56,7 +56,7 @@ abstract class TranslateDocumentTask : DefaultTask() {
     }
 
     @TaskAction
-    fun translate() {
+    public fun translate() {
         val logger = LoggerFactory.getLogger(TranslateDocumentTask::class.java)
         val source = sourceFile.get().asFile
         val output = outputFile.get().asFile

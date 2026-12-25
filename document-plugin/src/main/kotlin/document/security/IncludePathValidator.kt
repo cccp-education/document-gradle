@@ -20,7 +20,7 @@ import java.io.File
  * is read, only path canonicalisation is computed (works for non-existent
  * targets too).
  */
-object IncludePathValidator {
+public object IncludePathValidator {
     private val PATTERN = Regex("""include::\s*("(?:[^"]*)"|[^\[\s]+)(\s*\[[^\]]*\])?""")
 
     /**
@@ -28,7 +28,7 @@ object IncludePathValidator {
      * 1-based line number. Quoted targets (`include::"my file.adoc"[]`) have
      * their surrounding quotes stripped.
      */
-    fun parseIncludes(text: String): List<IncludeDirective> {
+    public fun parseIncludes(text: String): List<IncludeDirective> {
         val includes = mutableListOf<IncludeDirective>()
         text.lines().forEachIndexed { index, line ->
             PATTERN.findAll(line).forEach { match ->
@@ -51,7 +51,7 @@ object IncludePathValidator {
      * @return [IncludeValidationResult.Valid] when every include is contained,
      *   otherwise the first [IncludeValidationResult.Invalid] finding.
      */
-    fun validate(
+    public fun validate(
         text: String,
         baseDir: File,
         allowedRoot: File = baseDir,

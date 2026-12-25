@@ -27,43 +27,43 @@ import org.slf4j.LoggerFactory
  * the same source-hash contract as [ConvertDocumentTask].
  */
 @DisableCachingByDefault(because = "Idempotence is applicative — source hash is stored in generated metadata")
-abstract class ExportDeckHandoutTask : DefaultTask() {
+public abstract class ExportDeckHandoutTask : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
-    abstract val sourceFile: RegularFileProperty
+    public abstract val sourceFile: RegularFileProperty
 
     @get:Input
-    abstract val format: Property<DocumentFormat>
+    public abstract val format: Property<DocumentFormat>
 
     @get:Input
-    abstract val safeMode: Property<SafeMode>
+    public abstract val safeMode: Property<SafeMode>
 
     /** DOC-A11Y / GBL-011-3 — document language injected as `:lang:`. */
     @get:Input
     @get:Optional
-    abstract val metaLanguage: Property<String>
+    public abstract val metaLanguage: Property<String>
 
     @get:OutputFile
-    abstract val outputFile: RegularFileProperty
+    public abstract val outputFile: RegularFileProperty
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
     @get:Optional
-    abstract val pdfThemeFile: RegularFileProperty
+    public abstract val pdfThemeFile: RegularFileProperty
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
     @get:Optional
-    abstract val htmlStylesheetFile: RegularFileProperty
+    public abstract val htmlStylesheetFile: RegularFileProperty
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
     @get:Optional
-    abstract val logoFile: RegularFileProperty
+    public abstract val logoFile: RegularFileProperty
 
     /** Gradle-managed AsciidoctorJ runtime (DOC-PRO-ARCH P1-3). */
     @get:ServiceReference(AsciidoctorBuildService.SERVICE_NAME)
-    abstract val asciidoctorService: Property<AsciidoctorBuildService>
+    public abstract val asciidoctorService: Property<AsciidoctorBuildService>
 
     init {
         group = "document"
@@ -72,7 +72,7 @@ abstract class ExportDeckHandoutTask : DefaultTask() {
     }
 
     @TaskAction
-    fun export() {
+    public fun export() {
         val source = sourceFile.get().asFile
         if (!source.exists()) {
             throw GradleException("handout source not found: ${source.absolutePath}")

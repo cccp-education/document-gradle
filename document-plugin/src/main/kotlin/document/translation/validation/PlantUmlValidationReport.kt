@@ -6,7 +6,7 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.SerializationFeature
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-data class PlantUmlValidationReportEntry(
+public data class PlantUmlValidationReportEntry(
     val article: String,
     val blockIndex: Int,
     val status: String,
@@ -14,16 +14,16 @@ data class PlantUmlValidationReportEntry(
     val reason: String? = null,
 )
 
-data class PlantUmlValidationReport(
+public data class PlantUmlValidationReport(
     val entries: List<PlantUmlValidationReportEntry>,
 ) {
-    fun toJson(): String {
+    public fun toJson(): String {
         val mapper = ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT)
         return mapper.writeValueAsString(this)
     }
 
-    companion object {
-        fun fromResults(results: List<PlantUmlValidationResult.Invalid>): PlantUmlValidationReport {
+    public companion object {
+        public fun fromResults(results: List<PlantUmlValidationResult.Invalid>): PlantUmlValidationReport {
             val entries =
                 results.map { r ->
                     PlantUmlValidationReportEntry(
@@ -37,6 +37,6 @@ data class PlantUmlValidationReport(
             return PlantUmlValidationReport(entries)
         }
 
-        fun empty(): PlantUmlValidationReport = PlantUmlValidationReport(emptyList())
+        public fun empty(): PlantUmlValidationReport = PlantUmlValidationReport(emptyList())
     }
 }

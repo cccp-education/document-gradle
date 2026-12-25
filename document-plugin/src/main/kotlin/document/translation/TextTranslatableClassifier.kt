@@ -3,7 +3,7 @@ package document.translation
 
 import contracts.i18n.PreserveCatalog
 
-object TextTranslatableClassifier {
+public object TextTranslatableClassifier {
     private val TECHNICAL_PATTERNS =
         listOf(
             Regex("\\d+\\s*Go\\b"),
@@ -68,7 +68,7 @@ object TextTranslatableClassifier {
         return words.size >= 4 && words.any { it in FRENCH_FUNCTION_WORDS }
     }
 
-    fun isTranslatable(text: String): Boolean {
+    public fun isTranslatable(text: String): Boolean {
         val trimmed = text.trim()
         if (trimmed.isEmpty()) return true
         // MEM-I18N-PRESERVE (N0) — a fragment whose every letter belongs to a

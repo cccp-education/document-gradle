@@ -12,11 +12,11 @@ import org.gradle.api.provider.Property
 /**
  * DSL block `converter { }` for conversion options.
  */
-class ConverterDsl(
-    val safeMode: Property<SafeMode>,
-    val includeGuard: Property<IncludeGuardMode>,
-    val xrefValidation: Property<XrefValidationMode>,
-    val htmlLinkLint: Property<HtmlLinkLintMode>,
-    val epubCheck: Property<EpubValidationMode>,
-    val pdfCheck: Property<PdfValidationMode>,
+public class ConverterDsl(
+    public val safeMode: Property<SafeMode>,
+    public val includeGuard: Property<IncludeGuardMode>,
+    public val xrefValidation: Property<XrefValidationMode>,
+    public val htmlLinkLint: Property<HtmlLinkLintMode>,
+    public val epubCheck: Property<EpubValidationMode>,
+    public val pdfCheck: Property<PdfValidationMode>,
 )

@@ -16,7 +16,7 @@ package document
  *
  * Ink Economy Law: immutable value object, no I/O, fully unit-testable.
  */
-data class BookOcrIssue(
+public data class BookOcrIssue(
     val page: Int,
     val file: String,
     val sectionRef: String?,

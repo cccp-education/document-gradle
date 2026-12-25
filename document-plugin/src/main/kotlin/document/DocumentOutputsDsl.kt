@@ -12,10 +12,10 @@ import org.gradle.api.provider.Property
  *
  * Concrete class with eagerly-initialised [Property]s for Kotlin DSL access.
  */
-class DocumentOutputsDsl(
-    val html: Property<Boolean>,
-    val pdf: Property<Boolean>,
-    val epub: Property<Boolean>,
-    val docbook: Property<Boolean>,
-    val manpage: Property<Boolean>,
+public class DocumentOutputsDsl(
+    public val html: Property<Boolean>,
+    public val pdf: Property<Boolean>,
+    public val epub: Property<Boolean>,
+    public val docbook: Property<Boolean>,
+    public val manpage: Property<Boolean>,
 )

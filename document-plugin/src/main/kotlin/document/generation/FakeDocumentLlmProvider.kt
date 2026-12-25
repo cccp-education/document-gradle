@@ -7,13 +7,13 @@ package document.generation
  * Mirrors the codebase pattern (FakeLlmProvider in Queens).
  * Returns a predefined or test-parameterized AsciiDoc response.
  */
-class FakeDocumentLlmProvider(
+public class FakeDocumentLlmProvider(
     private val response: String = DEFAULT_RESPONSE,
 ) : DocumentLlmProvider {
     override suspend fun call(prompt: String): String = response
 
-    companion object {
-        val DEFAULT_RESPONSE =
+    public companion object {
+        public val DEFAULT_RESPONSE: String =
             """
             = Generated Document
 

@@ -21,7 +21,7 @@ import org.slf4j.LoggerFactory
 import java.io.File
 import java.util.concurrent.ConcurrentLinkedQueue
 
-class ContentTranslationService(
+public class ContentTranslationService(
     private val translationService: TranslationService,
     private val parser: AsciiDocParser = AsciiDocParser(),
     private val renderer: ArticleRenderer = AsciiDocRenderer(),
@@ -85,7 +85,7 @@ class ContentTranslationService(
         plantUmlValidationResults.addAll(trace.plantUmlValidationResults)
     }
 
-    fun translate(
+    public fun translate(
         langDir: File,
         sourceLanguage: String,
         targetLanguage: String,
@@ -116,7 +116,7 @@ class ContentTranslationService(
         return translateParallel(adocFiles, langDir, sourceLanguage, targetLanguage)
     }
 
-    fun translateFiles(
+    public fun translateFiles(
         files: List<File>,
         langDir: File,
         sourceLanguage: String,
@@ -260,7 +260,7 @@ class ContentTranslationService(
         file.writeText(outcome.content)
     }
 
-    fun translateSingleFileWithBlockDelta(
+    public fun translateSingleFileWithBlockDelta(
         sourceFile: File,
         targetFile: File,
         previousBlockChecksums: Map<String, BlockChecksumEntry>,
@@ -384,7 +384,7 @@ class ContentTranslationService(
         )
     }
 
-    fun retranslateFrontmatter(
+    public fun retranslateFrontmatter(
         sourceFile: File,
         targetFile: File,
         sourceLanguage: String,
@@ -455,27 +455,27 @@ class ContentTranslationService(
             ?: maxOf(expected.size, actual.size)
     }
 
-    fun drainTableValidationResults(): List<TableValidationResult.Invalid> {
+    public fun drainTableValidationResults(): List<TableValidationResult.Invalid> {
         val results = tableValidationResults.toList()
         tableValidationResults.clear()
         return results
     }
 
-    fun drainPlantUmlValidationResults(): List<PlantUmlValidationResult.Invalid> {
+    public fun drainPlantUmlValidationResults(): List<PlantUmlValidationResult.Invalid> {
         val results = plantUmlValidationResults.toList()
         plantUmlValidationResults.clear()
         return results
     }
 }
 
-data class ContentTranslationResult(
+public data class ContentTranslationResult(
     val filesTranslated: List<String>,
     val errors: List<String>,
 ) {
     val success: Boolean get() = errors.isEmpty()
 }
 
-data class FrontmatterRetranslationResult(
+public data class FrontmatterRetranslationResult(
     val retranslated: Boolean,
     val staleKeys: Set<String>,
 )

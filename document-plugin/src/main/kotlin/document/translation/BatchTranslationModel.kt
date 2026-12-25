@@ -3,7 +3,7 @@ package document.translation
 
 import java.io.File
 
-data class BatchTranslationRequest(
+public data class BatchTranslationRequest(
     val sourceDir: File,
     val outputDir: File,
     val sourceLanguage: String,
@@ -12,7 +12,7 @@ data class BatchTranslationRequest(
     val skipExisting: Boolean = false,
 )
 
-data class BatchTranslationResult(
+public data class BatchTranslationResult(
     val translatedFiles: List<String>,
     val errors: List<String>,
 ) {

@@ -9,12 +9,12 @@ package document.a11y
  * and `dc:language` in the OPF. A blank language falls back to
  * [DEFAULT_LANGUAGE] (the plugin default, matching `metadata.language`).
  */
-object DocumentA11yAttributes {
-    const val DEFAULT_LANGUAGE: String = "fr"
+public object DocumentA11yAttributes {
+    public const val DEFAULT_LANGUAGE: String = "fr"
 
     /** Normalized language code; blank falls back to [DEFAULT_LANGUAGE]. */
-    fun normalize(language: String?): String = language?.trim()?.takeIf { it.isNotEmpty() } ?: DEFAULT_LANGUAGE
+    public fun normalize(language: String?): String = language?.trim()?.takeIf { it.isNotEmpty() } ?: DEFAULT_LANGUAGE
 
     /** The AsciidoctorJ attributes for the document language. */
-    fun forLanguage(language: String?): Map<String, String> = mapOf("lang" to normalize(language))
+    public fun forLanguage(language: String?): Map<String, String> = mapOf("lang" to normalize(language))
 }

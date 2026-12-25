@@ -28,7 +28,7 @@ import java.io.File
  * Ink Economy Law: pure, deterministic; without any ghost the content is
  * returned byte-identical (no-op).
  */
-object BookImageRewriter {
+public object BookImageRewriter {
     // Covers both the block macro `image::target[]` and the inline macro
     // `image:target[]` (the inline form is used by the real corpus, S-252).
     private val IMAGE_DIRECTIVE = Regex("""image::?([^\[\s]+)\[""")
@@ -43,7 +43,7 @@ object BookImageRewriter {
      *   (`null` when the page has no scan → ghosts are dropped)
      * @return the repaired content; byte-identical to [text] when no ghost
      */
-    fun repair(
+    public fun repair(
         text: String,
         dir: File,
         pageScan: File?,
@@ -72,7 +72,7 @@ object BookImageRewriter {
      * in first-appearance order. Used to decide which scans must be
      * materialised next to the assembled book.
      */
-    fun targets(text: String): Set<String> =
+    public fun targets(text: String): Set<String> =
         text
             .lineSequence()
             .mapNotNull { IMAGE_DIRECTIVE.find(it)?.groupValues?.getOrNull(1) }

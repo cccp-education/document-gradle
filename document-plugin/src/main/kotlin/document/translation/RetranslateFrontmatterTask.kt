@@ -14,25 +14,25 @@ import org.gradle.work.DisableCachingByDefault
 import org.slf4j.LoggerFactory
 
 @DisableCachingByDefault(because = "Frontmatter re-translation depends on LLM which is non-deterministic")
-abstract class RetranslateFrontmatterTask : DefaultTask() {
+public abstract class RetranslateFrontmatterTask : DefaultTask() {
     @get:org.gradle.api.tasks.InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val sourceDir: DirectoryProperty
+    public abstract val sourceDir: DirectoryProperty
 
     @get:org.gradle.api.tasks.Input
-    abstract val targetDirPath: Property<String>
+    public abstract val targetDirPath: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val sourceLanguage: Property<String>
+    public abstract val sourceLanguage: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val targetLanguage: Property<String>
+    public abstract val targetLanguage: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val llmMode: Property<String>
+    public abstract val llmMode: Property<String>
 
     init {
         group = "document"
@@ -45,7 +45,7 @@ abstract class RetranslateFrontmatterTask : DefaultTask() {
     }
 
     @TaskAction
-    fun retranslate() {
+    public fun retranslate() {
         val logger = LoggerFactory.getLogger(RetranslateFrontmatterTask::class.java)
         val srcDir = sourceDir.get().asFile
         val tgtDir = project.file(targetDirPath.get())

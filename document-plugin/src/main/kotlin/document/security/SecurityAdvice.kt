@@ -12,15 +12,15 @@ package document.security
  *   SafeMode is UNSAFE (non-include filesystem access stays unrestricted). Degraded.
  * - [Reject]  : same asymmetry under STRICT include guard — must fail the build fast.
  */
-sealed interface SecurityAdvice {
+public sealed interface SecurityAdvice {
     /** The security configuration is coherent. */
-    data object Valid : SecurityAdvice
+    public data object Valid : SecurityAdvice
 
     /**
      * Asymmetric but tolerated (LENIENT include guard + UNSAFE SafeMode).
      * @param reason human-readable explanation of the detected asymmetry
      */
-    data class Warn(
+    public data class Warn(
         val reason: String,
     ) : SecurityAdvice
 
@@ -28,7 +28,7 @@ sealed interface SecurityAdvice {
      * Asymmetric and unacceptable (STRICT include guard + UNSAFE SafeMode).
      * @param reason human-readable explanation of the detected asymmetry
      */
-    data class Reject(
+    public data class Reject(
         val reason: String,
     ) : SecurityAdvice
 }

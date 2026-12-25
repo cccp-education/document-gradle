@@ -13,7 +13,7 @@ package document
  * Defaults are intentionally non-null and explicit so that serialisation is
  * deterministic (contrat N3 `document-config.json`).
  */
-data class DocumentFrontMatter(
+public data class DocumentFrontMatter(
     val title: String = "Untitled Document",
     val author: String? = "Unknown Author",
     val language: String = "fr",
@@ -21,7 +21,7 @@ data class DocumentFrontMatter(
     /**
      * Whether every field still holds its default value.
      */
-    fun isDefault(): Boolean =
+    public fun isDefault(): Boolean =
         title == "Untitled Document" &&
             author == "Unknown Author" &&
             language == "fr"
@@ -35,7 +35,7 @@ data class DocumentFrontMatter(
      * - author -> `author`
      * - language -> `lang`
      */
-    fun toAsciiDocAttributes(): Map<String, String> =
+    public fun toAsciiDocAttributes(): Map<String, String> =
         buildMap {
             put("docname", title)
             author?.let { put("author", it) }

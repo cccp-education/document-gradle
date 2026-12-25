@@ -19,7 +19,7 @@ package document.validation
  * intentionally textual (parallel to [document.xref.XrefValidator]), which is
  * sufficient for the HTML AsciidoctorJ produces where anchors are explicit.
  */
-object HtmlLinkLinter {
+public object HtmlLinkLinter {
     private val ID_DOUBLE = Regex("""(?i)(?<![a-zA-Z0-9_-])id\s*=\s*"([^"]*)"""")
     private val ID_SINGLE = Regex("""(?i)(?<![a-zA-Z0-9_-])id\s*=\s*'([^']*)'""")
     private val NAME_DOUBLE = Regex("""(?i)(?<![a-zA-Z0-9_-])name\s*=\s*"([^"]*)"""")
@@ -32,7 +32,7 @@ object HtmlLinkLinter {
      * Extracts the set of defined anchor ids in [html] (id + name attributes,
      * deduplicated).
      */
-    fun extractAnchors(html: String): Set<String> {
+    public fun extractAnchors(html: String): Set<String> {
         val ids =
             ID_DOUBLE.findAll(html).map { it.groupValues[1] } +
                 ID_SINGLE.findAll(html).map { it.groupValues[1] }
@@ -46,7 +46,7 @@ object HtmlLinkLinter {
      * Extracts the list of internal link fragments in [html], in document order
      * (empty fragments `#` excluded — they point to the top of the page).
      */
-    fun extractInternalLinks(html: String): List<String> {
+    public fun extractInternalLinks(html: String): List<String> {
         val double = HREF_DOUBLE.findAll(html).map { it.groupValues[1] }
         val single = HREF_SINGLE.findAll(html).map { it.groupValues[1] }
         return (double + single).filter { it.isNotBlank() }.toList()
@@ -56,14 +56,14 @@ object HtmlLinkLinter {
      * Detects whether [html] exposes a table of contents anchor (`id="toc"`),
      * an indicator of navigability for a generated book.
      */
-    fun hasTableOfContents(html: String): Boolean = TOC.containsMatchIn(html)
+    public fun hasTableOfContents(html: String): Boolean = TOC.containsMatchIn(html)
 
     /**
      * Validates [html] : returns [HtmlLinkLintResult.Valid] when every internal link
      * resolves to a defined anchor, otherwise [HtmlLinkLintResult.Invalid] carrying
      * the sorted, deduplicated list of dead fragments.
      */
-    fun validate(html: String): HtmlLinkLintResult {
+    public fun validate(html: String): HtmlLinkLintResult {
         val defined = extractAnchors(html)
         val dead =
             extractInternalLinks(html)

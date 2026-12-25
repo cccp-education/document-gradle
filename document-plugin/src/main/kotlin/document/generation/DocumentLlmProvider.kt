@@ -10,6 +10,6 @@ package document.generation
  * Mirrors `codebase.koog.llm.LlmProvider` (Queens) — suspend contract `call(prompt)`.
  * koog orchestrates the graph nodes, langchain4j performs the LLM call.
  */
-fun interface DocumentLlmProvider {
-    suspend fun call(prompt: String): String
+public fun interface DocumentLlmProvider {
+    public suspend fun call(prompt: String): String
 }

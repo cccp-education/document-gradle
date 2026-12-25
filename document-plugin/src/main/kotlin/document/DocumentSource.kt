@@ -10,7 +10,7 @@ import java.io.File
  * read-only (Rule 7 — DOCUMENT CONSUMES ASCIIDOC).
  * The source is never modified; only the generated file is produced.
  */
-data class DocumentSource(
+public data class DocumentSource(
     val file: File,
 ) {
     init {
@@ -21,5 +21,5 @@ data class DocumentSource(
 
     val name: String get() = file.nameWithoutExtension
 
-    fun readText(): String = file.readText()
+    public fun readText(): String = file.readText()
 }

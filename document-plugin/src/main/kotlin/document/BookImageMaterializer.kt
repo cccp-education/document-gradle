@@ -16,9 +16,9 @@ import java.io.File
  * Ink Economy Law: only the scans the book *references* are copied — never the
  * whole scanned corpus (hundreds of megabytes).
  */
-object BookImageMaterializer {
+public object BookImageMaterializer {
     /** Relative directory the referenced scans are materialised into (S-260). */
-    const val IMAGES_DIR = "images"
+    public const val IMAGES_DIR: String = "images"
 
     /**
      * The scans [bookContent] references, keyed by the base name they must be
@@ -27,7 +27,7 @@ object BookImageMaterializer {
      * [imageDir] is a scan to copy (illustration, repaired ghost or
      * pre-existing image alike).
      */
-    fun resolveTargets(
+    public fun resolveTargets(
         bookContent: String,
         imageDir: File,
     ): Map<String, File> {
@@ -44,7 +44,7 @@ object BookImageMaterializer {
      * [outputDir] so the relative `image::` targets resolve and the EPUB embeds
      * them (RSC-007-free).
      */
-    fun materialise(
+    public fun materialise(
         scans: Map<String, File>,
         outputDir: File,
     ) {

@@ -14,13 +14,13 @@ import java.io.File
  * build). Production tasks receive the Gradle service; direct library callers
  * go through the default standalone runtime exposed by [DocumentConverter].
  */
-interface AsciidoctorOperations {
-    fun convertFile(
+public interface AsciidoctorOperations {
+    public fun convertFile(
         source: File,
         options: Options,
     ): String?
 
-    fun load(
+    public fun load(
         source: File,
         options: Options,
     ): Document

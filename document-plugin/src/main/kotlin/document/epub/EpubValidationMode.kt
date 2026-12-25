@@ -5,7 +5,7 @@ package document.epub
  * Severity of the EPUB validation gate (DOC-EPUBCHECK). Mirrors
  * [document.xref.XrefValidationMode] / [document.validation.HtmlLinkLintMode].
  */
-enum class EpubValidationMode {
+public enum class EpubValidationMode {
     /** No-op (default, backward-compatible). */
     OFF,
 

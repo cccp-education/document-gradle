@@ -20,7 +20,7 @@ package document
  * Ink Economy Law: the layout is a deterministic pure function of the tree and
  * its own configuration — the same inputs always yield the same AsciiDoc.
  */
-data class BookLayout(
+public data class BookLayout(
     val emitTitlePage: Boolean = true,
     val emitTableOfContents: Boolean = true,
     val pageBreakBetweenNodes: Boolean = true,
@@ -51,7 +51,7 @@ data class BookLayout(
      * @throws IllegalArgumentException if [level] < 1 (the root is emitted via
      *   [titlePage], never as a heading)
      */
-    fun heading(
+    public fun heading(
         level: Int,
         title: String,
     ): String {
@@ -62,14 +62,14 @@ data class BookLayout(
     /**
      * Emits an AsciiDoc hard page break (`<<<` on its own line).
      */
-    fun pageBreak(): String = "<<<"
+    public fun pageBreak(): String = "<<<"
 
     /**
      * DOC-BOOK-MATTER — emits the hard page break that separates two matters.
      * Same AsciiDoc primitive as [pageBreak]; named for the domain intent so
      * call sites read as "a matter boundary", not "an arbitrary break".
      */
-    fun matterBreak(): String = "<<<"
+    public fun matterBreak(): String = "<<<"
 
     /**
      * DOC-BOOK-CONSISTENCY-B6 — emits the AsciiDoc previous / next navigation
@@ -77,7 +77,7 @@ data class BookLayout(
      * be absent at the boundaries of the book; a standalone section with no
      * neighbour yields an empty string (nothing to emit).
      */
-    fun navigationLinks(navigation: BookNavigation): String {
+    public fun navigationLinks(navigation: BookNavigation): String {
         val links =
             buildList {
                 navigation.previous?.let { add("<<${it.ref},${it.title}>>") }
@@ -92,13 +92,13 @@ data class BookLayout(
      * makes Asciidoctor actually render a navigable table of contents in the
      * HTML/PDF/EPUB outputs (a bare `:toc:` alone is not always rendered).
      */
-    fun tableOfContents(): String = ":toc: macro"
+    public fun tableOfContents(): String = ":toc: macro"
 
     /**
      * Emits the `toc::[]` block macro that materialises the table of contents
      * at its location in the document body. Must follow [tableOfContents].
      */
-    fun tableOfContentsBlock(): String = "toc::[]"
+    public fun tableOfContentsBlock(): String = "toc::[]"
 
     /**
      * Emits the book title page header (`= Title` + `:author:` + `:doctype: book`).
@@ -108,7 +108,7 @@ data class BookLayout(
      * by the assembler, so the HTML/PDF/EPUB outputs actually *embed* the page
      * scans instead of referencing missing resources (RSC-007 otherwise).
      */
-    fun titlePage(
+    public fun titlePage(
         title: String,
         author: String,
     ): String {

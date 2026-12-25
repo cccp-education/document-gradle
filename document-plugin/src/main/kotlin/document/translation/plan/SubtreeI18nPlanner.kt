@@ -6,15 +6,15 @@ import document.translation.delta.I18nDelta
 import document.translation.tree.SiteNode
 import document.translation.tree.SiteTree
 
-class SubtreeI18nPlanner(
+public class SubtreeI18nPlanner(
     private val tree: SiteTree?,
     private val flatArticles: List<SiteNode.Article>?,
     private val beforeChecksums: Map<String, String>,
 ) {
-    constructor(tree: SiteTree, beforeChecksums: Map<String, String>) : this(tree, null, beforeChecksums)
-    constructor(articles: List<SiteNode.Article>, beforeChecksums: Map<String, String>) : this(null, articles, beforeChecksums)
+    public constructor(tree: SiteTree, beforeChecksums: Map<String, String>) : this(tree, null, beforeChecksums)
+    public constructor(articles: List<SiteNode.Article>, beforeChecksums: Map<String, String>) : this(null, articles, beforeChecksums)
 
-    fun computeDelta(
+    public fun computeDelta(
         afterChecksums: Map<String, String>,
         subtreePath: String? = null,
     ): I18nDelta {

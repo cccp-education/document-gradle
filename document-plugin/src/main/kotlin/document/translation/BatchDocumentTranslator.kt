@@ -6,12 +6,12 @@ import document.translation.validation.PlantUmlValidationResult
 import document.translation.validation.TableValidationReport
 import org.slf4j.LoggerFactory
 
-class BatchDocumentTranslator(
+public class BatchDocumentTranslator(
     private val documentTranslator: ArticleTranslator,
 ) {
     private val log = LoggerFactory.getLogger(BatchDocumentTranslator::class.java)
 
-    fun translateBatch(request: BatchTranslationRequest): BatchTranslationResult {
+    public fun translateBatch(request: BatchTranslationRequest): BatchTranslationResult {
         val sourceDir = request.sourceDir
         val outputDir = request.outputDir
         val excludes = request.excludeRelativePaths

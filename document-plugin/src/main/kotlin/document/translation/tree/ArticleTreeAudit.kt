@@ -19,14 +19,14 @@ import document.translation.fold
  *
  * Pure domain: no I/O, no Gradle, no LLM.
  */
-object ArticleTreeAudit {
-    const val PLANTUML = "plantuml"
+public object ArticleTreeAudit {
+    public const val PLANTUML: String = "plantuml"
 
     /**
      * Builds and audits the article tree, resolving each PlantUML leaf status
      * through the N0 plantuml contracts (GBL-010 G-2b).
      */
-    fun of(
+    public fun of(
         content: Content,
         statusResolver: PlantUmlLeafStatusResolver,
     ): ArticleTreeReport {
@@ -52,7 +52,7 @@ object ArticleTreeAudit {
      * Builds the article tree without resolving leaf statuses; the root section
      * has level 0 and an empty title. Used when only the shape is needed.
      */
-    fun build(content: Content): ArticleNode.Section = build(content, statusResolver = null)
+    public fun build(content: Content): ArticleNode.Section = build(content, statusResolver = null)
 
     /**
      * Builds the article tree, resolving each PlantUML leaf status when a
@@ -82,7 +82,7 @@ object ArticleTreeAudit {
         return root.freeze()
     }
 
-    fun leavesOf(node: ArticleNode): List<ArticleNode.Leaf> =
+    public fun leavesOf(node: ArticleNode): List<ArticleNode.Leaf> =
         when (node) {
             is ArticleNode.Leaf -> listOf(node)
             is ArticleNode.Section -> node.children.flatMap { leavesOf(it) }
@@ -136,7 +136,7 @@ object ArticleTreeAudit {
     }
 }
 
-data class ArticleTreeReport(
+public data class ArticleTreeReport(
     val root: ArticleNode.Section,
     val blocks: Int,
     val translatableLeaves: Int,
@@ -146,7 +146,7 @@ data class ArticleTreeReport(
     val hasDiagrams: Boolean get() = plantumlLeaves > 0
 
     /** Deterministic AsciiDoc rendering (ink economy: no timestamp). */
-    fun render(): String =
+    public fun render(): String =
         buildString {
             appendLine("= Article AST tree")
             appendLine()

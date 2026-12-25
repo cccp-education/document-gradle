@@ -20,7 +20,7 @@ import org.gradle.work.DisableCachingByDefault
  * Lints the HTML document produced by [convertDocumentToHtml] for navigability.
  */
 @DisableCachingByDefault(because = "Lint output depends on external links and rendered HTML which may change outside Gradle's tracking")
-abstract class LintHtmlDocumentTask : DefaultTask() {
+public abstract class LintHtmlDocumentTask : DefaultTask() {
     private val logger: Logger = Logging.getLogger(this::class.java)
 
     /**
@@ -28,16 +28,16 @@ abstract class LintHtmlDocumentTask : DefaultTask() {
      */
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
-    abstract val htmlFile: RegularFileProperty
+    public abstract val htmlFile: RegularFileProperty
 
     /**
      * The mode of linting (OFF, LENIENT, STRICT). This is set by the plugin from the converter block.
      */
     @get:Input
-    abstract val htmlLinkLint: Property<HtmlLinkLintMode>
+    public abstract val htmlLinkLint: Property<HtmlLinkLintMode>
 
     @TaskAction
-    fun lintHtmlDocument() {
+    public fun lintHtmlDocument() {
         val mode = htmlLinkLint.get()
         when (mode) {
             HtmlLinkLintMode.OFF -> {

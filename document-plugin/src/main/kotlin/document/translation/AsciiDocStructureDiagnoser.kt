@@ -23,7 +23,7 @@ package document.translation
  *
  * Pure domain: no I/O, no Gradle, no LLM.
  */
-object AsciiDocStructureDiagnoser {
+public object AsciiDocStructureDiagnoser {
     private const val SNIPPET_MAX = 120
 
     private data class OpenBlock(
@@ -32,7 +32,7 @@ object AsciiDocStructureDiagnoser {
         val line: Int,
     )
 
-    fun diagnose(lines: List<String>): List<ParseDiagnostic> {
+    public fun diagnose(lines: List<String>): List<ParseDiagnostic> {
         val diagnostics = mutableListOf<ParseDiagnostic>()
         var open: OpenBlock? = null
         var pendingSource = false

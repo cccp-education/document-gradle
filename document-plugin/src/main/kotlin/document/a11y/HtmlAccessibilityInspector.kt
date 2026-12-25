@@ -38,9 +38,9 @@ internal object HtmlSignals {
  * when a table exists, and the presence of an `<h1>`. The consumer (academy)
  * aggregates these findings; it never re-implements them.
  */
-object HtmlAccessibilityInspector {
+public object HtmlAccessibilityInspector {
     /** Findings for one rendered HTML document. */
-    fun inspect(
+    public fun inspect(
         html: String,
         location: String,
     ): List<DocumentA11yFinding> {

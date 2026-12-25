@@ -13,17 +13,17 @@ import contracts.i18n.SupportedLanguage
  * never recomputes the naming convention. The [rtl] flag is *informational* in
  * this EPIC — RTL rendering is a distinct follow-up (decision D8).
  */
-data class BookLanguageTarget(
+public data class BookLanguageTarget(
     val code: String,
     val name: String,
     val nativeName: String,
     val rtl: Boolean,
 ) {
     /** `<baseName>-<code>.adoc` — mirrors the mono-language `translateBook` naming. */
-    fun fileName(baseName: String): String = "$baseName-$code.adoc"
+    public fun fileName(baseName: String): String = "$baseName-$code.adoc"
 
-    companion object {
-        fun of(language: SupportedLanguage): BookLanguageTarget =
+    public companion object {
+        public fun of(language: SupportedLanguage): BookLanguageTarget =
             BookLanguageTarget(
                 code = language.code,
                 name = language.name,
@@ -51,7 +51,7 @@ data class BookLanguageTarget(
  * The domain is Gradle-free; the N0 catalogue is injectable so unit tests can
  * pin the rules against a synthetic catalog.
  */
-object BookLanguagePlanner {
+public object BookLanguagePlanner {
     /**
      * @param sourceLanguage the language the book is written in — always excluded
      * @param requested explicit target codes (may be empty)
@@ -60,7 +60,7 @@ object BookLanguagePlanner {
      * @param catalog the supported-language catalogue (defaults to the N0
      *   [LanguageCatalog]); injectable for tests
      */
-    fun plan(
+    public fun plan(
         sourceLanguage: String,
         requested: Collection<String>,
         translateToAll: Boolean,

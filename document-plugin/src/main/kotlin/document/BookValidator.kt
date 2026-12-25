@@ -25,7 +25,7 @@ import java.io.File
  * Ink Economy Law: the validation is deterministic and idempotent — running it
  * twice on the same inputs produces the same result. It never mutates any file.
  */
-object BookValidator {
+public object BookValidator {
     private val LEADING_DIGITS = Regex("""^(\d+)""")
 
     /**
@@ -38,7 +38,7 @@ object BookValidator {
      * @return a [BookValidationResult] — [BookValidationResult.Valid] if all
      *   checks pass, [BookValidationResult.Invalid] with reasons otherwise
      */
-    fun validate(
+    public fun validate(
         pagesDir: File,
         toc: List<BookSection>,
         pdfsDir: File? = null,
@@ -133,7 +133,7 @@ object BookValidator {
      *   the structure is coherent, [BookValidationResult.Invalid] with
      *   reasons otherwise
      */
-    fun validateStructure(
+    public fun validateStructure(
         sections: List<BookSection>,
         matterPolicy: MatterPolicy = MatterPolicy.DEFAULT,
     ): BookValidationResult {
@@ -198,7 +198,7 @@ object BookValidator {
      * Ink Economy Law: deterministic — the same (mode, reasons) always produces
      * the same outcome (silent return or identical exception).
      */
-    fun enforce(
+    public fun enforce(
         validationMode: ValidationMode,
         reasons: List<String>,
     ) {

@@ -15,7 +15,7 @@ package document.semantic
  * - [STRICT]  : any required-role finding fails the build with a
  *   [org.gradle.api.GradleException] (fail-fast) after the report is written.
  */
-enum class TableSemanticsMode {
+public enum class TableSemanticsMode {
     OFF,
     LENIENT,
     STRICT,

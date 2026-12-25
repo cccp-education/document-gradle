@@ -1,23 +1,23 @@
 // SPDX-License-Identifier: Apache-2.0
 package document.translation
 
-sealed class PivotBlock {
-    abstract val translatable: Boolean
+public sealed class PivotBlock {
+    public abstract val translatable: Boolean
 
-    data class Heading(
+    public data class Heading(
         val level: Int,
         val text: String,
         override val translatable: Boolean,
     ) : PivotBlock()
 
-    data class Paragraph(
+    public data class Paragraph(
         val inline: List<PivotInline>,
     ) : PivotBlock() {
         override val translatable: Boolean
             get() = inline.any { it.translatable }
     }
 
-    data class ListBlock(
+    public data class ListBlock(
         val ordered: Boolean,
         val items: List<List<PivotInline>>,
     ) : PivotBlock() {
@@ -25,7 +25,7 @@ sealed class PivotBlock {
             get() = items.flatten().any { it.translatable }
     }
 
-    data class Table(
+    public data class Table(
         val cols: String?,
         val header: List<List<PivotInline>>,
         val rows: List<List<List<PivotInline>>>,
@@ -41,7 +41,7 @@ sealed class PivotBlock {
             get() = (header.flatten() + rows.flatten().flatten()).any { it.translatable }
     }
 
-    data class Admonition(
+    public data class Admonition(
         val kind: String,
         val blocks: List<PivotBlock>,
     ) : PivotBlock() {
@@ -49,7 +49,7 @@ sealed class PivotBlock {
             get() = blocks.any { it.translatable }
     }
 
-    data class Source(
+    public data class Source(
         val language: String,
         val content: String,
         val header: String = "",
@@ -57,14 +57,14 @@ sealed class PivotBlock {
         override val translatable: Boolean = false
     }
 
-    data class DescriptionList(
+    public data class DescriptionList(
         val items: List<DescriptionItem>,
     ) : PivotBlock() {
         override val translatable: Boolean
             get() = items.any { it.translatable }
     }
 
-    data class BlockMacro(
+    public data class BlockMacro(
         val name: String,
         val target: String,
         val attributes: String = "",
@@ -72,12 +72,12 @@ sealed class PivotBlock {
         override val translatable: Boolean = false
     }
 
-    data object Hr : PivotBlock() {
+    public data object Hr : PivotBlock() {
         override val translatable: Boolean = false
     }
 }
 
-data class DescriptionItem(
+public data class DescriptionItem(
     val term: List<PivotInline>,
     val definition: List<PivotInline>,
 ) {
@@ -85,36 +85,36 @@ data class DescriptionItem(
         get() = term.any { it.translatable } || definition.any { it.translatable }
 }
 
-sealed class PivotInline {
-    abstract val translatable: Boolean
+public sealed class PivotInline {
+    public abstract val translatable: Boolean
 
-    data class Text(
+    public data class Text(
         val text: String,
         override val translatable: Boolean,
     ) : PivotInline()
 
-    data class Bold(
+    public data class Bold(
         val text: String,
         override val translatable: Boolean,
     ) : PivotInline()
 
-    data class Code(
+    public data class Code(
         val text: String,
         override val translatable: Boolean = false,
     ) : PivotInline()
 
-    data class Link(
+    public data class Link(
         val url: String,
         val label: String,
         override val translatable: Boolean,
     ) : PivotInline()
 
-    data object LineBreak : PivotInline() {
+    public data object LineBreak : PivotInline() {
         override val translatable: Boolean = false
     }
 }
 
-data class PivotFrontmatter(
+public data class PivotFrontmatter(
     val title: String,
     val date: String,
     val type: String,
@@ -126,7 +126,7 @@ data class PivotFrontmatter(
     val isJbakeNative: Boolean get() = jbakeAttributes.isNotEmpty() || author.isNotEmpty()
 }
 
-data class PivotArticle(
+public data class PivotArticle(
     val frontmatter: PivotFrontmatter,
     val blocks: List<PivotBlock>,
 )

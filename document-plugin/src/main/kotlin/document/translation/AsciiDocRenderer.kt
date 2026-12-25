@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 package document.translation
 
-interface ArticleRenderer {
-    fun render(article: PivotArticle): String
+public interface ArticleRenderer {
+    public fun render(article: PivotArticle): String
 }
 
-class AsciiDocRenderer : ArticleRenderer {
+public class AsciiDocRenderer : ArticleRenderer {
     override fun render(article: PivotArticle): String {
         val sb = StringBuilder()
         renderFrontmatter(article.frontmatter, sb)
@@ -24,7 +24,7 @@ class AsciiDocRenderer : ArticleRenderer {
      * EPIC DOC-BOOK-TRANSLATE — US-1: [document.BookTranslator] translates a
      * page body and needs the fragment back, not a full article.
      */
-    fun renderBlocks(blocks: List<PivotBlock>): String {
+    public fun renderBlocks(blocks: List<PivotBlock>): String {
         val sb = StringBuilder()
         blocks.forEachIndexed { i, block ->
             if (i > 0) sb.appendLine()

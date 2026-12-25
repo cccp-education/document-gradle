@@ -13,7 +13,7 @@ package document.validation
  * - [LENIENT] : dead internal links are logged as warnings, the build still publishes.
  * - [STRICT]  : any dead internal link fails the build with a [org.gradle.api.GradleException].
  */
-enum class HtmlLinkLintMode {
+public enum class HtmlLinkLintMode {
     OFF,
     LENIENT,
     STRICT,

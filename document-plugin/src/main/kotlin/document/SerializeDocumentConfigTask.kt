@@ -29,144 +29,144 @@ import java.io.File
  * serializes an already resolved configuration.
  */
 @DisableCachingByDefault(because = "Idempotence is applicative — deterministic JSON serialisation of resolved config")
-abstract class SerializeDocumentConfigTask : DefaultTask() {
+public abstract class SerializeDocumentConfigTask : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
     @get:Optional
-    abstract val sourceFile: RegularFileProperty
+    public abstract val sourceFile: RegularFileProperty
 
     @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     // Enrichment flags
     @get:Input
-    abstract val enrichPlantUml: Property<Boolean>
+    public abstract val enrichPlantUml: Property<Boolean>
 
     @get:Input
-    abstract val enrichImages: Property<Boolean>
+    public abstract val enrichImages: Property<Boolean>
 
     @get:Input
-    abstract val enrichPassthrough: Property<Boolean>
+    public abstract val enrichPassthrough: Property<Boolean>
 
     // Outputs flags
     @get:Input
-    abstract val outputHtml: Property<Boolean>
+    public abstract val outputHtml: Property<Boolean>
 
     @get:Input
-    abstract val outputPdf: Property<Boolean>
+    public abstract val outputPdf: Property<Boolean>
 
     @get:Input
-    abstract val outputEpub: Property<Boolean>
+    public abstract val outputEpub: Property<Boolean>
 
     @get:Input
-    abstract val outputDocbook: Property<Boolean>
+    public abstract val outputDocbook: Property<Boolean>
 
     @get:Input
-    abstract val outputManpage: Property<Boolean>
+    public abstract val outputManpage: Property<Boolean>
 
     // Theme files
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
     @get:Optional
-    abstract val pdfThemeFile: RegularFileProperty
+    public abstract val pdfThemeFile: RegularFileProperty
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
     @get:Optional
-    abstract val htmlStylesheetFile: RegularFileProperty
+    public abstract val htmlStylesheetFile: RegularFileProperty
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
     @get:Optional
-    abstract val epubStylesheetFile: RegularFileProperty
+    public abstract val epubStylesheetFile: RegularFileProperty
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
     @get:Optional
-    abstract val logoFile: RegularFileProperty
+    public abstract val logoFile: RegularFileProperty
 
     // Metadata
     @get:Input
-    abstract val metaTitle: Property<String>
+    public abstract val metaTitle: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val metaAuthor: Property<String>
+    public abstract val metaAuthor: Property<String>
 
     @get:Input
-    abstract val metaLanguage: Property<String>
+    public abstract val metaLanguage: Property<String>
 
     // Book (DOC-12 extension — book { } serialisation)
     @get:Input
     @get:Optional
-    abstract val bookPagesDir: Property<String>
+    public abstract val bookPagesDir: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val bookPhotosDir: Property<String>
+    public abstract val bookPhotosDir: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val bookTitle: Property<String>
+    public abstract val bookTitle: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val bookAuthor: Property<String>
+    public abstract val bookAuthor: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val bookTocFile: Property<String>
+    public abstract val bookTocFile: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val bookPdfsDir: Property<String>
+    public abstract val bookPdfsDir: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val bookValidationMode: Property<String>
+    public abstract val bookValidationMode: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val bookMatterPolicy: Property<String>
+    public abstract val bookMatterPolicy: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val bookMatterBreaks: Property<Boolean>
+    public abstract val bookMatterBreaks: Property<Boolean>
 
     @get:Input
     @get:Optional
-    abstract val bookNavigation: Property<Boolean>
+    public abstract val bookNavigation: Property<Boolean>
 
     @get:Input
     @get:Optional
-    abstract val bookSourceLanguage: Property<String>
+    public abstract val bookSourceLanguage: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val bookTargetLanguage: Property<String>
+    public abstract val bookTargetLanguage: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val bookTranslateToAll: Property<Boolean>
+    public abstract val bookTranslateToAll: Property<Boolean>
 
     @get:Input
     @get:Optional
-    abstract val bookTargetLanguages: ListProperty<String>
+    public abstract val bookTargetLanguages: ListProperty<String>
 
     @get:Input
     @get:Optional
-    abstract val bookPublishFormats: ListProperty<String>
+    public abstract val bookPublishFormats: ListProperty<String>
 
     @get:Input
     @get:Optional
-    abstract val bookPublishIncludeSource: Property<Boolean>
+    public abstract val bookPublishIncludeSource: Property<Boolean>
 
     init {
         group = "document"
     }
 
     @TaskAction
-    fun execute() {
+    public fun execute() {
         val dir = outputDir.asFile.get()
         val sourceFileObj = sourceFile.orNull?.asFile
 

@@ -36,20 +36,20 @@ import java.io.File
  * what the other tasks have already written to disk (Ink Economy law).
  */
 @DisableCachingByDefault(because = "Filesystem-bound: scans output directory for produced artifacts")
-abstract class CollectDocumentRetrieveTask : DefaultTask() {
+public abstract class CollectDocumentRetrieveTask : DefaultTask() {
     @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     @get:Input
-    abstract val sourceAdoc: Property<String>
-
-    @get:Input
-    @get:Optional
-    abstract val releaseNotesDirPath: Property<String>
+    public abstract val sourceAdoc: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val validationReportPath: Property<String>
+    public abstract val releaseNotesDirPath: Property<String>
+
+    @get:Input
+    @get:Optional
+    public abstract val validationReportPath: Property<String>
 
     /**
      * DOC-SEMANTIC-TABLE (D10) — path of the `table-semantics.json` artifact
@@ -60,7 +60,7 @@ abstract class CollectDocumentRetrieveTask : DefaultTask() {
      */
     @get:Input
     @get:Optional
-    abstract val tableSemanticsPath: Property<String>
+    public abstract val tableSemanticsPath: Property<String>
 
     /**
      * S-236 — the collect follows the live `outputFileName` knob (S-235):
@@ -70,7 +70,7 @@ abstract class CollectDocumentRetrieveTask : DefaultTask() {
      */
     @get:Input
     @get:Optional
-    abstract val outputFileName: Property<String>
+    public abstract val outputFileName: Property<String>
 
     init {
         // The collect is a *snapshot* of the output directory (DOC-6 contract): its
@@ -86,7 +86,7 @@ abstract class CollectDocumentRetrieveTask : DefaultTask() {
     }
 
     @TaskAction
-    fun execute() {
+    public fun execute() {
         val dir = outputDir.asFile.get()
         val source = sourceAdoc.get()
 

@@ -10,7 +10,7 @@ package document
  *
  * Default mirrors the historical convention: HTML only.
  */
-data class DocumentOutputs(
+public data class DocumentOutputs(
     val html: Boolean = true,
     val pdf: Boolean = false,
     val epub: Boolean = false,
@@ -21,7 +21,7 @@ data class DocumentOutputs(
      * Returns the list of [DocumentFormat]s enabled by the toggles,
      * in the canonical enum order (HTML, PDF, EPUB, DOCBOOK, MANPAGE).
      */
-    fun enabledFormats(): List<DocumentFormat> =
+    public fun enabledFormats(): List<DocumentFormat> =
         buildList {
             if (html) add(DocumentFormat.HTML)
             if (pdf) add(DocumentFormat.PDF)

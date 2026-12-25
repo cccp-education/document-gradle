@@ -4,14 +4,14 @@ package document.translation.delta
 import java.io.File
 import java.security.MessageDigest
 
-object ContentChecksum {
-    fun sha256(file: File): String {
+public object ContentChecksum {
+    public fun sha256(file: File): String {
         val digest = MessageDigest.getInstance("SHA-256")
         val hash = digest.digest(file.readText().toByteArray())
         return hash.joinToString("") { "%02x".format(it) }
     }
 
-    fun computeChecksums(dir: File): Map<String, String> {
+    public fun computeChecksums(dir: File): Map<String, String> {
         if (!dir.exists()) return emptyMap()
         return dir
             .walkTopDown()

@@ -23,7 +23,7 @@ import org.slf4j.LoggerFactory
  *
  * Pattern source: `codebase.koog.VibecodingGraph` (Queens) + KOOG_AGENTIC_PATTERNS.adoc.
  */
-class DocumentGenerationGraph(
+public class DocumentGenerationGraph(
     private val llmProvider: DocumentLlmProvider,
 ) {
     private val log = LoggerFactory.getLogger(DocumentGenerationGraph::class.java)
@@ -32,7 +32,7 @@ class DocumentGenerationGraph(
      * Main entry point — runs the pipeline and returns the final state.
      * Resilient: any exception becomes an error in the state (no crash).
      */
-    fun execute(initialState: DocumentGenerationState): DocumentGenerationState {
+    public fun execute(initialState: DocumentGenerationState): DocumentGenerationState {
         var state = initialState
         state =
             try {

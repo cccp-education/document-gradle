@@ -15,7 +15,7 @@ import java.io.File
  * The original photo is optional — it may be referenced for illustration
  * in the final book via an AsciiDoc `image::` directive.
  */
-data class BookPage(
+public data class BookPage(
     val file: File,
     val order: PageOrder,
     val photo: File? = null,
@@ -28,9 +28,9 @@ data class BookPage(
 
     val name: String get() = file.nameWithoutExtension
 
-    fun readText(): String = file.readText()
+    public fun readText(): String = file.readText()
 
-    companion object {
+    public companion object {
         /**
          * Builds a [BookPage] from a single AsciiDoc page file, deriving
          * the [PageOrder] from the leading digits of the file name.
@@ -38,7 +38,7 @@ data class BookPage(
          * Files without a numeric prefix are ordered after numbered ones,
          * preserving alphabetic order among them.
          */
-        fun fromFile(
+        public fun fromFile(
             file: File,
             photosDir: File? = null,
         ): BookPage {

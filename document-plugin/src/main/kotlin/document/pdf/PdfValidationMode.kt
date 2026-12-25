@@ -6,7 +6,7 @@ package document.pdf
  * [document.epub.EpubValidationMode] (STRICT/LENIENT/OFF, default OFF for
  * backward compatibility).
  */
-enum class PdfValidationMode {
+public enum class PdfValidationMode {
     OFF,
     LENIENT,
     STRICT,

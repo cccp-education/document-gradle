@@ -17,7 +17,7 @@ package document
  * Ink Economy Law: every method is a pure deterministic function of the tree —
  * no I/O, no Gradle dependency, fully unit-testable in isolation.
  */
-object BookNumbering {
+public object BookNumbering {
     /**
      * Computes the hierarchical number of every non-root node in [tree].
      *
@@ -37,7 +37,7 @@ object BookNumbering {
      * @return a map from node `ref` to its hierarchical number (equal to the
      *   `ref`); the synthetic root is not present
      */
-    fun numbers(tree: BookTree): Map<String, String> {
+    public fun numbers(tree: BookTree): Map<String, String> {
         val map = LinkedHashMap<String, String>()
 
         fun walk(node: BookNode) {
@@ -52,7 +52,7 @@ object BookNumbering {
      * Returns the hierarchical number of the node with [ref] in [tree], or
      * `null` when the node does not exist (or is the synthetic root).
      */
-    fun number(
+    public fun number(
         tree: BookTree,
         ref: String,
     ): String? = numbers(tree)[ref]
@@ -60,7 +60,7 @@ object BookNumbering {
     /**
      * Emits the AsciiDoc cross-reference anchor for [ref] (`[[ref]]`).
      */
-    fun anchor(ref: String): String = "[[$ref]]"
+    public fun anchor(ref: String): String = "[[$ref]]"
 
     /**
      * The sections a structured book actually *emits* — one per distinct `ref`,
@@ -72,7 +72,7 @@ object BookNumbering {
      * CONSISTENCY-B6) therefore runs over the distinct refs, not the raw pages,
      * so a "next" link never points at the same logical section.
      */
-    fun emittedNodes(tree: BookTree): List<BookSection> {
+    public fun emittedNodes(tree: BookTree): List<BookSection> {
         val byRef = LinkedHashMap<String, BookSection>()
         tree.leaves.forEach { byRef.putIfAbsent(it.ref, it) }
         return byRef.values.toList()
@@ -83,7 +83,7 @@ object BookNumbering {
      * with [ref], in document order (see [emittedNodes]). When [ref] is not an
      * emitted section, both sides are `null`.
      */
-    fun navigation(
+    public fun navigation(
         tree: BookTree,
         ref: String,
     ): BookNavigation {

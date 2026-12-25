@@ -18,7 +18,7 @@ import org.asciidoctor.SafeMode
  * Ink Economy Law : resolution is deterministic and side-effect free — no file is
  * read, only the two enum values are classified.
  */
-object DocumentSecurityPolicy {
+public object DocumentSecurityPolicy {
     /**
      * Classifies the [safeMode] × [includeGuard] combination.
      *
@@ -26,7 +26,7 @@ object DocumentSecurityPolicy {
      *   (LENIENT include guard + UNSAFE SafeMode) or [SecurityAdvice.Reject]
      *   (STRICT include guard + UNSAFE SafeMode).
      */
-    fun advise(
+    public fun advise(
         safeMode: SafeMode,
         includeGuard: IncludeGuardMode,
     ): SecurityAdvice {

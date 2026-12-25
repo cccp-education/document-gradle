@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 package document.translation
 
-class AsciiDocParser {
-    fun parse(adoc: String): PivotArticle {
+public class AsciiDocParser {
+    public fun parse(adoc: String): PivotArticle {
         val lines = adoc.lines()
         return if (isPivotFormat(lines)) {
             parsePivotFormat(lines)
@@ -21,7 +21,7 @@ class AsciiDocParser {
      * tree is repaired (US-5). Warnings are carried on
      * [ParseOutcome.Parsed] — the tree is still usable.
      */
-    fun parseStrict(adoc: String): ParseOutcome {
+    public fun parseStrict(adoc: String): ParseOutcome {
         val diagnostics = AsciiDocStructureDiagnoser.diagnose(adoc.lines())
         return if (diagnostics.any { it.severity == ParseSeverity.ERROR }) {
             ParseOutcome.Failed(diagnostics)
@@ -42,7 +42,7 @@ class AsciiDocParser {
      * [parseBody] therefore parses *every* line as a block, preserving the
      * fragment in full.
      */
-    fun parseBody(adoc: String): List<PivotBlock> = parseBlocks(adoc.lines())
+    public fun parseBody(adoc: String): List<PivotBlock> = parseBlocks(adoc.lines())
 
     private fun isPivotFormat(lines: List<String>): Boolean = lines.any { it.startsWith("~~~~~~") }
 
@@ -418,7 +418,7 @@ class AsciiDocParser {
     private fun isTableAttributeLine(line: String): Boolean =
         line.startsWith("[cols=") || (line.startsWith("[") && line.endsWith("]") && hasTableHeaderOption(line))
 
-    fun parseTableStructured(
+    public fun parseTableStructured(
         lines: List<String>,
         start: Int,
         cols: String?,
@@ -910,7 +910,7 @@ class AsciiDocParser {
         }
     }
 
-    companion object {
+    public companion object {
         private val ADMONITION_KINDS = setOf("NOTE", "TIP", "IMPORTANT", "WARNING", "CAUTION")
 
         /** A real AsciiDoc heading: one or more `=` followed by non-empty text. */

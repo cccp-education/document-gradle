@@ -8,17 +8,17 @@ package document.epub
  * - [Invalid] : the file has issues; carries the sorted, deduplicated message
  *   list (format `ID severity: text`).
  */
-sealed class EpubValidationResult {
+public sealed class EpubValidationResult {
     /** The issue list attached to a result (empty for [Valid]). */
-    abstract val issues: List<String>
+    public abstract val issues: List<String>
 
     /** The file passed epubcheck. */
-    object Valid : EpubValidationResult() {
+    public object Valid : EpubValidationResult() {
         override val issues: List<String> = emptyList()
     }
 
     /** The file failed epubcheck; [issues] carries the epubcheck messages. */
-    data class Invalid(
+    public data class Invalid(
         override val issues: List<String>,
     ) : EpubValidationResult()
 }

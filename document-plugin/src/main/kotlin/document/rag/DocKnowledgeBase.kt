@@ -4,7 +4,7 @@ package document.rag
 import java.io.InputStreamReader
 import java.nio.charset.StandardCharsets
 
-class DocKnowledgeBase(
+public class DocKnowledgeBase(
     resourcePaths: List<String>,
 ) {
     private val chunks: List<DocChunk>
@@ -17,7 +17,7 @@ class DocKnowledgeBase(
             }
     }
 
-    fun queryContext(
+    public fun queryContext(
         text: String,
         topK: Int = 3,
     ): String {
@@ -67,14 +67,14 @@ class DocKnowledgeBase(
         return InputStreamReader(stream, StandardCharsets.UTF_8).use { it.readText() }
     }
 
-    data class DocChunk(
+    public data class DocChunk(
         val source: String,
         val section: String,
         val text: String,
     )
 
-    companion object {
-        fun forAsciiDoc(): DocKnowledgeBase =
+    public companion object {
+        public fun forAsciiDoc(): DocKnowledgeBase =
             DocKnowledgeBase(
                 listOf("docs/asciidoc-syntax-quick-reference.adoc"),
             )

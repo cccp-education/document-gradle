@@ -1,24 +1,24 @@
 // SPDX-License-Identifier: Apache-2.0
 package document.translation.delta
 
-data class FilesToTranslate(
+public data class FilesToTranslate(
     val paths: Set<String>,
 )
 
-data class FilesToPreserve(
+public data class FilesToPreserve(
     val paths: Set<String>,
 )
 
-data class I18nDeltaApplicationResult(
+public data class I18nDeltaApplicationResult(
     val toTranslate: FilesToTranslate,
     val toPreserve: FilesToPreserve,
 )
 
-class I18nDeltaApplier(
+public class I18nDeltaApplier(
     private val delta: I18nDelta,
     private val existingTargetFiles: Set<String>,
 ) {
-    fun apply(): I18nDeltaApplicationResult {
+    public fun apply(): I18nDeltaApplicationResult {
         val modifiedPaths = delta.modifiedArticles.map { it.path }.toSet()
         val allSourcePaths = delta.updatedChecksums.keys
 

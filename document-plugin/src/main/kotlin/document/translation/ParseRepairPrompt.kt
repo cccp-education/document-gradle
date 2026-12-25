@@ -15,10 +15,10 @@ import com.fasterxml.jackson.databind.ObjectMapper
  *
  * Pure domain: no LLM, no Gradle, no I/O.
  */
-object ParseRepairPrompt {
+public object ParseRepairPrompt {
     private val mapper = ObjectMapper()
 
-    fun build(
+    public fun build(
         source: String,
         diagnostics: List<ParseDiagnostic>,
     ): String {
@@ -43,7 +43,7 @@ Source:
 $source"""
     }
 
-    fun parse(json: String): ParseRepairResult {
+    public fun parse(json: String): ParseRepairResult {
         val root =
             runCatching { mapper.readTree(json) }.getOrElse {
                 return ParseRepairResult.Failure("assistant response is not valid JSON")

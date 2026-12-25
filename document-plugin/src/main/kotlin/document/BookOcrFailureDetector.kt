@@ -36,13 +36,13 @@ import java.io.File
  *
  * Ink Economy Law: pure read, deterministic, no mutation of any source file.
  */
-object BookOcrFailureDetector {
+public object BookOcrFailureDetector {
     private const val SHORT_THRESHOLD = 40
     private val ILLISIBLE_MARKERS = listOf("[ILLISIBLE]", "[ILLISIBL")
     private val STRUCT_SUSPECT_MARKERS = listOf("invalid part", "out of sequence")
     private val LINEARISED_TABLE_ROW = Regex("""^\s*\|.*\|\s*$""")
 
-    fun detect(
+    public fun detect(
         scansDir: File,
         sections: List<BookSection>,
     ): List<BookOcrIssue> {

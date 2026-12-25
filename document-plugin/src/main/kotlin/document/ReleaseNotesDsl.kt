@@ -34,12 +34,12 @@ import org.gradle.api.provider.Property
  *  - `categories` empty → generator falls back to the [contracts.pipeline.ReleaseNotesConfig]
  *    default categories (7 Conventional Commit types with French labels).
  */
-class ReleaseNotesDsl(
-    val fromTag: Property<String>,
-    val toTag: Property<String>,
-    val version: Property<String>,
-    val includeDownloads: Property<Boolean>,
-    val rendererType: Property<String>,
-    val categories: MapProperty<String, String>,
-    val llmMode: Property<String>,
+public class ReleaseNotesDsl(
+    public val fromTag: Property<String>,
+    public val toTag: Property<String>,
+    public val version: Property<String>,
+    public val includeDownloads: Property<Boolean>,
+    public val rendererType: Property<String>,
+    public val categories: MapProperty<String, String>,
+    public val llmMode: Property<String>,
 )

@@ -9,9 +9,9 @@ package document.semantic
  * ([Extracted]) or is kept visible as an explicitly [Skipped] table — never a
  * silent drop (risk #6 mitigation, no `[.semantic-<name>]` ghost).
  */
-sealed class SemanticExtraction {
+public sealed class SemanticExtraction {
     /** The [table] was projected against its declared schema. */
-    data class Extracted(
+    public data class Extracted(
         val table: SemanticTable,
     ) : SemanticExtraction()
 
@@ -21,7 +21,7 @@ sealed class SemanticExtraction {
      * @param name the annotation name found in the source
      * @param reason a human-readable explanation (never blank)
      */
-    data class Skipped(
+    public data class Skipped(
         val name: String,
         val reason: String,
     ) : SemanticExtraction() {
@@ -39,12 +39,12 @@ sealed class SemanticExtraction {
  * [name] (decision D4). The order of the results follows the raw table order, so
  * the export is deterministic. The domain is Gradle-free and free of I/O.
  */
-object SemanticExtractor {
+public object SemanticExtractor {
     /**
      * @param rawTables the annotated tables read from the AST, in document order
      * @param schemas the schemas declared by the consumer (matched by name)
      */
-    fun extract(
+    public fun extract(
         rawTables: List<RawTable>,
         schemas: List<SemanticTableSchema>,
     ): List<SemanticExtraction> {

@@ -20,7 +20,7 @@ package document
  * Ink Economy Law: the build is pure and deterministic — the same sections
  * always yield the same tree, and no file is read or mutated.
  */
-object BookTreeBuilder {
+public object BookTreeBuilder {
     private val REF_PATTERN = Regex("""^\d+(\.\d+)*$""")
 
     /**
@@ -29,7 +29,7 @@ object BookTreeBuilder {
      * @return the structured tree; for an empty [sections] list, an empty tree
      *   with a synthetic root and no nodes
      */
-    fun fromSections(sections: List<BookSection>): BookTree {
+    public fun fromSections(sections: List<BookSection>): BookTree {
         if (sections.isEmpty()) {
             return BookTree(
                 root = BookNode(ref = "", title = "Book", children = emptyList()),

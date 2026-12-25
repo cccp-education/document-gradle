@@ -31,20 +31,20 @@ import java.io.File
  * (PDF is not PDF/UA), so a reader never assumes a check that did not run.
  */
 @DisableCachingByDefault(because = "The accessibility severity branch is side-effect-bearing (strict vs report) — DOC-A11Y")
-abstract class ReportDocumentAccessibilityTask : DefaultTask() {
+public abstract class ReportDocumentAccessibilityTask : DefaultTask() {
     /** Directory holding the generated HTML/EPUB/PDF artifacts. Tolerant: absent = empty report. */
     @get:PathSensitive(PathSensitivity.RELATIVE)
     @get:InputFiles
     @get:Optional
-    abstract val artifacts: ConfigurableFileCollection
+    public abstract val artifacts: ConfigurableFileCollection
 
     /** When true, an `ERROR` finding fails the build (default: advisory). */
     @get:Input
-    abstract val strict: Property<Boolean>
+    public abstract val strict: Property<Boolean>
 
     /** The report written next to the artifacts. */
     @get:OutputFile
-    abstract val reportFile: RegularFileProperty
+    public abstract val reportFile: RegularFileProperty
 
     init {
         group = "document"
@@ -52,7 +52,7 @@ abstract class ReportDocumentAccessibilityTask : DefaultTask() {
     }
 
     @TaskAction
-    fun report() {
+    public fun report() {
         val artifactsDir: File? = artifacts.files.firstOrNull { it.isDirectory }
         val report = DocumentA11yAuditor.audit(artifactsDir)
         reportFile

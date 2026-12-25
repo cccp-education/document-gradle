@@ -16,7 +16,7 @@ import org.slf4j.LoggerFactory
  * leaf. Non-translatable blocks (source code, HR, URLs, backtick spans) never
  * reach the LLM and are preserved by construction.
  */
-class TreeTranslationAdapter(
+public class TreeTranslationAdapter(
     private val translationService: TranslationService,
     private val parser: AsciiDocParser = AsciiDocParser(),
     private val renderer: ArticleRenderer = AsciiDocRenderer(),
@@ -244,12 +244,12 @@ class TreeTranslationAdapter(
         }
     }
 
-    companion object {
+    public companion object {
         /**
          * Prompt asking the LLM to translate a numbered list of text fragments.
          * Each line is `N: text`. The model must reply with `N: translation` lines.
          */
-        fun buildBatchPrompt(request: TranslationRequest): String =
+        public fun buildBatchPrompt(request: TranslationRequest): String =
             """You are a professional technical translator.
 Translate the following numbered list of text fragments from ${request.sourceLanguage} to ${request.targetLanguage}.
 
@@ -267,7 +267,7 @@ ${request.sourceText}"""
          * Parses `N: text` numbered lines (the reply to [buildBatchPrompt]).
          * Tolerates prefixes like `- N:` and `N. text`, and LLM noise around the list.
          */
-        fun parseNumberedLines(response: String): Map<Int, String> {
+        public fun parseNumberedLines(response: String): Map<Int, String> {
             val result = mutableMapOf<Int, String>()
             val pattern = Regex("""^[-*\s]*(\d+)\s*[:.)-]\s*(.+)$""")
             response.lines().forEach { rawLine ->

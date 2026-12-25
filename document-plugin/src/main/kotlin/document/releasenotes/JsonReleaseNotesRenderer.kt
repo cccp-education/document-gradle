@@ -22,7 +22,7 @@ import java.io.File
  * }
  * ```
  */
-class JsonReleaseNotesRenderer : ReleaseNotesRenderer {
+public class JsonReleaseNotesRenderer : ReleaseNotesRenderer {
     override val format: String = "json"
 
     override fun render(

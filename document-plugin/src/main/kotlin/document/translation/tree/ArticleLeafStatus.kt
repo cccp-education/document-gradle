@@ -16,7 +16,7 @@ package document.translation.tree
  * - [BROKEN]: the N0 syntax validator rejected the block; it must be repaired
  *   before any translation can be trusted.
  */
-enum class ArticleLeafStatus {
+public enum class ArticleLeafStatus {
     MISSING,
     PENDING,
     TRANSLATED,

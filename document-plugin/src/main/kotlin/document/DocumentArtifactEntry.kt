@@ -14,7 +14,7 @@ package document
  * @property sourceAdoc the AsciiDoc source filename the artifact was built from
  * @property exists whether the artifact file exists on disk at collection time
  */
-data class DocumentArtifactEntry(
+public data class DocumentArtifactEntry(
     val path: String,
     val format: DocumentFormat,
     val sourceAdoc: String,
@@ -27,7 +27,7 @@ data class DocumentArtifactEntry(
      * within the entry, enabling runner-gradle to merge entries from
      * multiple boroughs into a single composite context.
      */
-    fun toMap(): Map<String, Any> =
+    public fun toMap(): Map<String, Any> =
         mapOf(
             "source" to "document",
             "path" to path,

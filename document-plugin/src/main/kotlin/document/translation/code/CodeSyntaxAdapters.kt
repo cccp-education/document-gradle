@@ -18,7 +18,7 @@ import java.security.MessageDigest
  * (`#`), Properties (`#`/`!` at line start). An unsupported language stays
  * `PRESERVED` at the [CodeTag] level and never reaches these adapters.
  */
-object DefaultCodeSyntaxTreePort : CodeSyntaxTreePort {
+public object DefaultCodeSyntaxTreePort : CodeSyntaxTreePort {
     override fun parse(tag: CodeTag): CodeSyntaxTreeResult =
         when (tag.language) {
             CodeLanguage.UNKNOWN ->
@@ -29,7 +29,7 @@ object DefaultCodeSyntaxTreePort : CodeSyntaxTreePort {
         }
 }
 
-object DefaultCodeCommentExtractor : CodeCommentExtractor {
+public object DefaultCodeCommentExtractor : CodeCommentExtractor {
     override fun extract(
         tag: CodeTag,
         tree: CodeSyntaxTree,
@@ -50,13 +50,13 @@ object DefaultCodeCommentExtractor : CodeCommentExtractor {
  * the comment leaves and derives the status. A language tree failure marks the
  * tag `BROKEN` (the block is preserved, never translated).
  */
-class CodeTagFactory(
+public class CodeTagFactory(
     private val port: CodeSyntaxTreePort = DefaultCodeSyntaxTreePort,
     private val extractor: CodeCommentExtractor = DefaultCodeCommentExtractor,
 ) {
-    fun build(source: PivotBlock.Source): CodeTag = build(CodeTag.forSource(source))
+    public fun build(source: PivotBlock.Source): CodeTag = build(CodeTag.forSource(source))
 
-    fun build(tag: CodeTag): CodeTag {
+    public fun build(tag: CodeTag): CodeTag {
         if (tag.status == CodeTagStatus.PRESERVED) return tag
         return when (val result = port.parse(tag)) {
             is CodeSyntaxTreeResult.Failure -> tag.copy(status = CodeTagStatus.BROKEN)

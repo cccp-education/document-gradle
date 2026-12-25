@@ -15,8 +15,8 @@ import org.gradle.api.provider.Property
  * resolves `plantuml`, `images` and `passthrough` inside the block without
  * requiring Gradle-managed-type generation.
  */
-class DocumentEnrichDsl(
-    val plantuml: Property<Boolean>,
-    val images: Property<Boolean>,
-    val passthrough: Property<Boolean>,
+public class DocumentEnrichDsl(
+    public val plantuml: Property<Boolean>,
+    public val images: Property<Boolean>,
+    public val passthrough: Property<Boolean>,
 )

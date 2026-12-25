@@ -18,13 +18,13 @@ package document
  * Ink Economy Law: classification is a pure function of the `ref` string — no
  * I/O, fully deterministic and testable in isolation.
  */
-enum class Matter {
+public enum class Matter {
     FRONT,
     BODY,
     BACK,
     ;
 
-    companion object {
+    public companion object {
         /**
          * Classifies [ref] into a [Matter].
          *
@@ -33,7 +33,7 @@ enum class Matter {
          * @param frontPrefix root segment that marks FRONT matter (default `0`)
          * @param backPrefix root segment that marks BACK matter (default `9`)
          */
-        fun classify(
+        public fun classify(
             ref: String,
             frontPrefix: String = "0",
             backPrefix: String = "9",

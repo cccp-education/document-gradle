@@ -27,7 +27,7 @@ import java.io.File
  * from the commit messages, so a deterministic input yields a cacheable
  * output (no metered re-computation).
  */
-class OllamaAsciidocReleaseNotesRenderer(
+public class OllamaAsciidocReleaseNotesRenderer(
     private val provider: DocumentLlmProvider,
     private val delegate: ReleaseNotesRenderer = AsciidocReleaseNotesRenderer(),
 ) : ReleaseNotesRenderer {

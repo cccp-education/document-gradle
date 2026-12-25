@@ -43,17 +43,17 @@ import org.slf4j.LoggerFactory
  * never converted in place.
  */
 @DisableCachingByDefault(because = "Semantic lifting is an opt-in audit whose severity branches are side-effect-bearing (fail-fast vs report)")
-abstract class CollectTableSemanticsTask : DefaultTask() {
+public abstract class CollectTableSemanticsTask : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
-    abstract val sourceFile: RegularFileProperty
+    public abstract val sourceFile: RegularFileProperty
 
     @get:Input
-    abstract val tableSemantics: Property<TableSemanticsMode>
+    public abstract val tableSemantics: Property<TableSemanticsMode>
 
     @get:Input
     @get:Optional
-    abstract val schemas: ListProperty<SemanticTableSchema>
+    public abstract val schemas: ListProperty<SemanticTableSchema>
 
     /**
      * AsciidoctorJ safe-mode applied to the AST load (decision D11) — the same
@@ -61,19 +61,19 @@ abstract class CollectTableSemanticsTask : DefaultTask() {
      */
     @get:Input
     @get:Optional
-    abstract val safeMode: Property<SafeMode>
+    public abstract val safeMode: Property<SafeMode>
 
     @get:OutputFile
-    abstract val reportFile: RegularFileProperty
+    public abstract val reportFile: RegularFileProperty
 
     /** Gradle-managed AsciidoctorJ runtime (DOC-PRO-ARCH P1-3). */
     @get:ServiceReference(AsciidoctorBuildService.SERVICE_NAME)
-    abstract val asciidoctorService: Property<AsciidoctorBuildService>
+    public abstract val asciidoctorService: Property<AsciidoctorBuildService>
 
     private val log = LoggerFactory.getLogger(CollectTableSemanticsTask::class.java)
 
     @TaskAction
-    fun collect() {
+    public fun collect() {
         val mode = tableSemantics.get()
         if (mode == TableSemanticsMode.OFF) {
             log.info("{} — semantic lifting disabled (OFF), skipping (no AST read)", name)

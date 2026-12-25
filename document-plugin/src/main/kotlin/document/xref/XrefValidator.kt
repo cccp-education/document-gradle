@@ -18,7 +18,7 @@ package document.xref
  * are explicit (`[[ref]]`). Implicit Asciidoctor auto-ids (derived from section
  * titles) are intentionally out of scope.
  */
-object XrefValidator {
+public object XrefValidator {
     private val ANCHOR = Regex("""\[\[([A-Za-z0-9_][A-Za-z0-9_.\-]*)(,[^\]]*)?\]\]""")
     private val BLOCK_ID = Regex("""\[#([A-Za-z0-9_][A-Za-z0-9_.\-]*)""")
     private val REF_ANGLE = Regex("""<<([A-Za-z0-9_][A-Za-z0-9_.\-]*)(,[^>]*)?>>""")
@@ -28,7 +28,7 @@ object XrefValidator {
      * Extracts the set of defined anchor ids in [text] (anchors + block ids,
      * deduplicated).
      */
-    fun extractAnchors(text: String): Set<String> {
+    public fun extractAnchors(text: String): Set<String> {
         val anchors = ANCHOR.findAll(text).map { it.groupValues[1] }.toSet()
         val blockIds = BLOCK_ID.findAll(text).map { it.groupValues[1] }.toSet()
         return anchors + blockIds
@@ -38,7 +38,7 @@ object XrefValidator {
      * Extracts the list of referenced anchor ids in [text], in document order
      * (duplicates preserved — they all must resolve).
      */
-    fun extractReferences(text: String): List<String> {
+    public fun extractReferences(text: String): List<String> {
         val refs = mutableListOf<String>()
         REF_ANGLE.findAll(text).forEach { refs += it.groupValues[1] }
         REF_XREF.findAll(text).forEach { refs += it.groupValues[1] }
@@ -50,7 +50,7 @@ object XrefValidator {
      * anchor is defined, otherwise [XrefValidationResult.Invalid] carrying the sorted,
      * deduplicated list of unresolved ids.
      */
-    fun validate(text: String): XrefValidationResult {
+    public fun validate(text: String): XrefValidationResult {
         val defined = extractAnchors(text)
         val missing =
             extractReferences(text)

@@ -18,7 +18,7 @@ import java.io.File
  *
  * Ink Economy Law: pure file lookup, deterministic, no re-OCR, no mutation.
  */
-object BookImageResolver {
+public object BookImageResolver {
     private val EXTENSIONS = listOf("png", "jpg", "jpeg", "webp")
 
     /**
@@ -35,7 +35,7 @@ object BookImageResolver {
      *
      * @return the resolved scan file, or `null` when none exists
      */
-    fun scanForBase(
+    public fun scanForBase(
         baseName: String,
         dir: File,
     ): File? {
@@ -60,7 +60,7 @@ object BookImageResolver {
      *
      * @return the resolved scan file, or `null` when none exists
      */
-    fun scanFor(
+    public fun scanFor(
         page: Int,
         dir: File,
     ): File? {

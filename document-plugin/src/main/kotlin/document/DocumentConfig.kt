@@ -19,7 +19,7 @@ import java.io.File
  * - [enrichPassthrough]: preserve HTML passthrough blocks
  * - [theme]: visual theme applied during conversion (DOC-10)
  */
-data class DocumentConfig(
+public data class DocumentConfig(
     val source: DocumentSource,
     val outputDir: File,
     val formats: List<DocumentFormat> = listOf(DocumentFormat.HTML),
@@ -30,7 +30,7 @@ data class DocumentConfig(
     val enrichPassthrough: Boolean = false,
     val theme: DocumentTheme = DocumentTheme(),
 ) {
-    fun outputFor(format: DocumentFormat): File = File(outputDir, "${source.name}.${format.extension}")
+    public fun outputFor(format: DocumentFormat): File = File(outputDir, "${source.name}.${format.extension}")
 
-    fun requiresEnrichment(): Boolean = enrichPlantUml || enrichImages || enrichPassthrough
+    public fun requiresEnrichment(): Boolean = enrichPlantUml || enrichImages || enrichPassthrough
 }

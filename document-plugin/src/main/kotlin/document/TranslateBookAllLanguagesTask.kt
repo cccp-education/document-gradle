@@ -43,73 +43,73 @@ import org.slf4j.LoggerFactory
  * distinct fan-out concern (decision D1) left to a future publication EPIC.
  */
 @DisableCachingByDefault(because = "Translation output depends on LLM which is non-deterministic")
-abstract class TranslateBookAllLanguagesTask : DefaultTask() {
+public abstract class TranslateBookAllLanguagesTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
     @get:Optional
-    abstract val pagesDir: DirectoryProperty
+    public abstract val pagesDir: DirectoryProperty
 
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
     @get:Optional
-    abstract val photosDir: DirectoryProperty
+    public abstract val photosDir: DirectoryProperty
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
     @get:Optional
-    abstract val tocFile: RegularFileProperty
+    public abstract val tocFile: RegularFileProperty
 
     @get:Input
-    abstract val title: Property<String>
+    public abstract val title: Property<String>
 
     @get:Input
-    abstract val author: Property<String>
+    public abstract val author: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val sourceLanguage: Property<String>
+    public abstract val sourceLanguage: Property<String>
 
     /**
      * DOC-BOOK-MULTILANG — when `true` (and [targetLanguages] is empty) the plan
      * expands to the whole `LanguageCatalog` minus [sourceLanguage].
      */
     @get:Input
-    abstract val translateToAll: Property<Boolean>
+    public abstract val translateToAll: Property<Boolean>
 
     /**
      * DOC-BOOK-MULTILANG — an explicit target-language subset (takes precedence
      * over [translateToAll]). Empty by default.
      */
     @get:Input
-    abstract val targetLanguages: ListProperty<String>
+    public abstract val targetLanguages: ListProperty<String>
 
     @get:Input
     @get:Optional
-    abstract val llmMode: Property<String>
+    public abstract val llmMode: Property<String>
 
     /** DOC-BOOK-MULTILANG — do not overwrite an already produced translation. */
     @get:Input
     @get:Optional
-    abstract val skipExisting: Property<Boolean>
+    public abstract val skipExisting: Property<Boolean>
 
     /** DOC-BOOK-MATTER — how the matter policy is resolved from the TOC. */
     @get:Input
-    abstract val matterPolicyMode: Property<MatterPolicyMode>
+    public abstract val matterPolicyMode: Property<MatterPolicyMode>
 
     /** DOC-BOOK-MATTER — emit hard page breaks at matter transitions (opt-in). */
     @get:Input
-    abstract val matterBreaks: Property<Boolean>
+    public abstract val matterBreaks: Property<Boolean>
 
     /** DOC-BOOK-CONSISTENCY-B6 — emit previous / next cross-references (opt-in). */
     @get:Input
-    abstract val navigation: Property<Boolean>
+    public abstract val navigation: Property<Boolean>
 
     /**
      * DOC-BOOK-MULTILANG — the base name of the produced books (default `book`),
      * so each target writes `<baseName>-<lang>.adoc` next to the assembled book.
      */
     @get:Input
-    abstract val outputFileName: Property<String>
+    public abstract val outputFileName: Property<String>
 
     /**
      * DOC-BOOK-MULTILANG — the directory the translated books are written into
@@ -119,11 +119,11 @@ abstract class TranslateBookAllLanguagesTask : DefaultTask() {
      * [outputFiles].
      */
     @get:Internal
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     /** DOC-BOOK-MULTILANG — the resolved translated books (one per language). */
     @get:OutputFiles
-    abstract val outputFiles: ConfigurableFileCollection
+    public abstract val outputFiles: ConfigurableFileCollection
 
     init {
         group = "document"
@@ -140,7 +140,7 @@ abstract class TranslateBookAllLanguagesTask : DefaultTask() {
     }
 
     @TaskAction
-    fun translateBookAllLanguages() {
+    public fun translateBookAllLanguages() {
         val logger = LoggerFactory.getLogger(TranslateBookAllLanguagesTask::class.java)
         val source = sourceLanguage.getOrElse("fr")
         val baseName = outputFileName.getOrElse("book")

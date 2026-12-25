@@ -7,6 +7,17 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **DOC-PRO-QUALITY (P1-5)** — public API contract: the `main` compilation runs
+  in explicit API mode (`-Xexplicit-api=strict`: explicit visibility on every
+  public declaration and explicit return types), and the published ABI is
+  versioned in `api/document-plugin.api` by Kotlin's built-in ABI validation
+  (`updateKotlinAbi` / `checkKotlinAbi`, wired into `check` and CI
+  `ci/run.sh fast`). The built-in validator supersedes
+  `binary-compatibility-validator` 0.18.2, which cannot read Java 25 class
+  files (major version 69).
+- **DOC-PRO-QUALITY (P1-5)** — `ConversionOptions` value object (theme,
+  safeMode, language) and `@JvmOverloads` / options-object overloads on every
+  `DocumentConverter` conversion entry point for Java callers.
 - **DOC-PRO-SECURITY (P0-4)** — supply-chain hardening:
   - `gradle/verification-metadata.xml` (SHA-256 artifact verification) and
     `gradle.lockfile` / `settings-gradle.lockfile` (dependency locking).

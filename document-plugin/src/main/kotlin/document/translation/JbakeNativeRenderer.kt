@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 package document.translation
 
-class JbakeNativeRenderer : ArticleRenderer {
+public class JbakeNativeRenderer : ArticleRenderer {
     override fun render(article: PivotArticle): String {
         val sb = StringBuilder()
         renderJbakeHeader(article.frontmatter, sb)

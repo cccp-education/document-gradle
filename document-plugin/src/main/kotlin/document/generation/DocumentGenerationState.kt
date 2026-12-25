@@ -17,7 +17,7 @@ package document.generation
  * @property document     The valid AsciiDoc document (after validation) — final result.
  * @property error        Error message if generation or validation fails.
  */
-data class DocumentGenerationState(
+public data class DocumentGenerationState(
     val prompt: String,
     val systemPrompt: String = "",
     val rawOutput: String = "",

@@ -11,11 +11,11 @@ package document.translation.tree
  *
  * Pure domain: no I/O, no Gradle, no LLM.
  */
-sealed interface ArticleNode {
-    val owner: ArticleLeafOwner
+public sealed interface ArticleNode {
+    public val owner: ArticleLeafOwner
 
     /** A heading and everything it owns until the next heading of the same or lower level. */
-    data class Section(
+    public data class Section(
         val level: Int,
         val title: String,
         val children: List<ArticleNode>,
@@ -31,7 +31,7 @@ sealed interface ArticleNode {
      * `null`: their translation status is already carried by [translatable]
      * and the block delta.
      */
-    data class Leaf(
+    public data class Leaf(
         val kind: String,
         val translatable: Boolean,
         override val owner: ArticleLeafOwner,
@@ -40,7 +40,7 @@ sealed interface ArticleNode {
 }
 
 /** The borough responsible for a leaf: document for prose, plantuml for diagrams. */
-enum class ArticleLeafOwner {
+public enum class ArticleLeafOwner {
     DOCUMENT,
     PLANTUML,
 }

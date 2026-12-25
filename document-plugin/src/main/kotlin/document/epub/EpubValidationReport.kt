@@ -10,7 +10,7 @@ import com.fasterxml.jackson.databind.ObjectMapper
  * [document.xref.XrefValidationReport]. Written by `validateDocumentEpub`
  * next to the other guards (`build/docs/document/epub-validation-report.json`).
  */
-data class EpubValidationReport(
+public data class EpubValidationReport(
     val tool: String = "epubcheck",
     val entries: List<EpubReportEntry>,
 ) {
@@ -19,13 +19,13 @@ data class EpubValidationReport(
      * (absent when valid — `@JsonInclude(NON_NULL)`, backward-compatible
      * with the other guards' reports).
      */
-    data class EpubReportEntry(
+    public data class EpubReportEntry(
         val status: String,
         @JsonInclude(JsonInclude.Include.NON_NULL)
         val issues: List<String>? = null,
     )
 
-    fun toJson(): String =
+    public fun toJson(): String =
         ObjectMapper()
             .registerModule(
                 com.fasterxml.jackson.module.kotlin.KotlinModule
@@ -35,9 +35,9 @@ data class EpubValidationReport(
             .writerWithDefaultPrettyPrinter()
             .writeValueAsString(this)
 
-    companion object {
+    public companion object {
         /** Builds the report from a validation result. */
-        fun fromResult(result: EpubValidationResult): EpubValidationReport {
+        public fun fromResult(result: EpubValidationResult): EpubValidationReport {
             val entry =
                 when (result) {
                     is EpubValidationResult.Valid ->
@@ -55,7 +55,7 @@ data class EpubValidationReport(
          * Parses a report JSON; returns null on blank/invalid input
          * (degraded silent — never crashes the collect path).
          */
-        fun fromJson(json: String): EpubValidationReport? =
+        public fun fromJson(json: String): EpubValidationReport? =
             try {
                 if (json.isBlank()) {
                     null

@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: Apache-2.0
 package document.translation.delta
 
-data class BlockDelta(
+public data class BlockDelta(
     val modifiedBlocks: List<String>,
     val preservedBlocks: List<String>,
 ) {
-    fun isEmpty(): Boolean = modifiedBlocks.isEmpty()
+    public fun isEmpty(): Boolean = modifiedBlocks.isEmpty()
 
-    fun isNotEmpty(): Boolean = modifiedBlocks.isNotEmpty()
+    public fun isNotEmpty(): Boolean = modifiedBlocks.isNotEmpty()
 
-    companion object {
-        fun compute(
+    public companion object {
+        public fun compute(
             previous: Map<String, BlockChecksumEntry>,
             current: Map<String, String>,
         ): BlockDelta {

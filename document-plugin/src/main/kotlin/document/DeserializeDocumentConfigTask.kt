@@ -33,7 +33,7 @@ import java.io.File
  * validates that the serialized configuration is idempotent.
  */
 @DisableCachingByDefault(because = "Idempotence is applicative — deterministic JSON round-trip of resolved config")
-abstract class DeserializeDocumentConfigTask : DefaultTask() {
+public abstract class DeserializeDocumentConfigTask : DefaultTask() {
     /**
      * The `document-config.json` file to read and round-trip.
      *
@@ -43,7 +43,7 @@ abstract class DeserializeDocumentConfigTask : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
     @get:Optional
-    abstract val inputFile: RegularFileProperty
+    public abstract val inputFile: RegularFileProperty
 
     /**
      * Directory where the round-tripped `document-config.json` is written.
@@ -52,14 +52,14 @@ abstract class DeserializeDocumentConfigTask : DefaultTask() {
      * round-trip artefact is distinguishable from the source.
      */
     @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     init {
         group = "document"
     }
 
     @TaskAction
-    fun execute() {
+    public fun execute() {
         val source = inputFile.orNull?.asFile
         if (source == null || !source.exists()) {
             val path = source?.absolutePath ?: "build/docs/document/document-config.json"

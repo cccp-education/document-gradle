@@ -31,7 +31,7 @@ import org.slf4j.LoggerFactory
  * no `clear()` for the caller to remember — a reused instance cannot leak the
  * diagnostics of a previous document into the next one.
  */
-class DocumentTranslator(
+public class DocumentTranslator(
     private val translationService: TranslationService,
     private val parser: AsciiDocParser = AsciiDocParser(),
     private val renderer: ArticleRenderer = AsciiDocRenderer(),
@@ -113,7 +113,7 @@ class DocumentTranslator(
      *
      * @param articleTitle the owning title, used only for validation messages
      */
-    fun translateBlocks(
+    public fun translateBlocks(
         blocks: List<PivotBlock>,
         sourceLanguage: String,
         targetLanguage: String,
@@ -663,7 +663,7 @@ class DocumentTranslator(
      * EPIC DOC-BOOK-TRANSLATE — US-1: [document.BookTranslator] reuses this to
      * translate node / section titles without duplicating the fallback policy.
      */
-    fun translateField(
+    public fun translateField(
         text: String,
         sourceLanguage: String,
         targetLanguage: String,
@@ -691,7 +691,7 @@ class DocumentTranslator(
         val failed: Boolean,
     )
 
-    companion object {
+    public companion object {
         /** The `alt="…"` accessibility prose of a `[plantuml, …]` block header. */
         private val ALT_ATTRIBUTE = Regex("\\balt\\s*=\\s*\"([^\"]*)\"")
 

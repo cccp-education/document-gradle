@@ -16,7 +16,7 @@ package document
  *   behaviour.
  * - [NONE] — require no matter at all ([MatterPolicy.NONE]).
  */
-enum class MatterPolicyMode {
+public enum class MatterPolicyMode {
     DERIVED,
     LEGACY,
     NONE,

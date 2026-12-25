@@ -12,23 +12,23 @@ import com.fasterxml.jackson.databind.SerializationFeature
  * it, a task persists it; no side effect inside the report itself.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-data class HtmlLinkLintReportEntry(
+public data class HtmlLinkLintReportEntry(
     val ref: String,
     val status: String,
     val reason: String? = null,
 )
 
-data class HtmlLinkLintReport(
+public data class HtmlLinkLintReport(
     val tocPresent: Boolean,
     val entries: List<HtmlLinkLintReportEntry>,
 ) {
-    fun toJson(): String {
+    public fun toJson(): String {
         val mapper = ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT)
         return mapper.writeValueAsString(this)
     }
 
-    companion object {
-        fun fromResult(
+    public companion object {
+        public fun fromResult(
             result: HtmlLinkLintResult,
             tocPresent: Boolean,
         ): HtmlLinkLintReport {
@@ -48,6 +48,6 @@ data class HtmlLinkLintReport(
             return HtmlLinkLintReport(tocPresent = tocPresent, entries = entries)
         }
 
-        fun empty(): HtmlLinkLintReport = HtmlLinkLintReport(tocPresent = false, entries = emptyList())
+        public fun empty(): HtmlLinkLintReport = HtmlLinkLintReport(tocPresent = false, entries = emptyList())
     }
 }

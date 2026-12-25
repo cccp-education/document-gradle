@@ -15,7 +15,7 @@ import java.io.File
  *   - One section per category present in the commits, in config order
  *   - Optional "Téléchargement" section when [ReleaseNotesConfig.includeDownloads]
  */
-class AsciidocReleaseNotesRenderer : ReleaseNotesRenderer {
+public class AsciidocReleaseNotesRenderer : ReleaseNotesRenderer {
     override val format: String = "asciidoc"
 
     override fun render(

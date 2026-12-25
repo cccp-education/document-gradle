@@ -7,16 +7,16 @@ package document.validation
  * Ink Economy Law: the result is a pure immutable value, fully determined by the
  * HTML text — no I/O, no Gradle dependency, fully unit-testable in isolation.
  */
-sealed class HtmlLinkLintResult {
+public sealed class HtmlLinkLintResult {
     /** Every internal (`href="#id"`) link resolves to a defined anchor (`id`/`name`). */
-    data object Valid : HtmlLinkLintResult()
+    public data object Valid : HtmlLinkLintResult()
 
     /**
      * At least one internal link points to an anchor with no matching definition.
      *
      * @param deadLinks the sorted, deduplicated list of unresolved fragment ids
      */
-    data class Invalid(
+    public data class Invalid(
         val deadLinks: List<String>,
     ) : HtmlLinkLintResult()
 }

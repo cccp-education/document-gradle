@@ -13,13 +13,13 @@ package document
  * Ink Economy Law: the validation is deterministic — the same set of pages
  * and TOC always produces the same result.
  */
-sealed class BookValidationResult {
+public sealed class BookValidationResult {
     /**
      * The book passes all validation checks.
      *
      * @property pageCount the number of AsciiDoc pages that were validated
      */
-    data class Valid(
+    public data class Valid(
         val pageCount: Int,
     ) : BookValidationResult() {
         init {
@@ -32,7 +32,7 @@ sealed class BookValidationResult {
      *
      * @property reasons the list of human-readable failure descriptions
      */
-    data class Invalid(
+    public data class Invalid(
         val reasons: List<String>,
     ) : BookValidationResult() {
         init {
@@ -42,6 +42,6 @@ sealed class BookValidationResult {
         /**
          * Joins all reasons into a single report string.
          */
-        fun report(): String = reasons.joinToString("\n") { "  - $it" }
+        public fun report(): String = reasons.joinToString("\n") { "  - $it" }
     }
 }

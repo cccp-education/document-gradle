@@ -11,12 +11,12 @@ import java.io.File
  * `pdf-not-tagged` warning and a declared limit. The report is the producer's
  * contract: academy consumes it and never re-implements these checks.
  */
-object DocumentA11yAuditor {
+public object DocumentA11yAuditor {
     /** The limits every report declares. */
-    val LIMITS: List<String> = listOf("PDF is not PDF/UA; the accessible text deliverable is HTML/EPUB")
+    public val LIMITS: List<String> = listOf("PDF is not PDF/UA; the accessible text deliverable is HTML/EPUB")
 
     /** Audits every HTML/EPUB/PDF file of [artifactsDir]. */
-    fun audit(artifactsDir: File?): DocumentA11yReport {
+    public fun audit(artifactsDir: File?): DocumentA11yReport {
         if (artifactsDir == null || !artifactsDir.isDirectory) return DocumentA11yReport()
 
         val files =

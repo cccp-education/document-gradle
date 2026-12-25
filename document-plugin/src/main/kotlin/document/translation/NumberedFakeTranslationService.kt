@@ -10,7 +10,7 @@ import contracts.i18n.TranslationService
  * Appends [suffix] to each `N: text` line while preserving the numbering,
  * so [TreeTranslationAdapter.parseNumberedLines] can round-trip it.
  */
-class NumberedFakeTranslationService(
+public class NumberedFakeTranslationService(
     private val suffix: String = " [EN]",
 ) : TranslationService {
     override fun translate(request: TranslationRequest): TranslationResult {
@@ -28,7 +28,7 @@ class NumberedFakeTranslationService(
         return TranslationResult.Success(translated)
     }
 
-    companion object {
+    public companion object {
         private val LINE_PATTERN = Regex("""^(\d+):\s*(.+)$""")
     }
 }

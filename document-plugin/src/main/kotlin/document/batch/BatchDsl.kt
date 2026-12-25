@@ -4,9 +4,9 @@ package document.batch
 import org.gradle.api.provider.ListProperty
 import org.gradle.api.provider.Property
 
-class BatchDsl(
-    val sourceDir: Property<String>,
-    val outputDir: Property<String>,
-    val formats: ListProperty<String>,
-    val recursive: Property<Boolean>,
+public class BatchDsl(
+    public val sourceDir: Property<String>,
+    public val outputDir: Property<String>,
+    public val formats: ListProperty<String>,
+    public val recursive: Property<Boolean>,
 )

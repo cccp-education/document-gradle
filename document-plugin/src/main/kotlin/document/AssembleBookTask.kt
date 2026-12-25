@@ -38,39 +38,39 @@ import java.io.File
  * [ValidationMode.STRICT] fails the build with a [GradleException].
  */
 @DisableCachingByDefault(because = "Idempotence is applicative — deterministic assembly from ordered pages")
-abstract class AssembleBookTask : DefaultTask() {
+public abstract class AssembleBookTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
     @get:Optional
-    abstract val pagesDir: DirectoryProperty
+    public abstract val pagesDir: DirectoryProperty
 
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
     @get:Optional
-    abstract val photosDir: DirectoryProperty
+    public abstract val photosDir: DirectoryProperty
 
     @get:Input
-    abstract val title: Property<String>
+    public abstract val title: Property<String>
 
     @get:Input
-    abstract val author: Property<String>
+    public abstract val author: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val outputFileName: Property<String>
+    public abstract val outputFileName: Property<String>
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
     @get:Optional
-    abstract val tocFile: RegularFileProperty
+    public abstract val tocFile: RegularFileProperty
 
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
     @get:Optional
-    abstract val pdfsDir: DirectoryProperty
+    public abstract val pdfsDir: DirectoryProperty
 
     @get:Input
-    abstract val validationMode: Property<ValidationMode>
+    public abstract val validationMode: Property<ValidationMode>
 
     /**
      * DOC-BOOK-MATTER — how the matter policy is resolved from the TOC.
@@ -80,18 +80,18 @@ abstract class AssembleBookTask : DefaultTask() {
      * requirement.
      */
     @get:Input
-    abstract val matterPolicyMode: Property<MatterPolicyMode>
+    public abstract val matterPolicyMode: Property<MatterPolicyMode>
 
     /** DOC-BOOK-MATTER — emit hard page breaks at matter transitions (opt-in). */
     @get:Input
-    abstract val matterBreaks: Property<Boolean>
+    public abstract val matterBreaks: Property<Boolean>
 
     /** DOC-BOOK-CONSISTENCY-B6 — emit previous / next cross-references (opt-in). */
     @get:Input
-    abstract val navigation: Property<Boolean>
+    public abstract val navigation: Property<Boolean>
 
     @get:OutputFile
-    abstract val outputFile: RegularFileProperty
+    public abstract val outputFile: RegularFileProperty
 
     init {
         group = "document"
@@ -102,7 +102,7 @@ abstract class AssembleBookTask : DefaultTask() {
     }
 
     @TaskAction
-    fun assemble() {
+    public fun assemble() {
         val logger = LoggerFactory.getLogger(AssembleBookTask::class.java)
         val pages = pagesDir.orNull?.asFile
         val photos = photosDir.orNull?.asFile

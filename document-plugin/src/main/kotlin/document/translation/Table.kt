@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 package document.translation
 
-data class Table(
+public data class Table(
     val cols: List<ColSpec>,
     val header: List<Row>,
     val body: List<Row>,
@@ -10,7 +10,7 @@ data class Table(
 ) {
     val allRows: List<Row> get() = header + body
 
-    fun extractTranslatable(): List<TranslatableSegment> {
+    public fun extractTranslatable(): List<TranslatableSegment> {
         val segments = mutableListOf<TranslatableSegment>()
         allRows.forEachIndexed { rowIdx, row ->
             row.cells.forEachIndexed { cellIdx, cell ->
@@ -31,7 +31,7 @@ data class Table(
         return segments
     }
 
-    fun reinject(translations: Map<Int, String>): Table {
+    public fun reinject(translations: Map<Int, String>): Table {
         val newRows =
             allRows.mapIndexed { rowIdx, row ->
                 val newCells =
@@ -56,7 +56,7 @@ data class Table(
         )
     }
 
-    fun toAsciiDoc(): String {
+    public fun toAsciiDoc(): String {
         val sb = StringBuilder()
         val attributes = mutableListOf<String>()
         if (cols.isNotEmpty()) attributes += "cols=\"${cols.joinToString(",") { it.toAsciiDoc() }}\""
@@ -76,7 +76,7 @@ data class Table(
         return sb.toString()
     }
 
-    fun toHtml(): String {
+    public fun toHtml(): String {
         val sb = StringBuilder()
         sb.append("<table>\n")
         if (header.isNotEmpty()) {
@@ -112,12 +112,12 @@ data class Table(
     ): Int = (rowIdx * 10000) + (cellIdx * 100) + inlineIdx
 }
 
-data class ColSpec(
+public data class ColSpec(
     val width: Int? = null,
     val halign: HAlign? = null,
     val valign: VAlign? = null,
 ) {
-    fun toAsciiDoc(): String {
+    public fun toAsciiDoc(): String {
         val parts = mutableListOf<String>()
         if (valign != null) parts.add(valign.asciiDoc)
         if (halign != null) parts.add(halign.asciiDoc)
@@ -126,34 +126,34 @@ data class ColSpec(
     }
 }
 
-enum class HAlign(
-    val asciiDoc: String,
+public enum class HAlign(
+    public val asciiDoc: String,
 ) {
     LEFT("<"),
     CENTER("^"),
     RIGHT(">"),
 }
 
-enum class VAlign(
-    val asciiDoc: String,
+public enum class VAlign(
+    public val asciiDoc: String,
 ) {
     TOP(".<"),
     MIDDLE(".^"),
     BOTTOM(".>"),
 }
 
-data class Row(
+public data class Row(
     val cells: List<Cell>,
 )
 
-data class Cell(
+public data class Cell(
     val inline: List<PivotInline>,
     val colSpan: Int = 1,
     val rowSpan: Int = 1,
     val halign: HAlign? = null,
     val valign: VAlign? = null,
 ) {
-    fun toAsciiDoc(): String {
+    public fun toAsciiDoc(): String {
         val prefix =
             buildString {
                 if (colSpan > 1) append("$colSpan+")
@@ -165,9 +165,9 @@ data class Cell(
         return "|$prefix$content "
     }
 
-    fun toHtmlContent(): String = inline.joinToString("") { it.toHtml() }
+    public fun toHtmlContent(): String = inline.joinToString("") { it.toHtml() }
 
-    fun htmlAttrs(): String {
+    public fun htmlAttrs(): String {
         val attrs = mutableListOf<String>()
         if (colSpan > 1) attrs.add("colspan=\"$colSpan\"")
         if (rowSpan > 1) attrs.add("rowspan=\"$rowSpan\"")
@@ -177,7 +177,7 @@ data class Cell(
     }
 }
 
-data class TranslatableSegment(
+public data class TranslatableSegment(
     val rowIndex: Int,
     val cellIndex: Int,
     val inlineIndex: Int,

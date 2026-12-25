@@ -12,7 +12,7 @@ import com.fasterxml.jackson.module.kotlin.readValue
  * [document.epub.EpubValidationReport]. Written by `validateDocumentPdf`
  * next to the other guards (`build/docs/document/pdf-validation-report.json`).
  */
-data class PdfValidationReport(
+public data class PdfValidationReport(
     val tool: String = "pdfbox",
     val entries: List<PdfReportEntry>,
 ) {
@@ -21,22 +21,22 @@ data class PdfValidationReport(
      * valid — `@JsonInclude(NON_NULL)`, backward-compatible with the other
      * guards' reports).
      */
-    data class PdfReportEntry(
+    public data class PdfReportEntry(
         val status: String,
         @JsonInclude(JsonInclude.Include.NON_NULL)
         val issues: List<String>? = null,
     )
 
-    fun toJson(): String =
+    public fun toJson(): String =
         ObjectMapper()
             .registerModule(KotlinModule.Builder().build())
             .setDefaultPropertyInclusion(JsonInclude.Include.NON_NULL)
             .writerWithDefaultPrettyPrinter()
             .writeValueAsString(this)
 
-    companion object {
+    public companion object {
         /** Builds the report from a validation result. */
-        fun fromResult(result: PdfValidationResult): PdfValidationReport {
+        public fun fromResult(result: PdfValidationResult): PdfValidationReport {
             val entry =
                 when (result) {
                     is PdfValidationResult.Valid ->
@@ -54,7 +54,7 @@ data class PdfValidationReport(
          * Parses a report JSON; returns null on blank/invalid input
          * (degraded silent — never crashes the collect path).
          */
-        fun fromJson(json: String): PdfValidationReport? =
+        public fun fromJson(json: String): PdfValidationReport? =
             try {
                 if (json.isBlank()) {
                     null

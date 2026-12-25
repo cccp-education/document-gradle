@@ -4,9 +4,9 @@ package document.template
 import org.gradle.api.provider.MapProperty
 import org.gradle.api.provider.Property
 
-class TemplateDsl(
-    val templateFile: Property<String>,
-    val variables: MapProperty<String, String>,
-    val failOnMissingVariable: Property<Boolean>,
-    val outputFileName: Property<String>,
+public class TemplateDsl(
+    public val templateFile: Property<String>,
+    public val variables: MapProperty<String, String>,
+    public val failOnMissingVariable: Property<Boolean>,
+    public val outputFileName: Property<String>,
 )

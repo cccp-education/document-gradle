@@ -41,59 +41,59 @@ import org.slf4j.LoggerFactory
  * ([DisableCachingByDefault]).
  */
 @DisableCachingByDefault(because = "Translation output depends on LLM which is non-deterministic")
-abstract class TranslateBookTask : DefaultTask() {
+public abstract class TranslateBookTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
     @get:Optional
-    abstract val pagesDir: DirectoryProperty
+    public abstract val pagesDir: DirectoryProperty
 
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
     @get:Optional
-    abstract val photosDir: DirectoryProperty
+    public abstract val photosDir: DirectoryProperty
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.RELATIVE)
     @get:Optional
-    abstract val tocFile: RegularFileProperty
+    public abstract val tocFile: RegularFileProperty
 
     @get:Input
-    abstract val title: Property<String>
+    public abstract val title: Property<String>
 
     @get:Input
-    abstract val author: Property<String>
-
-    @get:Input
-    @get:Optional
-    abstract val sourceLanguage: Property<String>
+    public abstract val author: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val targetLanguage: Property<String>
+    public abstract val sourceLanguage: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val llmMode: Property<String>
+    public abstract val targetLanguage: Property<String>
+
+    @get:Input
+    @get:Optional
+    public abstract val llmMode: Property<String>
 
     /** DOC-BOOK-TRANSLATE — do not overwrite an already produced translation. */
     @get:Input
     @get:Optional
-    abstract val skipExisting: Property<Boolean>
+    public abstract val skipExisting: Property<Boolean>
 
     /** DOC-BOOK-MATTER — how the matter policy is resolved from the TOC. */
     @get:Input
-    abstract val matterPolicyMode: Property<MatterPolicyMode>
+    public abstract val matterPolicyMode: Property<MatterPolicyMode>
 
     /** DOC-BOOK-MATTER — emit hard page breaks at matter transitions (opt-in). */
     @get:Input
-    abstract val matterBreaks: Property<Boolean>
+    public abstract val matterBreaks: Property<Boolean>
 
     /** DOC-BOOK-CONSISTENCY-B6 — emit previous / next cross-references (opt-in). */
     @get:Input
-    abstract val navigation: Property<Boolean>
+    public abstract val navigation: Property<Boolean>
 
     @get:OutputFile
-    abstract val outputFile: RegularFileProperty
+    public abstract val outputFile: RegularFileProperty
 
     init {
         group = "document"
@@ -108,7 +108,7 @@ abstract class TranslateBookTask : DefaultTask() {
     }
 
     @TaskAction
-    fun translateBook() {
+    public fun translateBook() {
         val logger = LoggerFactory.getLogger(TranslateBookTask::class.java)
         val target = targetLanguage.getOrElse("")
         val source = sourceLanguage.getOrElse("fr")

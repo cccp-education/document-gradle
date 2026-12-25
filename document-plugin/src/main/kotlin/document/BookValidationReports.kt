@@ -23,14 +23,14 @@ import java.io.File
  * [PlantUmlValidationReport] ones (the same files the batch translator writes),
  * so consumers parse one contract, not two.
  */
-object BookValidationReports {
+public object BookValidationReports {
     /**
      * @param trace the merged diagnostics of every translated page
      * @param directory the book output directory
      * @param targetLanguage the language suffix of the produced files
      * @return the files actually written (empty when the trace is clean)
      */
-    fun write(
+    public fun write(
         trace: TranslationTrace,
         directory: File,
         targetLanguage: String,

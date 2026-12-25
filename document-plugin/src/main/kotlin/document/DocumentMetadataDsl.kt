@@ -12,8 +12,8 @@ import org.gradle.api.provider.Property
  *
  * Concrete class with eagerly-initialised [Property]s for Kotlin DSL access.
  */
-class DocumentMetadataDsl(
-    val title: Property<String>,
-    val author: Property<String>,
-    val language: Property<String>,
+public class DocumentMetadataDsl(
+    public val title: Property<String>,
+    public val author: Property<String>,
+    public val language: Property<String>,
 )

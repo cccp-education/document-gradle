@@ -12,7 +12,7 @@ package document.xref
  * - [LENIENT] : unresolved references are logged as warnings, the build still converts.
  * - [STRICT]  : any unresolved reference fails the build with a [org.gradle.api.GradleException].
  */
-enum class XrefValidationMode {
+public enum class XrefValidationMode {
     OFF,
     LENIENT,
     STRICT,

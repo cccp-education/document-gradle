@@ -3,7 +3,7 @@ package document
 
 import java.io.File
 
-data class DeckHandoutTarget(
+public data class DeckHandoutTarget(
     val source: File,
     val format: DocumentFormat,
     val output: File,
@@ -15,17 +15,17 @@ data class DeckHandoutTarget(
  * in HTML or PDF. The planner is side-effect free and validates the request
  * before any AsciidoctorJ call.
  */
-object DeckHandoutPlanner {
-    val SUPPORTED_FORMATS: Set<DocumentFormat> = setOf(DocumentFormat.PDF, DocumentFormat.HTML)
+public object DeckHandoutPlanner {
+    public val SUPPORTED_FORMATS: Set<DocumentFormat> = setOf(DocumentFormat.PDF, DocumentFormat.HTML)
 
-    fun parseFormat(raw: String?): DocumentFormat =
+    public fun parseFormat(raw: String?): DocumentFormat =
         when (raw?.trim()?.lowercase()) {
             null, "", "pdf" -> DocumentFormat.PDF
             "html", "html5" -> DocumentFormat.HTML
             else -> throw IllegalArgumentException("unsupported handout format '$raw' (expected pdf or html)")
         }
 
-    fun resolve(
+    public fun resolve(
         source: File,
         format: DocumentFormat,
         explicitOutput: File?,

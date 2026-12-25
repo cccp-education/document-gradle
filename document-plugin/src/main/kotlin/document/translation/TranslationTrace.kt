@@ -20,20 +20,20 @@ import document.translation.validation.TableValidationResult
  * @property tableValidationResults invalid table syntax found in the produced document.
  * @property plantUmlValidationResults invalid PlantUML syntax found in the produced document.
  */
-data class TranslationTrace(
+public data class TranslationTrace(
     val translationFailures: Set<String> = emptySet(),
     val tableValidationResults: List<TableValidationResult.Invalid> = emptyList(),
     val plantUmlValidationResults: List<PlantUmlValidationResult.Invalid> = emptyList(),
 ) {
-    fun merge(other: TranslationTrace): TranslationTrace =
+    public fun merge(other: TranslationTrace): TranslationTrace =
         TranslationTrace(
             translationFailures = translationFailures + other.translationFailures,
             tableValidationResults = tableValidationResults + other.tableValidationResults,
             plantUmlValidationResults = plantUmlValidationResults + other.plantUmlValidationResults,
         )
 
-    companion object {
-        val EMPTY = TranslationTrace()
+    public companion object {
+        public val EMPTY: TranslationTrace = TranslationTrace()
     }
 }
 
@@ -43,7 +43,7 @@ data class TranslationTrace(
  * Public because it is the result type of the [TracedArticleTranslator]
  * capability (XF-FP3-3).
  */
-data class DocumentTranslation(
+public data class DocumentTranslation(
     val content: String,
     val trace: TranslationTrace = TranslationTrace.EMPTY,
 )

@@ -17,13 +17,13 @@ import org.gradle.api.provider.Property
  * raw column either by its zero-based index ([column]) or by its header text
  * ([column] with a `String`).
  */
-class SemanticSchemaDsl(
-    val name: String,
+public class SemanticSchemaDsl(
+    public val name: String,
 ) {
     private val columns = mutableListOf<SemanticColumnSpec>()
 
     /** Declares a column addressed by its zero-based [index]. */
-    fun column(
+    public fun column(
         index: Int,
         role: String,
         required: Boolean = false,
@@ -32,7 +32,7 @@ class SemanticSchemaDsl(
     }
 
     /** Declares a column addressed by its [header] text (case-insensitive). */
-    fun column(
+    public fun column(
         header: String,
         role: String,
         required: Boolean = false,
@@ -63,16 +63,16 @@ class SemanticSchemaDsl(
  * }
  * ```
  */
-class SemanticDsl(
-    val tableSemantics: Property<TableSemanticsMode>,
-    val schemas: ListProperty<SemanticTableSchema>,
+public class SemanticDsl(
+    public val tableSemantics: Property<TableSemanticsMode>,
+    public val schemas: ListProperty<SemanticTableSchema>,
 ) {
     /**
      * Registers a named schema. Each invocation appends one schema to
      * [schemas] ; the annotation `[.semantic-<name>]` in the source selects it
      * (decision D3).
      */
-    fun schema(
+    public fun schema(
         name: String,
         action: Action<SemanticSchemaDsl>,
     ) {

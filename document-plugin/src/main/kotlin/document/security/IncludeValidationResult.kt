@@ -8,9 +8,9 @@ package document.security
  * Ubiquitous language : a document is [Valid] when every include resolves
  * inside the allowed root, otherwise the first [Invalid] finding is reported.
  */
-sealed interface IncludeValidationResult {
+public sealed interface IncludeValidationResult {
     /** Every include directive stays within the allowed root. */
-    data object Valid : IncludeValidationResult
+    public data object Valid : IncludeValidationResult
 
     /**
      * An include directive escapes the allowed root (path traversal) or uses
@@ -20,7 +20,7 @@ sealed interface IncludeValidationResult {
      * @param offendingTarget the include target as written in the source
      * @param line 1-based line number of the offending directive
      */
-    data class Invalid(
+    public data class Invalid(
         val reason: String,
         val offendingTarget: String,
         val line: Int,

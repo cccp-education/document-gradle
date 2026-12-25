@@ -3,8 +3,8 @@ package document.template
 
 import java.io.File
 
-class TemplateEngine {
-    fun apply(
+public class TemplateEngine {
+    public fun apply(
         template: String,
         variables: Map<String, String>,
         failOnMissing: Boolean = true,
@@ -17,7 +17,7 @@ class TemplateEngine {
         return result
     }
 
-    fun applyFile(
+    public fun applyFile(
         templateFile: File,
         variables: Map<String, String>,
         failOnMissing: Boolean = true,
@@ -42,6 +42,6 @@ class TemplateEngine {
     }
 }
 
-class MissingVariableException(
-    val missingVariables: Set<String>,
+public class MissingVariableException(
+    public val missingVariables: Set<String>,
 ) : IllegalStateException("Missing template variables: ${missingVariables.joinToString(", ")}")

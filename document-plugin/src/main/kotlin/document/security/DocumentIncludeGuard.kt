@@ -16,7 +16,7 @@ import java.io.File
  *
  * Deterministic and side-effect free except for the optional warning callback.
  */
-object DocumentIncludeGuard {
+public object DocumentIncludeGuard {
     /**
      * Audits [text] (the AsciiDoc source) resolved against [baseDir].
      *
@@ -26,7 +26,7 @@ object DocumentIncludeGuard {
      * @param onWarn callback invoked in [IncludeGuardMode.LENIENT] on a finding
      * @throws GradleException in [IncludeGuardMode.STRICT] when a forbidden include is found
      */
-    fun check(
+    public fun check(
         text: String,
         baseDir: File,
         mode: IncludeGuardMode,

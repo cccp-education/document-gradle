@@ -17,7 +17,7 @@ package document
  *   by the vision model (`invalid part`, `out of sequence`) — the hierarchy
  *   the model produced is uncertain.
  */
-enum class OcrFailureReason {
+public enum class OcrFailureReason {
     ILLISIBLE,
     TOO_SHORT,
     IMAGE_MISSING,

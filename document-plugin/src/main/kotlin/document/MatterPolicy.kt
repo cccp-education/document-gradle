@@ -26,7 +26,7 @@ package document
  * @property frontRoots root segments of the `ref` that mark FRONT matter
  * @property backRoots root segments of the `ref` that mark BACK matter
  */
-data class MatterPolicy(
+public data class MatterPolicy(
     val frontRoots: Set<String> = setOf("0"),
     val backRoots: Set<String> = setOf("9"),
 ) {
@@ -49,7 +49,7 @@ data class MatterPolicy(
      * `5.1.2`, and the whole string when [ref] has no dot). An empty [ref] is
      * always [Matter.BODY].
      */
-    fun classify(ref: String): Matter {
+    public fun classify(ref: String): Matter {
         if (ref.isEmpty()) return Matter.BODY
         val root = ref.substringBefore('.')
         return when {
@@ -59,22 +59,22 @@ data class MatterPolicy(
         }
     }
 
-    companion object {
+    public companion object {
         /** Historical `0` / `9` convention — backward compatible. */
-        val DEFAULT: MatterPolicy = MatterPolicy()
+        public val DEFAULT: MatterPolicy = MatterPolicy()
 
         /**
          * Classifies everything as [Matter.BODY] and requires no matter — the
          * policy for a book whose table of contents carries no matter marker.
          */
-        val NONE: MatterPolicy = MatterPolicy(frontRoots = emptySet(), backRoots = emptySet())
+        public val NONE: MatterPolicy = MatterPolicy(frontRoots = emptySet(), backRoots = emptySet())
 
         /**
          * Builds an explicit policy from the given front and back roots
          * (named factory mirroring the constructor for readability at call
          * sites that only care about the roots).
          */
-        fun of(
+        public fun of(
             frontRoots: Set<String>,
             backRoots: Set<String>,
         ): MatterPolicy = MatterPolicy(frontRoots = frontRoots, backRoots = backRoots)
@@ -92,7 +92,7 @@ data class MatterPolicy(
          *
          * An empty [sections] list yields [NONE] (nothing required).
          */
-        fun derive(sections: List<BookSection>): MatterPolicy {
+        public fun derive(sections: List<BookSection>): MatterPolicy {
             if (sections.isEmpty()) return NONE
             val roots = sections.map { it.ref.substringBefore('.') }.toSet()
             val front = roots.intersect(DEFAULT.frontRoots)
@@ -106,7 +106,7 @@ data class MatterPolicy(
          * The single entry point the Gradle wiring uses to turn the DSL/CLI
          * [MatterPolicyMode] knob into a domain policy.
          */
-        fun forMode(
+        public fun forMode(
             mode: MatterPolicyMode,
             sections: List<BookSection>,
         ): MatterPolicy =

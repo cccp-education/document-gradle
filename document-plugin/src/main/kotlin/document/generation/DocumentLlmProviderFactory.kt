@@ -11,8 +11,8 @@ package document.generation
  * Lets functional tests (GradleTestKit) invoke `generateDocument` with the
  * fake LLM without an API key or a running Ollama.
  */
-object DocumentLlmProviderFactory {
-    fun create(mode: String = "ollama"): DocumentLlmProvider =
+public object DocumentLlmProviderFactory {
+    public fun create(mode: String = "ollama"): DocumentLlmProvider =
         when (mode.lowercase()) {
             "fake" -> FakeDocumentLlmProvider()
             "ollama" -> OllamaDocumentLlmProvider()

@@ -21,7 +21,7 @@ import java.io.File
  * Ink Economy Law: parsing is pure and deterministic — the same TOC always
  * yields the same section list, and no file is mutated.
  */
-object BookTocParser {
+public object BookTocParser {
     private val REF_PATTERN = Regex("""^\d+(\.\d+)*$""")
     private val CELL_SPLIT = Regex("""\|""")
 
@@ -31,7 +31,7 @@ object BookTocParser {
      * @return the sections (one per physical page); empty if the file is
      *   missing, empty, or contains no valid data rows
      */
-    fun parse(tocFile: File): List<BookSection> {
+    public fun parse(tocFile: File): List<BookSection> {
         if (!tocFile.exists() || !tocFile.isFile) return emptyList()
         val lines = tocFile.readLines()
         val sections = mutableListOf<BookSection>()

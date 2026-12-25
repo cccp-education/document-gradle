@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 package document.translation
 
-class PivotYamlRenderer {
-    fun render(article: PivotArticle): String {
+public class PivotYamlRenderer {
+    public fun render(article: PivotArticle): String {
         val sb = StringBuilder()
         sb.append("article:\n")
         renderFrontmatter(article.frontmatter, sb, INDENT_1)
@@ -219,7 +219,7 @@ class PivotYamlRenderer {
 
     private fun yamlScalar(s: String): String = if (s.isEmpty()) "\"\"" else s
 
-    companion object {
+    public companion object {
         private const val INDENT_1 = "  "
         private const val INDENT_2 = "    "
     }

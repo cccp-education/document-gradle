@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 package document.translation.tree
 
-data class NodeMetadata(
+public data class NodeMetadata(
     val title: String? = null,
     val description: String? = null,
     val tags: List<String>? = null,

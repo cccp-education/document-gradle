@@ -13,8 +13,8 @@ package document
  * to keep the assembler deterministic.
  */
 @JvmInline
-value class PageOrder(
-    val value: Int,
+public value class PageOrder(
+    public val value: Int,
 ) : Comparable<PageOrder> {
     init {
         require(value >= 0) { "PageOrder must be non-negative, got: $value" }
@@ -22,8 +22,8 @@ value class PageOrder(
 
     override fun compareTo(other: PageOrder): Int = value.compareTo(other.value)
 
-    companion object {
-        val FIRST: PageOrder = PageOrder(0)
+    public companion object {
+        public val FIRST: PageOrder = PageOrder(0)
 
         private val LEADING_DIGITS = Regex("""^(\d+)""")
 
@@ -31,7 +31,7 @@ value class PageOrder(
          * Derives a [PageOrder] from the leading digits of a file name.
          * Files without a numeric prefix are ordered after all numbered ones.
          */
-        fun fromFileName(name: String): PageOrder {
+        public fun fromFileName(name: String): PageOrder {
             val match = LEADING_DIGITS.find(name)
             return if (match != null) {
                 PageOrder(match.groupValues[1].toInt())

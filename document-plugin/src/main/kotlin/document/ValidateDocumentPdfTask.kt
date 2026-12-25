@@ -37,7 +37,7 @@ import java.io.File
  * only side-effect-bearing branch.
  */
 @DisableCachingByDefault(because = "PDF validation severity branches are side-effect-bearing (fail-fast vs report)")
-abstract class ValidateDocumentPdfTask : DefaultTask() {
+public abstract class ValidateDocumentPdfTask : DefaultTask() {
     /**
      * Path of the PDF artifact audited by this guard, carried as an [@Input]
      * string (NOT an [@InputFile]) — the exact [ValidateDocumentEpubTask.epubFile]
@@ -48,18 +48,18 @@ abstract class ValidateDocumentPdfTask : DefaultTask() {
      */
     @get:Input
     @get:Optional
-    abstract val pdfFile: Property<String>
+    public abstract val pdfFile: Property<String>
 
     @get:Input
-    abstract val pdfCheck: Property<PdfValidationMode>
+    public abstract val pdfCheck: Property<PdfValidationMode>
 
     @get:OutputFile
-    abstract val reportFile: RegularFileProperty
+    public abstract val reportFile: RegularFileProperty
 
     private val log = LoggerFactory.getLogger(ValidateDocumentPdfTask::class.java)
 
     @TaskAction
-    fun validate() {
+    public fun validate() {
         val mode = pdfCheck.get()
         if (mode == PdfValidationMode.OFF) {
             log.info("{} — pdf validation disabled (OFF), skipping", name)

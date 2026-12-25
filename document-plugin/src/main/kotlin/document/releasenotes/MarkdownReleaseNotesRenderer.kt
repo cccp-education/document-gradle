@@ -15,7 +15,7 @@ import java.io.File
  *   - One H2 section per category present in the commits, in config order
  *   - Optional "Téléchargement" H2 section when [ReleaseNotesConfig.includeDownloads]
  */
-class MarkdownReleaseNotesRenderer : ReleaseNotesRenderer {
+public class MarkdownReleaseNotesRenderer : ReleaseNotesRenderer {
     override val format: String = "markdown"
 
     override fun render(

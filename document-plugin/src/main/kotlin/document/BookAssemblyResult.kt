@@ -15,7 +15,7 @@ import java.io.File
  * set of pages in the same order, the assembler always produces the same
  * AsciiDoc output.
  */
-data class BookAssemblyResult(
+public data class BookAssemblyResult(
     val content: String,
     val pages: List<BookPage>,
     val photoCount: Int,
@@ -26,7 +26,7 @@ data class BookAssemblyResult(
      * Writes the assembled AsciiDoc content to [target] without mutating
      * any of the source page files (Rule 7 — DOCUMENT CONSOMME ASCIIDOC).
      */
-    fun writeTo(target: File) {
+    public fun writeTo(target: File) {
         target.parentFile.mkdirs()
         target.writeText(content)
     }

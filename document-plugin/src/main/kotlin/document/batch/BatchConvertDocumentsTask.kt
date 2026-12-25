@@ -27,25 +27,25 @@ import org.slf4j.LoggerFactory
 import java.io.File
 
 @DisableCachingByDefault(because = "Idempotence is applicative — source hash is stored in generated file metadata")
-abstract class BatchConvertDocumentsTask : DefaultTask() {
+public abstract class BatchConvertDocumentsTask : DefaultTask() {
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val sourceDir: DirectoryProperty
+    public abstract val sourceDir: DirectoryProperty
 
     @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     @get:Input
     @get:Optional
-    abstract val formats: ListProperty<String>
+    public abstract val formats: ListProperty<String>
 
     @get:Input
     @get:Optional
-    abstract val recursive: Property<Boolean>
+    public abstract val recursive: Property<Boolean>
 
     /** Gradle-managed AsciidoctorJ runtime (DOC-PRO-ARCH P1-3). */
     @get:ServiceReference(AsciidoctorBuildService.SERVICE_NAME)
-    abstract val asciidoctorService: Property<AsciidoctorBuildService>
+    public abstract val asciidoctorService: Property<AsciidoctorBuildService>
 
     init {
         group = "document"
@@ -55,7 +55,7 @@ abstract class BatchConvertDocumentsTask : DefaultTask() {
     }
 
     @TaskAction
-    fun batchConvert() {
+    public fun batchConvert() {
         val logger = LoggerFactory.getLogger(BatchConvertDocumentsTask::class.java)
         val src = sourceDir.get().asFile
         val out = outputDir.get().asFile

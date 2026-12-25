@@ -21,13 +21,13 @@ import java.io.File
  * Ink Economy Law: pure, deterministic; without any ghost and without
  * illustration the content is returned byte-identical (no-op).
  */
-object BookPageRenderer {
+public object BookPageRenderer {
     /**
      * @param file the OCR-ed AsciiDoc page
      * @param imageDir the directory scans are resolved against
      * @param illustrate whether the page scan is emitted as an illustration
      */
-    fun render(
+    public fun render(
         file: File,
         imageDir: File,
         illustrate: Boolean,

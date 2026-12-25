@@ -21,7 +21,7 @@ import document.translation.code.CodeTagStatus
  *
  * Pure domain: no LLM, no Gradle, no I/O.
  */
-enum class LeafKind {
+public enum class LeafKind {
     HEADING,
     PARAGRAPH,
     LIST_ITEM,
@@ -34,19 +34,19 @@ enum class LeafKind {
 }
 
 /** A translatable prose leaf. [leafId] is a stable, deterministic path. */
-data class ProseLeaf(
+public data class ProseLeaf(
     val leafId: String,
     val text: String,
     val kind: LeafKind,
 )
 
 /** A translatable code comment, attached to the source block ([codeBlockId]). */
-data class CodeCommentLeaf(
+public data class CodeCommentLeaf(
     val codeBlockId: String,
     val comment: CodeComment,
 )
 
-data class TranslationPlan(
+public data class TranslationPlan(
     val documentId: String,
     val proseLeaves: List<ProseLeaf>,
     val codeComments: List<CodeCommentLeaf>,
@@ -67,8 +67,8 @@ data class TranslationPlan(
  * (typically the source path or title); the leaf paths are deterministic, so the
  * same article always yields the same plan.
  */
-object TranslationPlanner {
-    fun plan(
+public object TranslationPlanner {
+    public fun plan(
         article: PivotArticle,
         documentId: String,
         codeTagFactory: CodeTagFactory = CodeTagFactory(),

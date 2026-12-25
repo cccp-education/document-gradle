@@ -15,7 +15,7 @@ import java.io.File
  * @property rendererType the renderer that produced the file ("asciidoc", "markdown", "json")
  * @property exists whether the file exists on disk at collection time
  */
-data class ReleaseNotesArtifactEntry(
+public data class ReleaseNotesArtifactEntry(
     val path: String,
     val rendererType: String,
     val exists: Boolean,
@@ -27,7 +27,7 @@ data class ReleaseNotesArtifactEntry(
      * `type` field marks this as a "release-notes" entry, enabling runner-gradle
      * to distinguish release notes from document artifacts in the composite context.
      */
-    fun toMap(): Map<String, Any> =
+    public fun toMap(): Map<String, Any> =
         mapOf(
             "source" to "document",
             "path" to path,
@@ -36,7 +36,7 @@ data class ReleaseNotesArtifactEntry(
             "exists" to exists,
         )
 
-    companion object {
+    public companion object {
         /**
          * Infers the [rendererType] from the file extension of [path].
          *
@@ -45,7 +45,7 @@ data class ReleaseNotesArtifactEntry(
          * - `.json` → "json"
          * - other   → "asciidoc" (default)
          */
-        fun fromFile(
+        public fun fromFile(
             path: String,
             exists: Boolean,
         ): ReleaseNotesArtifactEntry {

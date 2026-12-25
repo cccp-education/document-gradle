@@ -69,61 +69,61 @@ import org.gradle.api.provider.Property
  * }
  * ```
  */
-class BookDsl(
-    val pagesDir: DirectoryProperty,
-    val photosDir: DirectoryProperty,
-    val title: Property<String>,
-    val author: Property<String>,
-    val tocFile: RegularFileProperty,
-    val pdfsDir: DirectoryProperty,
-    val validationMode: Property<ValidationMode>,
+public class BookDsl(
+    public val pagesDir: DirectoryProperty,
+    public val photosDir: DirectoryProperty,
+    public val title: Property<String>,
+    public val author: Property<String>,
+    public val tocFile: RegularFileProperty,
+    public val pdfsDir: DirectoryProperty,
+    public val validationMode: Property<ValidationMode>,
     /**
      * DOC-BOOK-MATTER — how the front/back matter policy is resolved from the
      * TOC. `DERIVED` (default) adopts the convention roots only when the TOC
      * declares them (no permanent false positive on a body-only book);
      * `LEGACY` keeps the historical `0`/`9` requirement.
      */
-    val matterPolicy: Property<MatterPolicyMode>,
+    public val matterPolicy: Property<MatterPolicyMode>,
     /** DOC-BOOK-MATTER — emit hard page breaks at matter transitions (opt-in). */
-    val matterBreaks: Property<Boolean>,
+    public val matterBreaks: Property<Boolean>,
     /**
      * DOC-BOOK-CONSISTENCY-B6 — emit a previous / next cross-reference at the
      * foot of every emitted section. Off by default (backward compatible).
      */
-    val navigation: Property<Boolean>,
+    public val navigation: Property<Boolean>,
     /**
      * DOC-BOOK-TRANSLATE — the language the scanned book is written in.
      * Defaults to `fr`; used only by `translateBook`.
      */
-    val sourceLanguage: Property<String>,
+    public val sourceLanguage: Property<String>,
     /**
      * DOC-BOOK-TRANSLATE — the language `translateBook` produces.
      * Blank (default) means "no translation": the task stays inactive.
      */
-    val targetLanguage: Property<String>,
+    public val targetLanguage: Property<String>,
     /**
      * DOC-BOOK-MULTILANG — expand the multi-language plan to the whole
      * `LanguageCatalog` (N0) minus [sourceLanguage]. Off by default; used only
      * by `translateBookAllLanguages`.
      */
-    val translateToAll: Property<Boolean>,
+    public val translateToAll: Property<Boolean>,
     /**
      * DOC-BOOK-MULTILANG — an explicit target-language subset for
      * `translateBookAllLanguages` (takes precedence over [translateToAll]).
      * Empty by default.
      */
-    val targetLanguages: ListProperty<String>,
+    public val targetLanguages: ListProperty<String>,
     /**
      * DOC-BOOK-PUBLISH — the output formats `publishBookAllLanguages` fans the
      * translated books into (lowercase names: `html`, `pdf`, `epub`, `docbook`,
      * `manpage`). Empty by default → no publication (Ink Economy Law).
      */
-    val publishFormats: ListProperty<String>,
+    public val publishFormats: ListProperty<String>,
     /**
      * DOC-BOOK-PUBLISH (US-5) — also publish the assembled *source* book
      * (`book.adoc`) into each requested format, alongside the translated books.
      * Off by default (decision D8): the source book is already covered by the
      * mono-source converters.
      */
-    val includeSource: Property<Boolean>,
+    public val includeSource: Property<Boolean>,
 )

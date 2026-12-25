@@ -15,7 +15,7 @@ import java.io.File
  * This object supersedes the flat [DocumentConfig] for the unified DSL path
  * while remaining backward compatible with the existing task wiring.
  */
-data class DocumentPipelineConfig(
+public data class DocumentPipelineConfig(
     val source: DocumentSource,
     val enrich: DocumentEnrichConfig = DocumentEnrichConfig(),
     val outputs: DocumentOutputs = DocumentOutputs(),

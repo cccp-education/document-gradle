@@ -18,10 +18,10 @@ import java.io.File
  * @property outputDir the directory where the document pipeline writes
  *   its artifacts (typically build/docs/document)
  */
-class DocumentArtifactCollector(
+public class DocumentArtifactCollector(
     private val outputDir: File,
 ) {
-    companion object {
+    public companion object {
         private val RELEASE_NOTES_EXTENSIONS = setOf("adoc", "md", "json")
     }
 
@@ -40,7 +40,7 @@ class DocumentArtifactCollector(
      *   with [DocumentArtifactEntry.exists] reflecting whether the file
      *   is present on disk
      */
-    fun collect(
+    public fun collect(
         sourceAdoc: String,
         outputFileName: String = "document",
     ): List<DocumentArtifactEntry> {
@@ -82,7 +82,7 @@ class DocumentArtifactCollector(
      * @return a list of [ReleaseNotesArtifactEntry], one per release-notes file
      *   present on disk
      */
-    fun collectReleaseNotes(releaseNotesDir: File): List<ReleaseNotesArtifactEntry> {
+    public fun collectReleaseNotes(releaseNotesDir: File): List<ReleaseNotesArtifactEntry> {
         if (!releaseNotesDir.exists() || !releaseNotesDir.isDirectory) return emptyList()
 
         return releaseNotesDir

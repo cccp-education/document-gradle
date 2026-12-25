@@ -30,11 +30,11 @@ import java.io.File
  * (`[semantic=<name>]`). Any other table is ignored (the first one wins when
  * both are present, block attribute taking precedence).
  */
-class AsciidoctorTableReader private constructor(
+public class AsciidoctorTableReader private constructor(
     private val safeMode: SafeMode,
     private val operations: AsciidoctorOperations,
 ) : SemanticTableReader {
-    constructor(safeMode: SafeMode = SafeMode.SAFE) : this(safeMode, DocumentConverter.defaultOperations)
+    public constructor(safeMode: SafeMode = SafeMode.SAFE) : this(safeMode, DocumentConverter.defaultOperations)
 
     internal constructor(safeMode: SafeMode, service: AsciidoctorBuildService) : this(safeMode, service as AsciidoctorOperations)
 

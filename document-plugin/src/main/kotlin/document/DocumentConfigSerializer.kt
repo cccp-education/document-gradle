@@ -29,7 +29,7 @@ import java.io.File
  * output. The `source` and theme/book paths are resolved against [baseDir]
  * (the project directory hosting the JSON file).
  */
-class DocumentConfigSerializer {
+public class DocumentConfigSerializer {
     private val mapper: ObjectMapper =
         ObjectMapper()
             .enable(SerializationFeature.INDENT_OUTPUT)
@@ -41,7 +41,7 @@ class DocumentConfigSerializer {
      * @param config the pipeline configuration to serialise
      * @return the written file handle
      */
-    fun serialize(
+    public fun serialize(
         dir: File,
         config: DocumentPipelineConfig,
     ): File {
@@ -121,7 +121,7 @@ class DocumentConfigSerializer {
      * @param baseDir the directory used to resolve relative paths (source, theme, book)
      * @return the reconstructed [DocumentPipelineConfig]
      */
-    fun deserialize(
+    public fun deserialize(
         file: File,
         baseDir: File,
     ): DocumentPipelineConfig {

@@ -22,10 +22,10 @@ package document.translation
  *
  * Pure and deterministic: no I/O, no state.
  */
-object TranslatedTextSanitizer {
+public object TranslatedTextSanitizer {
     private val LEADING_DELIMITERS = listOf("----", "....", "++++")
 
-    fun sanitize(text: String): String {
+    public fun sanitize(text: String): String {
         val singleLine =
             text
                 .replace("\r\n", " ")

@@ -4,18 +4,18 @@ package document.translation.tree
 import com.fasterxml.jackson.annotation.JsonIgnore
 import com.fasterxml.jackson.annotation.JsonInclude
 
-sealed interface SiteNode {
-    val path: String
+public sealed interface SiteNode {
+    public val path: String
 
-    val metadata: NodeMetadata?
-    val outputConfig: OutputConfig?
+    public val metadata: NodeMetadata?
+    public val outputConfig: OutputConfig?
 
-    fun isLeaf(): Boolean
+    public fun isLeaf(): Boolean
 
-    fun isSection(): Boolean
+    public fun isSection(): Boolean
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    data class Site(
+    public data class Site(
         override val path: String,
         val sections: List<Section>,
         override val metadata: NodeMetadata? = null,
@@ -27,7 +27,7 @@ sealed interface SiteNode {
     }
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    data class Section(
+    public data class Section(
         override val path: String,
         val articles: List<Article>,
         override val metadata: NodeMetadata? = null,
@@ -43,7 +43,7 @@ sealed interface SiteNode {
     }
 
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    data class Article(
+    public data class Article(
         override val path: String,
         @JsonIgnore
         val content: Content? = null,

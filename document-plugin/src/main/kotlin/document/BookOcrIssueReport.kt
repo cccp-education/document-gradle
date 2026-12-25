@@ -24,8 +24,8 @@ import java.io.File
  * Ink Economy Law: pure serialisation, no I/O side effects beyond the single
  * [write] target, deterministic field order.
  */
-object BookOcrIssueReport {
-    fun write(
+public object BookOcrIssueReport {
+    public fun write(
         issues: List<BookOcrIssue>,
         file: File,
     ) {

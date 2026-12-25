@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 package document.translation.tree
 
-enum class TraversalOrder { PRE_ORDER, POST_ORDER }
+public enum class TraversalOrder { PRE_ORDER, POST_ORDER }
 
-class SiteTree(
-    val root: SiteNode,
+public class SiteTree(
+    public val root: SiteNode,
 ) {
-    fun walk(order: TraversalOrder = TraversalOrder.PRE_ORDER): List<SiteNode> =
+    public fun walk(order: TraversalOrder = TraversalOrder.PRE_ORDER): List<SiteNode> =
         when (order) {
             TraversalOrder.PRE_ORDER -> walkPreOrder(root)
             TraversalOrder.POST_ORDER -> walkPostOrder(root)
@@ -26,18 +26,18 @@ class SiteTree(
             is SiteNode.Article -> listOf(node)
         }
 
-    fun filter(predicate: (SiteNode) -> Boolean): List<SiteNode> = walk().filter(predicate)
+    public fun filter(predicate: (SiteNode) -> Boolean): List<SiteNode> = walk().filter(predicate)
 
-    fun leaves(): List<SiteNode.Article> = walk().filterIsInstance<SiteNode.Article>()
+    public fun leaves(): List<SiteNode.Article> = walk().filterIsInstance<SiteNode.Article>()
 
-    fun sections(): List<SiteNode> = walk().filter { it.isSection() }
+    public fun sections(): List<SiteNode> = walk().filter { it.isSection() }
 
-    fun findByPath(path: String): SiteNode? = walk().firstOrNull { it.path == path }
+    public fun findByPath(path: String): SiteNode? = walk().firstOrNull { it.path == path }
 
-    fun findSubtree(path: String): SiteTree? {
+    public fun findSubtree(path: String): SiteTree? {
         val node = findByPath(path) ?: return null
         return SiteTree(node)
     }
 
-    fun <T> visit(transform: (SiteNode) -> T): List<T> = walk().map(transform)
+    public fun <T> visit(transform: (SiteNode) -> T): List<T> = walk().map(transform)
 }

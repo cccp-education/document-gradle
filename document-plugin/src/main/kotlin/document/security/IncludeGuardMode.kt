@@ -11,7 +11,7 @@ package document.security
  * - [LENIENT] : a forbidden include is logged as a warning, conversion continues
  * - [OFF]     : no audit (default — backward-compatible with pre-CR4 builds)
  */
-enum class IncludeGuardMode {
+public enum class IncludeGuardMode {
     STRICT,
     LENIENT,
     OFF,

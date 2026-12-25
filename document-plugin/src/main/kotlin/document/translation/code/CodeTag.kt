@@ -14,9 +14,9 @@ import document.translation.PivotBlock
  *
  * Pure domain: no LLM, no Gradle, no I/O.
  */
-enum class CodeLanguage(
-    val id: String,
-    val aliases: Set<String>,
+public enum class CodeLanguage(
+    public val id: String,
+    public val aliases: Set<String>,
 ) {
     KOTLIN("kotlin", setOf("kt", "kts")),
     JAVA("java", setOf()),
@@ -27,18 +27,18 @@ enum class CodeLanguage(
     UNKNOWN("unknown", setOf()),
     ;
 
-    companion object {
-        fun from(raw: String?): CodeLanguage {
+    public companion object {
+        public fun from(raw: String?): CodeLanguage {
             val normalized = raw?.trim()?.lowercase().orEmpty()
             return entries.firstOrNull { normalized == it.id || normalized in it.aliases } ?: UNKNOWN
         }
 
-        fun isSupported(language: CodeLanguage): Boolean = language != UNKNOWN
+        public fun isSupported(language: CodeLanguage): Boolean = language != UNKNOWN
     }
 }
 
 /** Half-open offsets into [CodeTag.raw]; they cover the **comment text only**, not its markers. */
-data class TextSpan(
+public data class TextSpan(
     val start: Int,
     val end: Int,
 ) {
@@ -48,14 +48,14 @@ data class TextSpan(
     }
 }
 
-enum class CommentKind { LINE, BLOCK, DOC }
+public enum class CommentKind { LINE, BLOCK, DOC }
 
 /**
  * A translatable comment leaf. [text] is exactly `raw.substring(span.start, span.end)`
  * (no comment markers), so the reinjector is the identity when no translation is
  * supplied.
  */
-data class CodeComment(
+public data class CodeComment(
     val id: String,
     val kind: CommentKind,
     val span: TextSpan,
@@ -70,14 +70,14 @@ data class CodeComment(
     }
 }
 
-enum class CodeTagStatus { NO_COMMENTS, TRANSLATABLE, PRESERVED, BROKEN }
+public enum class CodeTagStatus { NO_COMMENTS, TRANSLATABLE, PRESERVED, BROKEN }
 
 /**
  * An AsciiDoc code block as a domain object. [comments] are sorted by span and
  * never overlap; [status] is set by the extraction step (US-2) or by
  * [forSource] when the language has no adapter.
  */
-data class CodeTag(
+public data class CodeTag(
     val language: CodeLanguage,
     val raw: String,
     val comments: List<CodeComment> = emptyList(),
@@ -92,13 +92,13 @@ data class CodeTag(
 
     val hasTranslatableComments: Boolean get() = comments.any { it.translatable }
 
-    companion object {
+    public companion object {
         /**
          * Wraps a source block. A language with no JVM adapter is `PRESERVED`
          * (never sent to the model); a supported language starts `NO_COMMENTS`
          * until the extractor runs.
          */
-        fun forSource(source: PivotBlock.Source): CodeTag {
+        public fun forSource(source: PivotBlock.Source): CodeTag {
             val language = CodeLanguage.from(source.language)
             return CodeTag(
                 language = language,
@@ -115,34 +115,34 @@ data class CodeTag(
 }
 
 /** Marker returned by a language adapter; US-2 will carry a real syntax tree. */
-data class CodeSyntaxTree(
+public data class CodeSyntaxTree(
     val language: CodeLanguage,
     val raw: String,
 )
 
-sealed interface CodeSyntaxTreeResult {
-    data class Parsed(
+public sealed interface CodeSyntaxTreeResult {
+    public data class Parsed(
         val tree: CodeSyntaxTree,
     ) : CodeSyntaxTreeResult
 
-    data class Failure(
+    public data class Failure(
         val reason: String,
     ) : CodeSyntaxTreeResult
 }
 
-fun interface CodeSyntaxTreePort {
-    fun parse(tag: CodeTag): CodeSyntaxTreeResult
+public fun interface CodeSyntaxTreePort {
+    public fun parse(tag: CodeTag): CodeSyntaxTreeResult
 }
 
-fun interface CodeCommentExtractor {
-    fun extract(
+public fun interface CodeCommentExtractor {
+    public fun extract(
         tag: CodeTag,
         tree: CodeSyntaxTree,
     ): List<CodeComment>
 }
 
-fun interface CodeCommentReinjector {
-    fun apply(
+public fun interface CodeCommentReinjector {
+    public fun apply(
         raw: String,
         comments: List<CodeComment>,
         translations: Map<String, String>,
@@ -153,7 +153,7 @@ fun interface CodeCommentReinjector {
  * Span-based reinjection: replaces only the comment text spans, from the end so
  * earlier offsets stay valid. Code outside the spans is byte-identical.
  */
-object SpanCodeCommentReinjector : CodeCommentReinjector {
+public object SpanCodeCommentReinjector : CodeCommentReinjector {
     override fun apply(
         raw: String,
         comments: List<CodeComment>,

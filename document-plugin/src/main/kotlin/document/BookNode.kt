@@ -17,7 +17,7 @@ package document
  * Ink Economy Law: the node is a pure DDD value object — no I/O, no Gradle
  * dependency, fully deterministic and testable in isolation.
  */
-data class BookNode(
+public data class BookNode(
     val ref: String,
     val title: String,
     val children: List<BookNode> = emptyList(),
@@ -40,7 +40,7 @@ data class BookNode(
     val level: Int
         get() = if (ref.isEmpty()) 0 else ref.split('.').count { it.isNotEmpty() } - 1
 
-    companion object {
+    public companion object {
         private val REF_PATTERN = Regex("""^\d+(\.\d+)*$""")
     }
 }

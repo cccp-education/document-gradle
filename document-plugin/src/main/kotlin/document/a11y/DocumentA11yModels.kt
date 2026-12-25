@@ -5,24 +5,24 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.module.kotlin.KotlinModule
 
 /** DOC-A11Y — stable rule identifiers. */
-object DocumentA11yRules {
-    const val HTML_LANG_MISSING = "html-lang-missing"
-    const val HTML_IMAGE_ALT_MISSING = "html-image-alt-missing"
-    const val HTML_TABLE_HEADER_MISSING = "html-table-header-missing"
-    const val HTML_H1_MISSING = "html-h1-missing"
-    const val EPUB_LANG_MISSING = "epub-lang-missing"
-    const val EPUB_IMAGE_ALT_MISSING = "epub-image-alt-missing"
-    const val EPUB_TABLE_HEADER_MISSING = "epub-table-header-missing"
-    const val EPUB_ACCESSIBILITY_METADATA_MISSING = "epub-accessibility-metadata-missing"
-    const val EPUB_UNREADABLE = "epub-unreadable"
-    const val PDF_NOT_TAGGED = "pdf-not-tagged"
+public object DocumentA11yRules {
+    public const val HTML_LANG_MISSING: String = "html-lang-missing"
+    public const val HTML_IMAGE_ALT_MISSING: String = "html-image-alt-missing"
+    public const val HTML_TABLE_HEADER_MISSING: String = "html-table-header-missing"
+    public const val HTML_H1_MISSING: String = "html-h1-missing"
+    public const val EPUB_LANG_MISSING: String = "epub-lang-missing"
+    public const val EPUB_IMAGE_ALT_MISSING: String = "epub-image-alt-missing"
+    public const val EPUB_TABLE_HEADER_MISSING: String = "epub-table-header-missing"
+    public const val EPUB_ACCESSIBILITY_METADATA_MISSING: String = "epub-accessibility-metadata-missing"
+    public const val EPUB_UNREADABLE: String = "epub-unreadable"
+    public const val PDF_NOT_TAGGED: String = "pdf-not-tagged"
 }
 
 /** DOC-A11Y — finding severities, aligned with the academy consumer. */
-object DocumentA11ySeverity {
-    const val ERROR = "ERROR"
-    const val WARNING = "WARNING"
-    const val INFO = "INFO"
+public object DocumentA11ySeverity {
+    public const val ERROR: String = "ERROR"
+    public const val WARNING: String = "WARNING"
+    public const val INFO: String = "INFO"
 }
 
 /**
@@ -31,7 +31,7 @@ object DocumentA11ySeverity {
  * The field names are the **consumer contract**: academy's
  * `ProducerReportInspector` reads `rule`, `severity`, `location`, `message`.
  */
-data class DocumentA11yFinding(
+public data class DocumentA11yFinding(
     val rule: String,
     val severity: String,
     val location: String,
@@ -47,7 +47,7 @@ internal fun a11yFinding(
 ): DocumentA11yFinding = DocumentA11yFinding(rule = rule, severity = severity, location = location, message = message)
 
 /** DOC-A11Y — the findings and declared limits of one deliverable kind. */
-data class DeliverableA11yReport(
+public data class DeliverableA11yReport(
     val kind: String,
     val findings: List<DocumentA11yFinding> = emptyList(),
     val limits: List<String> = emptyList(),
@@ -61,15 +61,15 @@ data class DeliverableA11yReport(
  * `ProducerReportInspector` (`GBL-011-3`), so the JSON shape is a public
  * interface, not an internal detail.
  */
-data class DocumentA11yReport(
+public data class DocumentA11yReport(
     val version: Int = 1,
     val deliverables: List<DeliverableA11yReport> = emptyList(),
 ) {
-    fun toJson(): String = mapper().writerWithDefaultPrettyPrinter().writeValueAsString(this)
+    public fun toJson(): String = mapper().writerWithDefaultPrettyPrinter().writeValueAsString(this)
 
-    companion object {
+    public companion object {
         private fun mapper(): ObjectMapper = ObjectMapper().registerModule(KotlinModule.Builder().build())
 
-        fun fromJson(text: String): DocumentA11yReport = mapper().readValue(text, DocumentA11yReport::class.java)
+        public fun fromJson(text: String): DocumentA11yReport = mapper().readValue(text, DocumentA11yReport::class.java)
     }
 }

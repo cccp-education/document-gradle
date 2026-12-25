@@ -33,29 +33,29 @@ import java.security.MessageDigest
  * AI is a metered service — never re-invoke for an identical result.
  */
 @DisableCachingByDefault(because = "Idempotence is applicative — source/prompt hash is stored in generated file metadata")
-abstract class GenerateDocumentTask : DefaultTask() {
+public abstract class GenerateDocumentTask : DefaultTask() {
     @get:InputFile
     @get:Optional
     @get:PathSensitive(PathSensitivity.NONE)
-    abstract val sourceFile: RegularFileProperty
+    public abstract val sourceFile: RegularFileProperty
 
     @get:Input
     @get:Optional
-    abstract val outputFileName: Property<String>
+    public abstract val outputFileName: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val prompt: Property<String>
+    public abstract val prompt: Property<String>
 
     @get:Input
-    abstract val llmMode: Property<String>
+    public abstract val llmMode: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val systemPrompt: Property<String>
+    public abstract val systemPrompt: Property<String>
 
     @get:OutputFile
-    abstract val outputFile: RegularFileProperty
+    public abstract val outputFile: RegularFileProperty
 
     init {
         group = "document"
@@ -63,7 +63,7 @@ abstract class GenerateDocumentTask : DefaultTask() {
     }
 
     @TaskAction
-    fun generate() {
+    public fun generate() {
         val output = outputFile.get().asFile
         val logger = LoggerFactory.getLogger(GenerateDocumentTask::class.java)
         val mode = llmMode.getOrElse("ollama")

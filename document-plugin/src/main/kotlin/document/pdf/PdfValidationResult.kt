@@ -9,17 +9,17 @@ package document.pdf
  * - [Invalid] : the file is missing, corrupt, empty, or has textless pages;
  *   [issues] carries the sorted, deduplicated finding list.
  */
-sealed class PdfValidationResult {
+public sealed class PdfValidationResult {
     /** The finding list attached to a result (empty for [Valid]). */
-    abstract val issues: List<String>
+    public abstract val issues: List<String>
 
     /** The PDF passed every structural check. */
-    object Valid : PdfValidationResult() {
+    public object Valid : PdfValidationResult() {
         override val issues: List<String> = emptyList()
     }
 
     /** The PDF failed one or more structural checks. */
-    data class Invalid(
+    public data class Invalid(
         override val issues: List<String>,
     ) : PdfValidationResult()
 }

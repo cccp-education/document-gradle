@@ -113,6 +113,12 @@ graph (a stale lockfile fails resolution; a missing checksum fails verification)
   features (`Feature:`, `Scenario:`, `Given/When/Then`).
 - Kotlin style enforced by ktlint + `.editorconfig` (`./gradlew ktlintCheck`,
   `./gradlew ktlintFormat` touches only your files — review the diff).
+- **Public API contract**: the `main` compilation runs in explicit API mode
+  (`-Xexplicit-api=strict`) and the published ABI is versioned in
+  `api/document-plugin.api`. After any public API change run
+  `./gradlew updateKotlinAbi` and commit the dump; `./gradlew checkKotlinAbi`
+  (part of `check` and the CI `static` job via `ci/run.sh fast`) rejects an
+  undeclared binary-compatibility break.
 - No secret, token or personal path in source, tests or fixtures (use system
   properties / environment for local paths).
 - Keep the plugin boundary: **Document = WRITE + PUBLISH**; Codex = READ + RAG;
@@ -128,8 +134,8 @@ graph (a stale lockfile fails resolution; a missing checksum fails verification)
 
 ## Pull request checklist
 
-- [ ] `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins`
-      is green in `document-plugin/`
+- [ ] `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins checkKotlinAbi`
+      is green in `document-plugin/` (run `./gradlew updateKotlinAbi` when the public API changes)
 - [ ] New/changed behaviour is covered by a unit, functional or Cucumber test
 - [ ] No secret, no hardcoded personal path
 - [ ] README/DSL docs updated when a task, property or default changes

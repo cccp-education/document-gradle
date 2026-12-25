@@ -26,32 +26,32 @@ import org.slf4j.LoggerFactory
  * the hash stored in the enriched file metadata, enrichment is skipped.
  */
 @DisableCachingByDefault(because = "Idempotence is applicative — source hash is stored in enriched file metadata")
-abstract class EnrichDocumentTask : DefaultTask() {
+public abstract class EnrichDocumentTask : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
-    abstract val sourceFile: RegularFileProperty
+    public abstract val sourceFile: RegularFileProperty
 
     @get:Input
     @get:Optional
-    abstract val enrichPlantUml: Property<Boolean>
+    public abstract val enrichPlantUml: Property<Boolean>
 
     @get:Input
     @get:Optional
-    abstract val enrichPassthrough: Property<Boolean>
+    public abstract val enrichPassthrough: Property<Boolean>
 
     @get:Input
     @get:Optional
-    abstract val outputFileName: Property<String>
+    public abstract val outputFileName: Property<String>
 
     @get:OutputFile
-    abstract val outputFile: RegularFileProperty
+    public abstract val outputFile: RegularFileProperty
 
     init {
         group = "document"
     }
 
     @TaskAction
-    fun enrich() {
+    public fun enrich() {
         val source = sourceFile.get().asFile
         val output = outputFile.get().asFile
         val logger = LoggerFactory.getLogger(EnrichDocumentTask::class.java)

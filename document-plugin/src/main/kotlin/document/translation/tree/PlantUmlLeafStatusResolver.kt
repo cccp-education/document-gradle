@@ -24,11 +24,11 @@ import contracts.plantuml.PlantUmlSyntaxValidator as N0PlantUmlSyntaxValidator
  * 4. [PlantUmlStrategy.TRANSLATE] or [PlantUmlStrategy.BORROW] is
  *    [ArticleLeafStatus.PENDING] (the plantuml leaf still has work).
  */
-class PlantUmlLeafStatusResolver(
+public class PlantUmlLeafStatusResolver(
     private val validator: N0PlantUmlSyntaxValidator,
     private val classifier: PlantUmlClassifier = PlantUmlClassifier(),
 ) {
-    fun resolve(source: PivotBlock.Source): ArticleLeafStatus {
+    public fun resolve(source: PivotBlock.Source): ArticleLeafStatus {
         if (source.content.isBlank()) return ArticleLeafStatus.MISSING
 
         if (validator.validate(source.content) is SyntaxValidationResult.Invalid) {

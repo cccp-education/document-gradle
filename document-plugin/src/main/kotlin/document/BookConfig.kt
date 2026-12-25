@@ -25,7 +25,7 @@ import java.io.File
  * }
  * ```
  */
-data class BookConfig(
+public data class BookConfig(
     val pagesDir: File? = null,
     val photosDir: File? = null,
     val title: String? = null,
@@ -60,5 +60,5 @@ data class BookConfig(
      * "Untitled Book" / "Unknown Author" via Gradle conventions, so they are
      * not reliable signals of an active book pipeline.
      */
-    fun isEmpty(): Boolean = pagesDir == null && photosDir == null
+    public fun isEmpty(): Boolean = pagesDir == null && photosDir == null
 }

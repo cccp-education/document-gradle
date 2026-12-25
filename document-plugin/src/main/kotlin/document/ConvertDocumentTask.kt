@@ -38,38 +38,38 @@ import org.slf4j.LoggerFactory
  * stored in the generated file metadata, never re-convert.
  */
 @DisableCachingByDefault(because = "Idempotence is applicative — source hash is stored in generated file metadata")
-abstract class ConvertDocumentTask : DefaultTask() {
+public abstract class ConvertDocumentTask : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
-    abstract val sourceFile: RegularFileProperty
+    public abstract val sourceFile: RegularFileProperty
 
     @get:Input
-    abstract val format: Property<DocumentFormat>
+    public abstract val format: Property<DocumentFormat>
 
     /**
      * AsciidoctorJ safe-mode guard applied to this conversion (DOC-CR3-2).
      * UNSAFE by default (backward-compatible).
      */
     @get:Input
-    abstract val safeMode: Property<SafeMode>
+    public abstract val safeMode: Property<SafeMode>
 
     /**
      * Include-path guard strictness applied before conversion (DOC-CR4).
      * [IncludeGuardMode.LENIENT] by default (secure default, warn + report).
      */
     @get:Input
-    abstract val includeGuard: Property<IncludeGuardMode>
+    public abstract val includeGuard: Property<IncludeGuardMode>
 
     /**
      * Cross-reference validation strictness applied before conversion (DOC-XREF-VALIDATE).
      * [XrefValidationMode.OFF] by default (backward-compatible).
      */
     @get:Input
-    abstract val xrefValidation: Property<XrefValidationMode>
+    public abstract val xrefValidation: Property<XrefValidationMode>
 
     @get:Input
     @get:Optional
-    abstract val outputFileName: Property<String>
+    public abstract val outputFileName: Property<String>
 
     /**
      * DOC-A11Y / GBL-011-3 — document language injected as the `:lang:`
@@ -77,34 +77,34 @@ abstract class ConvertDocumentTask : DefaultTask() {
      */
     @get:Input
     @get:Optional
-    abstract val metaLanguage: Property<String>
+    public abstract val metaLanguage: Property<String>
 
     @get:OutputFile
-    abstract val outputFile: RegularFileProperty
+    public abstract val outputFile: RegularFileProperty
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
     @get:Optional
-    abstract val pdfThemeFile: RegularFileProperty
+    public abstract val pdfThemeFile: RegularFileProperty
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
     @get:Optional
-    abstract val htmlStylesheetFile: RegularFileProperty
+    public abstract val htmlStylesheetFile: RegularFileProperty
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
     @get:Optional
-    abstract val epubStylesheetFile: RegularFileProperty
+    public abstract val epubStylesheetFile: RegularFileProperty
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
     @get:Optional
-    abstract val logoFile: RegularFileProperty
+    public abstract val logoFile: RegularFileProperty
 
     /** Gradle-managed AsciidoctorJ runtime (DOC-PRO-ARCH P1-3). */
     @get:ServiceReference(AsciidoctorBuildService.SERVICE_NAME)
-    abstract val asciidoctorService: Property<AsciidoctorBuildService>
+    public abstract val asciidoctorService: Property<AsciidoctorBuildService>
 
     init {
         group = "document"
@@ -112,7 +112,7 @@ abstract class ConvertDocumentTask : DefaultTask() {
     }
 
     @get:Internal
-    val theme: DocumentTheme
+    public val theme: DocumentTheme
         get() =
             DocumentTheme(
                 pdfTheme = pdfThemeFile.orNull?.asFile,
@@ -122,7 +122,7 @@ abstract class ConvertDocumentTask : DefaultTask() {
             )
 
     @TaskAction
-    fun convert() {
+    public fun convert() {
         val source = sourceFile.get().asFile
         val fmt = format.get()
         val output = outputFile.get().asFile

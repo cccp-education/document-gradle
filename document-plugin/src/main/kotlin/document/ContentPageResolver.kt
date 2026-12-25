@@ -28,13 +28,13 @@ import java.io.File
  * Ink Economy Law: pure file read, deterministic, no re-OCR, no mutation of any
  * source scan.
  */
-class ContentPageResolver(
+public class ContentPageResolver(
     private val scansDir: File,
     private val photosDir: File? = null,
 ) {
     private val imageDir: File get() = photosDir ?: scansDir
 
-    fun content(section: BookSection): String {
+    public fun content(section: BookSection): String {
         val padded = section.page.toString().padStart(3, '0')
         val unpadded = section.page.toString()
         val files = mutableListOf<File>()

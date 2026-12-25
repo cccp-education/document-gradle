@@ -10,7 +10,7 @@ import kotlinx.coroutines.withContext
 import org.slf4j.LoggerFactory
 import java.time.Duration
 
-class OllamaTranslationAdapter(
+public class OllamaTranslationAdapter(
     private val baseUrl: String = System.getenv("OLLAMA_BASE_URL") ?: DEFAULT_BASE_URL,
     private val model: String = System.getenv("OLLAMA_MODEL") ?: DEFAULT_MODEL,
     private val timeout: Duration = Duration.ofMinutes(5),
@@ -53,8 +53,8 @@ Output only the translated text — no explanation, no commentary, no alternativ
 Text to translate:
 ${request.sourceText}"""
 
-    companion object {
-        const val DEFAULT_BASE_URL = "http://localhost:11437"
-        const val DEFAULT_MODEL = "gemma4:31b-cloud"
+    public companion object {
+        public const val DEFAULT_BASE_URL: String = "http://localhost:11437"
+        public const val DEFAULT_MODEL: String = "gemma4:31b-cloud"
     }
 }

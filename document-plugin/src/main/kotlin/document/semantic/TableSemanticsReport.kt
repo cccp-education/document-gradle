@@ -12,7 +12,7 @@ import com.fasterxml.jackson.databind.SerializationFeature
  * [records] is the list of projected records (role → value); the map keeps the
  * schema declaration order so the serialised JSON is deterministic.
  */
-data class SemanticExtractedTableReport(
+public data class SemanticExtractedTableReport(
     val name: String,
     val records: List<Map<String, String>>,
     val findings: List<SemanticFindingReport>,
@@ -23,7 +23,7 @@ data class SemanticExtractedTableReport(
  * (EPIC DOC-SEMANTIC-TABLE, US-3) — kept visible, never a silent drop
  * (risk #6 mitigation).
  */
-data class SemanticSkippedReport(
+public data class SemanticSkippedReport(
     val name: String,
     val reason: String,
 )
@@ -32,7 +32,7 @@ data class SemanticSkippedReport(
  * One required-role finding in the export (EPIC DOC-SEMANTIC-TABLE, US-1/D8),
  * decorated with the source [table] name for a self-contained report.
  */
-data class SemanticFindingReport(
+public data class SemanticFindingReport(
     val table: String,
     val rowIndex: Int,
     val role: String,
@@ -53,25 +53,25 @@ data class SemanticFindingReport(
  * [SemanticExtraction] list the pure domain already produced.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-data class TableSemanticsReport(
+public data class TableSemanticsReport(
     val mode: String,
     val schemas: List<String>,
     val tables: List<SemanticExtractedTableReport>,
     val skipped: List<SemanticSkippedReport>,
     val findings: List<SemanticFindingReport>,
 ) {
-    fun toJson(): String {
+    public fun toJson(): String {
         val mapper = ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT)
         return mapper.writeValueAsString(this)
     }
 
-    companion object {
+    public companion object {
         /**
          * Builds the report from the declared [schemas] and the [extractions]
          * returned by [SemanticExtractor], preserving the document order of the
          * extracted/skipped tables (deterministic export).
          */
-        fun fromExtractions(
+        public fun fromExtractions(
             mode: TableSemanticsMode,
             schemas: List<SemanticTableSchema>,
             extractions: List<SemanticExtraction>,
@@ -107,7 +107,7 @@ data class TableSemanticsReport(
         }
 
         /** The report of a run that lifted no annotated table. */
-        fun empty(mode: TableSemanticsMode): TableSemanticsReport =
+        public fun empty(mode: TableSemanticsMode): TableSemanticsReport =
             TableSemanticsReport(
                 mode = mode.name,
                 schemas = emptyList(),

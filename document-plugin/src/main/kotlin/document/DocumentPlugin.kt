@@ -19,7 +19,7 @@ import org.gradle.api.Project
  * - plantuml-gradle (HTOWN) = composition — compileOnly is legitimate.
  * - planner-gradle (Manhattan) = shared LLM bridge — compileOnly.
  */
-class DocumentPlugin : Plugin<Project> {
+public class DocumentPlugin : Plugin<Project> {
     override fun apply(project: Project) {
         val ext = project.extensions.create("document", DocumentExtension::class.java)
         configureDocumentDsl(project, ext)

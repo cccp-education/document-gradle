@@ -12,7 +12,7 @@ package document.semantic
  * Exactly one of [index] / [header] must be set. A column marked [required]
  * whose projected cell is blank yields a finding (decision D8).
  */
-data class SemanticColumnSpec(
+public data class SemanticColumnSpec(
     val index: Int? = null,
     val header: String? = null,
     val role: String,
@@ -27,16 +27,16 @@ data class SemanticColumnSpec(
         require(index == null || index >= 0) { "a column index must be >= 0 but was $index" }
     }
 
-    companion object {
+    public companion object {
         /** Builds a column addressed by its zero-based [index]. */
-        fun byIndex(
+        public fun byIndex(
             index: Int,
             role: String,
             required: Boolean = false,
         ): SemanticColumnSpec = SemanticColumnSpec(index = index, role = role, required = required)
 
         /** Builds a column addressed by its [header] text (case-insensitive). */
-        fun byHeader(
+        public fun byHeader(
             header: String,
             role: String,
             required: Boolean = false,
@@ -52,7 +52,7 @@ data class SemanticColumnSpec(
  * `[.semantic-<name>]`, decision D3) with the [columns] to project. Column
  * roles are unique inside a schema, so a projected record is unambiguous.
  */
-data class SemanticTableSchema(
+public data class SemanticTableSchema(
     val name: String,
     val columns: List<SemanticColumnSpec>,
 ) : java.io.Serializable {

@@ -18,7 +18,7 @@ import java.io.File
  * Ink Economy Law: enrichment is idempotent — a given source document always
  * produces the same enriched document.
  */
-object DocumentEnricher {
+public object DocumentEnricher {
     private val INCLUDE_PATTERN = Regex("""include::([^\[\]]+)\[\]""")
     private const val MAX_INCLUDE_DEPTH = 10
 
@@ -28,7 +28,7 @@ object DocumentEnricher {
      * @param source the source AsciiDoc file (read-only)
      * @return the enriched AsciiDoc content (includes resolved, blocks preserved)
      */
-    fun enrich(source: DocumentSource): String = resolveIncludes(source.file, depth = 0)
+    public fun enrich(source: DocumentSource): String = resolveIncludes(source.file, depth = 0)
 
     private fun resolveIncludes(
         file: File,

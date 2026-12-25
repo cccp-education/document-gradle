@@ -35,7 +35,7 @@ import document.translation.TranslationTrace
  * Ink Economy Law: a blank or identical target language is a strict no-op —
  * no LLM call, the source tree and resolver are returned unchanged.
  */
-class BookTranslator(
+public class BookTranslator(
     translationService: TranslationService,
     private val parser: AsciiDocParser = AsciiDocParser(),
     private val documentTranslator: DocumentTranslator = DocumentTranslator(translationService),
@@ -54,7 +54,7 @@ class BookTranslator(
      *   ([BookTranslationRunner] merges them into a per-book report). Pages whose
      *   raw content is blank, and the no-op path, report nothing.
      */
-    fun translate(
+    public fun translate(
         tree: BookTree,
         resolveContent: (BookSection) -> String,
         sourceLanguage: String,

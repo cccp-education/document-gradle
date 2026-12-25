@@ -15,7 +15,7 @@ import java.io.File
  * Format used : `git log --format=%s%x09%H%x09%aI` (subject<TAB>hash<TAB>date).
  * The TAB separator (x09) avoids collisions with user content.
  */
-class CliGitLogParser(
+public class CliGitLogParser(
     private val projectDir: File,
     private val commitParser: ConventionalCommitParser = ConventionalCommitParser(),
 ) : GitLogParser {

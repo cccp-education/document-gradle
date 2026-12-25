@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 package document.translation.tree
 
-data class OutputConfig(
+public data class OutputConfig(
     val template: String? = null,
     val layout: LayoutType? = null,
     val cssFiles: List<String>? = null,

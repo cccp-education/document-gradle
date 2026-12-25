@@ -27,8 +27,8 @@ import java.io.File
  * text and the guard modes — no file is read, no Gradle dependency, fully unit-testable. The caller
  * (the task) performs I/O (read source, read HTML, write report). The orchestrator only classifies.
  */
-object DocumentValidator {
-    fun validate(
+public object DocumentValidator {
+    public fun validate(
         text: String,
         baseDir: File,
         includeGuardMode: IncludeGuardMode,
@@ -107,7 +107,7 @@ object DocumentValidator {
  * persists it; no side effect inside the report itself.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-data class IncludeGuardReportEntry(
+public data class IncludeGuardReportEntry(
     val status: String,
     val reason: String? = null,
     val offendingTarget: String? = null,
@@ -115,13 +115,13 @@ data class IncludeGuardReportEntry(
 )
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-data class XrefReportEntry(
+public data class XrefReportEntry(
     val status: String,
     val missing: List<String> = emptyList(),
 )
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-data class SecurityReportEntry(
+public data class SecurityReportEntry(
     val advice: String,
     val reason: String? = null,
 )
@@ -134,20 +134,20 @@ data class SecurityReportEntry(
  * for VALID entries.
  */
 @JsonInclude(JsonInclude.Include.NON_NULL)
-data class HtmlLintReportEntry(
+public data class HtmlLintReportEntry(
     val status: String,
     val deadLinks: List<String>? = null,
     val reason: String? = null,
 )
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-data class DocumentValidationReport(
+public data class DocumentValidationReport(
     val includeGuard: IncludeGuardReportEntry,
     val xref: XrefReportEntry?,
     val security: SecurityReportEntry,
     val htmlLint: HtmlLintReportEntry? = null,
 ) {
-    fun toJson(): String = ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT).writeValueAsString(this)
+    public fun toJson(): String = ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT).writeValueAsString(this)
 
     /**
      * Derived overall status of the composite validation (DOC-METADATA-VALIDATION) :
@@ -158,7 +158,7 @@ data class DocumentValidationReport(
      * Pure derivation — no I/O, no Gradle. Consumed by [document.DocumentMetadata]
      * to carry the validation status into metadata.json (runner-gradle N3).
      */
-    fun overallStatus(): String =
+    public fun overallStatus(): String =
         if (includeGuard.status == "INVALID" ||
             xref?.status == "MISSING" ||
             security.advice == "REJECT" ||
@@ -169,7 +169,7 @@ data class DocumentValidationReport(
             "PASS"
         }
 
-    companion object {
+    public companion object {
         private val mapper: ObjectMapper =
             ObjectMapper()
                 .registerModule(
@@ -182,6 +182,6 @@ data class DocumentValidationReport(
          * Deserializes a consolidated validation report (JSON produced by [toJson]).
          * Nullability mirrors the data class : `xref` is absent when mode was OFF.
          */
-        fun fromJson(json: String): DocumentValidationReport = mapper.readValue(json, DocumentValidationReport::class.java)
+        public fun fromJson(json: String): DocumentValidationReport = mapper.readValue(json, DocumentValidationReport::class.java)
     }
 }

@@ -27,7 +27,7 @@ import java.io.File
  * @property releaseNotesCount number of release-notes entries
  * @property timestamp epoch milliseconds when this result was assembled
  */
-data class DocumentRetrieveResult(
+public data class DocumentRetrieveResult(
     val source: String = "new-orleans",
     val entries: List<DocumentArtifactEntry>,
     val count: Int = entries.size,
@@ -35,7 +35,7 @@ data class DocumentRetrieveResult(
     val releaseNotesCount: Int = releaseNotes.size,
     val timestamp: Long = System.currentTimeMillis(),
 ) {
-    companion object {
+    public companion object {
         private val mapper: ObjectMapper =
             ObjectMapper()
                 .enable(SerializationFeature.INDENT_OUTPUT)
@@ -48,7 +48,7 @@ data class DocumentRetrieveResult(
      * runner-gradle reads the `entries` array key and the `releaseNotes` array
      * (DOC-8.3).
      */
-    fun toMap(): Map<String, Any> =
+    public fun toMap(): Map<String, Any> =
         mapOf(
             "source" to source,
             "entries" to entries.map { it.toMap() },
@@ -65,7 +65,7 @@ data class DocumentRetrieveResult(
      * @param dir target directory (created if missing)
      * @return the created [File] handle
      */
-    fun writeTo(dir: File): File {
+    public fun writeTo(dir: File): File {
         dir.mkdirs()
         val file = File(dir, "composite-context.json")
         file.writeText(mapper.writeValueAsString(toMap()))

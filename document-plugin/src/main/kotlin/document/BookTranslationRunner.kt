@@ -28,7 +28,7 @@ import java.io.File
  * `skipExisting`, plan emptiness are the caller's concerns); it only performs
  * the work it is asked to do.
  */
-class BookTranslationRunner(
+public class BookTranslationRunner(
     private val translator: BookTranslator,
 ) {
     /**
@@ -38,7 +38,7 @@ class BookTranslationRunner(
      *
      * @return the assembled [BookAssemblyResult] (already written to disk)
      */
-    fun translateAndPublish(request: BookTranslationRequest): BookAssemblyResult {
+    public fun translateAndPublish(request: BookTranslationRequest): BookAssemblyResult {
         // XF-FP3-2 — collect the diagnostics of every translated page (keyed by
         // section ref: a page resolved twice reports the same trace twice), so the
         // book's table / PlantUML findings are written instead of discarded.
@@ -113,7 +113,7 @@ class BookTranslationRunner(
  * @property navigation emit previous / next cross-references
  * @property outputFile where the assembled translated book is written
  */
-data class BookTranslationRequest(
+public data class BookTranslationRequest(
     val tree: BookTree,
     val resolveContent: (BookSection) -> String,
     val pagesDir: File,

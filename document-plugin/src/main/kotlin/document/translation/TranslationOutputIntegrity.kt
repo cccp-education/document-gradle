@@ -16,24 +16,24 @@ import document.translation.delta.BlockChecksum
  * Pure domain: the caller supplies the source and rendered blocks; the verdict
  * is unit-testable without a Gradle build or an LLM.
  */
-object TranslationOutputIntegrity {
-    sealed interface Verdict {
-        data class Ok(
+public object TranslationOutputIntegrity {
+    public sealed interface Verdict {
+        public data class Ok(
             val blocks: Int,
         ) : Verdict
 
-        data class Duplicated(
+        public data class Duplicated(
             val expected: Int,
             val actual: Int,
         ) : Verdict
 
-        data class Truncated(
+        public data class Truncated(
             val expected: Int,
             val actual: Int,
         ) : Verdict
     }
 
-    fun verdict(
+    public fun verdict(
         sourceBlocks: List<PivotBlock>,
         renderedBlocks: List<PivotBlock>,
     ): Verdict {
@@ -47,7 +47,7 @@ object TranslationOutputIntegrity {
     }
 
     /** Fails the translation run before the duplicated artefact is written. */
-    fun requireNoDuplication(
+    public fun requireNoDuplication(
         sourceBlocks: List<PivotBlock>,
         renderedBlocks: List<PivotBlock>,
         articleLabel: String,

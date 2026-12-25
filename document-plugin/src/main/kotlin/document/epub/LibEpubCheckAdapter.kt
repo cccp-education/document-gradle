@@ -19,7 +19,7 @@ import java.io.File
  * reported as [EpubValidationResult.Invalid] (never an exception — the port
  * contract).
  */
-class LibEpubCheckAdapter : EpubCheckRunner {
+public class LibEpubCheckAdapter : EpubCheckRunner {
     /** Collecting report — one line per epubcheck message (WARN/ERROR/FATAL). */
     private class CollectingReport : MasterReport() {
         val messages = mutableListOf<String>()

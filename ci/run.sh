@@ -12,7 +12,7 @@ job="${1:-}"
 channel="${CHANNEL:-central}"
 case "$job" in
   fast)
-    ./gradlew ktlintCheck spotlessCheck validatePlugins verifyChannel -Pchannel="$channel" --no-daemon --console=plain
+    ./gradlew ktlintCheck spotlessCheck validatePlugins checkKotlinAbi verifyChannel -Pchannel="$channel" --no-daemon --console=plain
     ;;
   test)
     ./gradlew test verifyChannel -Pchannel="$channel" --no-daemon --console=plain

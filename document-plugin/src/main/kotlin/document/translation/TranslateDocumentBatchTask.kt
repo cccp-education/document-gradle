@@ -17,8 +17,8 @@ import org.gradle.work.DisableCachingByDefault
 import org.slf4j.LoggerFactory
 
 @DisableCachingByDefault(because = "Batch translation output depends on LLM which is non-deterministic")
-abstract class TranslateDocumentBatchTask : DefaultTask {
-    constructor() {
+public abstract class TranslateDocumentBatchTask : DefaultTask {
+    public constructor() {
         group = "document"
         description = "Batch-translates all AsciiDoc files in a directory from source language to target language via LLM. — DOC-TRANSLATE-BATCH"
         sourceLanguage.convention("fr")
@@ -31,45 +31,45 @@ abstract class TranslateDocumentBatchTask : DefaultTask {
 
     @get:InputDirectory
     @get:PathSensitive(PathSensitivity.RELATIVE)
-    abstract val sourceDir: DirectoryProperty
+    public abstract val sourceDir: DirectoryProperty
 
     @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     @get:Input
     @get:Optional
-    abstract val sourceLanguage: Property<String>
+    public abstract val sourceLanguage: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val targetLanguage: Property<String>
+    public abstract val targetLanguage: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val llmMode: Property<String>
+    public abstract val llmMode: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val excludePaths: Property<String>
+    public abstract val excludePaths: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val treeMode: Property<Boolean>
+    public abstract val treeMode: Property<Boolean>
 
     @get:Input
     @get:Optional
-    abstract val skipExisting: Property<Boolean>
+    public abstract val skipExisting: Property<Boolean>
 
     @get:Input
     @get:Optional
-    abstract val tableValidationMode: Property<String>
+    public abstract val tableValidationMode: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val plantUmlValidationMode: Property<String>
+    public abstract val plantUmlValidationMode: Property<String>
 
     @TaskAction
-    fun translateBatch() {
+    public fun translateBatch() {
         val logger = LoggerFactory.getLogger(TranslateDocumentBatchTask::class.java)
         val src = sourceDir.get().asFile
         val out = outputDir.get().asFile

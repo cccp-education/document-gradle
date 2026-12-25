@@ -12,7 +12,7 @@ import org.slf4j.LoggerFactory
 import java.time.Duration
 import java.util.concurrent.atomic.AtomicInteger
 
-class PooledOllamaTranslationAdapter(
+public class PooledOllamaTranslationAdapter(
     internal val baseUrls: List<String>,
     internal val model: String = DEFAULT_MODEL,
     internal val timeout: Duration = Duration.ofMinutes(5),
@@ -123,11 +123,11 @@ Output ONLY the translated text with zero explanation, commentary, introduction,
 ${request.sourceText}"""
     }
 
-    companion object {
-        const val DEFAULT_MODEL = "gemma4:31b-cloud"
-        val DEFAULT_PORT_RANGE = 11437..11465
+    public companion object {
+        public const val DEFAULT_MODEL: String = "gemma4:31b-cloud"
+        public val DEFAULT_PORT_RANGE: IntRange = 11437..11465
 
-        fun create(
+        public fun create(
             portRange: IntRange = DEFAULT_PORT_RANGE,
             model: String = DEFAULT_MODEL,
             timeout: Duration = Duration.ofMinutes(5),

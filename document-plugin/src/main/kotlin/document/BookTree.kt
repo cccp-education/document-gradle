@@ -13,7 +13,7 @@ package document
  * Ink Economy Law: the tree is derived from refs already computed during TOC
  * parsing — no re-OCR, no new I/O.
  */
-data class BookTree(
+public data class BookTree(
     val root: BookNode,
     val nodesByRef: Map<String, BookNode>,
     val leaves: List<BookSection>,
@@ -22,5 +22,5 @@ data class BookTree(
      * Returns the node with the given [ref], or `null` if no such node exists
      * (neither real nor synthetic) in the tree.
      */
-    fun node(ref: String): BookNode? = nodesByRef[ref]
+    public fun node(ref: String): BookNode? = nodesByRef[ref]
 }

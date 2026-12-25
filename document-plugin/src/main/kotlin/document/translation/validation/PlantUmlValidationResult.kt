@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 package document.translation.validation
 
-sealed class PlantUmlValidationResult {
-    data object Valid : PlantUmlValidationResult()
+public sealed class PlantUmlValidationResult {
+    public data object Valid : PlantUmlValidationResult()
 
-    data class Invalid(
+    public data class Invalid(
         val articleTitle: String,
         val blockIndex: Int,
         val strategy: String,

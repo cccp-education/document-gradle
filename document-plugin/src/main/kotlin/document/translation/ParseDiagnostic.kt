@@ -12,9 +12,9 @@ package document.translation
  *
  * Pure value object: no I/O, no Gradle, no LLM.
  */
-enum class ParseSeverity { WARNING, ERROR }
+public enum class ParseSeverity { WARNING, ERROR }
 
-data class ParseDiagnostic(
+public data class ParseDiagnostic(
     val line: Int,
     val construct: String,
     val expected: String,
@@ -29,13 +29,13 @@ data class ParseDiagnostic(
  * [Failed] means at least one [ERROR] was raised, so no leaf selection or
  * translation may run until the tree is repaired.
  */
-sealed interface ParseOutcome {
-    data class Parsed(
+public sealed interface ParseOutcome {
+    public data class Parsed(
         val article: PivotArticle,
         val diagnostics: List<ParseDiagnostic> = emptyList(),
     ) : ParseOutcome
 
-    data class Failed(
+    public data class Failed(
         val diagnostics: List<ParseDiagnostic>,
     ) : ParseOutcome
 }

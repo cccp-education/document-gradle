@@ -22,13 +22,13 @@ package document
  * property (Ink Economy Law) and makes the diagnostics collected through
  * [BookTranslator] exact (one trace per page, never duplicated).
  */
-class TranslatedBook(
-    val tree: BookTree,
+public class TranslatedBook(
+    public val tree: BookTree,
     resolveBody: (BookSection) -> String,
 ) {
     private val cache = HashMap<String, String>()
 
-    val bodyResolver: (BookSection) -> String = { section ->
+    public val bodyResolver: (BookSection) -> String = { section ->
         cache.getOrPut(section.ref) { resolveBody(section) }
     }
 }

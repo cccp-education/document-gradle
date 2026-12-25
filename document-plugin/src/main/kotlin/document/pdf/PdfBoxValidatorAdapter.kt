@@ -24,7 +24,7 @@ import java.io.IOException
  * propagated — the port contract. A missing/unreadable file is a finding,
  * not an exception.
  */
-class PdfBoxValidatorAdapter : PdfValidator {
+public class PdfBoxValidatorAdapter : PdfValidator {
     override fun validate(file: File): PdfValidationResult {
         if (!file.exists() || !file.isFile) {
             return PdfValidationResult.Invalid(listOf("<pdf-file-missing> ${file.name}"))

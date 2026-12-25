@@ -10,7 +10,7 @@ package document
  * [outputFileName] (`<base>-<lang>.<ext>`, the published book), so the task
  * layer never recomputes either naming convention.
  */
-data class BookPublicationTarget(
+public data class BookPublicationTarget(
     val language: String,
     val format: DocumentFormat,
     val sourceFileName: String,
@@ -43,7 +43,7 @@ data class BookPublicationTarget(
  * The domain is Gradle-free and pure: it derives names and pairs only, never
  * touching the filesystem nor AsciidoctorJ (the task layer converts).
  */
-object BookPublicationPlanner {
+public object BookPublicationPlanner {
     /**
      * @param languages the translated languages of the book (already resolved,
      *   source language excluded); each yields `<base>-<code>.adoc`
@@ -52,7 +52,7 @@ object BookPublicationPlanner {
      * @param requestedFormats the requested output formats by lowercase name
      *   (`html`, `pdf`, `epub`, `docbook`, `manpage`); empty means no fan-out
      */
-    fun plan(
+    public fun plan(
         languages: List<BookLanguageTarget>,
         baseName: String,
         requestedFormats: Collection<String>,

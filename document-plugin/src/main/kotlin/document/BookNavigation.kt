@@ -13,7 +13,7 @@ package document
  * Ink Economy Law: the navigation is a pure function of the tree — no I/O,
  * fully deterministic and testable in isolation.
  */
-data class BookNavigation(
+public data class BookNavigation(
     val previous: BookSection?,
     val next: BookSection?,
 )

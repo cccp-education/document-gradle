@@ -3,6 +3,6 @@ package document.translation.validation
 
 import org.gradle.api.provider.Property
 
-class TableValidationConfig(
-    val mode: Property<String>,
+public class TableValidationConfig(
+    public val mode: Property<String>,
 )

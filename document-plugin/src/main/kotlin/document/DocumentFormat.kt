@@ -7,9 +7,9 @@ package document
  * Ubiquitous language: an AsciiDoc source document is converted to an output
  * [DocumentFormat] by an isolated Gradle task.
  */
-enum class DocumentFormat(
-    val backend: String,
-    val extension: String,
+public enum class DocumentFormat(
+    public val backend: String,
+    public val extension: String,
 ) {
     HTML("html5", "html"),
     PDF("pdf", "pdf"),
@@ -18,7 +18,7 @@ enum class DocumentFormat(
     MANPAGE("manpage", "man"),
     ;
 
-    companion object {
-        val ALL: List<DocumentFormat> = entries.toList()
+    public companion object {
+        public val ALL: List<DocumentFormat> = entries.toList()
     }
 }

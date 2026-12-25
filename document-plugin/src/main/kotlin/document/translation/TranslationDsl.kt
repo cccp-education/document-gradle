@@ -5,15 +5,15 @@ import document.translation.validation.PlantUmlValidationConfig
 import document.translation.validation.TableValidationConfig
 import org.gradle.api.provider.Property
 
-class TranslationDsl(
-    val sourceLanguage: Property<String>,
-    val targetLanguage: Property<String>,
-    val sourceFile: Property<String>,
-    val outputFileName: Property<String>,
-    val llmMode: Property<String>,
-    val batchSourceDir: Property<String>,
-    val batchOutputDir: Property<String>,
-    val batchExcludePaths: Property<String>,
-    val tableValidation: TableValidationConfig,
-    val plantUmlValidation: PlantUmlValidationConfig,
+public class TranslationDsl(
+    public val sourceLanguage: Property<String>,
+    public val targetLanguage: Property<String>,
+    public val sourceFile: Property<String>,
+    public val outputFileName: Property<String>,
+    public val llmMode: Property<String>,
+    public val batchSourceDir: Property<String>,
+    public val batchOutputDir: Property<String>,
+    public val batchExcludePaths: Property<String>,
+    public val tableValidation: TableValidationConfig,
+    public val plantUmlValidation: PlantUmlValidationConfig,
 )

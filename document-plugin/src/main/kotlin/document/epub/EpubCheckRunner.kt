@@ -11,11 +11,11 @@ import java.io.File
  * stateless: it must be reusable across calls (Ink Economy Law — a pure
  * deterministic function of the file).
  */
-fun interface EpubCheckRunner {
+public fun interface EpubCheckRunner {
     /**
      * Validates [file] (an EPUB binary) and returns the [EpubValidationResult].
      * Implementations must not throw for a non-conforming file — a failed
      * validation is an [EpubValidationResult.Invalid], not an exception.
      */
-    fun validate(file: File): EpubValidationResult
+    public fun validate(file: File): EpubValidationResult
 }

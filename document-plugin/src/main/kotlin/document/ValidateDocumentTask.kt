@@ -51,22 +51,22 @@ import java.io.File
  * the severity branches are side-effect-bearing.
  */
 @DisableCachingByDefault(because = "Composite validation severity branches are side-effect-bearing (fail-fast vs report)")
-abstract class ValidateDocumentTask : DefaultTask() {
+public abstract class ValidateDocumentTask : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
-    abstract val sourceFile: RegularFileProperty
+    public abstract val sourceFile: RegularFileProperty
 
     @get:Input
-    abstract val includeGuard: Property<IncludeGuardMode>
+    public abstract val includeGuard: Property<IncludeGuardMode>
 
     @get:Input
-    abstract val xrefValidation: Property<XrefValidationMode>
+    public abstract val xrefValidation: Property<XrefValidationMode>
 
     @get:Input
-    abstract val safeMode: Property<SafeMode>
+    public abstract val safeMode: Property<SafeMode>
 
     @get:Input
-    abstract val htmlLinkLint: Property<HtmlLinkLintMode>
+    public abstract val htmlLinkLint: Property<HtmlLinkLintMode>
 
     /**
      * Path of the rendered HTML audited by the fourth guard, carried as an [@Input] string
@@ -76,15 +76,15 @@ abstract class ValidateDocumentTask : DefaultTask() {
      */
     @get:Input
     @get:Optional
-    abstract val htmlFilePath: Property<String>
+    public abstract val htmlFilePath: Property<String>
 
     @get:OutputFile
-    abstract val reportFile: RegularFileProperty
+    public abstract val reportFile: RegularFileProperty
 
     private val log = LoggerFactory.getLogger(ValidateDocumentTask::class.java)
 
     @TaskAction
-    fun validate() {
+    public fun validate() {
         val source = sourceFile.get().asFile
         if (!source.exists()) {
             log.warn("{} — source absente : {}", name, source.absolutePath)

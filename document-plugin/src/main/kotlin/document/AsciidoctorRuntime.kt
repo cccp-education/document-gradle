@@ -18,7 +18,7 @@ import java.io.File
  * The factory is a constructor parameter (test seam): tests inject a counting
  * factory to prove reuse without any mutable global state.
  */
-class AsciidoctorRuntime(
+public class AsciidoctorRuntime(
     private val factory: () -> Asciidoctor = { Asciidoctor.Factory.create() },
 ) : AsciidoctorOperations,
     AutoCloseable {

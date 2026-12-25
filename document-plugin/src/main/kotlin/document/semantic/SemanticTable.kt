@@ -11,7 +11,7 @@ package document.semantic
  * [header] row, and the body [rows] as raw cell texts. The domain never sees an
  * AST node.
  */
-data class RawTable(
+public data class RawTable(
     val name: String,
     val header: List<String> = emptyList(),
     val rows: List<List<String>> = emptyList(),
@@ -29,7 +29,7 @@ data class RawTable(
  * deterministic. A missing or whitespace-only cell counts as [blank]
  * (decision D8), which the required-role rule consumes.
  */
-data class SemanticRow(
+public data class SemanticRow(
     val values: Map<String, String>,
 ) {
     init {
@@ -37,13 +37,13 @@ data class SemanticRow(
     }
 
     /** The value projected for [role], or `null` when the role is absent. */
-    operator fun get(role: String): String? = values[role]
+    public operator fun get(role: String): String? = values[role]
 
     /** The declared role keys, in schema order. */
     val roles: List<String> get() = values.keys.toList()
 
     /** `true` when [role] is absent or carries only whitespace. */
-    fun isBlank(role: String): Boolean = values[role]?.isBlank() ?: true
+    public fun isBlank(role: String): Boolean = values[role]?.isBlank() ?: true
 }
 
 /**
@@ -54,7 +54,7 @@ data class SemanticRow(
  * (STRICT/LENIENT/OFF) is applied by the task layer (US-4), symmetrically to
  * `document.xref` / `document.validation`.
  */
-data class SemanticFinding(
+public data class SemanticFinding(
     val rowIndex: Int,
     val role: String,
     val message: String,
@@ -68,13 +68,13 @@ data class SemanticFinding(
  * [projection] is a pure deterministic function of its inputs — no I/O, no
  * Gradle, no AsciidoctorJ — so it is fully unit-testable in isolation.
  */
-data class SemanticTable(
+public data class SemanticTable(
     val name: String,
     val raw: RawTable,
     val records: List<SemanticRow>,
     val findings: List<SemanticFinding>,
 ) {
-    companion object {
+    public companion object {
         /**
          * Projects [raw] onto the injected [schema] :
          * - each schema column is resolved by its zero-based `index` (falling
@@ -86,7 +86,7 @@ data class SemanticTable(
          * - a `required` role with a blank cell yields a finding, ordered by row
          *   then schema column order.
          */
-        fun projection(
+        public fun projection(
             raw: RawTable,
             schema: SemanticTableSchema,
         ): SemanticTable {

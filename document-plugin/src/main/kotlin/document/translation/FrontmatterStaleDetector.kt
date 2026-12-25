@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: Apache-2.0
 package document.translation
 
-data class FrontmatterStaleReport(
+public data class FrontmatterStaleReport(
     val stale: Boolean,
     val staleKeys: Set<String>,
 )
 
-object FrontmatterStaleDetector {
+public object FrontmatterStaleDetector {
     private const val TITLE_KEY = "title"
     private val TRANSLATABLE_JBAKE_KEYS = setOf("summary", "description")
     private val TRANSLATABLE_ASCIIDOC_KEYS = setOf("summary", "description")
 
-    fun detect(
+    public fun detect(
         source: PivotFrontmatter,
         target: PivotFrontmatter,
     ): FrontmatterStaleReport {

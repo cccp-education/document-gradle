@@ -7,12 +7,12 @@ import document.translation.PivotInline
 import document.translation.TextTranslatableClassifier
 import document.translation.fold
 
-data class Content(
+public data class Content(
     val pivot: PivotArticle,
 ) {
-    fun blocs(): List<PivotBlock> = pivot.blocks
+    public fun blocs(): List<PivotBlock> = pivot.blocks
 
-    fun inlineTexts(): List<PivotInline> = pivot.blocks.flatMap { inlineOf(it) }
+    public fun inlineTexts(): List<PivotInline> = pivot.blocks.flatMap { inlineOf(it) }
 
     private fun inlineOf(block: PivotBlock): List<PivotInline> =
         block.fold(
@@ -27,7 +27,7 @@ data class Content(
             hr = { emptyList() },
         )
 
-    fun translatableSegments(): List<PivotInline> = inlineTexts().filter { it.translatable && TextTranslatableClassifier.isTranslatable(it.textValue()) }
+    public fun translatableSegments(): List<PivotInline> = inlineTexts().filter { it.translatable && TextTranslatableClassifier.isTranslatable(it.textValue()) }
 }
 
 private fun PivotInline.textValue(): String =

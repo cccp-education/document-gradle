@@ -5,14 +5,14 @@ import document.translation.PivotBlock
 import document.translation.PivotInline
 import java.security.MessageDigest
 
-enum class BlockTranslationStatus { TRANSLATED, PENDING }
+public enum class BlockTranslationStatus { TRANSLATED, PENDING }
 
-data class BlockChecksumEntry(
+public data class BlockChecksumEntry(
     val hash: String,
     val status: BlockTranslationStatus,
 ) {
-    companion object {
-        fun parse(raw: String): BlockChecksumEntry {
+    public companion object {
+        public fun parse(raw: String): BlockChecksumEntry {
             val parts = raw.split(":", limit = 2)
             val hash = parts[0]
             val status =
@@ -29,18 +29,18 @@ data class BlockChecksumEntry(
         }
     }
 
-    fun serialize(): String = "$hash:$status"
+    public fun serialize(): String = "$hash:$status"
 }
 
-object BlockChecksum {
-    fun sha256(block: PivotBlock): String {
+public object BlockChecksum {
+    public fun sha256(block: PivotBlock): String {
         val payload = serialize(block)
         val digest = MessageDigest.getInstance("SHA-256")
         val hash = digest.digest(payload.toByteArray())
         return hash.joinToString("") { "%02x".format(it) }
     }
 
-    fun computeForBlocks(blocks: List<PivotBlock>): Map<String, String> {
+    public fun computeForBlocks(blocks: List<PivotBlock>): Map<String, String> {
         val result = LinkedHashMap<String, String>()
         blocks.forEachIndexed { index, block ->
             if (isChecksumRelevant(block)) {
@@ -60,7 +60,7 @@ object BlockChecksum {
      * Pure: the translator reports the offending top-level block indices, this
      * maps them to `PENDING`; every other current block is `TRANSLATED`.
      */
-    fun resolveStatuses(
+    public fun resolveStatuses(
         currentHashes: Map<String, String>,
         failedBlockKeys: Set<String>,
     ): Map<String, BlockChecksumEntry> =

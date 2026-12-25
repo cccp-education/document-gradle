@@ -4,7 +4,7 @@ package document.translation.plan
 import contracts.i18n.LanguageCatalog
 import contracts.plantuml.PlantUmlStrategy
 
-data class SiteTranslationPlan(
+public data class SiteTranslationPlan(
     val siteName: String,
     val sourceLanguage: String,
     val targetLanguages: Set<String>,
@@ -33,13 +33,13 @@ data class SiteTranslationPlan(
         }
     }
 
-    fun rtlTargets(): Set<String> = targetLanguages.filter { LanguageCatalog.findByCode(it)?.rtl == true }.toSet()
+    public fun rtlTargets(): Set<String> = targetLanguages.filter { LanguageCatalog.findByCode(it)?.rtl == true }.toSet()
 
-    fun ltrTargets(): Set<String> = targetLanguages - rtlTargets()
+    public fun ltrTargets(): Set<String> = targetLanguages - rtlTargets()
 
-    fun missingLanguages(existing: Set<String>): Set<String> = targetLanguages - existing
+    public fun missingLanguages(existing: Set<String>): Set<String> = targetLanguages - existing
 
-    fun isComplete(existing: Set<String>): Boolean = missingLanguages(existing).isEmpty()
+    public fun isComplete(existing: Set<String>): Boolean = missingLanguages(existing).isEmpty()
 
-    fun withTargetLanguages(newTargets: Set<String>): SiteTranslationPlan = copy(targetLanguages = newTargets)
+    public fun withTargetLanguages(newTargets: Set<String>): SiteTranslationPlan = copy(targetLanguages = newTargets)
 }

@@ -15,9 +15,9 @@ import java.security.MessageDigest
  * This file is pure domain: no LLM, no Gradle, no I/O. The LLM adapter lives in
  * the orchestrator and only implements [ParseRepairPort].
  */
-enum class RepairOperation { INSERT, REPLACE, DELETE }
+public enum class RepairOperation { INSERT, REPLACE, DELETE }
 
-data class RepairEdit(
+public data class RepairEdit(
     /** 1-based line in the source document. */
     val line: Int,
     val operation: RepairOperation,
@@ -25,46 +25,46 @@ data class RepairEdit(
     val replacement: String,
 )
 
-sealed interface ParseRepairResult {
-    data class Patch(
+public sealed interface ParseRepairResult {
+    public data class Patch(
         val edits: List<RepairEdit>,
     ) : ParseRepairResult
 
-    data object NoRepair : ParseRepairResult
+    public data object NoRepair : ParseRepairResult
 
-    data class Failure(
+    public data class Failure(
         val reason: String,
     ) : ParseRepairResult
 }
 
 /** The LLM seam: it proposes a patch for a set of diagnostics, never the tree. */
-fun interface ParseRepairPort {
-    fun propose(
+public fun interface ParseRepairPort {
+    public fun propose(
         source: String,
         diagnostics: List<ParseDiagnostic>,
     ): ParseRepairResult
 }
 
-sealed interface ParseRepairOutcome {
-    data class Parsed(
+public sealed interface ParseRepairOutcome {
+    public data class Parsed(
         val article: PivotArticle,
         val diagnostics: List<ParseDiagnostic>,
         val repaired: Boolean,
     ) : ParseRepairOutcome
 
-    data class Failed(
+    public data class Failed(
         val diagnostics: List<ParseDiagnostic>,
         val reason: String,
     ) : ParseRepairOutcome
 }
 
-sealed interface RepairValidation {
-    data class Valid(
+public sealed interface RepairValidation {
+    public data class Valid(
         val repairedSource: String,
         val outcome: ParseOutcome.Parsed,
     ) : RepairValidation
 
-    data class Invalid(
+    public data class Invalid(
         val reason: String,
     ) : RepairValidation
 }
@@ -75,10 +75,10 @@ sealed interface RepairValidation {
  * bounded count), (3) make `parseStrict` succeed, and (4) keep the renderer →
  * parser block signature stable.
  */
-object ParseRepairValidator {
+public object ParseRepairValidator {
     private const val MAX_EDITS = 10
 
-    fun validate(
+    public fun validate(
         source: String,
         edits: List<RepairEdit>,
         parser: AsciiDocParser = AsciiDocParser(),
@@ -125,17 +125,17 @@ object ParseRepairValidator {
         return RepairValidation.Valid(repairedSource, strict)
     }
 
-    fun signatureKey(source: String): String {
+    public fun signatureKey(source: String): String {
         val digest = MessageDigest.getInstance("SHA-256").digest(source.toByteArray(Charsets.UTF_8))
         return digest.joinToString("") { "%02x".format(it) }
     }
 }
 
 /** In-memory cache of the assistant proposal, keyed by source hash + diagnostics. */
-class ParseRepairCache {
+public class ParseRepairCache {
     private val entries = mutableMapOf<String, ParseRepairResult>()
 
-    fun key(
+    public fun key(
         source: String,
         diagnostics: List<ParseDiagnostic>,
     ): String {
@@ -143,12 +143,12 @@ class ParseRepairCache {
         return ParseRepairValidator.signatureKey(source) + ":" + ParseRepairValidator.signatureKey(shape)
     }
 
-    fun getOrPropose(
+    public fun getOrPropose(
         key: String,
         propose: () -> ParseRepairResult,
     ): ParseRepairResult = entries.getOrPut(key) { propose() }
 
-    fun size(): Int = entries.size
+    public fun size(): Int = entries.size
 }
 
 /**
@@ -157,12 +157,12 @@ class ParseRepairCache {
  * `repaired = true`; anything else is [ParseRepairOutcome.Failed] carrying the
  * original diagnostics. No translation happens here.
  */
-class ParseRepairPipeline(
+public class ParseRepairPipeline(
     private val port: ParseRepairPort,
     private val parser: AsciiDocParser = AsciiDocParser(),
     private val cache: ParseRepairCache = ParseRepairCache(),
 ) {
-    fun repair(source: String): ParseRepairOutcome =
+    public fun repair(source: String): ParseRepairOutcome =
         when (val strict = parser.parseStrict(source)) {
             is ParseOutcome.Parsed -> ParseRepairOutcome.Parsed(strict.article, strict.diagnostics, repaired = false)
             is ParseOutcome.Failed -> {

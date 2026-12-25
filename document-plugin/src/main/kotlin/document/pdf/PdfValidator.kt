@@ -12,11 +12,11 @@ import java.io.File
  * stateless: it must be reusable across calls (Ink Economy Law — a pure
  * deterministic function of the file).
  */
-fun interface PdfValidator {
+public fun interface PdfValidator {
     /**
      * Validates [file] (a PDF binary) and returns the [PdfValidationResult].
      * Implementations must not throw for a non-conforming file — a failed
      * validation is a [PdfValidationResult.Invalid], not an exception.
      */
-    fun validate(file: File): PdfValidationResult
+    public fun validate(file: File): PdfValidationResult
 }

@@ -36,7 +36,7 @@ import java.io.File
  * only side-effect-bearing branch.
  */
 @DisableCachingByDefault(because = "EPUB validation severity branches are side-effect-bearing (fail-fast vs report)")
-abstract class ValidateDocumentEpubTask : DefaultTask() {
+public abstract class ValidateDocumentEpubTask : DefaultTask() {
     /**
      * Path of the EPUB artifact audited by this guard, carried as an [@Input]
      * string (NOT an [@InputFile]) — the exact [ValidateDocumentTask.htmlFilePath]
@@ -47,18 +47,18 @@ abstract class ValidateDocumentEpubTask : DefaultTask() {
      */
     @get:Input
     @get:Optional
-    abstract val epubFile: Property<String>
+    public abstract val epubFile: Property<String>
 
     @get:Input
-    abstract val epubCheck: Property<EpubValidationMode>
+    public abstract val epubCheck: Property<EpubValidationMode>
 
     @get:OutputFile
-    abstract val reportFile: RegularFileProperty
+    public abstract val reportFile: RegularFileProperty
 
     private val log = LoggerFactory.getLogger(ValidateDocumentEpubTask::class.java)
 
     @TaskAction
-    fun validate() {
+    public fun validate() {
         val mode = epubCheck.get()
         if (mode == EpubValidationMode.OFF) {
             log.info("{} — epub validation disabled (OFF), skipping", name)

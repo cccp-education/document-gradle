@@ -23,12 +23,12 @@ import java.io.File
  * sets `maxParallelUsages` to 1) because a JRuby AsciidoctorJ instance is not
  * safe to share across concurrent threads.
  */
-abstract class AsciidoctorBuildService :
+public abstract class AsciidoctorBuildService :
     BuildService<AsciidoctorBuildService.Params>,
     AsciidoctorOperations,
     AutoCloseable {
     /** Marker parameters — the runtime lives in the service instance. */
-    interface Params : BuildServiceParameters
+    public interface Params : BuildServiceParameters
 
     private val lock = Any()
 
@@ -60,8 +60,8 @@ abstract class AsciidoctorBuildService :
         }
     }
 
-    companion object {
+    public companion object {
         /** Canonical shared-services name of the document Asciidoctor runtime. */
-        const val SERVICE_NAME: String = "documentAsciidoctor"
+        public const val SERVICE_NAME: String = "documentAsciidoctor"
     }
 }

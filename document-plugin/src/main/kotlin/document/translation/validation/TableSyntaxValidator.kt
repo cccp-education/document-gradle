@@ -4,10 +4,10 @@ package document.translation.validation
 import document.translation.Table
 import org.slf4j.LoggerFactory
 
-object TableSyntaxValidator {
+public object TableSyntaxValidator {
     private val log = LoggerFactory.getLogger(TableSyntaxValidator::class.java)
 
-    fun validate(
+    public fun validate(
         table: Table,
         articleTitle: String = "",
         tableIndex: Int = 0,

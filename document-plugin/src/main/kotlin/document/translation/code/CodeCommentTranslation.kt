@@ -13,12 +13,12 @@ package document.translation.code
  *
  * Pure domain: no LLM, no Gradle, no I/O.
  */
-object CodeCommentSanitizer {
+public object CodeCommentSanitizer {
     private val lineBreaks = Regex("\\R+")
     private const val BLOCK_END = "*/"
     private const val SAFE_BLOCK_END = "* /"
 
-    fun sanitize(
+    public fun sanitize(
         kind: CommentKind,
         text: String,
     ): String =
@@ -36,7 +36,7 @@ object CodeCommentSanitizer {
      * original comment text (the span of a block comment includes the spaces and
      * newline inside the markers). A blank answer keeps the source.
      */
-    fun forReinjection(
+    public fun forReinjection(
         original: String,
         translation: String,
         kind: CommentKind,
@@ -59,8 +59,8 @@ object CodeCommentSanitizer {
  * reinjector (or a custom one injected for tests) cannot silently corrupt the
  * code without failing this check.
  */
-object CodeReinjectionIntegrity {
-    fun requireCodePreserved(
+public object CodeReinjectionIntegrity {
+    public fun requireCodePreserved(
         raw: String,
         translated: String,
         comments: List<CodeComment>,

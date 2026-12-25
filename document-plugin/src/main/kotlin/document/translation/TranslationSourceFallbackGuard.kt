@@ -7,7 +7,7 @@ package document.translation
  * [blockIndices] index the **source** top-level blocks (the same keys used by
  * `BlockChecksum`), so a caller can store exactly those blocks `PENDING`.
  */
-data class SourceFallbackReport(
+public data class SourceFallbackReport(
     val violations: List<String>,
     val frontmatterViolations: List<String>,
     val blockIndices: Set<Int>,
@@ -21,8 +21,8 @@ data class SourceFallbackReport(
     val isEmpty: Boolean get() = violations.isEmpty()
     val blockKeys: Set<String> get() = blockIndices.map(Int::toString).toSet()
 
-    companion object {
-        val NONE = SourceFallbackReport(emptyList(), emptyList(), emptySet(), false)
+    public companion object {
+        public val NONE: SourceFallbackReport = SourceFallbackReport(emptyList(), emptyList(), emptySet(), false)
     }
 }
 
@@ -44,7 +44,7 @@ data class SourceFallbackReport(
  * (DOC-SOURCE-FALLBACK follow-up). Single brand tokens, code, numbers and
  * PlantUML trees without a translatable surface are never flagged.
  */
-object TranslationSourceFallbackGuard {
+public object TranslationSourceFallbackGuard {
     private const val FRENCH = "fr"
 
     /**
@@ -145,7 +145,7 @@ object TranslationSourceFallbackGuard {
      * Strict guard: any source fallback is fatal. Used for the **delta** of an
      * already validated variant — writing the source over it would lose content.
      */
-    fun requireNoSourceFallback(
+    public fun requireNoSourceFallback(
         sourceArticle: PivotArticle,
         renderedContent: String,
         sourceLanguage: String,
@@ -172,7 +172,7 @@ object TranslationSourceFallbackGuard {
      *
      * @return the source block keys (as `BlockChecksum` keys) to store PENDING.
      */
-    fun requireNoSourceFallbackOnRebuild(
+    public fun requireNoSourceFallbackOnRebuild(
         sourceArticle: PivotArticle,
         renderedContent: String,
         sourceLanguage: String,
@@ -188,7 +188,7 @@ object TranslationSourceFallbackGuard {
         return report.blockKeys
     }
 
-    fun detect(
+    public fun detect(
         sourceArticle: PivotArticle,
         renderedContent: String,
         sourceLanguage: String,

@@ -31,7 +31,7 @@ import java.io.File
  * The version is resolved from [ReleaseNotesConfig.version] or auto-detected
  * from the project (VERSION file / gradle.properties).
  */
-class GitReleaseNotesGenerator private constructor(
+public class GitReleaseNotesGenerator private constructor(
     private val projectDir: File,
     override val parser: GitLogParser,
     override val renderer: ReleaseNotesRenderer,
@@ -39,7 +39,7 @@ class GitReleaseNotesGenerator private constructor(
     private val llmProvider: DocumentLlmProvider? = null,
 ) : ReleaseNotesGenerator {
     /** DOC-8.1 constructor — default AsciiDoc renderer (backward compatible). */
-    constructor(projectDir: File, parser: GitLogParser) : this(
+    public constructor(projectDir: File, parser: GitLogParser) : this(
         projectDir = projectDir,
         parser = parser,
         renderer = AsciidocReleaseNotesRenderer(),
@@ -47,7 +47,7 @@ class GitReleaseNotesGenerator private constructor(
     )
 
     /** DOC-8.1 constructor — explicit renderer injection (custom/escape hatch). */
-    constructor(projectDir: File, parser: GitLogParser, renderer: ReleaseNotesRenderer) : this(
+    public constructor(projectDir: File, parser: GitLogParser, renderer: ReleaseNotesRenderer) : this(
         projectDir = projectDir,
         parser = parser,
         renderer = renderer,
@@ -91,13 +91,13 @@ class GitReleaseNotesGenerator private constructor(
             else -> "adoc"
         }
 
-    companion object {
+    public companion object {
         /**
          * DOC-8.2 — Builds a config-driven generator : the renderer is selected
          * at [generate] time from [ReleaseNotesConfig.rendererType]. Use this
          * factory when the DSL/task must honour `rendererType`.
          */
-        fun configDriven(
+        public fun configDriven(
             projectDir: File,
             parser: GitLogParser,
         ): GitReleaseNotesGenerator =
@@ -114,7 +114,7 @@ class GitReleaseNotesGenerator private constructor(
          * `ollama-asciidoc` renderer type. The provider is only invoked if
          * [ReleaseNotesConfig.rendererType] equals `"ollama-asciidoc"`.
          */
-        fun configDrivenWithLlm(
+        public fun configDrivenWithLlm(
             projectDir: File,
             parser: GitLogParser,
             llmProvider: DocumentLlmProvider,

@@ -25,9 +25,9 @@ import java.util.zip.ZipOutputStream
  * rewritten, and a rewritten EPUB carries no duplicate metadata. The zip layout
  * is preserved (`mimetype` first, stored uncompressed — EPUB container rule).
  */
-object EpubAccessibilityEnhancer {
+public object EpubAccessibilityEnhancer {
     /** The outcome of one enhancement pass. */
-    data class Outcome(
+    public data class Outcome(
         val changed: Boolean,
         val changedEntries: List<String> = emptyList(),
     )
@@ -59,7 +59,7 @@ object EpubAccessibilityEnhancer {
      *
      * @return whether the file changed and which entries were rewritten
      */
-    fun enhance(
+    public fun enhance(
         epub: File,
         language: String? = null,
     ): Outcome {

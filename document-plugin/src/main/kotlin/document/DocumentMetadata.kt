@@ -37,7 +37,7 @@ import java.time.Instant
  *           (`table-semantics.json`, DOC-SEMANTIC-TABLE D10, nullable — present
  *           only when `collectTableSemantics` ran, backward-compatible NON_NULL)
  */
-data class DocumentMetadata(
+public data class DocumentMetadata(
     val source: String,
     val type: String,
     val sessions: Int,
@@ -50,7 +50,7 @@ data class DocumentMetadata(
     val validationStatus: String? = null,
     val tableSemanticsPath: String? = null,
 ) {
-    companion object {
+    public companion object {
         private val mapper: ObjectMapper =
             ObjectMapper()
                 .enable(SerializationFeature.INDENT_OUTPUT)
@@ -63,7 +63,7 @@ data class DocumentMetadata(
          * @param metadata the metadata to persist
          * @return the created [File] handle
          */
-        fun writeTo(
+        public fun writeTo(
             dir: File,
             metadata: DocumentMetadata,
         ): File {
@@ -88,7 +88,7 @@ data class DocumentMetadata(
          * @param tableSemanticsPath path of the semantic-lifting artifact (DOC-SEMANTIC-TABLE, default: null)
          * @return a new [DocumentMetadata] with source set to "new-orleans"
          */
-        fun forNewOrleans(
+        public fun forNewOrleans(
             type: String = "retrieve",
             model: String = "onnx-local",
             sessions: Int = 0,

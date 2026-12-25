@@ -44,73 +44,73 @@ import java.io.File
  * conflict), populated by a provider that mirrors the resolved plan exactly.
  */
 @DisableCachingByDefault(because = "Conversion idempotence is applicative — source hash is stored in generated file metadata")
-abstract class PublishBookAllLanguagesTask : DefaultTask() {
+public abstract class PublishBookAllLanguagesTask : DefaultTask() {
     @get:Input
     @get:Optional
-    abstract val sourceLanguage: Property<String>
+    public abstract val sourceLanguage: Property<String>
 
     /** DOC-BOOK-MULTILANG — expand the plan to the whole catalog minus the source. */
     @get:Input
-    abstract val translateToAll: Property<Boolean>
+    public abstract val translateToAll: Property<Boolean>
 
     /** DOC-BOOK-MULTILANG — explicit target-language subset (takes precedence). */
     @get:Input
-    abstract val targetLanguages: ListProperty<String>
+    public abstract val targetLanguages: ListProperty<String>
 
     /** DOC-BOOK-PUBLISH — the requested output formats (lowercase names). */
     @get:Input
-    abstract val publishFormats: ListProperty<String>
+    public abstract val publishFormats: ListProperty<String>
 
     /** DOC-BOOK-PUBLISH — base name shared by the source and output books (default `book`). */
     @get:Input
-    abstract val outputFileName: Property<String>
+    public abstract val outputFileName: Property<String>
 
     /**
      * DOC-BOOK-PUBLISH (US-5) — also publish the assembled *source* book
      * (`book.adoc`), not only the translated books. Off by default (decision D8).
      */
     @get:Input
-    abstract val includeSource: Property<Boolean>
+    public abstract val includeSource: Property<Boolean>
 
     /** DOC-BOOK-PUBLISH — do not overwrite an already published book. */
     @get:Input
-    abstract val skipExisting: Property<Boolean>
+    public abstract val skipExisting: Property<Boolean>
 
     /** AsciidoctorJ safe-mode guard applied to every conversion (DOC-CR3-2). */
     @get:Input
-    abstract val safeMode: Property<SafeMode>
+    public abstract val safeMode: Property<SafeMode>
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
     @get:Optional
-    abstract val pdfThemeFile: RegularFileProperty
+    public abstract val pdfThemeFile: RegularFileProperty
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
     @get:Optional
-    abstract val htmlStylesheetFile: RegularFileProperty
+    public abstract val htmlStylesheetFile: RegularFileProperty
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
     @get:Optional
-    abstract val epubStylesheetFile: RegularFileProperty
+    public abstract val epubStylesheetFile: RegularFileProperty
 
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
     @get:Optional
-    abstract val logoFile: RegularFileProperty
+    public abstract val logoFile: RegularFileProperty
 
     /** The directory the translated books live in and the outputs are written to. */
     @get:Internal
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     /** DOC-BOOK-PUBLISH — the resolved published books (one per language × format). */
     @get:OutputFiles
-    abstract val outputFiles: ConfigurableFileCollection
+    public abstract val outputFiles: ConfigurableFileCollection
 
     /** Gradle-managed AsciidoctorJ runtime (DOC-PRO-ARCH P1-3). */
     @get:ServiceReference(AsciidoctorBuildService.SERVICE_NAME)
-    abstract val asciidoctorService: Property<AsciidoctorBuildService>
+    public abstract val asciidoctorService: Property<AsciidoctorBuildService>
 
     init {
         group = "document"
@@ -136,7 +136,7 @@ abstract class PublishBookAllLanguagesTask : DefaultTask() {
             )
 
     @TaskAction
-    fun publishBookAllLanguages() {
+    public fun publishBookAllLanguages() {
         val logger = LoggerFactory.getLogger(PublishBookAllLanguagesTask::class.java)
         val source = sourceLanguage.getOrElse("fr")
         val baseName = outputFileName.getOrElse("book")

@@ -16,10 +16,10 @@ import contracts.pipeline.ConventionalCommit
  *
  * Non-conventional lines return null (filtered out by [parseLines]).
  */
-class ConventionalCommitParser {
+public class ConventionalCommitParser {
     private val regex = Regex("^(feat|fix|chore|perf|refactor|docs|test|ci|build|style)(?:\\(([^)]+)\\))?!?: (.+)$")
 
-    fun parseSubject(
+    public fun parseSubject(
         subject: String,
         hash: String,
         date: String,
@@ -32,7 +32,7 @@ class ConventionalCommitParser {
         return ConventionalCommit(type = type, scope = scope, message = message, hash = hash, date = date)
     }
 
-    fun parseLines(
+    public fun parseLines(
         subjects: List<String>,
         hashes: List<String>,
         dates: List<String>,

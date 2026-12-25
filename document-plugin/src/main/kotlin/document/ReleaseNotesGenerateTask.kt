@@ -27,26 +27,26 @@ import org.gradle.work.DisableCachingByDefault
  * The project directory is the working directory of the git commands.
  */
 @DisableCachingByDefault(because = "Git log is non-deterministic across runs")
-abstract class ReleaseNotesGenerateTask : DefaultTask() {
+public abstract class ReleaseNotesGenerateTask : DefaultTask() {
     @get:Input
     @get:Optional
-    abstract val fromTag: Property<String>
+    public abstract val fromTag: Property<String>
 
     @get:Input
-    abstract val toTag: Property<String>
+    public abstract val toTag: Property<String>
 
     @get:Input
     @get:Optional
-    abstract val version: Property<String>
+    public abstract val version: Property<String>
 
     @get:Input
-    abstract val includeDownloads: Property<Boolean>
+    public abstract val includeDownloads: Property<Boolean>
 
     @get:Input
-    abstract val rendererType: Property<String>
+    public abstract val rendererType: Property<String>
 
     @get:Input
-    abstract val categories: MapProperty<String, String>
+    public abstract val categories: MapProperty<String, String>
 
     /**
      * DOC-8.4 — LLM mode for the `ollama-asciidoc` rendererType.
@@ -54,10 +54,10 @@ abstract class ReleaseNotesGenerateTask : DefaultTask() {
      * Ignored when [rendererType] is not `"ollama-asciidoc"`.
      */
     @get:Input
-    abstract val llmMode: Property<String>
+    public abstract val llmMode: Property<String>
 
     @get:OutputDirectory
-    abstract val outputDir: DirectoryProperty
+    public abstract val outputDir: DirectoryProperty
 
     init {
         group = "document"
@@ -65,7 +65,7 @@ abstract class ReleaseNotesGenerateTask : DefaultTask() {
     }
 
     @TaskAction
-    fun generate() {
+    public fun generate() {
         val projectDir = project.projectDir
         val parser = CliGitLogParser(projectDir)
         val resolvedRendererType = rendererType.getOrElse("asciidoc")

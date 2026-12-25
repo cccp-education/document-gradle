@@ -6,23 +6,23 @@ import com.fasterxml.jackson.databind.ObjectMapper
 import com.fasterxml.jackson.databind.SerializationFeature
 
 @JsonInclude(JsonInclude.Include.NON_NULL)
-data class TableValidationReportEntry(
+public data class TableValidationReportEntry(
     val article: String,
     val tableIndex: Int,
     val status: String,
     val reason: String? = null,
 )
 
-data class TableValidationReport(
+public data class TableValidationReport(
     val entries: List<TableValidationReportEntry>,
 ) {
-    fun toJson(): String {
+    public fun toJson(): String {
         val mapper = ObjectMapper().enable(SerializationFeature.INDENT_OUTPUT)
         return mapper.writeValueAsString(this)
     }
 
-    companion object {
-        fun fromResults(results: List<TableValidationResult.Invalid>): TableValidationReport {
+    public companion object {
+        public fun fromResults(results: List<TableValidationResult.Invalid>): TableValidationReport {
             val entries =
                 results.map { r ->
                     TableValidationReportEntry(
@@ -35,6 +35,6 @@ data class TableValidationReport(
             return TableValidationReport(entries)
         }
 
-        fun empty(): TableValidationReport = TableValidationReport(emptyList())
+        public fun empty(): TableValidationReport = TableValidationReport(emptyList())
     }
 }

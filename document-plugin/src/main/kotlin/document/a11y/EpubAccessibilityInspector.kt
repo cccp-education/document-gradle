@@ -16,9 +16,9 @@ import java.util.zip.ZipFile
  * A malformed or unreadable archive is a declared `WARNING`, never a crash: the
  * producer reports its limits, the consumer aggregates them.
  */
-object EpubAccessibilityInspector {
+public object EpubAccessibilityInspector {
     /** Findings for one EPUB file. */
-    fun inspect(
+    public fun inspect(
         epub: File,
         location: String,
     ): List<DocumentA11yFinding> {

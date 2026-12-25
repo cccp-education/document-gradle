@@ -9,7 +9,7 @@ package document.security
  * @param target the include target path as written (quotes stripped)
  * @param line 1-based line number of the directive in the source
  */
-data class IncludeDirective(
+public data class IncludeDirective(
     val raw: String,
     val target: String,
     val line: Int,

@@ -4,16 +4,16 @@ package document.translation.validation
 import contracts.plantuml.SyntaxValidationResult
 import plantuml.service.PlantumlService
 
-interface PlantUmlSyntaxValidator {
-    fun validate(
+public interface PlantUmlSyntaxValidator {
+    public fun validate(
         plantumlCode: String,
         articleTitle: String = "",
         blockIndex: Int = 0,
         strategy: String = "",
     ): PlantUmlValidationResult
 
-    companion object {
-        fun create(): PlantUmlSyntaxValidator = PlantumlServiceSyntaxValidator()
+    public companion object {
+        public fun create(): PlantUmlSyntaxValidator = PlantumlServiceSyntaxValidator()
     }
 }
 

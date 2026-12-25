@@ -16,21 +16,21 @@ import org.gradle.work.DisableCachingByDefault
 import org.slf4j.LoggerFactory
 
 @DisableCachingByDefault(because = "Template output depends on variable values which may change between builds")
-abstract class ApplyDocumentTemplateTask : DefaultTask() {
+public abstract class ApplyDocumentTemplateTask : DefaultTask() {
     @get:InputFile
     @get:PathSensitive(PathSensitivity.NONE)
-    abstract val templateFile: RegularFileProperty
+    public abstract val templateFile: RegularFileProperty
 
     @get:Input
     @get:Optional
-    abstract val variables: MapProperty<String, String>
+    public abstract val variables: MapProperty<String, String>
 
     @get:Input
     @get:Optional
-    abstract val failOnMissingVariable: Property<Boolean>
+    public abstract val failOnMissingVariable: Property<Boolean>
 
     @get:OutputFile
-    abstract val outputFile: RegularFileProperty
+    public abstract val outputFile: RegularFileProperty
 
     init {
         group = "document"
@@ -39,7 +39,7 @@ abstract class ApplyDocumentTemplateTask : DefaultTask() {
     }
 
     @TaskAction
-    fun applyTemplate() {
+    public fun applyTemplate() {
         val logger = LoggerFactory.getLogger(ApplyDocumentTemplateTask::class.java)
         val template = templateFile.get().asFile
         val output = outputFile.get().asFile

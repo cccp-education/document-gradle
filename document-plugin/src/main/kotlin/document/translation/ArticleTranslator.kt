@@ -8,8 +8,8 @@ package document.translation
  *  - [DocumentTranslator]  : leaf-by-leaf (one LLM call per translatable fragment)
  *  - [TreeTranslationAdapter] : whole-article tree (one LLM call per document, YAML round-trip)
  */
-interface ArticleTranslator {
-    fun translate(
+public interface ArticleTranslator {
+    public fun translate(
         asciidoc: String,
         sourceLanguage: String,
         targetLanguage: String,
@@ -27,8 +27,8 @@ interface ArticleTranslator {
  * implement it (it produces no per-block diagnostics), so its callers keep the
  * plain [ArticleTranslator] contract.
  */
-interface TracedArticleTranslator : ArticleTranslator {
-    fun translateOutcome(
+public interface TracedArticleTranslator : ArticleTranslator {
+    public fun translateOutcome(
         asciidoc: String,
         sourceLanguage: String,
         targetLanguage: String,

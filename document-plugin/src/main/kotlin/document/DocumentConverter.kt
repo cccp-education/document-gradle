@@ -25,7 +25,7 @@ import java.security.MessageDigest
  * and that the source hash matches the hash stored in the generated file
  * metadata. Never re-convert a valid result.
  */
-object DocumentConverter {
+public object DocumentConverter {
     private const val METADATA_MARKER = "<!-- document-gradle — source hash:"
 
     /**
@@ -47,12 +47,18 @@ object DocumentConverter {
      * @param theme the visual theme to apply (DOC-10, optional)
      * @return the produced HTML5 content
      */
-    fun convertToHtml(
+    @JvmOverloads
+    public fun convertToHtml(
         source: DocumentSource,
         theme: DocumentTheme = DocumentTheme(),
         safeMode: SafeMode = SafeMode.SAFE,
         language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
-    ): String = convertToHtml(source, theme, safeMode, language, standaloneRuntime)
+    ): String = convertToHtml(source, ConversionOptions(theme, safeMode, language))
+
+    public fun convertToHtml(
+        source: DocumentSource,
+        options: ConversionOptions,
+    ): String = convertToHtml(source, options.theme, options.safeMode, options.language, standaloneRuntime)
 
     internal fun convertToHtml(
         source: DocumentSource,
@@ -73,14 +79,23 @@ object DocumentConverter {
      * @param output the PDF output file to write
      * @param theme the visual theme to apply (DOC-10, optional)
      */
-    fun convertToPdf(
+    @JvmOverloads
+    public fun convertToPdf(
         source: DocumentSource,
         output: java.io.File,
         theme: DocumentTheme = DocumentTheme(),
         safeMode: SafeMode = SafeMode.SAFE,
         language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
     ) {
-        convertToPdf(source, output, theme, safeMode, language, standaloneRuntime)
+        convertToPdf(source, output, ConversionOptions(theme, safeMode, language))
+    }
+
+    public fun convertToPdf(
+        source: DocumentSource,
+        output: java.io.File,
+        options: ConversionOptions,
+    ) {
+        convertToPdf(source, output, options.theme, options.safeMode, options.language, standaloneRuntime)
     }
 
     internal fun convertToPdf(
@@ -106,14 +121,23 @@ object DocumentConverter {
      * @param output the EPUB output file to write
      * @param theme the visual theme to apply (DOC-10, optional)
      */
-    fun convertToEpub(
+    @JvmOverloads
+    public fun convertToEpub(
         source: DocumentSource,
         output: java.io.File,
         theme: DocumentTheme = DocumentTheme(),
         safeMode: SafeMode = SafeMode.SAFE,
         language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
     ) {
-        convertToEpub(source, output, theme, safeMode, language, standaloneRuntime)
+        convertToEpub(source, output, ConversionOptions(theme, safeMode, language))
+    }
+
+    public fun convertToEpub(
+        source: DocumentSource,
+        output: java.io.File,
+        options: ConversionOptions,
+    ) {
+        convertToEpub(source, output, options.theme, options.safeMode, options.language, standaloneRuntime)
     }
 
     internal fun convertToEpub(
@@ -135,11 +159,17 @@ object DocumentConverter {
      * @param source the AsciiDoc source file (read-only)
      * @return the produced DocBook 5 content
      */
-    fun convertToDocBook(
+    @JvmOverloads
+    public fun convertToDocBook(
         source: DocumentSource,
         safeMode: SafeMode = SafeMode.SAFE,
         language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
-    ): String = convertToDocBook(source, safeMode, language, standaloneRuntime)
+    ): String = convertToDocBook(source, ConversionOptions(safeMode = safeMode, language = language))
+
+    public fun convertToDocBook(
+        source: DocumentSource,
+        options: ConversionOptions,
+    ): String = convert(source, "docbook5", options.theme, options.safeMode, options.language, standaloneRuntime)
 
     internal fun convertToDocBook(
         source: DocumentSource,
@@ -157,11 +187,17 @@ object DocumentConverter {
      * @param source the AsciiDoc source file (read-only, doctype manpage)
      * @return the produced troff content
      */
-    fun convertToManPage(
+    @JvmOverloads
+    public fun convertToManPage(
         source: DocumentSource,
         safeMode: SafeMode = SafeMode.SAFE,
         language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
-    ): String = convertToManPage(source, safeMode, language, standaloneRuntime)
+    ): String = convertToManPage(source, ConversionOptions(safeMode = safeMode, language = language))
+
+    public fun convertToManPage(
+        source: DocumentSource,
+        options: ConversionOptions,
+    ): String = convert(source, "manpage", options.theme, options.safeMode, options.language, standaloneRuntime)
 
     internal fun convertToManPage(
         source: DocumentSource,
@@ -178,13 +214,20 @@ object DocumentConverter {
      * @param theme the visual theme to apply (DOC-10, optional — ignored for DocBook/ManPage)
      * @return the output file content
      */
-    fun convert(
+    @JvmOverloads
+    public fun convert(
         source: DocumentSource,
         backend: String,
         theme: DocumentTheme = DocumentTheme(),
         safeMode: SafeMode = SafeMode.SAFE,
         language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
-    ): String = convert(source, backend, theme, safeMode, language, standaloneRuntime)
+    ): String = convert(source, backend, ConversionOptions(theme, safeMode, language))
+
+    public fun convert(
+        source: DocumentSource,
+        backend: String,
+        options: ConversionOptions,
+    ): String = convert(source, backend, options.theme, options.safeMode, options.language, standaloneRuntime)
 
     internal fun convert(
         source: DocumentSource,
@@ -221,7 +264,8 @@ object DocumentConverter {
      * @param output the output file to write
      * @param theme the visual theme to apply (DOC-10, optional)
      */
-    fun convertToFile(
+    @JvmOverloads
+    public fun convertToFile(
         source: DocumentSource,
         backend: String,
         output: java.io.File,
@@ -229,7 +273,16 @@ object DocumentConverter {
         safeMode: SafeMode = SafeMode.SAFE,
         language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
     ) {
-        convertToFile(source, backend, output, theme, safeMode, language, standaloneRuntime)
+        convertToFile(source, backend, output, ConversionOptions(theme, safeMode, language))
+    }
+
+    public fun convertToFile(
+        source: DocumentSource,
+        backend: String,
+        output: java.io.File,
+        options: ConversionOptions,
+    ) {
+        convertToFile(source, backend, output, options.theme, options.safeMode, options.language, standaloneRuntime)
     }
 
     internal fun convertToFile(
@@ -362,7 +415,7 @@ object DocumentConverter {
      * @param output the existing output file (or absent)
      * @return true if the file exists and the source hash matches the hash stored in metadata
      */
-    fun shouldSkipConversion(
+    public fun shouldSkipConversion(
         source: DocumentSource,
         output: File,
     ): Boolean {
@@ -379,7 +432,7 @@ object DocumentConverter {
      * Computes the SHA-256 hash of the AsciiDoc source content.
      * Serves as the signature for invalidation (Ink Economy).
      */
-    fun sourceHash(source: DocumentSource): String {
+    public fun sourceHash(source: DocumentSource): String {
         val digest = MessageDigest.getInstance("SHA-256")
         return digest
             .digest(source.readText().toByteArray())
@@ -390,7 +443,7 @@ object DocumentConverter {
      * Builds the metadata header inserted at the top of the output file.
      * Enables invalidation by source hash (Ink Economy).
      */
-    fun buildMetadataHeader(source: DocumentSource): String = "$METADATA_MARKER ${sourceHash(source)} -->\n"
+    public fun buildMetadataHeader(source: DocumentSource): String = "$METADATA_MARKER ${sourceHash(source)} -->\n"
 
     /**
      * Decides whether the conversion of a binary format (PDF, EPUB) must be skipped.
@@ -402,7 +455,7 @@ object DocumentConverter {
      * @param output the existing binary output file (or absent)
      * @return true if the file exists, the sidecar exists and the hash matches
      */
-    fun shouldSkipBinaryConversion(
+    public fun shouldSkipBinaryConversion(
         source: DocumentSource,
         output: java.io.File,
     ): Boolean {
@@ -420,7 +473,7 @@ object DocumentConverter {
      * @param source the AsciiDoc source file
      * @param output the binary output file
      */
-    fun writeBinaryMetadataHeader(
+    public fun writeBinaryMetadataHeader(
         source: DocumentSource,
         output: java.io.File,
     ) {

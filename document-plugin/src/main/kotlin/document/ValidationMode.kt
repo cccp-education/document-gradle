@@ -12,7 +12,7 @@ package document
  * Ink Economy Law: validation is deterministic and side-effect free; the mode
  * only changes how findings are surfaced (log vs build failure).
  */
-enum class ValidationMode {
+public enum class ValidationMode {
     LENIENT,
     STRICT,
 }
