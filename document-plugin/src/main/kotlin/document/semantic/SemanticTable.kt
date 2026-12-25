@@ -80,8 +80,8 @@ data class SemanticTable(
          *   back to the header lookup), then mapped to its `role` ;
          * - a cell absent from a ragged row projects as `""` (never a crash) ;
          * - a column whose header is not found in [raw] projects as `""` ;
-         * - columns of [raw] not declared in [schema] are ignored (Économie
-         *   d'Encre) ;
+         * - columns of [raw] not declared in [schema] are ignored (Ink
+         *   Economy);
          * - a `required` role with a blank cell yields a finding, ordered by row
          *   then schema column order.
          */

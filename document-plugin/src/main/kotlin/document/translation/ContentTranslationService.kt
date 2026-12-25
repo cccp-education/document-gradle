@@ -104,7 +104,7 @@ class ContentTranslationService(
                 }.toList()
 
         log.info(
-            "[translate] Traduction $targetLanguage — ${adocFiles.size} fichiers .adoc dans {} (parallelism={})",
+            "[translate] Translation $targetLanguage — ${adocFiles.size} .adoc files in {} (parallelism={})",
             langDir.name,
             parallelism,
         )
@@ -122,7 +122,7 @@ class ContentTranslationService(
         targetLanguage: String,
     ): ContentTranslationResult {
         log.info(
-            "[translateFiles] Traduction $targetLanguage — ${files.size} fichiers .adoc (parallelism={})",
+            "[translateFiles] Translation $targetLanguage — ${files.size} .adoc files (parallelism={})",
             parallelism,
         )
 
@@ -143,7 +143,7 @@ class ContentTranslationService(
 
         for ((idx, file) in adocFiles.withIndex()) {
             val relPath = file.relativeTo(langDir).path
-            log.info("[translate] [{}] {}/{} Traduction de : {}", targetLanguage, idx + 1, adocFiles.size, relPath)
+            log.info("[translate] [{}] {}/{} Translating: {}", targetLanguage, idx + 1, adocFiles.size, relPath)
             try {
                 translateSingleFile(file, sourceLanguage, targetLanguage)
                 translated.add(relPath)
@@ -151,12 +151,12 @@ class ContentTranslationService(
             } catch (e: Exception) {
                 val msg = "$relPath: ${e.message}"
                 errors.add(msg)
-                log.warn("[translate] [{}] ERREUR : {}", targetLanguage, msg)
+                log.warn("[translate] [{}] ERROR: {}", targetLanguage, msg)
             }
         }
 
         log.info(
-            "[translate] [{}] Terminé — {} traduits, {} erreurs",
+            "[translate] [{}] Done — {} translated, {} errors",
             targetLanguage,
             translated.size,
             errors.size,
@@ -181,7 +181,7 @@ class ContentTranslationService(
                         async(Dispatchers.IO) {
                             semaphore.withPermit {
                                 val relPath = file.relativeTo(langDir).path
-                                log.info("[translate] [{}] {}/{} Traduction de : {}", targetLanguage, idx + 1, adocFiles.size, relPath)
+                                log.info("[translate] [{}] {}/{} Translating: {}", targetLanguage, idx + 1, adocFiles.size, relPath)
                                 try {
                                     translateSingleFile(file, sourceLanguage, targetLanguage)
                                     translated.add(relPath)
@@ -189,7 +189,7 @@ class ContentTranslationService(
                                 } catch (e: Exception) {
                                     val msg = "$relPath: ${e.message}"
                                     errors.add(msg)
-                                    log.warn("[translate] [{}] ERREUR : {}", targetLanguage, msg)
+                                    log.warn("[translate] [{}] ERROR: {}", targetLanguage, msg)
                                 }
                             }
                         }
@@ -197,7 +197,7 @@ class ContentTranslationService(
             }
 
             log.info(
-                "[translate] [{}] Terminé — {} traduits, {} erreurs",
+                "[translate] [{}] Done — {} translated, {} errors",
                 targetLanguage,
                 translated.size,
                 errors.size,

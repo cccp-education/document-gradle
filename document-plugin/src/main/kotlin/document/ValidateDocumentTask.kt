@@ -193,6 +193,6 @@ abstract class ValidateDocumentTask : DefaultTask() {
         if (failed) {
             throw GradleException("document validation failed (STRICT) — see ${reportFile.get().asFile.absolutePath}")
         }
-        log.info("{} — validation terminée (rapport: {})", name, reportFile.get().asFile.absolutePath)
+        log.info("{} — validation done (report: {})", name, reportFile.get().asFile.absolutePath)
     }
 }

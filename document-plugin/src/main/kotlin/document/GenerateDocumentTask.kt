@@ -18,18 +18,18 @@ import org.slf4j.LoggerFactory
 import java.security.MessageDigest
 
 /**
- * Tache `generateDocument` — generation AsciiDoc (DOC-2).
+ * `generateDocument` task — AsciiDoc generation (DOC-2).
  *
- * Deux modes :
- * 1. **Mode IA** (si `prompt` est set) : invoque le graphe koog [DocumentGenerationGraph]
- *    qui orchestre buildPrompt -> callLlm -> validateAsciiDoc. Le LLM (Ollama local,
- *    langchain4j) produit un AsciiDoc structure depuis le prompt. Mode configurable
- *    via `llmMode` ("ollama" production | "fake" tests).
- * 2. **Mode copie** (sinon) : copie la source AsciiDoc vers la sortie (fallback DOC-1).
+ * Two modes:
+ * 1. **AI mode** (when `prompt` is set): invokes the koog graph [DocumentGenerationGraph]
+ *    which orchestrates buildPrompt -> callLlm -> validateAsciiDoc. The LLM (local
+ *    Ollama, langchain4j) produces structured AsciiDoc from the prompt. Mode is
+ *    configurable through `llmMode` ("ollama" production | "fake" tests).
+ * 2. **Copy mode** (otherwise): copies the AsciiDoc source to the output (DOC-1 fallback).
  *
- * Loi de l'Economie d'Encre : si la sortie existe et que le hash du prompt/source
- * correspond au hash stocke en metadata du fichier genere, on ne regenere pas.
- * L'IA est un service metered — ne pas re-invoquer pour un resultat identique.
+ * Ink Economy law: if the output exists and the prompt/source hash matches the
+ * hash stored in the generated file metadata, do not regenerate.
+ * AI is a metered service — never re-invoke for an identical result.
  */
 @DisableCachingByDefault(because = "Idempotence is applicative — source/prompt hash is stored in generated file metadata")
 abstract class GenerateDocumentTask : DefaultTask() {
@@ -58,7 +58,7 @@ abstract class GenerateDocumentTask : DefaultTask() {
 
     init {
         group = "document"
-        description = "Genere un document AsciiDoc (IA via koog+langchain4j si prompt set, sinon copie source)."
+        description = "Generates an AsciiDoc document (AI via koog+langchain4j when a prompt is set, otherwise copies the source)."
     }
 
     @TaskAction
@@ -85,7 +85,7 @@ abstract class GenerateDocumentTask : DefaultTask() {
         val inputHash = sha256(promptText + "|" + systemPromptText)
 
         if (output.exists() && outputHashMatches(output, inputHash)) {
-            logger.info("generateDocument skip — sortie existante pour le meme prompt (hash {}) : {}", inputHash.take(8), output.absolutePath)
+            logger.info("generateDocument skip — existing output for the same prompt (hash {}): {}", inputHash.take(8), output.absolutePath)
             return
         }
 
@@ -99,7 +99,7 @@ abstract class GenerateDocumentTask : DefaultTask() {
         val result = graph.execute(initial)
 
         if (result.error != null) {
-            logger.warn("generateDocument — erreur de generation IA : {}", result.error)
+            logger.warn("generateDocument — AI generation error: {}", result.error)
             throw IllegalStateException("Document generation failed: ${result.error}")
         }
 
@@ -114,11 +114,11 @@ abstract class GenerateDocumentTask : DefaultTask() {
     ) {
         val source = sourceFile.orNull?.asFile
         if (source == null || !source.exists()) {
-            logger.warn("generateDocument — source absente et aucun prompt defini, rien a faire.")
+            logger.warn("generateDocument — missing source and no prompt defined, nothing to do.")
             return
         }
         if (output.exists() && output.readText() == source.readText()) {
-            logger.info("generateDocument skip — sortie existante identique : {}", output.absolutePath)
+            logger.info("generateDocument skip — identical existing output: {}", output.absolutePath)
             return
         }
         output.parentFile.mkdirs()

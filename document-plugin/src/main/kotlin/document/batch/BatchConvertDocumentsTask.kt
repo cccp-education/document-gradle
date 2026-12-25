@@ -53,7 +53,7 @@ abstract class BatchConvertDocumentsTask : DefaultTask() {
                 src.listFiles { f -> f.isFile && f.extension == "adoc" }?.toList() ?: emptyList()
             }
 
-        logger.info("batchConvertDocuments — {} fichiers .adoc trouves dans {}", adocFiles.size, src.absolutePath)
+        logger.info("batchConvertDocuments — {} .adoc files found in {}", adocFiles.size, src.absolutePath)
 
         for (adocFile in adocFiles) {
             val relPath = adocFile.relativeTo(src)

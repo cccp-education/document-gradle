@@ -6,9 +6,9 @@ import document.translation.fold
 /**
  * GBL-010 G-2 — the article as a document: its AsciiDoc AST as a tree.
  *
- * *"Chaque article est à prendre comme un document, et chaque document a l'arbre
- * du document AsciiDoc (AST) dedans. On y trouvera des balises plantuml, et ce
- * sera le borough plantuml qui gérera sa traduction."*
+ * *"Every article is to be taken as a document, and every document has the
+ * AsciiDoc document tree (AST) inside it. There you will find plantuml tags,
+ * and the plantuml borough will handle their translation."*
  *
  * The pivot is a flat block list; this audit builds the **article-internal tree**
  * (sections by heading level, leaves grouped under their section) and inventories

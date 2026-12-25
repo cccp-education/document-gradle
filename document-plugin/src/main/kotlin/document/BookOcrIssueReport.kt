@@ -11,7 +11,7 @@ import java.io.File
  * ```json
  * [
  *   { "page": 73, "file": "073.adoc", "sectionRef": "2.1.1",
- *     "sectionTitle": "Numerique et chronobiologie", "reason": "ILLISIBLE" }
+ *     "sectionTitle": "Digital and chronobiology", "reason": "ILLISIBLE" }
  * ]
  * ```
  *

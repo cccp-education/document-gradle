@@ -7,20 +7,20 @@ import org.slf4j.LoggerFactory
 import java.time.Duration
 
 /**
- * Provider LLM Ollama pour la generation AsciiDoc en production (DOC-2).
+ * Ollama LLM provider for production AsciiDoc generation (DOC-2).
  *
- * Utilise langchain4j (OllamaChatModel) pour l'execution LLM — koog orchestre.
+ * Uses langchain4j (OllamaChatModel) for LLM execution — koog orchestrates.
  *
- * RÈGLE ABSOLUE : pas de cle API, pas de token SSH en clair.
- * Ollama tourne en local (Docker), port 11437-11465 (rotation, AGENTS.adoc).
- * L'auth est geree par le conteneur lui-meme (cle SSH montee en volume).
+ * ABSOLUTE RULE: no API key, no plaintext SSH token.
+ * Ollama runs locally (Docker), port 11437-11465 (rotation, AGENTS.adoc).
+ * Auth is handled by the container itself (SSH key mounted as a volume).
  *
- * Modèles autorisés : gpt-oss:120b-cloud, gemma4:31b-cloud (AGENTS.adoc).
- * Port par defaut : 11437 (premier port de la plage disponible).
+ * Allowed models: gpt-oss:120b-cloud, gemma4:31b-cloud (AGENTS.adoc).
+ * Default port: 11437 (first port of the available range).
  *
- * Variables d'environnement de surcharge :
- * - OLLAMA_BASE_URL : URL de base Ollama (defaut http://localhost:11437)
- * - OLLAMA_MODEL : nom du modele (defaut gemma4:31b-cloud)
+ * Override environment variables:
+ * - OLLAMA_BASE_URL: Ollama base URL (default http://localhost:11437)
+ * - OLLAMA_MODEL: model name (default gemma4:31b-cloud)
  */
 class OllamaDocumentLlmProvider(
     private val baseUrl: String = System.getenv("OLLAMA_BASE_URL") ?: DEFAULT_BASE_URL,

@@ -14,7 +14,7 @@ import java.io.File
  *
  * ```
  * {
- *   "source"  : "livre.adoc",
+ *   "source"  : "book.adoc",
  *   "enrich"  : { "plantuml": false, "images": false, "passthrough": false },
  *   "outputs" : { "html": true, "pdf": false, "epub": false, "docbook": false, "manpage": false },
  *   "theme"   : { "pdfTheme": null, "htmlStylesheet": null, "epubStylesheet": null, "logo": null },

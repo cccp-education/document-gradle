@@ -28,8 +28,8 @@ import java.io.File
  * reproduces the same contract file. It is the operational proof of the
  * DOC-12 round-trip established at the [DocumentConfigSerializer] level.
  *
- * Loi de l'Economie d'Encre : cette tache ne re-calcule pas de documents,
- * elle valide uniquement que la configuration serialisee est idempotente.
+ * Ink Economy law: this task does not recompute any documents, it only
+ * validates that the serialized configuration is idempotent.
  */
 @DisableCachingByDefault(because = "Idempotence is applicative — deterministic JSON round-trip of resolved config")
 abstract class DeserializeDocumentConfigTask : DefaultTask() {

@@ -144,7 +144,7 @@ class DocumentPluginFunctionalTest {
         val output = File(projectDir, "build/docs/document/document.adoc")
         assertTrue(output.exists(), "le fichier genere doit exister")
         val content = output.readText()
-        assertTrue(content.contains("= Document Genere"), "le document doit contenir un titre AsciiDoc niveau 0")
+        assertTrue(content.contains("= Generated Document"), "the document must contain a level-0 AsciiDoc title")
         assertTrue(content.contains("prompt hash:"), "le document doit contenir le hash du prompt (economie d'encre)")
     }
 

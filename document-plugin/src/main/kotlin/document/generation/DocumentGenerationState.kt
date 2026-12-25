@@ -1,20 +1,20 @@
 package document.generation
 
 /**
- * Etat immutable du graphe koog de generation AsciiDoc.
+ * Immutable state of the koog AsciiDoc generation graph.
  *
- * Ubiquitous language DDD : un [DocumentGenerationState] represente le contexte
- * d'une requete de generation IA — un prompt d'entree, un document AsciiDoc
- * produit (ou une erreur de validation).
+ * DDD ubiquitous language: a [DocumentGenerationState] represents the context
+ * of an AI generation request — an input prompt, a produced AsciiDoc document
+ * (or a validation error).
  *
- * koog orchestre les transitions de cet etat via `copy()` (State Pattern).
- * langchain4j execute l'appel LLM dans le nœud `callLlm`.
+ * koog orchestrates the transitions of this state through `copy()` (State Pattern).
+ * langchain4j performs the LLM call in the `callLlm` node.
  *
- * @property prompt       La consigne utilisateur (description du document a generer).
- * @property systemPrompt Le system prompt optionnel (conventions AsciiDoc du workspace).
- * @property rawOutput    La sortie brute du LLM (avant validation).
- * @property document     Le document AsciiDoc valide (apres validation) — resultat final.
- * @property error        Message d'erreur si la generation ou la validation echoue.
+ * @property prompt       The user instruction (description of the document to generate).
+ * @property systemPrompt The optional system prompt (workspace AsciiDoc conventions).
+ * @property rawOutput    The raw LLM output (before validation).
+ * @property document     The valid AsciiDoc document (after validation) — final result.
+ * @property error        Error message if generation or validation fails.
  */
 data class DocumentGenerationState(
     val prompt: String,

@@ -21,7 +21,7 @@ import java.io.File
  * Each issue is localised against the parsed table of contents: the owning
  * [BookSection] (matched by page number) provides the [BookOcrIssue.sectionRef]
  * and [BookOcrIssue.sectionTitle], producing a report like "page 73 — section
- * 2.1.1 (Numérique et chronobiologie)". A single page can carry several issues
+ * 2.1.1 (Digital and chronobiology)". A single page can carry several issues
  * (e.g. STRUCT_SUSPECT + TABLE_SUSPECT + IMAGE_MISSING) — no signal is lost.
  *
  * Pages that cannot be matched to a TOC section still surface (with a `null`

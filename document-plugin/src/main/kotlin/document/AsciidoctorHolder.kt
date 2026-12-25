@@ -6,17 +6,16 @@ import org.asciidoctor.ast.Document
 import java.io.File
 
 /**
- * Partage une unique instance [Asciidoctor] sur l'ensemble des conversions
- * (DOC-CR3-1).
+ * Shares a single [Asciidoctor] instance across all conversions (DOC-CR3-1).
  *
- * La creation d'une instance [Asciidoctor] demarre l'runtime JRuby ; la recreer
- * a chaque conversion (5 formats du bookPipeline = 5 demarrages JRuby) est
- * couteux. L'instance est creee paresseusement lors du premier appel et
- * reutilisee pour toutes les conversions suivantes. L'acces est synchronise
- * car l'instance [Asciidoctor] n'est pas garantie thread-safe.
+ * Creating an [Asciidoctor] instance starts the JRuby runtime; recreating it
+ * on every conversion (5 formats of the bookPipeline = 5 JRuby startups) is
+ * expensive. The instance is created lazily on first call and reused for all
+ * subsequent conversions. Access is synchronized because the [Asciidoctor]
+ * instance is not guaranteed to be thread-safe.
  *
- * Point de test : [setProviderForTest] injecte un provider compteur afin de
- * verifier la reutilisation (baby-step TDD, [AsciidoctorHolderTest]).
+ * Test point: [setProviderForTest] injects a counting provider to verify reuse
+ * (baby-step TDD, [AsciidoctorHolderTest]).
  */
 internal object AsciidoctorHolder {
     @Volatile

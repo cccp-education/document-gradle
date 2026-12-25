@@ -37,7 +37,7 @@ import org.slf4j.LoggerFactory
  * - [TableSemanticsMode.STRICT]  : the report is written first, then any
  *   required-role finding fails the build with a [GradleException] (fail-fast).
  *
- * The task is read-only on the AsciiDoc source (Règle 7) : the AST is loaded,
+ * The task is read-only on the AsciiDoc source (Rule 7): the AST is loaded,
  * never converted in place.
  */
 @DisableCachingByDefault(because = "Semantic lifting is an opt-in audit whose severity branches are side-effect-bearing (fail-fast vs report)")

@@ -241,7 +241,7 @@ internal object DocumentBookRegistrar {
             val outputDir = project.layout.buildDirectory.dir("docs/document")
             task.outputFileName.set(baseName)
             task.outputDir.set(outputDir)
-            // @OutputFiles (piège #40): the docs/document/ directory is shared by
+            // @OutputFiles (pitfall #40): the docs/document/ directory is shared by
             // several tasks — an @OutputDirectory would claim it and create an
             // output conflict. The collection mirrors the resolved plan exactly.
             task.outputFiles.from(

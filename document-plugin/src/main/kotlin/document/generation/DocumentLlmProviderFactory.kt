@@ -1,14 +1,14 @@
 package document.generation
 
 /**
- * Factory de [DocumentLlmProvider] — selection selon le mode configure.
+ * [DocumentLlmProvider] factory — selects the provider from the configured mode.
  *
- * Modes :
- * - "ollama" (defaut, production) : [OllamaDocumentLlmProvider] (langchain4j, reseau local).
- * - "fake" (tests, sans reseau) : [FakeDocumentLlmProvider] (reponse predefinie).
+ * Modes:
+ * - "ollama" (default, production): [OllamaDocumentLlmProvider] (langchain4j, local network).
+ * - "fake" (tests, no network): [FakeDocumentLlmProvider] (predefined response).
  *
- * Permet aux tests fonctionnels (GradleTestKit) d'invoquer `generateDocument`
- * avec le LLM fake sans cle API ni Ollama en cours d'execution.
+ * Lets functional tests (GradleTestKit) invoke `generateDocument` with the
+ * fake LLM without an API key or a running Ollama.
  */
 object DocumentLlmProviderFactory {
     fun create(mode: String = "ollama"): DocumentLlmProvider =

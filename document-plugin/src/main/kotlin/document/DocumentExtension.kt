@@ -18,17 +18,17 @@ import org.gradle.api.provider.ListProperty
 import org.gradle.api.provider.Property
 
 /**
- * Extension Gradle `document { }` — point d'entree du DSL documentaire (DOC-12 unified).
+ * Gradle extension `document { }` — entry point of the document DSL (DOC-12 unified).
  *
- * Pattern : abstract class + Property<T> lazy (pattern planner/codebase).
- * Ordre de precedent : CLI (-P) > DSL (block document { }) > convention (defaut).
+ * Pattern: abstract class + lazy Property<T> (planner/codebase pattern).
+ * Precedence order: CLI (-P) > DSL (document { } block) > convention (default).
  *
  * DOC-12 — Unified DSL adds three nested blocks on top of the legacy flat
  * properties (kept for backward compatibility with DOC-9/DOC-10/DOC-11 wiring):
  *
  * ```
  * document {
- *     source.set(file("src/docs/livre.adoc"))
+ *     source.set(file("src/docs/book.adoc"))
  *     enrich {
  *         plantuml.set(true)
  *         images.set(true)
@@ -44,8 +44,8 @@ import org.gradle.api.provider.Property
  *         htmlStylesheet.set(file("style.css"))
  *     }
  *     metadata {
- *         title.set("Mon Livre")
- *         author.set("Auteur")
+ *         title.set("My Book")
+ *         author.set("Author")
  *         language.set("fr")
  *     }
  * }
@@ -61,19 +61,19 @@ abstract class DocumentExtension {
     abstract val enrichImages: Property<Boolean>
     abstract val enrichPassthrough: Property<Boolean>
 
-    /** Prompt de generation IA (DOC-2). Si set, generateDocument invoque le LLM. */
+    /** AI generation prompt (DOC-2). When set, generateDocument invokes the LLM. */
     abstract val prompt: Property<String>
 
-    /** Mode LLM : "ollama" (defaut, production) ou "fake" (tests, sans reseau). */
+    /** LLM mode: "ollama" (default, production) or "fake" (tests, no network). */
     abstract val llmMode: Property<String>
 
-    /** System prompt optionnel (conventions AsciiDoc du workspace). */
+    /** Optional system prompt (workspace AsciiDoc conventions). */
     abstract val systemPrompt: Property<String>
 
-    /** Theme visuel (DOC-10) — feuille de style EPUB. */
+    /** Visual theme (DOC-10) — EPUB stylesheet. */
     abstract val epubStylesheet: RegularFileProperty
 
-    /** Theme visuel (DOC-10) — image logo pour le PDF (cover image). */
+    /** Visual theme (DOC-10) — logo image for the PDF (cover image). */
     abstract val logo: RegularFileProperty
 
     /** Book pipeline (DOC-11) — directory of OCR-ed AsciiDoc pages. */

@@ -1,10 +1,10 @@
 package document
 
 /**
- * Format de publication supporte par AsciidoctorJ.
+ * Publication format supported by AsciidoctorJ.
  *
- * Ubiquitous language : un document AsciiDoc source est converti
- * vers un [DocumentFormat] de sortie via une tache Gradle isolee.
+ * Ubiquitous language: an AsciiDoc source document is converted to an output
+ * [DocumentFormat] by an isolated Gradle task.
  */
 enum class DocumentFormat(
     val backend: String,

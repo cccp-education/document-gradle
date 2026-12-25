@@ -24,7 +24,7 @@ internal object DocumentContentRegistrar {
     ) {
         project.tasks.register("generateDocument", GenerateDocumentTask::class.java) { task ->
             task.group = "document"
-            task.description = "Genere un document AsciiDoc (IA via koog+langchain4j si prompt set, sinon copie source)."
+            task.description = "Generates an AsciiDoc document (AI via koog+langchain4j when a prompt is set, otherwise copies the source)."
             val cliSource = cliProp(project, "source").map { project.layout.projectDirectory.file(it) }
             task.sourceFile.set(cliSource.orElse(ext.source))
             task.outputFileName.set(cliProp(project, "outputFileName").orElse("document"))
@@ -74,7 +74,7 @@ internal object DocumentContentRegistrar {
                         DocumentFormat.PDF -> "DOC-4"
                         else -> "DOC-5"
                     }
-                task.description = "Convertit l'AsciiDoc en ${format.name} (AsciidoctorJ ${format.backend}). — $epicLabel"
+                task.description = "Converts the AsciiDoc document to ${format.name} (AsciidoctorJ ${format.backend}). — $epicLabel"
                 task.sourceFile.set(cliProp(project, "source").map { project.layout.projectDirectory.file(it) }.orElse(ext.source))
                 task.format.set(format)
                 task.outputFileName.set(cliProp(project, "outputFileName").orElse("document"))
@@ -146,7 +146,7 @@ internal object DocumentContentRegistrar {
         project.tasks.register("collectDocumentRetrieve", CollectDocumentRetrieveTask::class.java) { task ->
             task.group = "document"
             task.description =
-                "Produit metadata.json + composite-context.json pour l'integration N3 runner-gradle (assembleCompositeContext). — DOC-6 + DOC-8.3"
+                "Produces metadata.json + composite-context.json for the N3 runner-gradle integration (assembleCompositeContext). — DOC-6 + DOC-8.3"
             task.outputDir.set(project.layout.buildDirectory.dir("docs/document"))
             task.sourceAdoc.set(cliProp(project, "source").orElse(ext.source.map { it.asFile.name }).orElse("source.adoc"))
             task.releaseNotesDirPath.set(

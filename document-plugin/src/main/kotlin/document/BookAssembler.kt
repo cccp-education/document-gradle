@@ -89,7 +89,7 @@ object BookAssembler {
     /**
      * Assembles a [BookTree] into a single structured, navigable book.
      *
-     * This is the structured counterpart of [assemble] (DOC-11 blob-plat):
+     * This is the structured counterpart of [assemble] (DOC-11 flat blob):
      * instead of concatenating flat OCR pages, it walks the [BookTree] and
      * emits one AsciiDoc heading per real section at its own [BookNode.level]
      * (so the `doctype: book` hierarchy — parts `==`, chapters `===`,

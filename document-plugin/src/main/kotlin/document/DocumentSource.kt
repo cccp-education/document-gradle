@@ -3,18 +3,18 @@ package document
 import java.io.File
 
 /**
- * Source AsciiDoc consommee par le pipeline documentaire.
+ * AsciiDoc source consumed by the document pipeline.
  *
- * Ubiquitous language : le [DocumentSource] est le fichier .adoc en entree,
- * lu en lecture seule (Regle 7 — DOCUMENT CONSOMME ASCIIDOC).
- * La source n'est jamais modifiee ; seul le fichier genere est produit.
+ * Ubiquitous language: the [DocumentSource] is the input .adoc file, read
+ * read-only (Rule 7 — DOCUMENT CONSUMES ASCIIDOC).
+ * The source is never modified; only the generated file is produced.
  */
 data class DocumentSource(
     val file: File,
 ) {
     init {
         require(file.extension.equals("adoc", ignoreCase = true)) {
-            "DocumentSource doit etre un fichier .adoc, recu: ${file.name}"
+            "DocumentSource must be an .adoc file, got: ${file.name}"
         }
     }
 

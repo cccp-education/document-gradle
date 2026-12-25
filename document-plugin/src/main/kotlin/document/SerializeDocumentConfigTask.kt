@@ -24,8 +24,8 @@ import java.io.File
  * toggles, output format toggles, theme and front-matter metadata of the
  * pipeline without invoking any LLM or conversion.
  *
- * Loi de l'Economie d'Encre : cette tache ne re-calcule pas de documents,
- * elle ne fait que serialiser une configuration deja resolue.
+ * Ink Economy law: this task does not recompute any documents, it only
+ * serializes an already resolved configuration.
  */
 @DisableCachingByDefault(because = "Idempotence is applicative — deterministic JSON serialisation of resolved config")
 abstract class SerializeDocumentConfigTask : DefaultTask() {

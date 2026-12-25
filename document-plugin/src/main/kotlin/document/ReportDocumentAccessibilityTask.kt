@@ -47,7 +47,7 @@ abstract class ReportDocumentAccessibilityTask : DefaultTask() {
 
     init {
         group = "document"
-        description = "Écrit le rapport d'accessibilité (a11y-report.json) consommé par academy — DOC-A11Y / GBL-011-3"
+        description = "Writes the accessibility report (a11y-report.json) consumed by academy — DOC-A11Y / GBL-011-3"
     }
 
     @TaskAction

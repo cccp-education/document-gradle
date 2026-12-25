@@ -3,20 +3,20 @@ package document
 import java.io.File
 
 /**
- * Configuration du pipeline documentaire.
+ * Document pipeline configuration.
  *
- * Ubiquitous language : un [DocumentConfig] decrit comment transformer
- * un [DocumentSource] en livrables multi-format via AsciidoctorJ.
+ * Ubiquitous language: a [DocumentConfig] describes how to transform a
+ * [DocumentSource] into multi-format deliverables through AsciidoctorJ.
  *
- * - [source] : le fichier AsciiDoc en entree (lecture seule)
- * - [outputDir] : le repertoire de sortie des fichiers generes
- * - [formats] : les formats de publication demandes (HTML, PDF, EPUB, ...)
- * - [pdfTheme] : fichier YML de theme Asciidoctor PDF (optionnel, DOC-10)
- * - [htmlStylesheet] : feuille de style CSS pour la sortie HTML (optionnel, DOC-10)
- * - [enrichPlantUml] : activer l'incrustation des diagrammes PlantUML
- * - [enrichImages] : activer l'incrustation des images
- * - [enrichPassthrough] : preserver les blocs HTML passthrough
- * - [theme] : theme visuel applique lors de la conversion (DOC-10)
+ * - [source]: the input AsciiDoc file (read-only)
+ * - [outputDir]: the output directory of generated files
+ * - [formats]: the requested publication formats (HTML, PDF, EPUB, ...)
+ * - [pdfTheme]: Asciidoctor PDF theme YML file (optional, DOC-10)
+ * - [htmlStylesheet]: CSS stylesheet for the HTML output (optional, DOC-10)
+ * - [enrichPlantUml]: enable PlantUML diagram embedding
+ * - [enrichImages]: enable image embedding
+ * - [enrichPassthrough]: preserve HTML passthrough blocks
+ * - [theme]: visual theme applied during conversion (DOC-10)
  */
 data class DocumentConfig(
     val source: DocumentSource,

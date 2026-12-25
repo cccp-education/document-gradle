@@ -9,30 +9,30 @@ import java.io.File
 import java.security.MessageDigest
 
 /**
- * Convertisseur de documents AsciiDoc vers les formats supportes par AsciidoctorJ.
+ * Converts AsciiDoc documents to the formats supported by AsciidoctorJ.
  *
- * Ubiquitous language : un [DocumentConverter] transforme un [DocumentSource]
- * en livrable multi-format via AsciidoctorJ. Le convertisseur lit la source
- * (lecture seule — Regle 7) et produit le contenu du fichier de sortie.
+ * Ubiquitous language: a [DocumentConverter] transforms a [DocumentSource]
+ * into a multi-format deliverable through AsciidoctorJ. The converter reads
+ * the source (read-only — Rule 7) and produces the output file content.
  *
- * DOC-3 : conversion HTML5 (backend html5).
- * DOC-4 : conversion PDF (backend pdf).
- * DOC-5 : conversions EPUB3, DocBook 5, ManPage.
- * DOC-10 : injection du theme (DocumentTheme) via attributs AsciidoctorJ.
+ * DOC-3: HTML5 conversion (html5 backend).
+ * DOC-4: PDF conversion (pdf backend).
+ * DOC-5: EPUB3, DocBook 5, ManPage conversions.
+ * DOC-10: theme injection (DocumentTheme) through AsciidoctorJ attributes.
  *
- * Loi de l'Economie d'Encre : avant toute conversion, verifier qu'un fichier
- * de sortie existe et que le hash de la source correspond au hash stocke en
- * metadata du fichier genere. Ne pas re-convertir un resultat valide.
+ * Ink Economy law: before any conversion, check that an output file exists
+ * and that the source hash matches the hash stored in the generated file
+ * metadata. Never re-convert a valid result.
  */
 object DocumentConverter {
     private const val METADATA_MARKER = "<!-- document-gradle — source hash:"
 
     /**
-     * Convertit un [DocumentSource] en HTML5 (backend html5 d'AsciidoctorJ).
+     * Converts a [DocumentSource] to HTML5 (AsciidoctorJ html5 backend).
      *
-     * @param source le fichier AsciiDoc source (lecture seule)
-     * @param theme le theme visuel a appliquer (DOC-10, optionnel)
-     * @return le contenu HTML5 produit
+     * @param source the AsciiDoc source file (read-only)
+     * @param theme the visual theme to apply (DOC-10, optional)
+     * @return the produced HTML5 content
      */
     fun convertToHtml(
         source: DocumentSource,
@@ -42,15 +42,15 @@ object DocumentConverter {
     ): String = convert(source, "html5", theme, safeMode, language)
 
     /**
-     * Convertit un [DocumentSource] en PDF (backend pdf d'AsciidoctorJ) et ecrit
-     * le resultat binaire dans [output].
+     * Converts a [DocumentSource] to PDF (AsciidoctorJ pdf backend) and writes
+     * the binary result to [output].
      *
-     * DOC-4 : AsciidoctorJ PDF ecrit directement dans un fichier (pas de retour String).
-     * DOC-10 : le theme YML et le logo sont injectes via attributs AsciidoctorJ.
+     * DOC-4: AsciidoctorJ PDF writes directly to a file (no String return).
+     * DOC-10: the YML theme and logo are injected through AsciidoctorJ attributes.
      *
-     * @param source le fichier AsciiDoc source (lecture seule)
-     * @param output le fichier PDF de sortie a ecrire
-     * @param theme le theme visuel a appliquer (DOC-10, optionnel)
+     * @param source the AsciiDoc source file (read-only)
+     * @param output the PDF output file to write
+     * @param theme the visual theme to apply (DOC-10, optional)
      */
     fun convertToPdf(
         source: DocumentSource,
@@ -63,16 +63,16 @@ object DocumentConverter {
     }
 
     /**
-     * Convertit un [DocumentSource] en EPUB3 (backend epub3 d'AsciidoctorJ) et ecrit
-     * le resultat binaire dans [output].
+     * Converts a [DocumentSource] to EPUB3 (AsciidoctorJ epub3 backend) and writes
+     * the binary result to [output].
      *
-     * DOC-5 : AsciidoctorJ EPUB3 ecrit directement dans un fichier (pas de retour String).
-     * L'EPUB est un zip (signature PK\x03\x04).
-     * DOC-10 : la feuille de style EPUB est injectee via attribut AsciidoctorJ.
+     * DOC-5: AsciidoctorJ EPUB3 writes directly to a file (no String return).
+     * An EPUB is a zip archive (PK\x03\x04 signature).
+     * DOC-10: the EPUB stylesheet is injected through an AsciidoctorJ attribute.
      *
-     * @param source le fichier AsciiDoc source (lecture seule)
-     * @param output le fichier EPUB de sortie a ecrire
-     * @param theme le theme visuel a appliquer (DOC-10, optionnel)
+     * @param source the AsciiDoc source file (read-only)
+     * @param output the EPUB output file to write
+     * @param theme the visual theme to apply (DOC-10, optional)
      */
     fun convertToEpub(
         source: DocumentSource,
@@ -85,12 +85,12 @@ object DocumentConverter {
     }
 
     /**
-     * Convertit un [DocumentSource] en DocBook 5 (backend docbook5 d'AsciidoctorJ).
+     * Converts a [DocumentSource] to DocBook 5 (AsciidoctorJ docbook5 backend).
      *
-     * DOC-5 : DocBook 5 est un format texte XML (retour String, standalone true).
+     * DOC-5: DocBook 5 is an XML text format (String return, standalone true).
      *
-     * @param source le fichier AsciiDoc source (lecture seule)
-     * @return le contenu DocBook 5 produit
+     * @param source the AsciiDoc source file (read-only)
+     * @return the produced DocBook 5 content
      */
     fun convertToDocBook(
         source: DocumentSource,
@@ -99,13 +99,13 @@ object DocumentConverter {
     ): String = convert(source, "docbook5", safeMode = safeMode, language = language)
 
     /**
-     * Convertit un [DocumentSource] en page de manuel UNIX (backend manpage d'AsciidoctorJ).
+     * Converts a [DocumentSource] to a UNIX manual page (AsciidoctorJ manpage backend).
      *
-     * DOC-5 : Le format manpage produit du troff (retour String, standalone true).
-     * La source AsciiDoc doit avoir `:doctype: manpage` et une section NAME.
+     * DOC-5: the manpage format produces troff (String return, standalone true).
+     * The AsciiDoc source must have `:doctype: manpage` and a NAME section.
      *
-     * @param source le fichier AsciiDoc source (lecture seule, doctype manpage)
-     * @return le contenu troff produit
+     * @param source the AsciiDoc source file (read-only, doctype manpage)
+     * @return the produced troff content
      */
     fun convertToManPage(
         source: DocumentSource,
@@ -114,12 +114,12 @@ object DocumentConverter {
     ): String = convert(source, "manpage", safeMode = safeMode, language = language)
 
     /**
-     * Convertit un [DocumentSource] vers le backend AsciidoctorJ demande.
+     * Converts a [DocumentSource] to the requested AsciidoctorJ backend.
      *
-     * @param source le fichier AsciiDoc source (lecture seule)
-     * @param backend le backend AsciidoctorJ ("html5", "pdf", "epub3", "docbook5", "manpage")
-     * @param theme le theme visuel a appliquer (DOC-10, optionnel — ignoré pour DocBook/ManPage)
-     * @return le contenu du fichier de sortie
+     * @param source the AsciiDoc source file (read-only)
+     * @param backend the AsciidoctorJ backend ("html5", "pdf", "epub3", "docbook5", "manpage")
+     * @param theme the visual theme to apply (DOC-10, optional — ignored for DocBook/ManPage)
+     * @return the output file content
      */
     fun convert(
         source: DocumentSource,
@@ -131,20 +131,20 @@ object DocumentConverter {
         val format = DocumentFormat.ALL.firstOrNull { it.backend == backend }
         val options = buildOptions(backend, theme, format, outputFile = null, safeMode = safeMode, language = language)
         return AsciidoctorHolder.convertFile(source.file, options)
-            ?: throw IllegalStateException("AsciidoctorJ a produit une sortie nulle pour ${source.file.name} (backend=$backend)")
+            ?: throw IllegalStateException("AsciidoctorJ produced a null output for ${source.file.name} (backend=$backend)")
     }
 
     /**
-     * Convertit un [DocumentSource] vers un backend binaire (pdf, epub3) et ecrit
-     * le resultat directement dans [output].
+     * Converts a [DocumentSource] to a binary backend (pdf, epub3) and writes the
+     * result directly to [output].
      *
-     * AsciidoctorJ ecrit les formats binaires dans un fichier (pas de retour String).
-     * DOC-10 : le theme est injecte via attributs AsciidoctorJ.
+     * AsciidoctorJ writes binary formats to a file (no String return).
+     * DOC-10: the theme is injected through AsciidoctorJ attributes.
      *
-     * @param source le fichier AsciiDoc source (lecture seule)
-     * @param backend le backend AsciidoctorJ ("pdf", "epub3")
-     * @param output le fichier de sortie a ecrire
-     * @param theme le theme visuel a appliquer (DOC-10, optionnel)
+     * @param source the AsciiDoc source file (read-only)
+     * @param backend the AsciidoctorJ backend ("pdf", "epub3")
+     * @param output the output file to write
+     * @param theme the visual theme to apply (DOC-10, optional)
      */
     fun convertToFile(
         source: DocumentSource,
@@ -240,11 +240,11 @@ object DocumentConverter {
         )
 
     /**
-     * Decide si la conversion doit etre skippee (economie d'encre).
+     * Decides whether the conversion must be skipped (Ink Economy).
      *
-     * @param source le fichier AsciiDoc source
-     * @param output le fichier de sortie existant (ou absent)
-     * @return true si le fichier existe et que le hash source correspond au hash stocke en metadata
+     * @param source the AsciiDoc source file
+     * @param output the existing output file (or absent)
+     * @return true if the file exists and the source hash matches the hash stored in metadata
      */
     fun shouldSkipConversion(
         source: DocumentSource,
@@ -260,8 +260,8 @@ object DocumentConverter {
     }
 
     /**
-     * Calcule le hash SHA-256 du contenu de la source AsciiDoc.
-     * Sert de signature pour l'invalidation (economie d'encre).
+     * Computes the SHA-256 hash of the AsciiDoc source content.
+     * Serves as the signature for invalidation (Ink Economy).
      */
     fun sourceHash(source: DocumentSource): String {
         val digest = MessageDigest.getInstance("SHA-256")
@@ -271,20 +271,20 @@ object DocumentConverter {
     }
 
     /**
-     * Construit l'en-tete de metadata insere au debut du fichier de sortie.
-     * Permet l'invalidation par hash de source (economie d'encre).
+     * Builds the metadata header inserted at the top of the output file.
+     * Enables invalidation by source hash (Ink Economy).
      */
     fun buildMetadataHeader(source: DocumentSource): String = "$METADATA_MARKER ${sourceHash(source)} -->\n"
 
     /**
-     * Decide si la conversion d'un format binaire (PDF, EPUB) doit etre skippee.
+     * Decides whether the conversion of a binary format (PDF, EPUB) must be skipped.
      *
-     * Pour les formats binaires, le hash ne peut pas etre insere dans le fichier
-     * lui-meme. Un fichier sidecar `<output>.sourcehash` stocke le hash de la source.
+     * For binary formats the hash cannot be inserted into the file itself.
+     * A `<output>.sourcehash` sidecar file stores the source hash.
      *
-     * @param source le fichier AsciiDoc source
-     * @param output le fichier de sortie binaire existant (ou absent)
-     * @return true si le fichier existe, le sidecar existe et le hash correspond
+     * @param source the AsciiDoc source file
+     * @param output the existing binary output file (or absent)
+     * @return true if the file exists, the sidecar exists and the hash matches
      */
     fun shouldSkipBinaryConversion(
         source: DocumentSource,
@@ -298,11 +298,11 @@ object DocumentConverter {
     }
 
     /**
-     * Ecrit le hash de la source dans un fichier sidecar `<output>.sourcehash`.
-     * Permet l'invalidation par hash de source pour les formats binaires (economie d'encre).
+     * Writes the source hash to a `<output>.sourcehash` sidecar file.
+     * Enables invalidation by source hash for binary formats (Ink Economy).
      *
-     * @param source le fichier AsciiDoc source
-     * @param output le fichier de sortie binaire
+     * @param source the AsciiDoc source file
+     * @param output the binary output file
      */
     fun writeBinaryMetadataHeader(
         source: DocumentSource,

@@ -38,7 +38,7 @@ class DocumentGenerationGraphTest {
         val result = graph.execute(initial)
 
         assertNotNull(result.document)
-        assertTrue(result.document.startsWith("= Document Genere"))
+        assertTrue(result.document.startsWith("= Generated Document"))
         assertNull(result.error)
     }
 

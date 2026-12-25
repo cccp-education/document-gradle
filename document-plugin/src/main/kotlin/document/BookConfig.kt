@@ -19,8 +19,8 @@ import java.io.File
  * "book": {
  *   "pagesDir": "src/book/pages",
  *   "photosDir": "src/book/photos",
- *   "title": "Mon Livre",
- *   "author": "Auteur"
+ *   "title": "My Book",
+ *   "author": "Author"
  * }
  * ```
  */

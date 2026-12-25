@@ -5,7 +5,7 @@ package document
  *
  * Carrying the owning [sectionRef] / [sectionTitle] (resolved against the parsed
  * table of contents) lets a human jump straight to "page 73 — section 2.1.1
- * (Numérique et chronobiologie)" instead of hunting through the raw scans.
+ * (Digital and chronobiology)" instead of hunting through the raw scans.
  *
  * [detail] carries the discriminating evidence for the structured reasons
  * (the missing image path for [OcrFailureReason.IMAGE_MISSING], the suspect

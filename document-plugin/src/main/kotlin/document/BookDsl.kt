@@ -20,8 +20,8 @@ import org.gradle.api.provider.Property
  *     book {
  *         pagesDir.set(file("src/book/pages"))
  *         photosDir.set(file("src/book/photos"))
- *         title.set("Mon Livre")
- *         author.set("Auteur")
+ *         title.set("My Book")
+ *         author.set("Author")
  *     }
  * }
  * ```

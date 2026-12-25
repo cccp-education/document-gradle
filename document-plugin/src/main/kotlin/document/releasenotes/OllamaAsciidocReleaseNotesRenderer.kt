@@ -17,9 +17,9 @@ import java.io.File
  * natural-language synthesis of the commits, produced by the injected
  * [DocumentLlmProvider].
  *
- * Fallback : if the LLM call throws (Ollama not available, timeout, ...),
+ * Fallback: if the LLM call throws (Ollama not available, timeout, ...),
  * the renderer falls back to the plain Asciidoc renderer output without
- * the "Résumé" section. Loi de l'économie d'encre applies upstream (the
+ * the "Résumé" section. The Ink Economy law applies upstream (the
  * task/generator decides whether to re-invoke).
  *
  * The prompt sent to the LLM is a stable, language-agnostic string built

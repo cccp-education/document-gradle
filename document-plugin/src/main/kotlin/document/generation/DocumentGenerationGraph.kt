@@ -4,23 +4,23 @@ import kotlinx.coroutines.runBlocking
 import org.slf4j.LoggerFactory
 
 /**
- * Orchestrateur de generation AsciiDoc assistee par IA (EPIC DOC-2).
+ * Orchestrator for AI-assisted AsciiDoc generation (EPIC DOC-2).
  *
- * Pipeline resilient (architecture koog+langchain4j, EPIC L — koog orchestre,
- * langchain4j execute) :
+ * Resilient pipeline (koog+langchain4j architecture, EPIC L — koog orchestrates,
+ * langchain4j executes):
  * ```
- * buildPrompt -> callLlm -> validateAsciiDoc -> finish (ou error)
+ * buildPrompt -> callLlm -> validateAsciiDoc -> finish (or error)
  * ```
  *
- * - **buildPrompt** : assemble le prompt final (system + user).
- * - **callLlm** : invoque le LLM via [DocumentLlmProvider] — langchain4j.
- * - **validateAsciiDoc** : verifie que la sortie est un AsciiDoc valide.
- * - **finish** / **error** : etats terminaux.
+ * - **buildPrompt**: assembles the final prompt (system + user).
+ * - **callLlm**: invokes the LLM through [DocumentLlmProvider] — langchain4j.
+ * - **validateAsciiDoc**: checks that the output is valid AsciiDoc.
+ * - **finish** / **error**: terminal states.
  *
- * Loi de l'Economie d'Encre : la tache Gradle [document.GenerateDocumentTask]
- * verifie l'existence d'un artefact valide avant d'invoquer cet orchestrateur.
+ * Ink Economy law: the Gradle task [document.GenerateDocumentTask] checks that
+ * a valid artifact exists before invoking this orchestrator.
  *
- * Source pattern : `codebase.koog.VibecodingGraph` (Queens) + KOOG_AGENTIC_PATTERNS.adoc.
+ * Pattern source: `codebase.koog.VibecodingGraph` (Queens) + KOOG_AGENTIC_PATTERNS.adoc.
  */
 class DocumentGenerationGraph(
     private val llmProvider: DocumentLlmProvider,
@@ -28,8 +28,8 @@ class DocumentGenerationGraph(
     private val log = LoggerFactory.getLogger(DocumentGenerationGraph::class.java)
 
     /**
-     * Point d'entree principal — execute le pipeline et retourne l'etat final.
-     * Resilient : toute exception devient une erreur dans le state (pas de crash).
+     * Main entry point — runs the pipeline and returns the final state.
+     * Resilient: any exception becomes an error in the state (no crash).
      */
     fun execute(initialState: DocumentGenerationState): DocumentGenerationState {
         var state = initialState
@@ -64,11 +64,11 @@ class DocumentGenerationGraph(
                     appendLine(state.systemPrompt)
                     appendLine()
                 }
-                appendLine("Genere un document AsciiDoc structure repondant a la demande suivante.")
-                appendLine("Le document doit commencer par un titre de niveau 0 (= Titre).")
-                appendLine("Utilise le sectionnement AsciiDoc standard (==, ===).")
+                appendLine("Generate a structured AsciiDoc document answering the following request.")
+                appendLine("The document must start with a level-0 title (= Title).")
+                appendLine("Use standard AsciiDoc sectioning (==, ===).")
                 appendLine()
-                appendLine("DEMANDE:")
+                appendLine("REQUEST:")
                 appendLine(state.prompt)
             }
         log.debug("[DocumentGenerationGraph] built prompt: {} chars", full.length)

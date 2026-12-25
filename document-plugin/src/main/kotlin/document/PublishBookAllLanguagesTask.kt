@@ -37,7 +37,7 @@ import java.io.File
  * target whose output already exists. The task is non-incrementable
  * ([DisableCachingByDefault]).
  *
- * The produced files are declared through an [OutputFiles] collection (piège
+ * The produced files are declared through an [OutputFiles] collection (pitfall
  * #40 — the `docs/document/` directory is shared, an `@OutputDirectory` would
  * conflict), populated by a provider that mirrors the resolved plan exactly.
  */

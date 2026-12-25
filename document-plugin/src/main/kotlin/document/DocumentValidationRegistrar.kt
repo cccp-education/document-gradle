@@ -166,7 +166,7 @@ internal object DocumentValidationRegistrar {
         project.tasks.register("reportDocumentAccessibility", ReportDocumentAccessibilityTask::class.java) { task ->
             task.group = "document"
             task.description =
-                "Écrit le rapport d'accessibilité (a11y-report.json) consommé par academy — DOC-A11Y / GBL-011-3"
+                "Writes the accessibility report (a11y-report.json) consumed by academy — DOC-A11Y / GBL-011-3"
             task.artifacts.from(project.layout.buildDirectory.dir("docs/document"))
             task.strict.set(cliProp(project, "a11yStrict").map { it.toBoolean() }.orElse(false))
             task.reportFile.set(project.layout.buildDirectory.file("docs/document/a11y-report.json"))
@@ -186,7 +186,7 @@ internal object DocumentValidationRegistrar {
     ) {
         project.tasks.register("verifyHtmlLinks") { task ->
             task.group = "verification"
-            task.description = "Vérifie les liens internes du document HTML produit (optionnel, activé par verification { htmlLinks.set(true) })."
+            task.description = "Verifies the internal links of the produced HTML document (optional, enabled by verification { htmlLinks.set(true) })."
             task.dependsOn("convertDocumentToHtml")
             task.doLast {
                 // Only run if verification is enabled

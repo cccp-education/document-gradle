@@ -4,20 +4,19 @@ import org.gradle.api.Plugin
 import org.gradle.api.Project
 
 /**
- * Plugin Gradle `education.cccp.document` — creation et publication
- * documentaire AsciiDoc multi-format via AsciidoctorJ.
+ * Gradle plugin `education.cccp.document` — AsciiDoc creation and multi-format
+ * document publication through AsciidoctorJ.
  *
- * DOC-1 (stub) : enregistre l'extension `document { }` et les taches
- * du pipeline. Les conversions (HTML/PDF/EPUB/DocBook/ManPage) sont
- * des stubs no-op ; l'implementation arrive dans DOC-2 -> DOC-5.
+ * Registers the `document { }` extension and the pipeline tasks through five
+ * domain registrars (content, book, config, translation, validation).
  *
- * Ordre de precedent des parametres (pattern planner/codebase) :
- *   CLI (-Pdocument.xxx) > DSL (block document { }) > convention (defaut)
+ * Parameter precedence order (planner/codebase pattern):
+ *   CLI (-Pdocument.xxx) > DSL (document { } block) > convention (default)
  *
- * Boundary :
- * - Codex (Brooklyn) = READ + RAG — pas de dependance vers codex.
- * - plantuml-gradle (HTOWN) = composition — compileOnly legitime.
- * - planner-gradle (Manhattan) = LLM bridge partage — compileOnly.
+ * Boundary:
+ * - Codex (Brooklyn) = READ + RAG — no dependency on codex.
+ * - plantuml-gradle (HTOWN) = composition — compileOnly is legitimate.
+ * - planner-gradle (Manhattan) = shared LLM bridge — compileOnly.
  */
 class DocumentPlugin : Plugin<Project> {
     override fun apply(project: Project) {

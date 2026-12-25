@@ -36,7 +36,7 @@ abstract class RetranslateFrontmatterTask : DefaultTask() {
     init {
         group = "document"
         description =
-            "Re-translates stale frontmatter (title/summary/description) in target AsciiDoc files, preserving already-translated body blocks (economie d'encre)."
+            "Re-translates stale frontmatter (title/summary/description) in target AsciiDoc files, preserving already-translated body blocks (Ink Economy)."
         sourceLanguage.convention("fr")
         targetLanguage.convention("en")
         llmMode.convention("ollama")

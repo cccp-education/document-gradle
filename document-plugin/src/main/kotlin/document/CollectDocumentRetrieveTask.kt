@@ -32,7 +32,7 @@ import java.io.File
  *
  * Boundary: this task is a READ-only snapshot of the output directories.
  * It does not invoke the LLM or produce new documents — it only indexes
- * what the other tasks have already written to disk (Loi de l'Economie d'Encre).
+ * what the other tasks have already written to disk (Ink Economy law).
  */
 @DisableCachingByDefault(because = "Filesystem-bound: scans output directory for produced artifacts")
 abstract class CollectDocumentRetrieveTask : DefaultTask() {
@@ -52,7 +52,7 @@ abstract class CollectDocumentRetrieveTask : DefaultTask() {
 
     /**
      * DOC-SEMANTIC-TABLE (D10) — path of the `table-semantics.json` artifact
-     * produced by `collectTableSemantics`. Read-only snapshot (Économie d'Encre,
+     * produced by `collectTableSemantics`. Read-only snapshot (Ink Economy,
      * no re-lifting): a plain optional string path, never a declared
      * `@InputFile`, so an absent artifact never fails the build before the
      * action runs (S-232 pitfall).
@@ -108,7 +108,7 @@ abstract class CollectDocumentRetrieveTask : DefaultTask() {
 
         // DOC-METADATA-VALIDATION — carry the composite validation status into
         // metadata.json so runner-gradle N3 can signal it. Read-only snapshot of
-        // the report produced by `validateDocument` (Loi de l'Economie d'Encre :
+        // the report produced by `validateDocument` (Ink Economy law:
         // no re-validation, just indexing what is already on disk). The report is
         // intentionally a plain string path (not a declared @InputFile): `bookPipeline`
         // dependsOn collect while the report may not exist yet (validate runs in a

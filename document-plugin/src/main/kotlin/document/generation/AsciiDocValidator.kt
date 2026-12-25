@@ -1,19 +1,19 @@
 package document.generation
 
 /**
- * Validateur AsciiDoc — fonctions pures, sans LLM ni I/O.
+ * AsciiDoc validator — pure functions, no LLM and no I/O.
  *
- * Un document AsciiDoc valide commence par un titre de niveau 0 : `= Titre`.
- * Cette regle est la convention minimale du workspace (TAXONOMIE_WORKSPACE.adoc).
+ * A valid AsciiDoc document starts with a level-0 title: `= Title`.
+ * This rule is the minimal workspace convention (TAXONOMIE_WORKSPACE.adoc).
  *
- * Utilise par [DocumentGenerationGraph] (nœud `validateAsciiDoc`) pour valider
- * la sortie du LLM avant de l'accepter comme document final.
+ * Used by [DocumentGenerationGraph] (`validateAsciiDoc` node) to validate the
+ * LLM output before accepting it as the final document.
  */
 object AsciiDocValidator {
     private val level0TitleRegex = Regex("(?m)^\\s*=\\s+.+")
 
     /**
-     * Un AsciiDoc est valide s'il contient au moins un titre de niveau 0.
+     * An AsciiDoc document is valid if it contains at least one level-0 title.
      */
     fun isValid(text: String): Boolean {
         val trimmed = text.trim()

@@ -25,15 +25,15 @@ import org.gradle.work.DisableCachingByDefault
 import org.slf4j.LoggerFactory
 
 /**
- * Tache de conversion AsciiDoc -> format (AsciidoctorJ).
+ * AsciiDoc -> format conversion task (AsciidoctorJ).
  *
- * DOC-3 : conversion HTML5 (backend html5) reelle.
- * DOC-4 : conversion PDF (backend pdf) — binaire, sidecar .sourcehash.
- * DOC-5 : conversions EPUB3 (binaire, sidecar), DocBook 5 / ManPage (texte, header metadata).
- * DOC-10 : injection du theme (DocumentTheme) via attributs AsciidoctorJ.
+ * DOC-3: real HTML5 conversion (html5 backend).
+ * DOC-4: PDF conversion (pdf backend) — binary, .sourcehash sidecar.
+ * DOC-5: EPUB3 (binary, sidecar), DocBook 5 / ManPage (text, metadata header) conversions.
+ * DOC-10: theme injection (DocumentTheme) through AsciidoctorJ attributes.
  *
- * Loi de l'Economie d'Encre : si la sortie existe et que le hash de la source
- * correspond au hash stocke en metadata du fichier genere, on ne re-convertit pas.
+ * Ink Economy law: if the output exists and the source hash matches the hash
+ * stored in the generated file metadata, never re-convert.
  */
 @DisableCachingByDefault(because = "Idempotence is applicative — source hash is stored in generated file metadata")
 abstract class ConvertDocumentTask : DefaultTask() {
@@ -195,13 +195,13 @@ abstract class ConvertDocumentTask : DefaultTask() {
             }
 
         if (DocumentConverter.shouldSkipConversion(docSource, output)) {
-            logger.info("{} skip — sortie existante pour source inchangee : {}", name, output.absolutePath)
+            logger.info("{} skip — existing output for unchanged source: {}", name, output.absolutePath)
             return
         }
 
         output.parentFile.mkdirs()
         output.writeText(DocumentConverter.buildMetadataHeader(docSource) + content)
-        logger.info("{} — converti -> {} ({} octets)", name, output.absolutePath, output.length())
+        logger.info("{} — converted -> {} ({} bytes)", name, output.absolutePath, output.length())
     }
 
     private fun convertBinary(
@@ -214,12 +214,12 @@ abstract class ConvertDocumentTask : DefaultTask() {
         language: String,
     ) {
         if (DocumentConverter.shouldSkipBinaryConversion(docSource, output)) {
-            logger.info("{} skip — sortie {} existante pour source inchangee : {}", name, backend, output.absolutePath)
+            logger.info("{} skip — existing {} output for unchanged source: {}", name, backend, output.absolutePath)
             return
         }
         logger.info("{} — {} -> {} ({} backend)", name, docSource.file.name, output.name, backend)
         DocumentConverter.convertToFile(docSource, backend, output, docTheme, safeMode, language)
         DocumentConverter.writeBinaryMetadataHeader(docSource, output)
-        logger.info("{} — converti -> {} ({} octets)", name, output.absolutePath, output.length())
+        logger.info("{} — converted -> {} ({} bytes)", name, output.absolutePath, output.length())
     }
 }
