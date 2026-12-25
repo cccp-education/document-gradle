@@ -36,6 +36,41 @@ To run them locally, point the build at your corpus:
 # or export DOCUMENT_CORPUS_DIR=/path/to/office/metiers/FPA
 ```
 
+## Supply chain (verification, locking, SBOM)
+
+The `document-plugin` build is hardened for supply-chain integrity:
+
+- `document-plugin/gradle/verification-metadata.xml` pins the SHA-256 checksum
+  of every resolved artifact. Gradle checks it on every invocation; never
+  disable dependency verification.
+- `document-plugin/gradle.lockfile` and `document-plugin/settings-gradle.lockfile`
+  pin the resolved versions of every configuration (including the workspace
+  catalog), so a build cannot silently pick a different transitive version.
+- `cyclonedxDirectBom` generates a CycloneDX SBOM of the published runtime
+  surface (`build/reports/sbom/document-plugin.cdx.json` + `.xml`, CI job
+  `SBOM`). Run it locally with `cd document-plugin && ../ci/run.sh sbom` or
+  `./gradlew cyclonedxDirectBom`.
+
+`<verify-metadata>false</verify-metadata>` is intentional: artifact checksums
+are enforced, metadata files (POM / Gradle Module Metadata) are not, so the
+same metadata works both locally (where `mavenLocal()` may serve a locally
+published POM) and in CI (remote repositories).
+
+When you bump a dependency or the `workspace-bom` / `workspace-catalog` pin,
+refresh the supply-chain files **in the same commit**:
+
+```bash
+cd document-plugin
+./gradlew dependencies --write-locks
+./gradlew --write-verification-metadata sha256 dependencies
+sed -i 's|<verify-metadata>true</verify-metadata>|<verify-metadata>false</verify-metadata>|' \
+  gradle/verification-metadata.xml
+```
+
+Review the diff: only the bumped artifacts should change. The CI `unit` job
+proves the verification metadata and lockfiles are in sync with the resolved
+graph (a stale lockfile fails resolution; a missing checksum fails verification).
+
 ## Coding rules
 
 - **English only** in code, identifiers, comments, KDoc, test names and Gherkin

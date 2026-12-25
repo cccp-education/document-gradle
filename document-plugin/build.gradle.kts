@@ -12,6 +12,9 @@ plugins {
     id("education.cccp.build.kover") version "0.0.33"
     // Portal publication (fallback while Central quota is exhausted).
     id("com.gradle.plugin-publish") version "2.2.1"
+    // DOC-PRO-SECURITY / DOC-PRO-RELEASE (P0-4, P2-3) — CycloneDX SBOM of the
+    // published runtime surface (CI job `SBOM`, required before release).
+    id("org.cyclonedx.bom") version "3.6.1"
 }
 
 group = "education.cccp"
@@ -141,6 +144,13 @@ kotlin {
     compilerOptions {
         allWarningsAsErrors.set(true)
     }
+}
+
+// DOC-PRO-SECURITY (P0-4) — dependency locking: every resolvable configuration
+// is pinned in `gradle.lockfile` (refreshed together with the workspace BOM
+// pin via `./gradlew dependencies --write-locks`, see CONTRIBUTING.md).
+dependencyLocking {
+    lockAllConfigurations()
 }
 
 // Forward the dogfooding publish flag to the test JVM so the BOOK-4
@@ -467,6 +477,21 @@ koverConventions {
 gradlePluginConventions {
     configurationCache = true
     isolatedProjects = true
+}
+
+// DOC-PRO-SECURITY / DOC-PRO-RELEASE (P0-4, P2-3) — CycloneDX SBOM of the
+// published runtime surface only: the Gradle API and test tooling are not
+// shipped, so only `runtimeClasspath` is inventoried. Built on every full CI
+// validation (job `SBOM`, uploaded artifact) and required before the tag
+// release job publishes.
+tasks.named<org.cyclonedx.gradle.CyclonedxDirectTask>("cyclonedxDirectBom") {
+    includeConfigs.set(listOf("runtimeClasspath"))
+    schemaVersion.set(org.cyclonedx.Version.VERSION_16)
+    jsonOutput.set(layout.buildDirectory.file("reports/sbom/document-plugin.cdx.json"))
+    xmlOutput.set(layout.buildDirectory.file("reports/sbom/document-plugin.cdx.xml"))
+    includeBuildSystem.set(false)
+    // Offline-friendly: no extra POM resolution for license metadata enrichment.
+    includeMetadataResolution.set(false)
 }
 
 // GBL-019 US-2 — the deliverable is a *usable* PDF/EPUB pair, proven by the

@@ -50,3 +50,15 @@ mode.
   translation) against their configured provider.
 - Published artefacts are GPG-signed on Maven Central; the Gradle Plugin Portal
   distribution is built from the same tagged commit.
+
+## Supply chain
+
+- Build dependencies are verified: `document-plugin/gradle/verification-metadata.xml`
+  pins the SHA-256 checksum of every resolved artifact, and
+  `gradle.lockfile` / `settings-gradle.lockfile` pin every resolved version.
+  Gradle checks them on every invocation.
+- Each full CI validation (and every tag release) generates a CycloneDX SBOM
+  of the published runtime surface (`build/reports/sbom/document-plugin.cdx.json`
+  and `.xml`, CI job `SBOM`).
+- Dependabot and CodeQL run on the repository (see `.github/dependabot.yml` and
+  `.github/workflows/codeql.yml`).

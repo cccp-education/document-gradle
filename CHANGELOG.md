@@ -4,6 +4,21 @@ All notable changes to `education.cccp:document-plugin` are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and the project adheres to [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- **DOC-PRO-SECURITY (P0-4)** — supply-chain hardening:
+  - `gradle/verification-metadata.xml` (SHA-256 artifact verification) and
+    `gradle.lockfile` / `settings-gradle.lockfile` (dependency locking).
+  - CycloneDX SBOM of the published runtime surface (`cyclonedxDirectBom`,
+    `build/reports/sbom/document-plugin.cdx.json` + `.xml`, CI job `SBOM`,
+    required before the tag release job).
+
+### Fixed
+- **DOC-PRO-RELEASE (P0-5)** — the tag release job now publishes to the Gradle
+  Plugin Portal through `ci/run.sh publish` (the plugin build) instead of
+  invoking `publishPlugins` on the consumer root build.
+
 ## [0.0.49] — 2026-12-24
 
 ### Added
