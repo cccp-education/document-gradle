@@ -7,7 +7,7 @@
 |===
 | EPIC | Livré / reste | Statut
 | `DOC-PRO-SECURITY` | Corpus `-Pdocument.corpus.dir` ✅ ; `SECURITY.md` ✅ ; Dependabot/CodeQL ✅ ; verification-metadata + lockfiles + SBOM CycloneDX (CI `SBOM`) ✅ S-326 ; reste bascule defaults sûrs (SafeMode/IncludeGuard, majeure) | 🟡 partiel
-| `DOC-PRO-QUALITY` | Kover gate 70 % (mesure 72,34 %) ✅ ; `allWarningsAsErrors` ✅ ; reste ratchet 85 %, `catch`/`!!`, explicitApi/BCV | 🟡 partiel
+| `DOC-PRO-QUALITY` | Kover gate 70 % (mesure 72,34 %) ✅ ; `allWarningsAsErrors` ✅ ; `!!` 10→0 + `catch(Exception)` 19→9 ✅ S-328 ; reste ratchet 85 %, `explicitApi`/BCV | 🟡 partiel
 | `DOC-PRO-RELEASE` | `compatibility` CC+IP ✅ ; cible `portal` + étape CI conditionnelle ✅ ; CHANGELOG ✅ ; Portal CI corrigé (`ci/run.sh publish`) + SBOM ✅ S-326 ; reste release GitHub au tag, licence headers | 🟡 partiel
 | `DOC-PRO-ARCH` | `DocumentPlugin` 1301 → 33 l. (DSL + 5 registrars) ✅ ; reste dépréciation flat DSL, `AsciidoctorHolder` BuildService | 🟡 partiel
 | `DOC-PRO-DOCS` | READMEs ✅, exemples ✅, fichiers OSS standards ✅, sources docs-site (`document-plugin/docs-site/*.adoc` + guide migration) ✅, English only `src/main` (39 fichiers) ✅ S-327 ; reste Dokka, build/publish docs-site | 🟡 partiel

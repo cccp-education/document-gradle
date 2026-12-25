@@ -1,0 +1,56 @@
+= Session 328 — DOC-PRO-QUALITY P1-4 : `!!` éliminés + `catch` resserrés (`src/main`)
+:session: 328
+:date: 2026-12-25
+:epic: DOC-PRO-QUALITY (P1-4)
+:statut: ✅ TERMINÉ (CI `51812077821` verte)
+
+== Fait
+
+* *`!!` en `src/main` : 10 → 0* (hors commentaire historique de `AsciiDocParser`) :
+  - `BookTreeBuilder` (5) : `map.getValue(...)` (clés garanties présentes) ;
+  - `AsciiDocParser` (2) : `requireNotNull(HEADING_PATTERN.find(line))` +
+    chaînage null-safe pour `listMarkerLength` ;
+  - `Table.reinject` (1) : `translations.getValue(key)` après `key in translations` ;
+  - `DocumentTranslator.translatePlantUmlWithPort` (1) :
+    `requireNotNull(plantUmlPort) { "PlantUML port is required for a [plantuml] block" }`.
+* *`catch (Exception)` : 19 → 9*, resserrés de façon sûre (6 blocs / 7 occurrences) :
+  - `BlockChecksum.parse` : `IllegalArgumentException` (seule levée de `valueOf`) ;
+  - `EpubValidationReport.fromJson` / `PdfValidationReport.fromJson` :
+    `JsonProcessingException` (Jackson) ;
+  - `EpubAccessibilityInspector` : `IOException` (archive illisible) ;
+  - `PdfBoxValidatorAdapter` (2) : `IOException` (APIs PDFBox) ;
+  - `LibEpubCheckAdapter` : `RuntimeException` (`doValidate()` sans exception
+    checked déclarée).
+* *9 `catch (Exception)` conservés comme frontières volontaires de dégradation*
+  (documentés dans le rapport, aucun changement de comportement) :
+  `DocumentGenerationGraph` ×3 (state résilient), `ContentTranslationService` ×2
+  et `BatchDocumentTranslator` ×1 (échec par fichier), `OllamaTranslationAdapter`
+  + `PooledOllamaTranslationAdapter` (LLM → `TranslationResult.Failure`),
+  `TreeTranslationAdapter` (parsing sortie LLM → fallback source).
+
+== Gates (Local = Build, Tests = CI)
+
+* `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`,
+  `ktlintCheck`, `validatePlugins` VERTS (1 violation `chain-method-continuation`
+  corrigée avant commit).
+* **CI `51812077821`** (commit `216980e`, 12/12 jobs) : VERTE — Static, Unit,
+  Functional a/b, BDD a/b/c/d/e, Smoke, POM check, SBOM.
+
+== Surface consommateur
+
+* Non modifiée (comportement et signatures inchangés) — aucun bump, aucune
+  publication. Candidat train : non.
+
+== Reste sur DOC-PRO-QUALITY
+
+* Ratchet couverture 70 → 85 % (`DOC-PRO-QUALITY` P0-2, mesure 72,34 %).
+* `explicitApi()` + `binary-compatibility-validator` (P1-5) et option
+  `ConversionOptions` pour `DocumentConverter` (BCV à versionner).
+
+== Prochaine session
+
+* `DOC-PRO-DOCS` : Dokka + build/publish docs-site.
+* `DOC-PRO-RELEASE` : GitHub Release au tag (jointure SBOM) + en-têtes de licence.
+* `DOC-PRO-SECURITY` : bascule `SafeMode`/`IncludeGuardMode` par défaut (majeure).
+* `DOC-PRO-QUALITY` : ratchet couverture 70→85 %, `explicitApi`/BCV.
+* `DOC-PRO-ARCH` : dépréciation DSL flat, `AsciidoctorHolder` BuildService.

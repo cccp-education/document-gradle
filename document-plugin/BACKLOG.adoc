@@ -1,6 +1,19 @@
 = BACKLOG — Document Gradle (New Orleans 🟢)
 :toc:
 
+== ✅ DOC-PRO-QUALITY (P1-4) — `!!` éliminés + `catch` resserrés (S-328, 2026-12-25)
+
+* `!!` en `src/main` : 10 → 0 (`BookTreeBuilder` ×5 via `getValue`,
+  `AsciiDocParser` ×2 via `requireNotNull`/null-safe, `Table` ×1 via `getValue`,
+  `DocumentTranslator` ×1 via `requireNotNull`).
+* `catch (Exception)` : 19 → 9 ; 7 occurrences resserrées
+  (`IllegalArgumentException`, `JsonProcessingException`, `IOException` ×3,
+  `RuntimeException`). 9 conservées comme frontières volontaires de dégradation
+  (state résilient, échec par fichier, adaptateurs LLM).
+* CI `51812077821` verte (12/12 jobs).
+* Reste `DOC-PRO-QUALITY` : ratchet couverture 70→85 %, `explicitApi`/BCV,
+  option `ConversionOptions`.
+
 == ✅ DOC-PRO-DOCS (P1-6) — English only `src/main` (S-327, 2026-12-25)
 
 * 39 fichiers `src/main/kotlin` : KDoc/commentaires, descriptions de tâches,

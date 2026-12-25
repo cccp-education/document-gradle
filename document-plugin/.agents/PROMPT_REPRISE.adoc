@@ -1,32 +1,30 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
-:session: 327
+:session: 328
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-25
-:etat: ✅ S-327 — **DOC-PRO-DOCS P1-6 : English only `src/main`** (39 fichiers, CI `51802176609` verte)
+:etat: ✅ S-328 — **DOC-PRO-QUALITY P1-4** : `!!` 10→0, `catch(Exception)` 19→9 (CI `51812077821` verte)
 :epic_actif: DOC-PRO-* (revue `CODE_REVIEW_PROFESSIONAL_READINESS.adoc`) — Sprints 1→4
-:epic_suivant: poursuite DOC-PRO-* (Dokka + docs-site build/publish, GitHub Release + licence headers, SafeMode defaults majeure, ratchet couverture, DSL flat)
+:epic_suivant: poursuite DOC-PRO-* (Dokka + docs-site, GitHub Release + licence headers, SafeMode defaults majeure, ratchet couverture, DSL flat)
 
-== Session 327 — English only `src/main` (2026-12-25)
+== Session 328 — P1-4 : `!!` éliminés + `catch` resserrés (2026-12-25)
 
-* 39 fichiers `src/main/kotlin` traduits (KDoc/commentaires, descriptions de
-  tâches, logs, erreurs/`require`, prompt par défaut, fixture fake LLM
-  `= Generated Document`) ; 2 assertions de test alignées.
-* Données conservées : gabarits `releaseNotes` FR, stopwords FR
-  (`TranslationSourceFallbackGuard`/`TextTranslatableClassifier`), diagnostics
-  `AsciiDocStructureDiagnoser`, en-têtes TOC `BookTocParser`, labels cités.
-* Vérification statique : 0 commentaire/KDes/description français dans
-  `src/main` (hors labels cités).
-* CI `51802176609` verte (12/12 jobs).
+* `!!` `src/main` : 10 → 0 (`BookTreeBuilder`, `AsciiDocParser`, `Table`,
+  `DocumentTranslator` via `getValue`/`requireNotNull`/null-safe).
+* `catch (Exception)` : 19 → 9 — 7 occurrences resserrées (`IllegalArgumentException`,
+  `JsonProcessingException`, `IOException` ×3, `RuntimeException`) ; 9 conservées
+  comme frontières volontaires de dégradation (state résilient, échec par
+  fichier, adaptateurs LLM).
+* CI `51812077821` verte (12/12 jobs).
 
 == Jalons antérieurs (détails dans `.agents/sessions/`)
 
+* S-327 — DOC-PRO-DOCS P1-6 : English only `src/main` (39 fichiers, CI `51802176609`).
 * S-326 — DOC-PRO-SECURITY P0-4 : verification SHA-256, lockfiles, SBOM
   CycloneDX, fix Portal CI, PR #10 fermée ; CI `51789593482` verte.
 * S-325 — Dependabot + docs-site + CorpusDirectoryTest (CI `51780901382`).
 * S-324 — Professionnalisation OSS P0/P1 (corpus, Kover 70 %, OSS files,
   registrars, gouvernance réconciliée ; CI `51622258305`).
 * S-323 — Code review `CODE_REVIEW_PROFESSIONAL_READINESS.adoc` (6 EPICs DOC-PRO-*).
-* S-321 — Dogfooding FPA + academy + release `0.0.49` / train `0.0.261`.
 
 == Règles
 

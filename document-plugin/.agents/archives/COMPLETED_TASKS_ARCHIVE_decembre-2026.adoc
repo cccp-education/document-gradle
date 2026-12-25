@@ -86,3 +86,15 @@
 * DOC-PRO-DOCS : Dokka + build/publish docs-site (optionnel : English tests).
 * DOC-PRO-RELEASE : GitHub Release au tag + licence headers.
 * DOC-PRO-SECURITY : SafeMode/IncludeGuard defaults (majeure).
+
+== Session 328 — 2026-12-25 — DOC-PRO-QUALITY P1-4 : !! éliminés + catch resserrés ✅
+
+=== Fait
+* `!!` `src/main` 10 → 0 ; `catch (Exception)` 19 → 9 (7 resserrés, 9 frontières
+  de dégradation conservées). CI `51812077821` verte (12/12 jobs).
+* Rapport `.agents/sessions/328-p1-4-no-bang-bang-narrow-catch.adoc`.
+
+=== Prochaine session
+* DOC-PRO-DOCS : Dokka + build/publish docs-site.
+* DOC-PRO-RELEASE : GitHub Release au tag + licence headers.
+* DOC-PRO-QUALITY : ratchet couverture 70→85 %, explicitApi/BCV.
