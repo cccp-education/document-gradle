@@ -81,6 +81,24 @@ Review the diff: only the bumped artifacts should change. The CI `unit` job
 proves the verification metadata and lockfiles are in sync with the resolved
 graph (a stale lockfile fails resolution; a missing checksum fails verification).
 
+## Releasing and versioning
+
+- Versions follow **SemVer** (`MAJOR.MINOR.PATCH`); the version is derived from
+  the published workspace catalog (`ws.versions.document.plugin`), or overridden
+  on the tag via `-Pversion`. The changelog is maintained in `CHANGELOG.md`
+  (Keep a Changelog format); breaking changes and the flat-DSL deprecation plan
+  are documented in `document-plugin/docs-site/migration.adoc`.
+- **Release procedure**: update `CHANGELOG.md` and the version pin, then push an
+  annotated tag `vX.Y.Z`. The tag workflow runs the full matrix and the
+  `publish` job:
+  1. publishes to Maven Central (nmcp) and the Gradle Plugin Portal (`portal`);
+  2. creates/updates the **GitHub Release** with the `CHANGELOG.md` section for
+     that version as body;
+  3. attaches the CycloneDX SBOM as release asset
+     `document-plugin-X.Y.Z.cdx.json`.
+- Release notes can also be generated from git history with
+  `./gradlew releaseNotesGenerate` (`releaseNotes { }` DSL).
+
 ## Coding rules
 
 - **English only** in code, identifiers, comments, KDoc, test names and Gherkin

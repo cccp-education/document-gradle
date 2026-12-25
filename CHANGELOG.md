@@ -13,6 +13,10 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   - CycloneDX SBOM of the published runtime surface (`cyclonedxDirectBom`,
     `build/reports/sbom/document-plugin.cdx.json` + `.xml`, CI job `SBOM`,
     required before the tag release job).
+- **DOC-PRO-RELEASE (P2-3)** — the tag release job creates/updates the GitHub
+  Release (body from `CHANGELOG.md`) and attaches the CycloneDX SBOM as
+  `document-plugin-X.Y.Z.cdx.json`; SemVer and release procedure documented in
+  `CONTRIBUTING.md`.
 
 ### Fixed
 - **DOC-PRO-RELEASE (P0-5)** — the tag release job now publishes to the Gradle

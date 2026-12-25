@@ -294,6 +294,8 @@ jobs:
     timeout-minutes: 20
     if: ${{ startsWith(github.ref, 'refs/tags/v') && github.event.inputs.scope != 'guards' }}
     needs: [static, unit, functional, bdd, smoke, publish-local, sbom]
+    permissions:
+      contents: write
     container:
       image: cccpeducation/cccp-ci-base@sha256:03ead3787ed8f09068cc582191e4cd8f5e48e3ce696fe53836ecd826de57ea1f
 
@@ -351,3 +353,50 @@ jobs:
           PUBLISH_TARGET: portal
           GRADLE_PUBLISH_KEY: ${{ secrets.GRADLE_PUBLISH_KEY }}
           GRADLE_PUBLISH_SECRET: ${{ secrets.GRADLE_PUBLISH_SECRET }}
+
+      # DOC-PRO-RELEASE (P2-3) — GitHub Release on the tag: body extracted from
+      # CHANGELOG.md, CycloneDX SBOM attached as a release asset. Re-runnable
+      # (updates an existing release and replaces the asset).
+      - name: Generate SBOM for release
+        run: ci/run.sh sbom
+        env:
+          CI: "true"
+
+      - name: Create GitHub Release and attach SBOM
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="${GITHUB_REF_NAME}"
+          version="${tag#v}"
+          notes_file="$(mktemp)"
+          awk -v ver="$version" '
+            index($0, "## [" ver "]") == 1 { found=1; next }
+            found && index($0, "## [") == 1 { exit }
+            found { print }
+          ' CHANGELOG.md > "$notes_file"
+          if [ ! -s "$notes_file" ]; then
+            printf 'Release %s\n' "$tag" > "$notes_file"
+          fi
+          api="${GITHUB_API_URL:-https://api.github.com}/repos/${GITHUB_REPOSITORY}"
+          auth="Authorization: Bearer ${GH_TOKEN}"
+          accept="Accept: application/vnd.github+json"
+          api_version="X-GitHub-Api-Version: 2022-11-28"
+          payload="$(jq -n --arg tag "$tag" --arg name "document-plugin ${tag}" --rawfile body "$notes_file" \
+            '{tag_name: $tag, name: $name, body: $body, draft: false, prerelease: false}')"
+          release_id="$(curl -fsS -H "$auth" -H "$accept" -H "$api_version" "$api/releases/tags/${tag}" 2>/dev/null | jq -r '.id // empty' || true)"
+          if [ -n "$release_id" ]; then
+            curl -fsS -X PATCH -H "$auth" -H "$accept" -H "$api_version" "$api/releases/${release_id}" -d "$payload" > /dev/null
+          else
+            release_id="$(curl -fsS -X POST -H "$auth" -H "$accept" -H "$api_version" "$api/releases" -d "$payload" | jq -r '.id')"
+          fi
+          asset_name="document-plugin-${version}.cdx.json"
+          existing_asset="$(curl -fsS -H "$auth" -H "$accept" -H "$api_version" "$api/releases/${release_id}/assets" | jq -r --arg name "$asset_name" '.[] | select(.name == $name) | .id' || true)"
+          if [ -n "$existing_asset" ]; then
+            curl -fsS -X DELETE -H "$auth" -H "$accept" -H "$api_version" "$api/releases/assets/${existing_asset}" > /dev/null
+          fi
+          curl -fsS -X POST -H "$auth" -H "$accept" -H "$api_version" -H "Content-Type: application/json" \
+            --data-binary @"document-plugin/build/reports/sbom/document-plugin.cdx.json" \
+            "$api/releases/${release_id}/assets?name=${asset_name}" > /dev/null
+          echo "GitHub Release ${tag} published with ${asset_name}"
