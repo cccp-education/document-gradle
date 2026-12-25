@@ -27,6 +27,15 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   GitHub run summary (`ci/test-report.sh`).
 
 ### Changed
+- **DOC-PRO-ARCH (P1-3)** — the AsciidoctorJ instance is now owned by the Gradle
+  `BuildService` `AsciidoctorBuildService` (one per build, closed when the build
+  ends) instead of the daemon-wide `AsciidoctorHolder` singleton. Every
+  conversion task (`convertDocumentTo*`, `exportDeckHandout`,
+  `publishBookAllLanguages`, `batchConvertDocuments`) and `collectTableSemantics`
+  inject the service via `usesService`; direct library callers keep the
+  `DocumentConverter` API through a standalone runtime. The runtime factory is
+  constructor-injected (`AsciidoctorRuntime`) — the mutable test provider is
+  removed.
 - **DOC-PRO-SECURITY (P0-3)** — secure defaults: `safeMode` now defaults to
   `SafeMode.SAFE` (was `UNSAFE`) and `includeGuard` to `IncludeGuardMode.LENIENT`
   (was `OFF`); permissive behavior is an explicit opt-out. `SECURITY.md`,

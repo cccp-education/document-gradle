@@ -14,6 +14,7 @@ import org.gradle.api.DefaultTask
 import org.gradle.api.GradleException
 import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.provider.Property
+import org.gradle.api.services.ServiceReference
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputFile
 import org.gradle.api.tasks.Internal
@@ -101,6 +102,10 @@ abstract class ConvertDocumentTask : DefaultTask() {
     @get:Optional
     abstract val logoFile: RegularFileProperty
 
+    /** Gradle-managed AsciidoctorJ runtime (DOC-PRO-ARCH P1-3). */
+    @get:ServiceReference
+    abstract val asciidoctorService: Property<AsciidoctorBuildService>
+
     init {
         group = "document"
         metaLanguage.convention(DocumentA11yAttributes.DEFAULT_LANGUAGE)
@@ -180,19 +185,22 @@ abstract class ConvertDocumentTask : DefaultTask() {
             SecurityAdvice.Valid -> Unit
         }
 
+        // The plugin wires the per-build service; a task registered manually
+        // (legacy consumer build script) falls back to the standalone runtime.
+        val operations: AsciidoctorOperations = asciidoctorService.orNull ?: DocumentConverter.defaultOperations
         val content =
             when (fmt) {
-                DocumentFormat.HTML -> DocumentConverter.convertToHtml(docSource, docTheme, safeMode.get(), language)
+                DocumentFormat.HTML -> DocumentConverter.convertToHtml(docSource, docTheme, safeMode.get(), language, operations)
                 DocumentFormat.PDF -> {
-                    convertBinary(docSource, output, logger, "pdf", docTheme, safeMode.get(), language)
+                    convertBinary(docSource, output, logger, "pdf", docTheme, safeMode.get(), language, operations)
                     return
                 }
                 DocumentFormat.EPUB -> {
-                    convertBinary(docSource, output, logger, "epub3", docTheme, safeMode.get(), language)
+                    convertBinary(docSource, output, logger, "epub3", docTheme, safeMode.get(), language, operations)
                     return
                 }
-                DocumentFormat.DOCBOOK -> DocumentConverter.convertToDocBook(docSource, safeMode.get(), language)
-                DocumentFormat.MANPAGE -> DocumentConverter.convertToManPage(docSource, safeMode.get(), language)
+                DocumentFormat.DOCBOOK -> DocumentConverter.convertToDocBook(docSource, safeMode.get(), language, operations)
+                DocumentFormat.MANPAGE -> DocumentConverter.convertToManPage(docSource, safeMode.get(), language, operations)
             }
 
         if (DocumentConverter.shouldSkipConversion(docSource, output)) {
@@ -213,13 +221,14 @@ abstract class ConvertDocumentTask : DefaultTask() {
         docTheme: DocumentTheme,
         safeMode: SafeMode,
         language: String,
+        operations: AsciidoctorOperations,
     ) {
         if (DocumentConverter.shouldSkipBinaryConversion(docSource, output)) {
             logger.info("{} skip — existing {} output for unchanged source: {}", name, backend, output.absolutePath)
             return
         }
         logger.info("{} — {} -> {} ({} backend)", name, docSource.file.name, output.name, backend)
-        DocumentConverter.convertToFile(docSource, backend, output, docTheme, safeMode, language)
+        DocumentConverter.convertToFile(docSource, backend, output, docTheme, safeMode, language, operations)
         DocumentConverter.writeBinaryMetadataHeader(docSource, output)
         logger.info("{} — converted -> {} ({} bytes)", name, output.absolutePath, output.length())
     }

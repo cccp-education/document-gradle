@@ -9,6 +9,7 @@ import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.provider.ListProperty
 import org.gradle.api.provider.Property
+import org.gradle.api.services.ServiceReference
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputFile
 import org.gradle.api.tasks.Internal
@@ -107,6 +108,10 @@ abstract class PublishBookAllLanguagesTask : DefaultTask() {
     @get:OutputFiles
     abstract val outputFiles: ConfigurableFileCollection
 
+    /** Gradle-managed AsciidoctorJ runtime (DOC-PRO-ARCH P1-3). */
+    @get:ServiceReference
+    abstract val asciidoctorService: Property<AsciidoctorBuildService>
+
     init {
         group = "document"
         description = "Publishes every translated book (book-<lang>.adoc) into each requested format. — DOC-BOOK-PUBLISH"
@@ -160,6 +165,7 @@ abstract class PublishBookAllLanguagesTask : DefaultTask() {
         }
 
         val docTheme = theme
+        val operations: AsciidoctorOperations = asciidoctorService.orNull ?: DocumentConverter.defaultOperations
         var published = 0
         plan.forEach { target ->
             val sourceFile = File(destination, target.sourceFileName)
@@ -174,7 +180,7 @@ abstract class PublishBookAllLanguagesTask : DefaultTask() {
                 return@forEach
             }
 
-            publish(DocumentSource(sourceFile), outputFile, target.format, docTheme, logger, target.language)
+            publish(DocumentSource(sourceFile), outputFile, target.format, docTheme, logger, target.language, operations)
             published++
         }
 
@@ -194,6 +200,7 @@ abstract class PublishBookAllLanguagesTask : DefaultTask() {
         docTheme: DocumentTheme,
         logger: org.slf4j.Logger,
         language: String,
+        operations: AsciidoctorOperations,
     ) {
         when (format) {
             DocumentFormat.PDF, DocumentFormat.EPUB -> {
@@ -202,7 +209,7 @@ abstract class PublishBookAllLanguagesTask : DefaultTask() {
                     return
                 }
                 output.parentFile.mkdirs()
-                DocumentConverter.convertToFile(source, format.backend, output, docTheme, safeMode.get(), language)
+                DocumentConverter.convertToFile(source, format.backend, output, docTheme, safeMode.get(), language, operations)
                 DocumentConverter.writeBinaryMetadataHeader(source, output)
             }
             else -> {
@@ -210,7 +217,7 @@ abstract class PublishBookAllLanguagesTask : DefaultTask() {
                     logger.info("{} skip — '{}' exists for unchanged source", name, output.name)
                     return
                 }
-                val content = DocumentConverter.convert(source, format.backend, docTheme, safeMode.get(), language)
+                val content = DocumentConverter.convert(source, format.backend, docTheme, safeMode.get(), language, operations)
                 output.parentFile.mkdirs()
                 output.writeText(DocumentConverter.buildMetadataHeader(source) + content)
             }

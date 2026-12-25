@@ -1,13 +1,19 @@
 // SPDX-License-Identifier: Apache-2.0
 package document.batch
 
+import document.AsciidoctorBuildService
+import document.AsciidoctorOperations
 import document.DocumentConverter
 import document.DocumentFormat
 import document.DocumentSource
+import document.DocumentTheme
+import document.a11y.DocumentA11yAttributes
+import org.asciidoctor.SafeMode
 import org.gradle.api.DefaultTask
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.provider.ListProperty
 import org.gradle.api.provider.Property
+import org.gradle.api.services.ServiceReference
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputDirectory
 import org.gradle.api.tasks.Optional
@@ -37,6 +43,10 @@ abstract class BatchConvertDocumentsTask : DefaultTask() {
     @get:Optional
     abstract val recursive: Property<Boolean>
 
+    /** Gradle-managed AsciidoctorJ runtime (DOC-PRO-ARCH P1-3). */
+    @get:ServiceReference
+    abstract val asciidoctorService: Property<AsciidoctorBuildService>
+
     init {
         group = "document"
         description = "Batch-converts all AsciiDoc files in a directory to the specified formats."
@@ -51,6 +61,7 @@ abstract class BatchConvertDocumentsTask : DefaultTask() {
         val out = outputDir.get().asFile
         val fmtList = formats.get()
         val recurse = recursive.get()
+        val operations: AsciidoctorOperations = asciidoctorService.orNull ?: DocumentConverter.defaultOperations
 
         val adocFiles =
             if (recurse) {
@@ -70,7 +81,7 @@ abstract class BatchConvertDocumentsTask : DefaultTask() {
             for (fmt in fmtList) {
                 val format = parseFormat(fmt)
                 val targetFile = targetDir.resolve("$baseName.${format.extension}")
-                convert(adocFile, docSource, format, targetFile, logger)
+                convert(adocFile, docSource, format, targetFile, logger, operations)
             }
         }
     }
@@ -93,6 +104,7 @@ abstract class BatchConvertDocumentsTask : DefaultTask() {
         format: DocumentFormat,
         targetFile: File,
         logger: Logger,
+        operations: AsciidoctorOperations,
     ) {
         val binary = format == DocumentFormat.PDF || format == DocumentFormat.EPUB
         if (binary) {
@@ -100,14 +112,30 @@ abstract class BatchConvertDocumentsTask : DefaultTask() {
                 logger.info("  {} skip — existing {} for unchanged source: {}", adocFile.name, targetFile.name, targetFile.absolutePath)
                 return
             }
-            DocumentConverter.convertToFile(docSource, format.backend, targetFile)
+            DocumentConverter.convertToFile(
+                docSource,
+                format.backend,
+                targetFile,
+                DocumentTheme(),
+                SafeMode.SAFE,
+                DocumentA11yAttributes.DEFAULT_LANGUAGE,
+                operations,
+            )
             DocumentConverter.writeBinaryMetadataHeader(docSource, targetFile)
         } else {
             if (DocumentConverter.shouldSkipConversion(docSource, targetFile)) {
                 logger.info("  {} skip — existing {} for unchanged source: {}", adocFile.name, targetFile.name, targetFile.absolutePath)
                 return
             }
-            val content = DocumentConverter.convert(docSource, format.backend)
+            val content =
+                DocumentConverter.convert(
+                    docSource,
+                    format.backend,
+                    DocumentTheme(),
+                    SafeMode.SAFE,
+                    DocumentA11yAttributes.DEFAULT_LANGUAGE,
+                    operations,
+                )
             targetFile.writeText(DocumentConverter.buildMetadataHeader(docSource) + content)
         }
         logger.info("  {} -> {}", adocFile.name, targetFile.absolutePath)

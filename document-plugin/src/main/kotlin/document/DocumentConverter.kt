@@ -29,6 +29,18 @@ object DocumentConverter {
     private const val METADATA_MARKER = "<!-- document-gradle — source hash:"
 
     /**
+     * Standalone runtime for direct library callers (non-Gradle).
+     *
+     * Gradle tasks never use it: they inject [AsciidoctorBuildService] and call
+     * the internal overloads carrying [AsciidoctorOperations]. The standalone
+     * runtime keeps the public [DocumentConverter] object API backward compatible.
+     */
+    private val standaloneRuntime: AsciidoctorOperations by lazy { AsciidoctorRuntime() }
+
+    internal val defaultOperations: AsciidoctorOperations
+        get() = standaloneRuntime
+
+    /**
      * Converts a [DocumentSource] to HTML5 (AsciidoctorJ html5 backend).
      *
      * @param source the AsciiDoc source file (read-only)
@@ -40,7 +52,15 @@ object DocumentConverter {
         theme: DocumentTheme = DocumentTheme(),
         safeMode: SafeMode = SafeMode.SAFE,
         language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
-    ): String = convert(source, "html5", theme, safeMode, language)
+    ): String = convertToHtml(source, theme, safeMode, language, standaloneRuntime)
+
+    internal fun convertToHtml(
+        source: DocumentSource,
+        theme: DocumentTheme,
+        safeMode: SafeMode,
+        language: String,
+        operations: AsciidoctorOperations,
+    ): String = convert(source, "html5", theme, safeMode, language, operations)
 
     /**
      * Converts a [DocumentSource] to PDF (AsciidoctorJ pdf backend) and writes
@@ -60,7 +80,18 @@ object DocumentConverter {
         safeMode: SafeMode = SafeMode.SAFE,
         language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
     ) {
-        convertToFile(source, "pdf", output, theme, safeMode, language)
+        convertToPdf(source, output, theme, safeMode, language, standaloneRuntime)
+    }
+
+    internal fun convertToPdf(
+        source: DocumentSource,
+        output: java.io.File,
+        theme: DocumentTheme,
+        safeMode: SafeMode,
+        language: String,
+        operations: AsciidoctorOperations,
+    ) {
+        convertToFile(source, "pdf", output, theme, safeMode, language, operations)
     }
 
     /**
@@ -82,7 +113,18 @@ object DocumentConverter {
         safeMode: SafeMode = SafeMode.SAFE,
         language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
     ) {
-        convertToFile(source, "epub3", output, theme, safeMode, language)
+        convertToEpub(source, output, theme, safeMode, language, standaloneRuntime)
+    }
+
+    internal fun convertToEpub(
+        source: DocumentSource,
+        output: java.io.File,
+        theme: DocumentTheme,
+        safeMode: SafeMode,
+        language: String,
+        operations: AsciidoctorOperations,
+    ) {
+        convertToFile(source, "epub3", output, theme, safeMode, language, operations)
     }
 
     /**
@@ -97,7 +139,14 @@ object DocumentConverter {
         source: DocumentSource,
         safeMode: SafeMode = SafeMode.SAFE,
         language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
-    ): String = convert(source, "docbook5", safeMode = safeMode, language = language)
+    ): String = convertToDocBook(source, safeMode, language, standaloneRuntime)
+
+    internal fun convertToDocBook(
+        source: DocumentSource,
+        safeMode: SafeMode,
+        language: String,
+        operations: AsciidoctorOperations,
+    ): String = convert(source, "docbook5", DocumentTheme(), safeMode, language, operations)
 
     /**
      * Converts a [DocumentSource] to a UNIX manual page (AsciidoctorJ manpage backend).
@@ -112,7 +161,14 @@ object DocumentConverter {
         source: DocumentSource,
         safeMode: SafeMode = SafeMode.SAFE,
         language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
-    ): String = convert(source, "manpage", safeMode = safeMode, language = language)
+    ): String = convertToManPage(source, safeMode, language, standaloneRuntime)
+
+    internal fun convertToManPage(
+        source: DocumentSource,
+        safeMode: SafeMode,
+        language: String,
+        operations: AsciidoctorOperations,
+    ): String = convert(source, "manpage", DocumentTheme(), safeMode, language, operations)
 
     /**
      * Converts a [DocumentSource] to the requested AsciidoctorJ backend.
@@ -128,6 +184,15 @@ object DocumentConverter {
         theme: DocumentTheme = DocumentTheme(),
         safeMode: SafeMode = SafeMode.SAFE,
         language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
+    ): String = convert(source, backend, theme, safeMode, language, standaloneRuntime)
+
+    internal fun convert(
+        source: DocumentSource,
+        backend: String,
+        theme: DocumentTheme,
+        safeMode: SafeMode,
+        language: String,
+        operations: AsciidoctorOperations,
     ): String {
         val format = DocumentFormat.ALL.firstOrNull { it.backend == backend }
         val options =
@@ -140,7 +205,7 @@ object DocumentConverter {
                 language = language,
                 sourceFile = source.file,
             )
-        return AsciidoctorHolder.convertFile(source.file, options)
+        return operations.convertFile(source.file, options)
             ?: throw IllegalStateException("AsciidoctorJ produced a null output for ${source.file.name} (backend=$backend)")
     }
 
@@ -164,6 +229,18 @@ object DocumentConverter {
         safeMode: SafeMode = SafeMode.SAFE,
         language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
     ) {
+        convertToFile(source, backend, output, theme, safeMode, language, standaloneRuntime)
+    }
+
+    internal fun convertToFile(
+        source: DocumentSource,
+        backend: String,
+        output: java.io.File,
+        theme: DocumentTheme,
+        safeMode: SafeMode,
+        language: String,
+        operations: AsciidoctorOperations,
+    ) {
         output.parentFile.mkdirs()
         val format = DocumentFormat.ALL.firstOrNull { it.backend == backend }
         val options =
@@ -176,7 +253,7 @@ object DocumentConverter {
                 language = language,
                 sourceFile = source.file,
             )
-        AsciidoctorHolder.convertFile(source.file, options)
+        operations.convertFile(source.file, options)
         if (backend == "epub3") {
             EpubAccessibilityEnhancer.enhance(output, language)
         }

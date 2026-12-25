@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 package document.semantic
 
-import document.AsciidoctorHolder
+import document.AsciidoctorBuildService
+import document.AsciidoctorOperations
+import document.DocumentConverter
 import org.asciidoctor.Options
 import org.asciidoctor.SafeMode
 import org.asciidoctor.ast.Cell
@@ -16,10 +18,11 @@ import java.io.File
  *
  * The domain never depends on `org.asciidoctor.*` (dependency inversion, patron
  * `EpubCheckRunner`/`PdfValidator`) ; this adapter owns the AST access. It reuses
- * [AsciidoctorHolder] so the JRuby runtime is started once and shared with the
- * conversions (DOC-CR3-1), and it applies the same [safeMode] as the conversion
- * (decision D11) so a non-trusted document cannot trigger filesystem access
- * through macros during the lifting.
+ * the injected [AsciidoctorOperations] (Gradle [AsciidoctorBuildService] for
+ * tasks, standalone runtime for direct callers) so the JRuby runtime is started
+ * once and shared with the conversions (DOC-CR3-1 / DOC-PRO-ARCH P1-3), and it
+ * applies the same [safeMode] as the conversion (decision D11) so a non-trusted
+ * document cannot trigger filesystem access through macros during the lifting.
  *
  * Detection (decision D3) is opt-in and heuristic-free: a table is semantic only
  * when it carries an explicit annotation — the role `semantic-<name>`
@@ -27,9 +30,14 @@ import java.io.File
  * (`[semantic=<name>]`). Any other table is ignored (the first one wins when
  * both are present, block attribute taking precedence).
  */
-class AsciidoctorTableReader(
-    private val safeMode: SafeMode = SafeMode.SAFE,
+class AsciidoctorTableReader private constructor(
+    private val safeMode: SafeMode,
+    private val operations: AsciidoctorOperations,
 ) : SemanticTableReader {
+    constructor(safeMode: SafeMode = SafeMode.SAFE) : this(safeMode, DocumentConverter.defaultOperations)
+
+    internal constructor(safeMode: SafeMode, service: AsciidoctorBuildService) : this(safeMode, service as AsciidoctorOperations)
+
     override fun read(source: File): List<RawTable> {
         if (!source.exists() || !source.isFile) return emptyList()
         val options =
@@ -39,7 +47,7 @@ class AsciidoctorTableReader(
                 .baseDir(source.absoluteFile.normalize().parentFile)
                 .option("sourcemap", "true")
                 .build()
-        val document = AsciidoctorHolder.load(source, options)
+        val document = operations.load(source, options)
         val tables = mutableListOf<RawTable>()
         collect(document, tables)
         return tables

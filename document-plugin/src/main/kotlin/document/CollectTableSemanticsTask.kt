@@ -13,6 +13,7 @@ import org.gradle.api.GradleException
 import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.provider.ListProperty
 import org.gradle.api.provider.Property
+import org.gradle.api.services.ServiceReference
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputFile
 import org.gradle.api.tasks.Optional
@@ -65,6 +66,10 @@ abstract class CollectTableSemanticsTask : DefaultTask() {
     @get:OutputFile
     abstract val reportFile: RegularFileProperty
 
+    /** Gradle-managed AsciidoctorJ runtime (DOC-PRO-ARCH P1-3). */
+    @get:ServiceReference
+    abstract val asciidoctorService: Property<AsciidoctorBuildService>
+
     private val log = LoggerFactory.getLogger(CollectTableSemanticsTask::class.java)
 
     @TaskAction
@@ -82,7 +87,14 @@ abstract class CollectTableSemanticsTask : DefaultTask() {
         }
 
         val declaredSchemas = schemas.getOrElse(emptyList())
-        val reader = AsciidoctorTableReader(safeMode.getOrElse(SafeMode.SAFE))
+        val safe = safeMode.getOrElse(SafeMode.SAFE)
+        val service = asciidoctorService.orNull
+        val reader =
+            if (service != null) {
+                AsciidoctorTableReader(safe, service)
+            } else {
+                AsciidoctorTableReader(safe)
+            }
         val extractions = SemanticExtractor.extract(reader.read(source), declaredSchemas)
         val report = TableSemanticsReport.fromExtractions(mode, declaredSchemas, extractions)
 

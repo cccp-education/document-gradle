@@ -24,10 +24,11 @@ class DocumentPlugin : Plugin<Project> {
         val ext = project.extensions.create("document", DocumentExtension::class.java)
         configureDocumentDsl(project, ext)
 
-        DocumentContentRegistrar.register(project, ext)
-        DocumentBookRegistrar.register(project, ext)
-        DocumentConfigRegistrar.register(project, ext)
+        val asciidoctorService = registerAsciidoctorService(project)
+        DocumentContentRegistrar.register(project, ext, asciidoctorService)
+        DocumentBookRegistrar.register(project, ext, asciidoctorService)
+        DocumentConfigRegistrar.register(project, ext, asciidoctorService)
         DocumentTranslationRegistrar.register(project, ext)
-        DocumentValidationRegistrar.register(project, ext)
+        DocumentValidationRegistrar.register(project, ext, asciidoctorService)
     }
 }

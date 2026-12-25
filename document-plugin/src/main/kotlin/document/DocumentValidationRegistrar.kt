@@ -11,12 +11,14 @@ import document.validation.HtmlLinkLinter
 import document.xref.XrefValidationMode
 import org.asciidoctor.SafeMode
 import org.gradle.api.Project
+import org.gradle.api.provider.Provider
 
 /** DOC-PRO-ARCH — validation, lint, a11y and semantic registrations. */
 internal object DocumentValidationRegistrar {
     fun register(
         project: Project,
         ext: DocumentExtension,
+        asciidoctorService: Provider<AsciidoctorBuildService>,
     ) {
         registerValidateDocumentXref(project, ext)
         registerValidateDocumentEpub(project, ext)
@@ -25,7 +27,7 @@ internal object DocumentValidationRegistrar {
         registerLintHtmlDocument(project, ext)
         registerReportDocumentAccessibility(project, ext)
         registerVerifyHtmlLinksTask(project, ext)
-        registerCollectTableSemantics(project, ext)
+        registerCollectTableSemantics(project, ext, asciidoctorService)
     }
 
     fun registerValidateDocumentPdf(
@@ -222,6 +224,7 @@ internal object DocumentValidationRegistrar {
     fun registerCollectTableSemantics(
         project: Project,
         ext: DocumentExtension,
+        asciidoctorService: Provider<AsciidoctorBuildService>,
     ) {
         project.tasks.register("collectTableSemantics", CollectTableSemanticsTask::class.java) { task ->
             task.group = "document"
@@ -238,6 +241,8 @@ internal object DocumentValidationRegistrar {
             task.schemas.set(ext.semantic.schemas)
             task.safeMode.set(cliProp(project, "safeMode").map { SafeMode.valueOf(it.uppercase()) }.orElse(ext.converter.safeMode))
             task.reportFile.set(project.layout.buildDirectory.file("docs/document/table-semantics.json"))
+            task.asciidoctorService.set(asciidoctorService)
+            task.usesService(asciidoctorService)
         }
         // The report lands inside `collectDocumentRetrieve`'s @OutputDirectory
         // (build/docs/document) — same shape as the converters (S-233). Ordering

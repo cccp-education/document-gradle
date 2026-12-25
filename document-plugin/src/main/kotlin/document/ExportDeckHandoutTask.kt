@@ -7,6 +7,7 @@ import org.gradle.api.DefaultTask
 import org.gradle.api.GradleException
 import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.provider.Property
+import org.gradle.api.services.ServiceReference
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.InputFile
 import org.gradle.api.tasks.Optional
@@ -60,6 +61,10 @@ abstract class ExportDeckHandoutTask : DefaultTask() {
     @get:Optional
     abstract val logoFile: RegularFileProperty
 
+    /** Gradle-managed AsciidoctorJ runtime (DOC-PRO-ARCH P1-3). */
+    @get:ServiceReference
+    abstract val asciidoctorService: Property<AsciidoctorBuildService>
+
     init {
         group = "document"
         description = "Exports a slide deck AsciiDoc source as a trainer handout (PDF or HTML). — GBL-035 / DOC-SLD-1"
@@ -89,9 +94,10 @@ abstract class ExportDeckHandoutTask : DefaultTask() {
         val docSource = DocumentSource(target.source)
         val safe = safeMode.get()
         val language = metaLanguage.getOrElse(DocumentA11yAttributes.DEFAULT_LANGUAGE)
+        val operations: AsciidoctorOperations = asciidoctorService.orNull ?: DocumentConverter.defaultOperations
         when (target.format) {
-            DocumentFormat.HTML -> exportHtml(docSource, target.output, theme, safe, logger, language)
-            DocumentFormat.PDF -> exportPdf(docSource, target.output, theme, safe, logger, language)
+            DocumentFormat.HTML -> exportHtml(docSource, target.output, theme, safe, logger, language, operations)
+            DocumentFormat.PDF -> exportPdf(docSource, target.output, theme, safe, logger, language, operations)
             else -> throw GradleException("unsupported handout format ${target.format.name}")
         }
     }
@@ -103,12 +109,13 @@ abstract class ExportDeckHandoutTask : DefaultTask() {
         safeMode: SafeMode,
         logger: org.slf4j.Logger,
         language: String,
+        operations: AsciidoctorOperations,
     ) {
         if (DocumentConverter.shouldSkipConversion(source, output)) {
             logger.info("{} skip — existing handout for unchanged source: {}", name, output.absolutePath)
             return
         }
-        val content = DocumentConverter.convertToHtml(source, theme, safeMode, language)
+        val content = DocumentConverter.convertToHtml(source, theme, safeMode, language, operations)
         output.parentFile.mkdirs()
         output.writeText(DocumentConverter.buildMetadataHeader(source) + content)
         logger.info("{} — handout HTML -> {}", name, output.absolutePath)
@@ -121,12 +128,13 @@ abstract class ExportDeckHandoutTask : DefaultTask() {
         safeMode: SafeMode,
         logger: org.slf4j.Logger,
         language: String,
+        operations: AsciidoctorOperations,
     ) {
         if (DocumentConverter.shouldSkipBinaryConversion(source, output)) {
             logger.info("{} skip — existing handout for unchanged source: {}", name, output.absolutePath)
             return
         }
-        DocumentConverter.convertToPdf(source, output, theme, safeMode, language)
+        DocumentConverter.convertToPdf(source, output, theme, safeMode, language, operations)
         DocumentConverter.writeBinaryMetadataHeader(source, output)
         logger.info("{} — handout PDF -> {}", name, output.absolutePath)
     }
