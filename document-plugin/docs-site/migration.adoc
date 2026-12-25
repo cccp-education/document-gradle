@@ -1,5 +1,15 @@
 = Migration guide
 
+== Unreleased
+
+* **Flat DSL deprecated (DOC-PRO-ARCH).** The legacy mirror properties
+  (`enrichPlantUml`, `enrichImages`, `enrichPassthrough`, `book*`, and
+  `safeMode`, `includeGuard`, `xrefValidation`, `tableSemantics`,
+  `htmlLinkLint`, `epubCheck`, `pdfCheck`) are marked `@Deprecated` with a
+  migration warning. They still work through the next release; migrate to the
+  nested `document { }` blocks (`enrich { }`, `book { }`, `converter { }`,
+  `semantic { }`). Removal is planned for the next major version.
+
 == 0.0.49
 
 * `DocumentConverter` gained an optional `language` parameter (default `fr`);
@@ -13,7 +23,9 @@
 == Flat DSL deprecation plan (next major)
 
 The legacy flat properties (`enrichPlantUml`, `bookTitle`, `safeMode`, …) are
-mirrors of the nested `document { }` blocks. New code should use the nested
-blocks (`enrich { }`, `book { }`, `converter { }`, `outputs { }`, `metadata { }`,
-`semantic { }`, `template { }`, `verification { }`). Flat properties will be
-deprecated (warning), then removed in the next major version.
+deprecated (warning) since the Unreleased line and remain supported through the
+next release. New code must use the nested blocks (`enrich { }`, `book { }`,
+`converter { }`, `outputs { }`, `metadata { }`, `semantic { }`, `template { }`,
+`verification { }`). The flat properties will be removed in the next major
+version. Internal task wiring now reads the nested blocks (canonical); the flat
+properties act only as deprecated input aliases.

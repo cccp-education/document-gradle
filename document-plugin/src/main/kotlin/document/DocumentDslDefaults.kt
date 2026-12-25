@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
+@file:Suppress("DEPRECATION")
+
 package document
 
 import document.batch.BatchDsl
@@ -141,9 +143,6 @@ internal fun configureDocumentDsl(
     ext.enrichPassthrough.convention(false)
     ext.llmMode.convention("ollama")
     // DOC-12 — Nested DSL block conventions (unified document { }).
-    ext.enrich.plantuml.convention(false)
-    ext.enrich.images.convention(false)
-    ext.enrich.passthrough.convention(false)
     ext.outputs.html.convention(true)
     ext.outputs.pdf.convention(false)
     ext.outputs.epub.convention(false)
@@ -160,19 +159,19 @@ internal fun configureDocumentDsl(
     ext.releaseNotes.categories.convention(emptyMap())
     // DOC-8.4 — llmMode default ollama (only used when rendererType = ollama-asciidoc)
     ext.releaseNotes.llmMode.convention("ollama")
-    // DOC-12 extension — book DSL conventions (mirror of legacy flat properties)
-    ext.book.title.convention("Untitled Book")
-    ext.book.author.convention("Unknown Author")
+    // DOC-12 extension — defaults live on the deprecated flat aliases; the
+    // nested book { } block reads them through conventions below.
+    ext.bookTitle.convention("Untitled Book")
+    ext.bookAuthor.convention("Unknown Author")
     // DOC-BOOK-TRANSLATE — source `fr`, target blank (= no translation, opt-in)
-    ext.book.sourceLanguage.convention("fr")
-    ext.book.targetLanguage.convention("")
+    ext.bookSourceLanguage.convention("fr")
+    ext.bookTargetLanguage.convention("")
     // DOC-BOOK-MULTILANG — opt-in multi-language knobs (default off / empty)
-    ext.book.translateToAll.convention(false)
-    ext.book.targetLanguages.convention(emptyList())
+    ext.bookTranslateToAll.convention(false)
+    ext.bookTargetLanguages.convention(emptyList())
     // DOC-BOOK-PUBLISH — opt-in publication fan-out (default empty = no-op)
-    ext.book.publishFormats.convention(emptyList())
+    ext.bookPublishFormats.convention(emptyList())
     // DOC-BOOK-PUBLISH (US-5) — the source book is opt-in (off by default)
-    ext.book.includeSource.convention(false)
     ext.bookPublishIncludeSource.convention(false)
     // DOC-13 — template DSL conventions
     ext.template.failOnMissingVariable.convention(true)
@@ -191,59 +190,54 @@ internal fun configureDocumentDsl(
         .convention("LENIENT")
     ext.translation.plantUmlValidation.mode
         .convention("LENIENT")
-    // DOC-CR3-2 — converter safeMode default UNSAFE (backward-compatible)
-    ext.converter.safeMode.convention(SafeMode.UNSAFE)
+    // DOC-CR3-2 — defaults live on the deprecated flat aliases (backward-compatible)
     ext.safeMode.convention(SafeMode.UNSAFE)
-    // DOC-CR4 — converter includeGuard default OFF (backward-compatible) + mirror flat property
-    ext.converter.includeGuard.convention(IncludeGuardMode.OFF)
-    ext.includeGuard.convention(ext.converter.includeGuard)
-    // DOC-XREF-VALIDATE — converter xrefValidation default OFF (backward-compatible) + mirror flat property
-    ext.converter.xrefValidation.convention(XrefValidationMode.OFF)
-    ext.xrefValidation.convention(ext.converter.xrefValidation)
-    // DOC-HTML-LINT — converter htmlLinkLint default OFF (backward-compatible) + mirror flat property
-    ext.converter.htmlLinkLint.convention(HtmlLinkLintMode.OFF)
-    ext.htmlLinkLint.convention(ext.converter.htmlLinkLint)
-    // DOC-EPUBCHECK — converter epubCheck default OFF (backward-compatible) + mirror flat property
-    ext.converter.epubCheck.convention(EpubValidationMode.OFF)
-    ext.epubCheck.convention(ext.converter.epubCheck)
-    // DOC-PDF-CHECK — converter pdfCheck default OFF (backward-compatible) + mirror flat property
-    ext.converter.pdfCheck.convention(PdfValidationMode.OFF)
-    ext.pdfCheck.convention(ext.converter.pdfCheck)
+    // DOC-CR4 — includeGuard default OFF (backward-compatible)
+    ext.includeGuard.convention(IncludeGuardMode.OFF)
+    // DOC-XREF-VALIDATE — xrefValidation default OFF (backward-compatible)
+    ext.xrefValidation.convention(XrefValidationMode.OFF)
+    // DOC-HTML-LINT — htmlLinkLint default OFF (backward-compatible)
+    ext.htmlLinkLint.convention(HtmlLinkLintMode.OFF)
+    // DOC-EPUBCHECK — epubCheck default OFF (backward-compatible)
+    ext.epubCheck.convention(EpubValidationMode.OFF)
+    // DOC-PDF-CHECK — pdfCheck default OFF (backward-compatible)
+    ext.pdfCheck.convention(PdfValidationMode.OFF)
     // Verification DSL conventions
     ext.verification.htmlLinks.convention(false)
-    // EPIC DOC-SEMANTIC-TABLE — semantic table lifting. OFF by default
-    // (backward-compatible: no AST read, no artifact) + mirror flat property.
-    ext.semantic.tableSemantics.convention(TableSemanticsMode.OFF)
-    ext.tableSemantics.convention(ext.semantic.tableSemantics)
+    // EPIC DOC-SEMANTIC-TABLE — semantic table lifting OFF by default
+    ext.tableSemantics.convention(TableSemanticsMode.OFF)
     ext.semantic.schemas.convention(emptyList())
 
-    // DOC-12 — Mirror the legacy flat enrichment properties from the nested block
-    // so both `enrich { plantuml.set(true) }` and the flat `enrichPlantUml.set(true)`
-    // paths keep working. The flat properties are the source of truth for the
-    // existing task wiring.
-    ext.enrichPlantUml.convention(ext.enrich.plantuml)
-    ext.enrichImages.convention(ext.enrich.images)
-    ext.enrichPassthrough.convention(ext.enrich.passthrough)
-    // DOC-12 extension — Mirror the legacy flat book properties from the nested block
-    // so both `book { title.set("X") }` and the flat `bookTitle.set("X")` paths work.
-    ext.bookPagesDir.convention(ext.book.pagesDir)
-    ext.bookPhotosDir.convention(ext.book.photosDir)
-    ext.bookTitle.convention(ext.book.title)
-    ext.bookAuthor.convention(ext.book.author)
-    ext.bookTocFile.convention(ext.book.tocFile)
-    ext.bookPdfsDir.convention(ext.book.pdfsDir)
-    ext.bookValidationMode.convention(ext.book.validationMode)
-    ext.bookMatterPolicy.convention(ext.book.matterPolicy)
-    ext.bookMatterBreaks.convention(ext.book.matterBreaks)
-    ext.bookNavigation.convention(ext.book.navigation)
-    ext.bookSourceLanguage.convention(ext.book.sourceLanguage)
-    ext.bookTargetLanguage.convention(ext.book.targetLanguage)
-    ext.bookTranslateToAll.convention(ext.book.translateToAll)
-    ext.bookTargetLanguages.convention(ext.book.targetLanguages)
-    ext.bookPublishFormats.convention(ext.book.publishFormats)
-    ext.bookPublishIncludeSource.convention(ext.book.includeSource)
-    // DOC-CR3-2 — mirror the flat safeMode property from the nested converter block
-    ext.safeMode.convention(ext.converter.safeMode)
+    // DOC-PRO-ARCH (P1-2) — the nested DSL blocks are canonical; the deprecated
+    // flat properties are the fallback (nested.convention(flat)) so both
+    // `enrich { plantuml.set(true) }` and the legacy `enrichPlantUml.set(true)`
+    // paths keep working until the next major.
+    ext.enrich.plantuml.convention(ext.enrichPlantUml)
+    ext.enrich.images.convention(ext.enrichImages)
+    ext.enrich.passthrough.convention(ext.enrichPassthrough)
+    ext.book.pagesDir.convention(ext.bookPagesDir)
+    ext.book.photosDir.convention(ext.bookPhotosDir)
+    ext.book.title.convention(ext.bookTitle)
+    ext.book.author.convention(ext.bookAuthor)
+    ext.book.tocFile.convention(ext.bookTocFile)
+    ext.book.pdfsDir.convention(ext.bookPdfsDir)
+    ext.book.validationMode.convention(ext.bookValidationMode)
+    ext.book.matterPolicy.convention(ext.bookMatterPolicy)
+    ext.book.matterBreaks.convention(ext.bookMatterBreaks)
+    ext.book.navigation.convention(ext.bookNavigation)
+    ext.book.sourceLanguage.convention(ext.bookSourceLanguage)
+    ext.book.targetLanguage.convention(ext.bookTargetLanguage)
+    ext.book.translateToAll.convention(ext.bookTranslateToAll)
+    ext.book.targetLanguages.convention(ext.bookTargetLanguages)
+    ext.book.publishFormats.convention(ext.bookPublishFormats)
+    ext.book.includeSource.convention(ext.bookPublishIncludeSource)
+    ext.converter.safeMode.convention(ext.safeMode)
+    ext.converter.includeGuard.convention(ext.includeGuard)
+    ext.converter.xrefValidation.convention(ext.xrefValidation)
+    ext.converter.htmlLinkLint.convention(ext.htmlLinkLint)
+    ext.converter.epubCheck.convention(ext.epubCheck)
+    ext.converter.pdfCheck.convention(ext.pdfCheck)
+    ext.semantic.tableSemantics.convention(ext.tableSemantics)
     // DOC-12 — Mirror outputs flags back into the legacy formats list so the
     // existing conversion tasks remain single-source-of-truth.
     ext.formats.convention(

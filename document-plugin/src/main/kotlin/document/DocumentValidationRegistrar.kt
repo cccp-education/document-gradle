@@ -42,7 +42,7 @@ internal object DocumentValidationRegistrar {
                     .flatMap { name -> project.layout.buildDirectory.file("docs/document/$name.pdf") }
                     .map { it.asFile.absolutePath },
             )
-            task.pdfCheck.set(cliProp(project, "pdfCheck").map { PdfValidationMode.valueOf(it.uppercase()) }.orElse(ext.pdfCheck))
+            task.pdfCheck.set(cliProp(project, "pdfCheck").map { PdfValidationMode.valueOf(it.uppercase()) }.orElse(ext.converter.pdfCheck))
             // Pitfall S-233 #2 — mustRunAfter orders but never couples: the audit runs
             // after the PDF conversion when both are requested, but stays usable
             // standalone (no implicit dependence on the producer's outputFile).
@@ -64,7 +64,7 @@ internal object DocumentValidationRegistrar {
                     .flatMap { name -> project.layout.buildDirectory.file("docs/document/$name.epub") }
                     .map { it.asFile.absolutePath },
             )
-            task.epubCheck.set(cliProp(project, "epubCheck").map { EpubValidationMode.valueOf(it.uppercase()) }.orElse(ext.epubCheck))
+            task.epubCheck.set(cliProp(project, "epubCheck").map { EpubValidationMode.valueOf(it.uppercase()) }.orElse(ext.converter.epubCheck))
             // Pitfall S-233 #2 — mustRunAfter orders but never couples: the audit runs
             // after the EPUB conversion when both are requested, but stays usable
             // standalone (no implicit dependence on the producer's outputFile).
@@ -81,7 +81,7 @@ internal object DocumentValidationRegistrar {
             task.group = "document"
             task.description = "Validates AsciiDoc cross-references (<<id>> / xref:id[]) in the source and writes a JSON report. — DOC-XREF-VALIDATE"
             task.sourceFile.set(cliProp(project, "source").map { project.layout.projectDirectory.file(it) }.orElse(ext.source))
-            task.xrefValidation.set(cliProp(project, "xrefValidation").map { XrefValidationMode.valueOf(it.uppercase()) }.orElse(ext.xrefValidation))
+            task.xrefValidation.set(cliProp(project, "xrefValidation").map { XrefValidationMode.valueOf(it.uppercase()) }.orElse(ext.converter.xrefValidation))
             task.reportFile.set(project.layout.buildDirectory.file("docs/document/xref-validation-report.json"))
         }
     }
@@ -95,12 +95,12 @@ internal object DocumentValidationRegistrar {
             task.description =
                 "Composite pre-flight validation (include guard + xref + security policy + HTML link lint) of the AsciiDoc source, writes a consolidated JSON report. — DOC-VALIDATE-COMPOSITE + DOC-VALIDATE-HTML-LINT"
             task.sourceFile.set(cliProp(project, "source").map { project.layout.projectDirectory.file(it) }.orElse(ext.source))
-            task.includeGuard.set(cliProp(project, "includeGuard").map { IncludeGuardMode.valueOf(it.uppercase()) }.orElse(ext.includeGuard))
-            task.xrefValidation.set(cliProp(project, "xrefValidation").map { XrefValidationMode.valueOf(it.uppercase()) }.orElse(ext.xrefValidation))
-            task.safeMode.set(cliProp(project, "safeMode").map { SafeMode.valueOf(it.uppercase()) }.orElse(ext.safeMode))
+            task.includeGuard.set(cliProp(project, "includeGuard").map { IncludeGuardMode.valueOf(it.uppercase()) }.orElse(ext.converter.includeGuard))
+            task.xrefValidation.set(cliProp(project, "xrefValidation").map { XrefValidationMode.valueOf(it.uppercase()) }.orElse(ext.converter.xrefValidation))
+            task.safeMode.set(cliProp(project, "safeMode").map { SafeMode.valueOf(it.uppercase()) }.orElse(ext.converter.safeMode))
             // Fourth guard (DOC-VALIDATE-HTML-LINT) — same knob as `lintHtmlDocument` :
             // converter { htmlLinkLint } + flat mirror + CLI `-Pdocument.htmlLinkLint`.
-            task.htmlLinkLint.set(cliProp(project, "htmlLinkLint").map { HtmlLinkLintMode.valueOf(it.uppercase()) }.orElse(ext.htmlLinkLint))
+            task.htmlLinkLint.set(cliProp(project, "htmlLinkLint").map { HtmlLinkLintMode.valueOf(it.uppercase()) }.orElse(ext.converter.htmlLinkLint))
             // The rendered HTML audited by the fourth guard is the output of
             // convertDocumentToHtml. S-235 (Option B) : the path is derived from the
             // *same* `outputFileName` knob as the conversion (live since US-1), so a
@@ -231,12 +231,12 @@ internal object DocumentValidationRegistrar {
             task.tableSemantics.set(
                 cliProp(project, "tableSemantics")
                     .map { TableSemanticsMode.valueOf(it.uppercase()) }
-                    .orElse(ext.tableSemantics),
+                    .orElse(ext.semantic.tableSemantics),
             )
             // Schemas are a structured consumer declaration — DSL only (a CSV CLI
             // cannot express index/header/required columns). Mode stays CLI-overridable.
             task.schemas.set(ext.semantic.schemas)
-            task.safeMode.set(cliProp(project, "safeMode").map { SafeMode.valueOf(it.uppercase()) }.orElse(ext.safeMode))
+            task.safeMode.set(cliProp(project, "safeMode").map { SafeMode.valueOf(it.uppercase()) }.orElse(ext.converter.safeMode))
             task.reportFile.set(project.layout.buildDirectory.file("docs/document/table-semantics.json"))
         }
         // The report lands inside `collectDocumentRetrieve`'s @OutputDirectory

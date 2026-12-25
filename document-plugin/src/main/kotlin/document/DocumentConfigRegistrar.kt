@@ -29,9 +29,9 @@ internal object DocumentConfigRegistrar {
             task.sourceFile.set(cliSource.orElse(ext.source))
             task.outputDir.set(project.layout.buildDirectory.dir("docs/document"))
             // Flat enrichment flags (legacy + nested mirror)
-            task.enrichPlantUml.set(cliProp(project, "enrichPlantUml").map { it.toBoolean() }.orElse(ext.enrichPlantUml))
-            task.enrichImages.set(cliProp(project, "enrichImages").map { it.toBoolean() }.orElse(ext.enrichImages))
-            task.enrichPassthrough.set(cliProp(project, "enrichPassthrough").map { it.toBoolean() }.orElse(ext.enrichPassthrough))
+            task.enrichPlantUml.set(cliProp(project, "enrichPlantUml").map { it.toBoolean() }.orElse(ext.enrich.plantuml))
+            task.enrichImages.set(cliProp(project, "enrichImages").map { it.toBoolean() }.orElse(ext.enrich.images))
+            task.enrichPassthrough.set(cliProp(project, "enrichPassthrough").map { it.toBoolean() }.orElse(ext.enrich.passthrough))
             // Outputs flags
             task.outputHtml.set(cliProp(project, "outputHtml").map { it.toBoolean() }.orElse(ext.outputs.html))
             task.outputPdf.set(cliProp(project, "outputPdf").map { it.toBoolean() }.orElse(ext.outputs.pdf))
@@ -54,7 +54,10 @@ internal object DocumentConfigRegistrar {
                         project.layout.projectDirectory
                             .dir(it)
                             .asFile.path
-                    }.orElse(ext.bookPagesDir.asFile.map { it.path }),
+                    }.orElse(
+                        ext.book.pagesDir.asFile
+                            .map { it.path },
+                    ),
             )
             task.bookPhotosDir.set(
                 cliProp(project, "bookPhotosDir")
@@ -62,17 +65,23 @@ internal object DocumentConfigRegistrar {
                         project.layout.projectDirectory
                             .dir(it)
                             .asFile.path
-                    }.orElse(ext.bookPhotosDir.asFile.map { it.path }),
+                    }.orElse(
+                        ext.book.photosDir.asFile
+                            .map { it.path },
+                    ),
             )
-            task.bookTitle.set(cliProp(project, "bookTitle").orElse(ext.bookTitle))
-            task.bookAuthor.set(cliProp(project, "bookAuthor").orElse(ext.bookAuthor))
+            task.bookTitle.set(cliProp(project, "bookTitle").orElse(ext.book.title))
+            task.bookAuthor.set(cliProp(project, "bookAuthor").orElse(ext.book.author))
             task.bookTocFile.set(
                 cliProp(project, "bookTocFile")
                     .map {
                         project.layout.projectDirectory
                             .file(it)
                             .asFile.path
-                    }.orElse(ext.bookTocFile.asFile.map { it.path }),
+                    }.orElse(
+                        ext.book.tocFile.asFile
+                            .map { it.path },
+                    ),
             )
             task.bookPdfsDir.set(
                 cliProp(project, "bookPdfsDir")
@@ -80,27 +89,30 @@ internal object DocumentConfigRegistrar {
                         project.layout.projectDirectory
                             .dir(it)
                             .asFile.path
-                    }.orElse(ext.bookPdfsDir.asFile.map { it.path }),
+                    }.orElse(
+                        ext.book.pdfsDir.asFile
+                            .map { it.path },
+                    ),
             )
-            task.bookValidationMode.set(cliProp(project, "bookValidationMode").orElse(ext.bookValidationMode.map { it.name }))
-            task.bookMatterPolicy.set(cliProp(project, "bookMatterPolicy").map { it.uppercase() }.orElse(ext.bookMatterPolicy.map { it.name }))
-            task.bookMatterBreaks.set(cliProp(project, "bookMatterBreaks").map { it.toBoolean() }.orElse(ext.bookMatterBreaks))
-            task.bookNavigation.set(cliProp(project, "bookNavigation").map { it.toBoolean() }.orElse(ext.bookNavigation))
-            task.bookSourceLanguage.set(cliProp(project, "bookSourceLanguage").orElse(ext.bookSourceLanguage))
-            task.bookTargetLanguage.set(cliProp(project, "bookTargetLanguage").orElse(ext.bookTargetLanguage))
-            task.bookTranslateToAll.set(cliProp(project, "bookTranslateToAll").map { it.toBoolean() }.orElse(ext.bookTranslateToAll))
+            task.bookValidationMode.set(cliProp(project, "bookValidationMode").orElse(ext.book.validationMode.map { it.name }))
+            task.bookMatterPolicy.set(cliProp(project, "bookMatterPolicy").map { it.uppercase() }.orElse(ext.book.matterPolicy.map { it.name }))
+            task.bookMatterBreaks.set(cliProp(project, "bookMatterBreaks").map { it.toBoolean() }.orElse(ext.book.matterBreaks))
+            task.bookNavigation.set(cliProp(project, "bookNavigation").map { it.toBoolean() }.orElse(ext.book.navigation))
+            task.bookSourceLanguage.set(cliProp(project, "bookSourceLanguage").orElse(ext.book.sourceLanguage))
+            task.bookTargetLanguage.set(cliProp(project, "bookTargetLanguage").orElse(ext.book.targetLanguage))
+            task.bookTranslateToAll.set(cliProp(project, "bookTranslateToAll").map { it.toBoolean() }.orElse(ext.book.translateToAll))
             task.bookTargetLanguages.set(
                 cliProp(project, "bookTargetLanguages")
                     .map { csv -> csv.split(",").map { it.trim() }.filter { it.isNotEmpty() } }
-                    .orElse(ext.bookTargetLanguages),
+                    .orElse(ext.book.targetLanguages),
             )
             task.bookPublishFormats.set(
                 cliProp(project, "bookPublishFormats")
                     .map { csv -> csv.split(",").map { it.trim() }.filter { it.isNotEmpty() } }
-                    .orElse(ext.bookPublishFormats),
+                    .orElse(ext.book.publishFormats),
             )
             task.bookPublishIncludeSource.set(
-                cliProp(project, "bookPublishIncludeSource").map { it.toBoolean() }.orElse(ext.bookPublishIncludeSource),
+                cliProp(project, "bookPublishIncludeSource").map { it.toBoolean() }.orElse(ext.book.includeSource),
             )
         }
     }

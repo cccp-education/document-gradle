@@ -119,6 +119,10 @@ graph (a stale lockfile fails resolution; a missing checksum fails verification)
   plantuml = diagram composition (`compileOnly`, no N2→N2 coupling).
 - Preserve the Ink Economy contract (idempotent conversion by source hash) and
   the accessibility contract (`:lang:`, EPUB post-processing, PDF limit).
+- New consumer code uses the nested `document { }` blocks (`enrich { }`,
+  `book { }`, `converter { }`, `outputs { }`, `metadata { }`, `semantic { }`,
+  `template { }`, `verification { }`); legacy flat mirror properties are
+  deprecated and removed in the next major (see `docs-site/migration.adoc`).
 - Add tests for behaviour changes (unit for pure domain, functional/BDD for
   Gradle wiring and usage).
 

@@ -26,6 +26,14 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   markdown test summary (tests, failures, errors, skipped, duration) to the
   GitHub run summary (`ci/test-report.sh`).
 
+### Changed
+- **DOC-PRO-ARCH (P1-2)** — flat mirror DSL properties (`enrichPlantUml`,
+  `book*`, `safeMode`, `includeGuard`, `xrefValidation`, `tableSemantics`,
+  `htmlLinkLint`, `epubCheck`, `pdfCheck`) are `@Deprecated`; internal task
+  wiring now reads the nested `document { }` blocks (canonical), while the flat
+  properties remain supported as deprecated input aliases until the next major.
+  Migration guide updated (`docs-site/migration.adoc`).
+
 ### Fixed
 - **DOC-PRO-RELEASE (P0-5)** — the tag release job now publishes to the Gradle
   Plugin Portal through `ci/run.sh publish` (the plugin build) instead of

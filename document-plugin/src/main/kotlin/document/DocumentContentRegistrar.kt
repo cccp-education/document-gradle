@@ -44,8 +44,8 @@ internal object DocumentContentRegistrar {
             task.description = "Enriches the AsciiDoc document (PlantUML, images, includes, passthrough) — DOC-9."
             val cliSource = cliProp(project, "source").map { project.layout.projectDirectory.file(it) }
             task.sourceFile.set(cliSource.orElse(ext.source))
-            task.enrichPlantUml.set(cliProp(project, "enrichPlantUml").map { it.toBoolean() }.orElse(ext.enrichPlantUml))
-            task.enrichPassthrough.set(cliProp(project, "enrichPassthrough").map { it.toBoolean() }.orElse(ext.enrichPassthrough))
+            task.enrichPlantUml.set(cliProp(project, "enrichPlantUml").map { it.toBoolean() }.orElse(ext.enrich.plantuml))
+            task.enrichPassthrough.set(cliProp(project, "enrichPassthrough").map { it.toBoolean() }.orElse(ext.enrich.passthrough))
             task.outputFileName.set(cliProp(project, "outputFileName").orElse("document"))
             task.outputFile.set(
                 task.outputFileName.flatMap { name ->
@@ -79,10 +79,12 @@ internal object DocumentContentRegistrar {
                 task.sourceFile.set(cliProp(project, "source").map { project.layout.projectDirectory.file(it) }.orElse(ext.source))
                 task.format.set(format)
                 task.outputFileName.set(cliProp(project, "outputFileName").orElse("document"))
-                task.safeMode.set(cliProp(project, "safeMode").map { SafeMode.valueOf(it.uppercase()) }.orElse(ext.safeMode))
+                task.safeMode.set(cliProp(project, "safeMode").map { SafeMode.valueOf(it.uppercase()) }.orElse(ext.converter.safeMode))
                 task.metaLanguage.set(cliProp(project, "metaLanguage").orElse(ext.metadata.language))
-                task.includeGuard.set(cliProp(project, "includeGuard").map { IncludeGuardMode.valueOf(it.uppercase()) }.orElse(ext.includeGuard))
-                task.xrefValidation.set(cliProp(project, "xrefValidation").map { XrefValidationMode.valueOf(it.uppercase()) }.orElse(ext.xrefValidation))
+                task.includeGuard.set(cliProp(project, "includeGuard").map { IncludeGuardMode.valueOf(it.uppercase()) }.orElse(ext.converter.includeGuard))
+                task.xrefValidation.set(
+                    cliProp(project, "xrefValidation").map { XrefValidationMode.valueOf(it.uppercase()) }.orElse(ext.converter.xrefValidation),
+                )
                 // S-235 (Option B) — the knob becomes live: the output file derives from
                 // `outputFileName` (default "document" → canonical paths, backward compatible).
                 // Downstream consumers (validateDocument htmlFilePath, lintHtmlDocument) derive
@@ -121,7 +123,7 @@ internal object DocumentContentRegistrar {
             task.safeMode.set(
                 cliProp(project, "safeMode")
                     .map { SafeMode.valueOf(it.uppercase()) }
-                    .orElse(ext.safeMode),
+                    .orElse(ext.converter.safeMode),
             )
             task.metaLanguage.set(cliProp(project, "metaLanguage").orElse(ext.metadata.language))
             val defaultOutputDir = project.layout.buildDirectory.dir("docs/document/handout")

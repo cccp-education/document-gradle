@@ -58,8 +58,14 @@ abstract class DocumentExtension {
     abstract val formats: ListProperty<DocumentFormat>
     abstract val pdfTheme: RegularFileProperty
     abstract val htmlStylesheet: RegularFileProperty
+
+    @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")
     abstract val enrichPlantUml: Property<Boolean>
+
+    @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")
     abstract val enrichImages: Property<Boolean>
+
+    @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")
     abstract val enrichPassthrough: Property<Boolean>
 
     /** AI generation prompt (DOC-2). When set, generateDocument invokes the LLM. */
@@ -78,57 +84,74 @@ abstract class DocumentExtension {
     abstract val logo: RegularFileProperty
 
     /** Book pipeline (DOC-11) — directory of OCR-ed AsciiDoc pages. */
+    @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")
     abstract val bookPagesDir: DirectoryProperty
 
     /** Book pipeline (DOC-11) — directory of original page photos. */
+    @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")
     abstract val bookPhotosDir: DirectoryProperty
 
     /** Book pipeline (DOC-11) — book title. */
+    @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")
     abstract val bookTitle: Property<String>
 
     /** Book pipeline (DOC-11) — book author. */
+    @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")
     abstract val bookAuthor: Property<String>
 
     /** Book pipeline (DOC-BOOK-VALIDATE-2) — table of contents file (AsciiDoc). */
+    @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")
     abstract val bookTocFile: RegularFileProperty
 
     /** Book pipeline (DOC-BOOK-VALIDATE-2) — directory of original scanned PDFs. */
+    @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")
     abstract val bookPdfsDir: DirectoryProperty
 
     /** Book pipeline (DOC-BOOK-VALIDATE-2) — validation strictness for [assembleBook]. */
+    @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")
     abstract val bookValidationMode: Property<ValidationMode>
 
     /** Book pipeline (DOC-BOOK-MATTER) — matter policy resolution mode for [assembleBook]. */
+    @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")
     abstract val bookMatterPolicy: Property<MatterPolicyMode>
 
     /** Book pipeline (DOC-BOOK-MATTER) — emit hard page breaks at matter transitions (opt-in). */
+    @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")
     abstract val bookMatterBreaks: Property<Boolean>
 
     /** Book pipeline (DOC-BOOK-CONSISTENCY-B6) — emit previous / next cross-references (opt-in). */
+    @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")
     abstract val bookNavigation: Property<Boolean>
 
     /** Book pipeline (DOC-BOOK-TRANSLATE) — language the scanned book is written in. */
+    @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")
     abstract val bookSourceLanguage: Property<String>
 
     /** Book pipeline (DOC-BOOK-TRANSLATE) — language `translateBook` produces (blank = no translation). */
+    @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")
     abstract val bookTargetLanguage: Property<String>
 
     /** Book pipeline (DOC-BOOK-MULTILANG) — expand the plan to the whole LanguageCatalog minus the source. */
+    @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")
     abstract val bookTranslateToAll: Property<Boolean>
 
     /** Book pipeline (DOC-BOOK-MULTILANG) — explicit target-language subset (takes precedence). */
+    @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")
     abstract val bookTargetLanguages: ListProperty<String>
 
     /** Book pipeline (DOC-BOOK-PUBLISH) — output formats for `publishBookAllLanguages`. */
+    @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")
     abstract val bookPublishFormats: ListProperty<String>
 
     /** Book pipeline (DOC-BOOK-PUBLISH US-5) — also publish the assembled source book (opt-in). */
+    @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")
     abstract val bookPublishIncludeSource: Property<Boolean>
 
     /**
      * AsciidoctorJ safe-mode guard applied to every conversion (DOC-CR3-2).
      * UNSAFE by default (backward-compatible). Mirrors [converter].safeMode.
      */
+    @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")
     abstract val safeMode: Property<SafeMode>
 
     /**
@@ -136,12 +159,14 @@ abstract class DocumentExtension {
      * [IncludeGuardMode.OFF] by default (backward-compatible). Mirrors
      * [converter].includeGuard.
      */
+    @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")
     abstract val includeGuard: Property<IncludeGuardMode>
 
     /**
      * Cross-reference validation strictness applied to every conversion (DOC-XREF-VALIDATE).
      * [XrefValidationMode.OFF] by default (backward-compatible). Mirrors [converter].xrefValidation.
      */
+    @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")
     abstract val xrefValidation: Property<XrefValidationMode>
 
     /**
@@ -213,11 +238,13 @@ abstract class DocumentExtension {
      * Semantic lifting strictness (EPIC DOC-SEMANTIC-TABLE, US-3). [TableSemanticsMode.OFF]
      * by default (backward-compatible, zero AST read). Mirrors [semantic].tableSemantics.
      */
+    @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")
     abstract val tableSemantics: Property<TableSemanticsMode>
 
     /**
      * HTML link linting mode (DOC-HTML-LINT). Mirrors [converter].htmlLinkLint.
      */
+    @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")
     abstract val htmlLinkLint: Property<HtmlLinkLintMode>
 
     /**
@@ -225,6 +252,7 @@ abstract class DocumentExtension {
      * (DOC-EPUBCHECK). [EpubValidationMode.OFF] by default (backward-compatible).
      * Mirrors [converter].epubCheck.
      */
+    @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")
     abstract val epubCheck: Property<EpubValidationMode>
 
     /**
@@ -232,6 +260,7 @@ abstract class DocumentExtension {
      * (DOC-PDF-CHECK). [PdfValidationMode.OFF] by default (backward-compatible).
      * Mirrors [converter].pdfCheck.
      */
+    @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")
     abstract val pdfCheck: Property<PdfValidationMode>
 
     internal fun initNested(
