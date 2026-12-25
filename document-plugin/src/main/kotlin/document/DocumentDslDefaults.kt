@@ -190,10 +190,11 @@ internal fun configureDocumentDsl(
         .convention("LENIENT")
     ext.translation.plantUmlValidation.mode
         .convention("LENIENT")
-    // DOC-CR3-2 — defaults live on the deprecated flat aliases (backward-compatible)
-    ext.safeMode.convention(SafeMode.UNSAFE)
-    // DOC-CR4 — includeGuard default OFF (backward-compatible)
-    ext.includeGuard.convention(IncludeGuardMode.OFF)
+    // DOC-PRO-SECURITY (P0-3) — secure defaults: SAFE safe-mode + LENIENT include
+    // audit; untrusted-input conversions can harden further (SERVER/STRICT) or
+    // explicitly opt out (safeMode = UNSAFE, includeGuard = OFF).
+    ext.safeMode.convention(SafeMode.SAFE)
+    ext.includeGuard.convention(IncludeGuardMode.LENIENT)
     // DOC-XREF-VALIDATE — xrefValidation default OFF (backward-compatible)
     ext.xrefValidation.convention(XrefValidationMode.OFF)
     // DOC-HTML-LINT — htmlLinkLint default OFF (backward-compatible)

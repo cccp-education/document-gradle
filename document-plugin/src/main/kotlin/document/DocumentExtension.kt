@@ -149,14 +149,14 @@ abstract class DocumentExtension {
 
     /**
      * AsciidoctorJ safe-mode guard applied to every conversion (DOC-CR3-2).
-     * UNSAFE by default (backward-compatible). Mirrors [converter].safeMode.
+     * [SafeMode.SAFE] by default. Mirrors [converter].safeMode.
      */
     @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")
     abstract val safeMode: Property<SafeMode>
 
     /**
      * Include-path guard strictness applied to every conversion (DOC-CR4).
-     * [IncludeGuardMode.OFF] by default (backward-compatible). Mirrors
+     * [IncludeGuardMode.LENIENT] by default (warn + report). Mirrors
      * [converter].includeGuard.
      */
     @Deprecated("Use the nested document { ... } DSL block instead (see docs-site/migration.adoc); flat properties will be removed in the next major.")

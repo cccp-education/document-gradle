@@ -1,13 +1,18 @@
 = Guards and validation
 
-Every guard knob is a typed enum (default `OFF`, backward-compatible):
+Every guard knob is a typed enum; secure defaults apply to the two filesystem
+guards (`includeGuard = LENIENT`, `safeMode = SAFE`), the other guards default
+to `OFF`:
 
 * `IncludeGuardMode` — pre-flight audit of `include::` traversal/absolute paths
-* `XrefValidationMode` — unresolved `<<id>>` / `xref:id[]`
+  (default `LENIENT`; `STRICT` fails fast, `OFF` opts out)
+* `XrefValidationMode` — unresolved `<<id>>` / `xref:id[]` (default `OFF`)
 * `HtmlLinkLintMode` — rendered HTML dead anchors and empty link targets
-* `EpubValidationMode` — W3C `epubcheck` on the produced EPUB
+  (default `OFF`)
+* `EpubValidationMode` — W3C `epubcheck` on the produced EPUB (default `OFF`)
 * `PdfValidationMode` — PDFBox load, page count, extractable text per page
-* `SafeMode` — AsciidoctorJ safe mode (UNSAFE/SERVER/SECURE)
+  (default `OFF`)
+* `SafeMode` — AsciidoctorJ safe mode (UNSAFE/SAFE/SERVER/SECURE; default `SAFE`)
 
 Severity: `OFF` no-op, `LENIENT` warn + JSON report, `STRICT` fail-fast after
 the report is written. `validateDocument` runs the composite pre-flight.

@@ -2,6 +2,10 @@
 
 == Unreleased
 
+* **Secure defaults (DOC-PRO-SECURITY).** `safeMode` now defaults to
+  `SafeMode.SAFE` (was `UNSAFE`) and `includeGuard` to `IncludeGuardMode.LENIENT`
+  (was `OFF`). Migrate explicitly if you relied on permissive defaults:
+  `converter { safeMode = SafeMode.UNSAFE; includeGuard = IncludeGuardMode.OFF }`.
 * **Flat DSL deprecated (DOC-PRO-ARCH).** The legacy mirror properties
   (`enrichPlantUml`, `enrichImages`, `enrichPassthrough`, `book*`, and
   `safeMode`, `includeGuard`, `xrefValidation`, `tableSemantics`,

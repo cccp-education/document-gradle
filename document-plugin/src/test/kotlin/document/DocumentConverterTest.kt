@@ -163,7 +163,7 @@ class DocumentConverterTest {
     }
 
     @Test
-    fun `conversionRequest utilise UNSAFE par defaut pour backward-compat`() {
+    fun `conversionRequest uses SAFE by default (secure default)`() {
         val request =
             DocumentConverter.conversionRequest(
                 backend = "html5",
@@ -172,7 +172,7 @@ class DocumentConverterTest {
                 outputFile = null,
             )
 
-        assertEquals(SafeMode.UNSAFE, request.safeMode, "le defaut doit rester UNSAFE (backward-compat)")
+        assertEquals(SafeMode.SAFE, request.safeMode, "the secure default safeMode must be SAFE")
     }
 
     @Test

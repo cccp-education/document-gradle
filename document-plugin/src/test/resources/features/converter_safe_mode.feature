@@ -17,7 +17,7 @@ Feature: Converter safe-mode guard (DOC-CR3-2)
     Then the convertDocumentToHtml task safeMode is "SECURE"
 
   @converter-safe-mode
-  Scenario: default safeMode is UNSAFE when nothing is configured
+  Scenario: default safeMode is SAFE when nothing is configured
     Given a document gradle project with no safe mode configuration
     When the plugin is applied and printSafeMode runs
-    Then the convertDocumentToHtml task safeMode is "UNSAFE"
+    Then the convertDocumentToHtml task safeMode is "SAFE"

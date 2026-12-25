@@ -38,7 +38,7 @@ object DocumentConverter {
     fun convertToHtml(
         source: DocumentSource,
         theme: DocumentTheme = DocumentTheme(),
-        safeMode: SafeMode = SafeMode.UNSAFE,
+        safeMode: SafeMode = SafeMode.SAFE,
         language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
     ): String = convert(source, "html5", theme, safeMode, language)
 
@@ -57,7 +57,7 @@ object DocumentConverter {
         source: DocumentSource,
         output: java.io.File,
         theme: DocumentTheme = DocumentTheme(),
-        safeMode: SafeMode = SafeMode.UNSAFE,
+        safeMode: SafeMode = SafeMode.SAFE,
         language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
     ) {
         convertToFile(source, "pdf", output, theme, safeMode, language)
@@ -79,7 +79,7 @@ object DocumentConverter {
         source: DocumentSource,
         output: java.io.File,
         theme: DocumentTheme = DocumentTheme(),
-        safeMode: SafeMode = SafeMode.UNSAFE,
+        safeMode: SafeMode = SafeMode.SAFE,
         language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
     ) {
         convertToFile(source, "epub3", output, theme, safeMode, language)
@@ -95,7 +95,7 @@ object DocumentConverter {
      */
     fun convertToDocBook(
         source: DocumentSource,
-        safeMode: SafeMode = SafeMode.UNSAFE,
+        safeMode: SafeMode = SafeMode.SAFE,
         language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
     ): String = convert(source, "docbook5", safeMode = safeMode, language = language)
 
@@ -110,7 +110,7 @@ object DocumentConverter {
      */
     fun convertToManPage(
         source: DocumentSource,
-        safeMode: SafeMode = SafeMode.UNSAFE,
+        safeMode: SafeMode = SafeMode.SAFE,
         language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
     ): String = convert(source, "manpage", safeMode = safeMode, language = language)
 
@@ -126,7 +126,7 @@ object DocumentConverter {
         source: DocumentSource,
         backend: String,
         theme: DocumentTheme = DocumentTheme(),
-        safeMode: SafeMode = SafeMode.UNSAFE,
+        safeMode: SafeMode = SafeMode.SAFE,
         language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
     ): String {
         val format = DocumentFormat.ALL.firstOrNull { it.backend == backend }
@@ -152,7 +152,7 @@ object DocumentConverter {
         backend: String,
         output: java.io.File,
         theme: DocumentTheme = DocumentTheme(),
-        safeMode: SafeMode = SafeMode.UNSAFE,
+        safeMode: SafeMode = SafeMode.SAFE,
         language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
     ) {
         output.parentFile.mkdirs()
@@ -167,7 +167,7 @@ object DocumentConverter {
     /**
      * Builds AsciidoctorJ [Options] for the given backend, injecting theme attributes (DOC-10).
      *
-     * DOC-CR3-2 — the AsciidoctorJ [SafeMode] is configurable (default [SafeMode.UNSAFE]
+     * DOC-CR3-2 — the AsciidoctorJ [SafeMode] is configurable (default [SafeMode.SAFE]
      * for backward compatibility). It governs filesystem access during conversion
      * (includes, images, stylesheets).
      *
@@ -182,7 +182,7 @@ object DocumentConverter {
         theme: DocumentTheme,
         format: DocumentFormat?,
         outputFile: java.io.File?,
-        safeMode: SafeMode = SafeMode.UNSAFE,
+        safeMode: SafeMode = SafeMode.SAFE,
         language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
     ): Options {
         val request = conversionRequest(backend, theme, format, outputFile, safeMode, language)
@@ -228,7 +228,7 @@ object DocumentConverter {
         theme: DocumentTheme,
         format: DocumentFormat?,
         outputFile: java.io.File?,
-        safeMode: SafeMode = SafeMode.UNSAFE,
+        safeMode: SafeMode = SafeMode.SAFE,
         language: String = DocumentA11yAttributes.DEFAULT_LANGUAGE,
     ): AsciidoctorConversionRequest =
         AsciidoctorConversionRequest(

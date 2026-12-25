@@ -54,7 +54,7 @@ abstract class ConvertDocumentTask : DefaultTask() {
 
     /**
      * Include-path guard strictness applied before conversion (DOC-CR4).
-     * [IncludeGuardMode.OFF] by default (backward-compatible).
+     * [IncludeGuardMode.LENIENT] by default (secure default, warn + report).
      */
     @get:Input
     abstract val includeGuard: Property<IncludeGuardMode>

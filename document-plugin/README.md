@@ -111,7 +111,8 @@ document-plugin/                   # autonomous build (wrapper, settings, catalo
 - **Configuration cascade**: CLI `-Pdocument.xxx` > DSL `document { }` >
   convention (resolved inside task configuration actions, not eager project
   reads).
-- **Guards** (typed enums, default `OFF`): `IncludeGuardMode` (include audit),
+- **Guards** (typed enums; secure defaults `includeGuard = LENIENT`,
+  `safeMode = SAFE`, other guards `OFF`): `IncludeGuardMode` (include audit),
   `XrefValidationMode` (unresolved `<<id>>`/`xref:`), `HtmlLinkLintMode`
   (rendered HTML dead anchors), `EpubValidationMode` (epubcheck),
   `PdfValidationMode` (PDFBox load/pages/extractable text), `SafeMode`

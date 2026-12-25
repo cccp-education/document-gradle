@@ -56,7 +56,7 @@ abstract class CollectTableSemanticsTask : DefaultTask() {
 
     /**
      * AsciidoctorJ safe-mode applied to the AST load (decision D11) — the same
-     * as the conversion. Defaults to [SafeMode.UNSAFE] (backward-compatible).
+     * as the conversion. Defaults to [SafeMode.SAFE].
      */
     @get:Input
     @get:Optional
@@ -82,7 +82,7 @@ abstract class CollectTableSemanticsTask : DefaultTask() {
         }
 
         val declaredSchemas = schemas.getOrElse(emptyList())
-        val reader = AsciidoctorTableReader(safeMode.getOrElse(SafeMode.UNSAFE))
+        val reader = AsciidoctorTableReader(safeMode.getOrElse(SafeMode.SAFE))
         val extractions = SemanticExtractor.extract(reader.read(source), declaredSchemas)
         val report = TableSemanticsReport.fromExtractions(mode, declaredSchemas, extractions)
 

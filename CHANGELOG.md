@@ -27,6 +27,10 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   GitHub run summary (`ci/test-report.sh`).
 
 ### Changed
+- **DOC-PRO-SECURITY (P0-3)** — secure defaults: `safeMode` now defaults to
+  `SafeMode.SAFE` (was `UNSAFE`) and `includeGuard` to `IncludeGuardMode.LENIENT`
+  (was `OFF`); permissive behavior is an explicit opt-out. `SECURITY.md`,
+  `docs-site/validation.adoc`, `migration.adoc` updated.
 - **DOC-PRO-ARCH (P1-2)** — flat mirror DSL properties (`enrichPlantUml`,
   `book*`, `safeMode`, `includeGuard`, `xrefValidation`, `tableSemantics`,
   `htmlLinkLint`, `epubCheck`, `pdfCheck`) are `@Deprecated`; internal task

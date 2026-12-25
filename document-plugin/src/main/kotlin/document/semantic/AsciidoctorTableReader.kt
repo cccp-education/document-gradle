@@ -28,7 +28,7 @@ import java.io.File
  * both are present, block attribute taking precedence).
  */
 class AsciidoctorTableReader(
-    private val safeMode: SafeMode = SafeMode.UNSAFE,
+    private val safeMode: SafeMode = SafeMode.SAFE,
 ) : SemanticTableReader {
     override fun read(source: File): List<RawTable> {
         if (!source.exists() || !source.isFile) return emptyList()

@@ -17,10 +17,10 @@ Feature: Converter include-path guard (DOC-CR4)
     Then the convertDocumentToHtml task includeGuard is "LENIENT"
 
   @converter-include-guard
-  Scenario: default includeGuard is OFF when nothing is configured
+  Scenario: default includeGuard is LENIENT when nothing is configured
     Given a document gradle project with no include guard configuration
     When the plugin is applied and printIncludeGuard runs
-    Then the convertDocumentToHtml task includeGuard is "OFF"
+    Then the convertDocumentToHtml task includeGuard is "LENIENT"
 
   @converter-include-guard
   Scenario: CLI includeGuard overrides the DSL configuration

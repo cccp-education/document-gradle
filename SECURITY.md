@@ -19,18 +19,21 @@ available on Maven Central and the Gradle Plugin Portal.
 ## Threat model — document conversion
 
 `document-plugin` converts **untrusted AsciiDoc** (OCR output, LLM-generated
-content, user-supplied files) through AsciidoctorJ. Two defaults are
-**permissive for backward compatibility** and must be configured explicitly
-when converting untrusted input:
+content, user-supplied files) through AsciidoctorJ. Secure defaults are
+enabled since the Unreleased line:
 
-- `safeMode` defaults to `SafeMode.UNSAFE` (AsciidoctorJ filesystem access).
-- `includeGuard` defaults to `IncludeGuardMode.OFF` (`include::` audit off).
+- `safeMode` defaults to `SafeMode.SAFE` (filesystem access confined to the
+  document jail; opt out explicitly with `SafeMode.UNSAFE` only for trusted
+  content).
+- `includeGuard` defaults to `IncludeGuardMode.LENIENT` (`include::` traversal
+  and absolute paths are audited and reported as warnings; use `STRICT` to
+  fail-fast or `OFF` to opt out explicitly).
 
 Recommended configuration for untrusted sources (see the consumer README):
 
 ```kotlin
 converter {
-    safeMode     = SafeMode.SAFE     // or SERVER when includes are not needed
+    safeMode     = SafeMode.SERVER    // SAFE if includes are needed
     includeGuard = IncludeGuardMode.STRICT
     xrefValidation = XrefValidationMode.LENIENT
 }

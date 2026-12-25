@@ -87,14 +87,14 @@ class ConvertDocumentTaskIncludeGuardFunctionalTest {
     }
 
     @Test
-    fun `default includeGuard is OFF when nothing is configured`() {
+    fun `default includeGuard is LENIENT when nothing is configured`() {
         writeBuild(converterBlock = "")
 
         val result = run("printIncludeGuard", "-q")
 
         assertTrue(
-            result.output.contains("INCLUDEGUARD=OFF"),
-            "le défaut doit rester OFF (backward-compat) (sortie: ${result.output})",
+            result.output.contains("INCLUDEGUARD=LENIENT"),
+            "the secure default includeGuard must be LENIENT (output: ${result.output})",
         )
     }
 

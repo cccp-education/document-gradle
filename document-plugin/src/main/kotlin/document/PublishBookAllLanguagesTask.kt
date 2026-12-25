@@ -117,7 +117,7 @@ abstract class PublishBookAllLanguagesTask : DefaultTask() {
         outputFileName.convention("book")
         includeSource.convention(false)
         skipExisting.convention(false)
-        safeMode.convention(SafeMode.UNSAFE)
+        safeMode.convention(SafeMode.SAFE)
     }
 
     @get:Internal

@@ -8,7 +8,7 @@ import java.io.File
  * Applies the include-path guard [IncludeGuardMode] to an AsciiDoc document
  * before conversion (DOC-CR4-2).
  *
- * - [IncludeGuardMode.OFF]     : no audit (backward-compatible, default).
+ * - [IncludeGuardMode.OFF]     : no audit (explicit opt-out; default is LENIENT).
  * - [IncludeGuardMode.STRICT]  : a forbidden include throws [GradleException],
  *   failing the build before any AsciidoctorJ filesystem access.
  * - [IncludeGuardMode.LENIENT] : a forbidden include is reported via [onWarn]

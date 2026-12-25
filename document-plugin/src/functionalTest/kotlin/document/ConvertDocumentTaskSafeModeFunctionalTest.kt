@@ -98,7 +98,7 @@ class ConvertDocumentTaskSafeModeFunctionalTest {
     }
 
     @Test
-    fun `default safeMode is UNSAFE when nothing is configured`() {
+    fun `default safeMode is SAFE when nothing is configured`() {
         writeBuild(
             converterBlock = "",
         )
@@ -106,8 +106,8 @@ class ConvertDocumentTaskSafeModeFunctionalTest {
         val result = run("printSafeMode", "-q")
 
         assertTrue(
-            result.output.contains("SAFEMODE=UNSAFE"),
-            "le defaut doit rester UNSAFE (backward-compat) (sortie: ${result.output})",
+            result.output.contains("SAFEMODE=SAFE"),
+            "the secure default safeMode must be SAFE (output: ${result.output})",
         )
     }
 }
