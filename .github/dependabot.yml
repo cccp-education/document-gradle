@@ -1,8 +1,11 @@
 version: 2
-# DOC-PRO-SECURITY — dependency updates are proposed monthly and grouped.
-# Internal `education.cccp.*` artefacts and Kotlin/annotations are owned by the
-# workspace release train (`workspace-bom`/catalogue), never bumped here; major
-# bumps are ignored (deliberate upgrade only).
+# DOC-PRO-SECURITY — GitHub Actions updates are proposed monthly and grouped.
+# Every Gradle dependency version is owned by the workspace release train
+# (`workspace-bom`/`workspace-catalog`): BOM-aligned libraries, internal
+# `education.cccp.*` artefacts, Kotlin/annotations and majors are ignored so
+# Dependabot never proposes a borough-only bump. Version bumps go through the
+# train and refresh `gradle.lockfile` + `verification-metadata.xml` in the same
+# commit (see CONTRIBUTING.md).
 updates:
   - package-ecosystem: github-actions
     directory: /.github/workflows
@@ -33,6 +36,20 @@ updates:
       - dependency-name: "education.cccp.*"
       - dependency-name: "org.jetbrains:annotations"
       - dependency-name: "org.jetbrains.kotlin*"
+      - dependency-name: "org.jetbrains.kotlinx*"
+      - dependency-name: "org.asciidoctor*"
+      - dependency-name: "org.apache.pdfbox*"
+      - dependency-name: "ai.koog*"
+      - dependency-name: "dev.langchain4j*"
+      - dependency-name: "org.mockito*"
+      - dependency-name: "org.junit.platform*"
+      - dependency-name: "org.junit.jupiter*"
+      - dependency-name: "org.assertj*"
+      - dependency-name: "ch.qos.logback*"
+      - dependency-name: "com.fasterxml.jackson*"
+      - dependency-name: "org.slf4j*"
+      - dependency-name: "io.cucumber*"
+      - dependency-name: "org.w3c:epubcheck"
       - dependency-name: "*"
         update-types:
           - "version-update:semver-major"
@@ -53,6 +70,16 @@ updates:
       - dependency-name: "education.cccp.*"
       - dependency-name: "org.jetbrains:annotations"
       - dependency-name: "org.jetbrains.kotlin*"
+      - dependency-name: "org.jetbrains.kotlinx*"
+      - dependency-name: "org.asciidoctor*"
+      - dependency-name: "org.apache.pdfbox*"
+      - dependency-name: "ai.koog*"
+      - dependency-name: "dev.langchain4j*"
+      - dependency-name: "org.mockito*"
+      - dependency-name: "org.junit.platform*"
+      - dependency-name: "org.junit.jupiter*"
+      - dependency-name: "org.assertj*"
+      - dependency-name: "ch.qos.logback*"
       - dependency-name: "com.fasterxml.jackson*"
       - dependency-name: "org.slf4j*"
       - dependency-name: "io.cucumber*"

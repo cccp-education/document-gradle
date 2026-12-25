@@ -76,3 +76,24 @@
 * `DOC-PRO-QUALITY` : ratchet couverture 70→85 %, `catch`/`!!`,
   `explicitApi`/BCV.
 * `DOC-PRO-ARCH` : dépréciation DSL flat, `AsciidoctorHolder` BuildService.
+
+== Addendum — traitement PR #10 (Dependabot)
+
+* PR #10 (« bump the gradle-minor-patch group …… 10 updates ») ouverte à
+  11:54 après la clôture S-325, rebasée à 13:11 sur `main` (S-326). Elle ne
+  modifie que `document-plugin/gradle/libs.versions.toml` (10 bumps :
+  asciidoctorj, asciidoctorj-pdf, pdfbox, koog, langchain4j-ollama,
+  mockito-kotlin, mockito-junit-jupiter, junit-platform-launcher,
+  logback-classic, junit-platform-suite).
+* **Verdict : fermée** (politique S-325) — ces 10 versions sont **toutes
+  définies par `workspace-bom`/`workspace-catalog 0.0.261`** (train MEMPHIS) ;
+  un bump local de borough est interdit. De plus la vérification de la PR
+  échoue sur la nouvelle garde supply-chain (`Coverage (Kover gate)` :
+  `Dependency version enforced by Dependency Locking` pour 12 configurations)
+  — preuve que le verrouillage bloque bien toute dérive hors train.
+* `.github/dependabot.yml` durci : ignores étendus à toutes les librairies
+  BOM-alignées (`org.asciidoctor*`, `org.apache.pdfbox*`, `ai.koog*`,
+  `dev.langchain4j*`, `org.mockito*`, `org.junit.*`, `org.assertj*`,
+  `ch.qos.logback*`, `org.jetbrains.kotlinx*` + déjà ignorés) sur les deux
+  écosystèmes Gradle — seules les mises à jour GitHub Actions restent
+  proposées (mensuel groupé).
