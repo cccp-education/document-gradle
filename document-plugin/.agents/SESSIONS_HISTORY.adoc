@@ -741,3 +741,10 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
   `DocumentPlugin` 1 301 → 33 l. (DSL defaults + 5 registrars), exemples,
   gouvernance réconciliée. CI `51622258305` verte. Rapport
   `.agents/sessions/324-professional-readiness-p0-p1.adoc`.
+
+== Session 325 (2026-12-25) — Nettoyage Dependabot + docs-site + test CorpusDirectory ✅ TERMINÉ
+
+* 9 PR Dependabot fermées + config durcie (mensuel, groupé, ignore interne et
+  majeures) (`f239f63`) ; sources docs-site (`document-plugin/docs-site/*.adoc`)
+  + lien README + `CorpusDirectoryTest` (`228fb7d`) ; CI `51780901382` verte.
+* Rapport `.agents/sessions/325-dependabot-docs-corpus-test.adoc`.

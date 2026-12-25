@@ -48,3 +48,10 @@
 
 === Prochaine session
 * Aucun item actionnable ; `DOC-FPA-PUBLISH-0` reste STANDBY (corpus A1).
+
+== Session 325 — 2026-12-25 — Dependabot + docs-site + CorpusDirectoryTest ✅
+
+* 9 PR Dependabot fermées, `.github/dependabot.yml` durci (mensuel/groupé,
+  ignore interne/majeures) — `f239f63`.
+* Sources docs-site `document-plugin/docs-site/` + migration + test
+  `CorpusDirectoryTest` — `228fb7d` ; CI `51780901382` verte.

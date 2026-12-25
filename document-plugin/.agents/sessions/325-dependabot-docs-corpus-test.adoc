@@ -1,0 +1,38 @@
+= Session 325 — Nettoyage Dependabot + docs-site + test CorpusDirectory
+:session: 325
+:date: 2026-12-25
+:statut: ✅ TERMINÉ (CI verte `51780901382`)
+
+== Fait
+
+* *Dependabot* : fermeture des 9 PR ouvertes (versions pilotées par le train
+  `workspace-bom`, majeures à traiter manuellement) ; configuration durcie
+  `.github/dependabot.yml` (mensuel, groupé, ignore `education.cccp.*`,
+  `org.jetbrains:annotations`, `org.jetbrains.kotlin*`, `com.fasterxml.jackson*`,
+  `org.slf4j*`, `io.cucumber*`, `org.w3c:epubcheck`, toutes majeures ; GitHub
+  Actions groupées, `codeql-action` et `ghaction-import-gpg` ignorés).
+  Commit `f239f63`.
+* *Docs-site* : sources AsciiDoc versionnées `document-plugin/docs-site/`
+  (index, quickstart, tasks, accessibility, book, translation, validation,
+  migration) + lien README. Commit `228fb7d`.
+* *Tests* : `CorpusDirectoryTest` (surcharge `-Pdocument.corpus.dir` + fallback
+  workspace-relative) ; `TEST_COVERAGE_ANALYSIS` mis à jour.
+* Backlog `DOC-PRO-DOCS` synchronisé (sources docs-site ✅ ; reste Dokka,
+  build/publish docs-site, English only).
+
+== Gates
+
+* `compileKotlin`/`compileTestKotlin`/`ktlintCheck` VERTS.
+* CI `51780901382` (`228fb7d`) : Static, Unit, Functional ×2, BDD ×5, Smoke,
+  POM — tous verts.
+
+== Surface consommateur
+
+Non modifiée (docs/tests/CI). Aucun bump, aucune publication.
+
+== Prochaine session
+
+* Backlog `DOC-PRO-*` : ratchet couverture 70→85 %, `verification-metadata`/
+  lock/SBOM, dépréciation DSL flat, `AsciidoctorHolder` BuildService,
+  `explicitApi`/BCV, English only (~139 l. FR), Dokka/docs-site build,
+  PR gate, GitHub Release/SBOM au tag.

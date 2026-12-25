@@ -1,6 +1,15 @@
 = TEST_COVERAGE_ANALYSIS — document-gradle (New Orleans 🟢)
-:date: 2026-12-24
-:session: 320
+:date: 2026-12-25
+:session: 325
+
+== Session 325 — Dependabot + docs-site + CorpusDirectoryTest ✅
+
+* Test ajouté : `CorpusDirectoryTest` (2 UT : surcharge
+  `-Pdocument.corpus.dir`, fallback workspace `office/metiers/FPA`).
+* Docs-site : 8 sources AsciiDoc versionnées (`document-plugin/docs-site/`),
+  aucun test associé.
+* CI `51780901382` verte (Unit, Functional ×2, BDD ×5, Smoke, Static, POM).
+* Compiles + `ktlintCheck` locaux uniquement (pas de tests locaux).
 
 == Session 320 — DOC-A11Y / GBL-011-3 rendu accessible ✅
 

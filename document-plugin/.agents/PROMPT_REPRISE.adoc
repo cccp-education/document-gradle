@@ -1,38 +1,37 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
-:session: 324
+:session: 325
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
-:date: 2026-12-24
-:etat: ✅ S-324 — **Professionnalisation OSS P0/P1** (voir rapport de session)
+:date: 2026-12-25
+:etat: ✅ S-325 — **Dependabot + docs-site + CorpusDirectoryTest** (CI `51780901382` verte)
 :epic_actif: DOC-PRO-* (revue `CODE_REVIEW_PROFESSIONAL_READINESS.adoc`) — Sprints 1→4
-:epic_suivant: poursuite des EPICs DOC-PRO-* (couverture ≥ 85 %, découpage `DocumentPlugin`, docs-site/Dokka, gouvernance).
+:epic_suivant: poursuite DOC-PRO-* (ratchet couverture 70→85 %, supply-chain, DSL flat, English only, Dokka)
 
-== Session 324 — Professionnalisation OSS (2026-12-24)
+== Session 325 — Dependabot + docs-site + test (2026-12-25)
 
-* Corpus privé découplé : `CorpusDirectory` (`-Pdocument.corpus.dir` /
-  `DOCUMENT_CORPUS_DIR` / remontée `office/metiers/FPA`), 13 tests migrés,
-  zéro chemin personnel versionné.
-* Qualité : Kover branché (`koverConventions`, gate CI `coverage`), warnings
-  Kotlin en erreurs (`allWarningsAsErrors`), warnings de tests corrigés.
-* OSS : `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`,
-  `CODEOWNERS`, templates Issue/PR, Dependabot, CodeQL ; `pense-bete.txt` et
-  `jitpack.yml` supprimés.
-* Release : `gradlePluginConventions` (compatibility CC+IP), cible
-  `ci/run.sh publish` `portal`, étape Portal conditionnelle dans le job tag.
-* Gouvernance : `AGENT.adoc`, `SESSION_CHECKLIST.adoc` (8 étapes, Règle 2),
-  `BACKLOG` plugin (`DOC-ASCIIDOC-KERNEL` CADUQUE), ce prompt ≤ 70 lignes.
+* 9 PR Dependabot fermées ; `.github/dependabot.yml` durci (mensuel, groupé,
+  ignore `education.cccp.*`/Kotlin/annotations/BOM-aligned/majeures) `f239f63`.
+* Sources `document-plugin/docs-site/*.adoc` (quickstart, tasks, accessibility,
+  book, translation, validation, migration) + lien README `228fb7d`.
+* `CorpusDirectoryTest` (2 UT) ; CI `51780901382` verte ; surface consommateur
+  inchangée (docs/tests/CI) — aucun bump/publication.
+
+== Session 324 — Professionnalisation OSS P0/P1 (2026-12-24)
+
+* Corpus `-Pdocument.corpus.dir` (13 tests migrés, 0 chemin perso) ; Kover
+  gate 70 % (mesure 72,34 %, cible 85 %) + workflow `coverage.yml` ;
+  `allWarningsAsErrors` ; SECURITY/CONTRIBUTING/CODE_OF_CONDUCT/CHANGELOG/
+  CODEOWNERS/templates/Dependabot/CodeQL ; suppression `pense-bete.txt`/
+  `jitpack.yml` ; `gradlePluginConventions` CC+IP + cible `portal` ;
+  `DocumentPlugin` 1 301 → 33 l. (DSL defaults + 5 registrars) ; exemples ;
+  gouvernance réconciliée (AGENT/CHECKLIST/BACKLOG/PROMPT_REPRISE).
 
 == Jalons antérieurs (détails dans `.agents/sessions/`)
 
-* **S-323** — Code review `CODE_REVIEW_PROFESSIONAL_READINESS.adoc` (6 EPICs
-  candidats `DOC-PRO-*`, ~58 pts).
-* **S-321** — Dogfooding FPA + academy + release `0.0.49` / train `0.0.261`.
-* **S-320** — `GBL-011-3` : `:lang:`, `EpubAccessibilityEnhancer`, BDD `@a11y`,
-  limite PDF déclarée.
-* **S-319** — Release `0.0.48` + train `0.0.257` (DOC-SLD-1 `exportDeckHandout`).
-* **S-309** — DOC-TRANSLATION-PIPELINE US-6 (commentaires de code) + release `0.0.44`.
-* **S-291** — Socle DOC-A11Y (`a11y-report.json`, `reportDocumentAccessibility`).
-* **S-279** — DOC-SEMANTIC-TABLE terminé (6/6).
-* **S-273/274** — DOC-CI-ISOLATION (CI testable + release gate).
+* S-323 — Code review `CODE_REVIEW_PROFESSIONAL_READINESS.adoc` (6 EPICs DOC-PRO-*).
+* S-321 — Dogfooding FPA + academy + release `0.0.49` / train `0.0.261`.
+* S-320 — `GBL-011-3` : `:lang:`, `EpubAccessibilityEnhancer`, BDD `@a11y`, limite PDF.
+* S-319 — Release `0.0.48` + train `0.0.257` (DOC-SLD-1 `exportDeckHandout`).
+* S-309 — DOC-TRANSLATION-PIPELINE US-6 ; S-291 socle DOC-A11Y ; S-279 sémantique.
 
 == Règles
 
@@ -40,5 +39,5 @@
   `build -x test`), Tests = CI (workflow_dispatch / tag).
 * Zéro Python ; English only code/tests/features ; zéro secret ; zéro chemin
   personnel (corpus via `-Pdocument.corpus.dir`).
-* Backlog restant : `DOC-FPA-PUBLISH-0` STANDBY (corpus A1) ; `DOC-PRO-*` en
-  cours (cf. `CODE_REVIEW_PROFESSIONAL_READINESS.adoc`).
+* Backlog restant : `DOC-FPA-PUBLISH-0` STANDBY (corpus A1) ; `DOC-PRO-*`
+  partiels (cf. `BACKLOG.adoc` et `CODE_REVIEW_PROFESSIONAL_READINESS.adoc`).
