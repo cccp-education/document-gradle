@@ -110,7 +110,8 @@ class ValidateDocumentTaskFunctionalTest {
     @Test
     fun `OFF skips validation but still emits a VALID report`() {
         writeBuild(
-            converterBlock = "",
+            converterBlock =
+                "converter { includeGuard = IncludeGuardMode.OFF; xrefValidation = XrefValidationMode.OFF }",
             sourceContent = "include::/etc/passwd[]\n\nSee <<missing>> here.\n",
         )
         run("validateDocument")

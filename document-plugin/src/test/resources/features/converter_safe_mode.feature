@@ -2,7 +2,7 @@ Feature: Converter safe-mode guard (DOC-CR3-2)
 
   As a document-gradle user
   I want to configure the AsciidoctorJ SafeMode via the unified `document { converter { } }` DSL
-  So that I control filesystem access during conversion (UNSAFE / SERVER / SECURE)
+  So that I control filesystem access during conversion (UNSAFE / SAFE / SERVER / SECURE)
 
   @converter-safe-mode
   Scenario: converter block SERVER propagates to the convert task

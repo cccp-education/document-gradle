@@ -26,6 +26,7 @@ class ConvertDocumentTaskIncludeGuardFunctionalTest {
             """
             import document.ConvertDocumentTask
             import document.security.IncludeGuardMode
+            import org.asciidoctor.SafeMode
 
             plugins {
                 id("education.cccp.document")
@@ -120,7 +121,9 @@ class ConvertDocumentTaskIncludeGuardFunctionalTest {
         projectDir.parentFile.resolve("secret.adoc").writeText("= Secret\n")
 
         writeBuild(
-            converterBlock = "document {\n    source.set(file(\"doc.adoc\"))\n    converter { includeGuard = IncludeGuardMode.LENIENT }\n}",
+            converterBlock =
+                "document {\n    source.set(file(\"doc.adoc\"))\n" +
+                    "    converter { includeGuard = IncludeGuardMode.LENIENT; safeMode = SafeMode.UNSAFE }\n}",
             withSource = true,
             sourceContent = "= Traversal\ninclude::../secret.adoc[]\n",
         )
