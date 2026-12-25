@@ -1,0 +1,78 @@
+= Session 326 — Durcissement supply-chain : verification, lockfiles, SBOM (DOC-PRO-SECURITY P0-4)
+:session: 326
+:date: 2026-12-25
+:epic: DOC-PRO-SECURITY (P0-4) / DOC-PRO-RELEASE (P0-5, P2-3)
+:statut: ✅ TERMINÉ (CI `51789593482` verte)
+
+== Fait
+
+* *Dependency verification* : `document-plugin/gradle/verification-metadata.xml`
+  (SHA-256 de chaque artefact résolu, **855 composants**) généré sur une
+  résolution fidèle CI (`mavenLocal` vide `-Dmaven.repo.local=/tmp/.../empty-m2`,
+  repositories central/portal). `<verify-metadata>false</verify-metadata>` :
+  les **artefacts** sont vérifiés, les fichiers de métadonnées (POM/module) non
+  — nécessaire pour rester compatible entre `mavenLocal()` local et CI.
+* *Dependency locking* : `dependencyLocking { lockAllConfigurations() }` ;
+  `document-plugin/gradle.lockfile` (**643 entrées** : compile/test/functional/
+  runtime, `cyclonedxBom`, kover `koverExternalArtifacts`/`koverJvmAgent`/
+  `koverJvmReporter`, detekt, ktlint, `nmcpTasks`) + `settings-gradle.lockfile`
+  (catalogue workspace `0.0.261` verrouillé).
+* *SBOM CycloneDX* : plugin `org.cyclonedx.bom 3.6.1`, tâche
+  `cyclonedxDirectBom` scopée `runtimeClasspath` (surface publiée, schema 1.6,
+  `includeMetadataResolution=false`), sortie
+  `build/reports/sbom/document-plugin.cdx.{json,xml}` (**409 composants**).
+  `ci/run.sh sbom` ; job CI **`SBOM`** (`test.yml`, upload artifact
+  `sbom-cyclonedx`) ; `publish` (tag) `needs` `sbom`.
+* *P0-5 Portal CI corrigé* : l'étape tag « Publish to Gradle Plugin Portal »
+  appelait `./gradlew publishPlugins` depuis le **root consumer** (pas de tâche
+  `publishPlugins`) → désormais `ci/run.sh publish` avec
+  `PUBLISH_TARGET=portal` (le script entre dans `document-plugin`).
+* *Docs* : `CONTRIBUTING.md` (§ Supply chain : commandes de refresh
+  `dependencies --write-locks` + `--write-verification-metadata sha256`, rappel
+  `verify-metadata=false`), `SECURITY.md` (§ Supply chain), `CHANGELOG.md`
+  (`[Unreleased]` Added/Fixed).
+* *Gouvernance synchronisée* : `BACKLOG.adoc` racine (lignes DOC-PRO-SECURITY /
+  DOC-PRO-RELEASE), `BACKLOG.adoc` plugin (section DOC-PRO-SECURITY S-326 +
+  marqueurs périmés corrigés : `DOC-A11Y` ✅ S-290→S-321, `DOC-SLD-1` ✅
+  S-318→S-319, `EPIC PUB 0.0.20` ✅ CADUQUE, `DOC-TEST-PERF` US-5 ✅ S-028).
+
+== Environnement local
+
+* `~/.m2/repository/education/cccp/planner-plugin/0.0.2/` contenait un jar
+  **stale** (72 977 o, sha256 `c2e649…`) ≠ artifact Central publié (62 963 o,
+  sha256 `fee826…`) — détecté par la vérification (1 seul jar divergent sur
+  570). Backup `/tmp/opencode/backup-planner-plugin-0.0.2/` puis copie de
+  l'artefact Central (jar/pom/module). Sans cela, tout build local échouait la
+  vérification ; en CI (sans `mavenLocal`) le jar Central était déjà résolu.
+
+== Gates (Local = Build, Tests = CI)
+
+* `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`,
+  `ktlintCheck` (dont `ktlintKotlinScriptCheck --rerun-tasks`),
+  `validatePlugins`, `assemble`, `verifyNoDeprecatedBuildScripts`,
+  `cyclonedxDirectBom` : VERTS.
+* Simulation CI (`-Dmaven.repo.local=/tmp/opencode/empty-m2`) :
+  `dependencies --configuration runtimeClasspath` + `compileKotlin` VERTS
+  (vérification + locks appliqués).
+* `publishToMavenLocal` vers `/tmp/opencode/test-m2` : VERT (chemin publication
+  sous vérification).
+* `ci/run.sh fast` et `ci/run.sh sbom` VERTS ; `ruby -ryaml` workflow OK ;
+  `bash -n ci/run.sh` OK ; zéro secret ; zéro Python.
+* **CI `51789593482`** (commit `2789c70`, 12/12 jobs) : VERTE — jobs Static,
+  Unit, Functional a/b, BDD a/b/c/d/e, Smoke, POM check, **SBOM**.
+
+== Surface consommateur
+
+* Non modifiée (build/CI/docs) — aucun bump, aucune publication.
+* Candidat train : non.
+
+== Prochaine session
+
+* `DOC-PRO-SECURITY` : bascule `SafeMode`/`IncludeGuardMode` par défaut (passe
+  majeure).
+* `DOC-PRO-RELEASE` : GitHub Release au tag (jointure SBOM), en-têtes de licence.
+* `DOC-PRO-DOCS` : English only (~139 l. FR `src/main`), Dokka, build/publish
+  docs-site.
+* `DOC-PRO-QUALITY` : ratchet couverture 70→85 %, `catch`/`!!`,
+  `explicitApi`/BCV.
+* `DOC-PRO-ARCH` : dépréciation DSL flat, `AsciidoctorHolder` BuildService.

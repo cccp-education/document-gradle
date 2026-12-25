@@ -55,3 +55,19 @@
   ignore interne/majeures) — `f239f63`.
 * Sources docs-site `document-plugin/docs-site/` + migration + test
   `CorpusDirectoryTest` — `228fb7d` ; CI `51780901382` verte.
+
+== Session 326 — 2026-12-25 — DOC-PRO-SECURITY P0-4 : supply-chain ✅
+
+=== Fait
+* `verification-metadata.xml` SHA-256 (855 composants, `verify-metadata=false`),
+  `gradle.lockfile` (643 entrées) + `settings-gradle.lockfile`.
+* SBOM CycloneDX (`org.cyclonedx.bom 3.6.1`, `runtimeClasspath`, 409 composants),
+  `ci/run.sh sbom`, job CI `SBOM` requis avant `publish`.
+* Fix P0-5 : Portal CI sur tag via `ci/run.sh publish` (`PUBLISH_TARGET=portal`).
+* Docs CONTRIBUTING/SECURITY/CHANGELOG ; BACKLOG synchronisé ; CI `51789593482`
+  verte. Rapport `.agents/sessions/326-supply-chain-hardening.adoc`.
+
+=== Prochaine session
+* DOC-PRO-SECURITY : bascule SafeMode/IncludeGuard par défaut (majeure).
+* DOC-PRO-RELEASE : GitHub Release au tag + licence headers.
+* DOC-PRO-DOCS : English only, Dokka, docs-site build/publish.

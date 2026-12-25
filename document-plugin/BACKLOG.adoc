@@ -1,6 +1,22 @@
 = BACKLOG — Document Gradle (New Orleans 🟢)
 :toc:
 
+== ✅ DOC-PRO-SECURITY (P0-4) — supply-chain (S-326, 2026-12-25)
+
+* `document-plugin/gradle/verification-metadata.xml` — SHA-256 de chaque
+  artefact résolu (`verify-metadata=false` : artefacts vérifiés, métadonnées
+  non, pour rester compatible `mavenLocal` ↔ CI).
+* `gradle.lockfile` + `settings-gradle.lockfile` — verrouillage de toutes les
+  configurations (`dependencyLocking { lockAllConfigurations() }`), catalogue
+  workspace inclus.
+* SBOM CycloneDX (`org.cyclonedx.bom 3.6.1`, `cyclonedxDirectBom`, surface
+  runtime publiée) : `build/reports/sbom/document-plugin.cdx.{json,xml}` ;
+  job CI `SBOM` + `ci/run.sh sbom`, requis avant `publish` sur tag.
+* CI Portal corrigée (P0-5) : `ci/run.sh publish` cible `portal` depuis le
+  build plugin (le root consumer n'a pas `publishPlugins`).
+* Reste : bascule `SafeMode.UNSAFE`/`IncludeGuardMode.OFF` par défaut (passe
+  majeure) — cf. `CODE_REVIEW_PROFESSIONAL_READINESS.adoc` P0-3.
+
 == ✅ EPIC DOC-ASCIIDOC-KERNEL — CADUQUE (S-324)
 
 *Arbitrage* : l'US-6 amont (`GBL-016`, adoption document du reader) est marquée
@@ -97,7 +113,7 @@ les mêmes 30 suites (~15m58) — séquentiellement.
 | US-2 | Nettoyer le `check` local : l agrégat `cucumberTest` retiré de `check` en `afterEvaluate` ; `check --dry-run` prouve `:cucumberTest` absent et les 30 runners présents | 2 | ✅ S-028
 | US-3 | Garde de partition : `CucumberShardPartitionTest` (job `unit`) — chaque runner exactement une fois dans le workflow, `publish.needs` complet, dé-câblage de l agrégat présent | 2 | ✅ S-028
 | US-4 | Trou de couverture : `CoreDocumentCucumberRunner` (`@document or @doc8`, glue `document.scenarios`) + spec `coreDocumentCucumberTest` (shard `e`) — **73 scénarios restaurés, tous verts** ; garde « chaque `.feature` sélectionnée » | 3 | ✅ S-028
-| US-5 | Parallélisme intra-Gradle (`maxParallelForks`, cache home TestKit) si gain mesuré | 3 | 🟡 À FAIRE
+| US-5 | Parallélisme intra-Gradle (`maxParallelForks`, cache home TestKit) si gain mesuré | 3 | ✅ S-028 (`maxParallelForks` 2 forks sur `test`, cf. `build.gradle.kts`)
 | US-6 | KPI & veille : durée par job, seuil PR > 10 min | 1 | 🟡 À FAIRE
 | *Total* | | *14* |
 |===
@@ -2960,7 +2976,7 @@ _Type_ : fix cross-borough — baby-step DDD/TDD/BDD strict.
 sont nécessaires et complémentaires (piège #55) ; aucun contrat N0 touché.
 *Rapport* : `.agents/sessions/280-translate-resilience.adoc`.
 
-== 🟡 EPIC PUB 0.0.20 — Distribution du HEAD post-S-280 (à planifier, S-281)
+== ✅ EPIC PUB 0.0.20 — Distribution du HEAD post-S-280 (CADUQUE, S-281)
 
 _Origine_ : S-278 (US-1 domaine pur + US-2 adapter AST), S-279 (US-3 tâche +
 DSL + N3, US-4 validation, US-5 BDD, US-6 dogfooding) et S-280 (DOC-TRANSLATE-RESILIENCE)
@@ -3011,7 +3027,7 @@ cheroliv S-063).
 _Pièges à surveiller_ : #5 (anti-collision repo1 — vérifier 404 avant bump),
 #11 (polling POM), #13 (drift catalogue ws → garde RED), #26 (commit sélectif WIP),
 #44 (signature non appliquée sous `CI=true` sans `CCCP_PUBLISH`).
-_Statut_ : 🟡 À PLANIFIER (S-281, sur accord pilote).
+_Statut_ : ✅ CADUQUE (S-281) — dépassé par la série `0.0.31→0.0.49` (dernière release `0.0.49` S-321).
 
 == Observations — audit chaîne de livraison & accessibilité (2026-11-01)
 
@@ -3038,10 +3054,10 @@ _Constat mesuré sur disque (grep sur `src/main`)._
 | Ajouter `reportDocumentAccessibility` (JSON versionné) consommé par la porte d'acceptation d'academy (`GBL-011-5`).
 |===
 
-== EPIC DOC-A11Y — Accessibilité HTML/EPUB (~9 pts)
+== ✅ EPIC DOC-A11Y — Accessibilité HTML/EPUB (~9 pts) — TERMINÉ (S-290→S-321)
 
-*Statut* : 🟡 EN COURS (S-290 / workspace S-224) — **rapport producteur livré** ;
-reste les correctifs de rendu et la BDD. *Dépend de* : `GBL-011` (EPIC transverse).
+*Statut* : ✅ TERMINÉ (S-290 socle, S-320 rendu + BDD, S-321 dogfooding +
+release `0.0.49` / train `0.0.261`). *Dépend de* : `GBL-011` (EPIC transverse).
 *Principe* : l'accessibilité se contrôle au **rendu**, pas à la validité. Le PDF reste
 hors périmètre et sa limite est déclarée.
 
@@ -3061,12 +3077,12 @@ consommé par academy (`deliverables[].kind`, `findings[].rule/severity/location
 | DOC-A11Y-1
 | Rendu HTML accessible : `lang` par document et par changement de langue, hiérarchie de titres contiguë, `alt` obligatoire sur toute image, en-têtes de tableau (`<th scope>`), liens explicites
 | 3
-| 🟡 EN COURS (S-290) — inspector HTML livré (`lang`/`alt`/`th`/`h1`) ; reste les correctifs de rendu
+| ✅ TERMINÉ (S-320) — `:lang:` depuis `metadata.language`, inspector HTML (`lang`/`alt`/`th`/`h1`) ; en-têtes de tableau = responsabilité auteur signalée en `WARNING`
 
 | DOC-A11Y-2
 | EPUB 3 accessible : `:lang:`, `epub:type` sur les sections, alternatives textuelles, `landmarks`, métadonnées `schema.org/accessMode`/`accessibilityFeature`
 | 3
-| 🟡 EN COURS (S-290) — inspector EPUB livré (XHTML + métadonnées OPF) ; reste les correctifs de rendu
+| ✅ TERMINÉ (S-320) — `EpubAccessibilityEnhancer` idempotent (`alt=""`, métadonnées OPF `schema:accessMode`/`accessibilityFeature`, `mimetype` premier non compressé)
 
 | DOC-A11Y-3
 | Tâche `reportDocumentAccessibility` (rapport JSON versionné) + porte de non-régression + déclaration explicite des limites PDF
@@ -3076,7 +3092,7 @@ consommé par academy (`deliverables[].kind`, `findings[].rule/severity/location
 | DOC-A11Y-4
 | BDD `@a11y` : alternatives manquantes, hiérarchie de titres cassée, tableau sans en-têtes, EPUB sans métadonnées d'accessibilité
 | 1
-| 🔴 À FAIRE
+| ✅ TERMINÉ (S-320) — BDD `@a11y` (3 scénarios, 34e runner, shard d) ; CI `51583825164` verte
 |===
 
 *Critère de sortie* : un document de référence (livre FPA nettoyé) produit un HTML et
@@ -3101,7 +3117,7 @@ bump, zéro publication. **Réserve** : l'artefact JitPack `document 0.0.30` ≠
 
 * [x] Re-pin catalogue/BOM `0.0.251` (train bakery `0.0.85`) — ✅ S-317.
 
-== 🟡 DOC-SLD-1 — `exportDeckHandout` : support de formation depuis un deck (GBL-035) — 2026-12-22
+== ✅ DOC-SLD-1 — `exportDeckHandout` : support de formation depuis un deck (GBL-035) — TERMINÉ (S-318→S-319)
 
 *Origine* : cadrage `slider-gradle/slider-plugin/.agents/CADRAGE_EPIC_SLD_MATURITY.adoc`
 (S-103, GBL-035). Slider produit le deck AsciiDoc/HTML ; document produit le

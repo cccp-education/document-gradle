@@ -748,3 +748,16 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
   majeures) (`f239f63`) ; sources docs-site (`document-plugin/docs-site/*.adoc`)
   + lien README + `CorpusDirectoryTest` (`228fb7d`) ; CI `51780901382` verte.
 * Rapport `.agents/sessions/325-dependabot-docs-corpus-test.adoc`.
+
+== Session 326 (2026-12-25) — DOC-PRO-SECURITY P0-4 : supply-chain ✅ TERMINÉ
+
+* Verification SHA-256 (`gradle/verification-metadata.xml`, 855 composants,
+  `verify-metadata=false`), lockfiles (`gradle.lockfile` 643 entrées +
+  `settings-gradle.lockfile`, `lockAllConfigurations()`).
+* SBOM CycloneDX `org.cyclonedx.bom 3.6.1` (`cyclonedxDirectBom`,
+  `runtimeClasspath`, 409 composants), `ci/run.sh sbom`, job CI `SBOM` requis
+  avant `publish` ; fix P0-5 Portal CI (`ci/run.sh publish` cible `portal`).
+* Docs CONTRIBUTING/SECURITY/CHANGELOG ; BACKLOG synchronisé (DOC-A11Y ✅,
+  DOC-SLD-1 ✅, PUB 0.0.20 caduque, DOC-TEST-PERF US-5 ✅).
+* CI `51789593482` verte (12/12 jobs). Rapport
+  `.agents/sessions/326-supply-chain-hardening.adoc`.
