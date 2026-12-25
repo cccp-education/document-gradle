@@ -1,0 +1,17 @@
+= Accessibility (DOC-A11Y / GBL-011-3)
+
+The accessible text deliverables are **HTML** and **EPUB**. The **PDF is not
+PDF/UA** and this limit is declared in every report (`pdf-not-tagged` +
+`deliverables[].limits`).
+
+* `:lang:` is injected from `metadata.language` (default `fr`) into HTML
+  (`<html lang>`), EPUB XHTML (`xml:lang`/`lang`) and the OPF `dc:language`.
+* After EPUB conversion, `EpubAccessibilityEnhancer` (idempotent) guarantees
+  every `<img>` carries an `alt` attribute (`alt=""` decorative) and the OPF
+  declares the EPUB 3 accessibility metadata (`schema:accessMode`,
+  `schema:accessibilityFeature`, `schema:accessibilityHazard`).
+* Tables with a header must be authored with `options="header"`; otherwise
+  `html-table-header-missing` / `epub-table-header-missing` is a warning.
+* `reportDocumentAccessibility` writes `a11y-report.json` (advisory by default;
+  `-Pdocument.a11yStrict=true` fails on `ERROR` findings). The JSON shape is
+  consumed by `academy` (`ProducerReportInspector`).

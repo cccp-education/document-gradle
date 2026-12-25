@@ -1,0 +1,19 @@
+= Migration guide
+
+== 0.0.49
+
+* `DocumentConverter` gained an optional `language` parameter (default `fr`);
+  `ConvertDocumentTask.metaLanguage` input drives `:lang:` from
+  `metadata.language` (or `-Pdocument.metaLanguage`).
+* EPUB output is post-processed for accessibility (`alt=""`, OPF metadata);
+  compliant EPUBs are not rewritten.
+* No breaking DSL change. Consumer root adds the Gradle 9.9.4 buildscript force
+  (`org.jetbrains:annotations:26.0.2-1`, `kotlin-stdlib:2.5.0`).
+
+== Flat DSL deprecation plan (next major)
+
+The legacy flat properties (`enrichPlantUml`, `bookTitle`, `safeMode`, …) are
+mirrors of the nested `document { }` blocks. New code should use the nested
+blocks (`enrich { }`, `book { }`, `converter { }`, `outputs { }`, `metadata { }`,
+`semantic { }`, `template { }`, `verification { }`). Flat properties will be
+deprecated (warning), then removed in the next major version.

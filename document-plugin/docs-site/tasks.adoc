@@ -1,0 +1,87 @@
+= Task reference
+
+|===
+| Task | Group | Purpose
+
+| `generateDocument`
+| document
+| LLM-assisted AsciiDoc skeleton generation (or copy when no prompt is set)
+
+| `enrichDocument`
+| document
+| PlantUML blocks, images, includes, passthrough
+
+| `applyDocumentTemplate`
+| document
+| `{{variable}}` substitution (no LLM)
+
+| `translateDocument` / `translateDocumentBatch`
+| document
+| AsciiDoc translation pipeline (LLM)
+
+| `retranslateFrontmatter`
+| document
+| Frontmatter re-translation
+
+| `convertDocumentToHtml` / `Pdf` / `Epub` / `DocBook` / `ManPage`
+| document
+| AsciidoctorJ conversion backends
+
+| `assembleBook`
+| document
+| Assemble OCR-ed pages + TOC into a structured book
+
+| `translateBook` / `translateBookAllLanguages`
+| document
+| Domain-level book translation (one / all languages)
+
+| `publishBookAllLanguages`
+| document
+| Publish each translated book into each requested format
+
+| `bookPipeline`
+| document
+| Compound assemble → translate → enrich → convert → collect
+
+| `exportDeckHandout`
+| document
+| Deck AsciiDoc → trainer handout PDF/HTML (GBL-035)
+
+| `validateDocument`
+| document
+| Composite pre-flight (include guard, xref, security, html link lint)
+
+| `validateDocumentXref` / `validateDocumentEpub` / `validateDocumentPdf`
+| verification
+| Dedicated xref / epubcheck / PDFBox audits
+
+| `lintHtmlDocument` / `verifyHtmlLinks`
+| verification
+| Rendered-HTML navigability lint
+
+| `collectTableSemantics`
+| document
+| Opt-in typed table extraction → `table-semantics.json`
+
+| `reportDocumentAccessibility`
+| document
+| Producer accessibility report → `a11y-report.json`
+
+| `collectDocumentRetrieve`
+| document
+| N3 `metadata.json` + `composite-context.json`
+
+| `serializeDocumentConfig` / `deserializeDocumentConfig`
+| document
+| DSL round-trip
+
+| `releaseNotesGenerate`
+| document
+| git log → AsciiDoc / Markdown / JSON
+
+| `batchConvertDocuments`
+| document
+| Batch conversion helper
+|===
+
+Precedence for every property: CLI (`-Pdocument.xxx`) > DSL (`document { }`) > convention.

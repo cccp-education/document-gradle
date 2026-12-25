@@ -1,0 +1,45 @@
+= Quickstart
+
+== Apply the plugin
+
+[source,kotlin]
+----
+buildscript {
+    configurations.all {
+        resolutionStrategy {
+            force("org.jetbrains.kotlin:kotlin-stdlib:2.5.0")
+            force("org.jetbrains:annotations:26.0.2-1")
+        }
+    }
+}
+
+plugins {
+    id("education.cccp.document") version "0.0.49"
+}
+
+document {
+    source.set(file("src/docs/article.adoc"))
+    metadata { language.set("en") }
+    outputs {
+        html.set(true)
+        epub.set(true)
+    }
+}
+----
+
+== Run
+
+[source,bash]
+----
+./gradlew convertDocumentToHtml convertDocumentToEpub reportDocumentAccessibility
+----
+
+Artifacts and reports land in `build/docs/document/` (`article.html`,
+`article.epub`, `a11y-report.json`, …).
+
+== Local corpus tests (contributors)
+
+[source,bash]
+----
+./gradlew test -Pdocument.corpus.dir=/path/to/office/metiers/FPA
+----

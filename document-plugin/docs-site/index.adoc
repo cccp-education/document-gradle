@@ -1,0 +1,11 @@
+= document-gradle documentation
+
+== Guides
+
+* xref:quickstart.adoc[Quickstart] — apply the plugin and convert an AsciiDoc source
+* xref:tasks.adoc[Task reference] — every task, its group and purpose
+* xref:accessibility.adoc[Accessibility (DOC-A11Y)] — HTML/EPUB contract, PDF limits, report
+* xref:book.adoc[Structured Book pipeline] — scanned pages, TOC, matter, images, navigation
+* xref:translation.adoc[Translation pipeline] — pivot blocks, refusal policy, code comments, book translation
+* xref:validation.adoc[Guards and validation] — include guard, xref, security, epubcheck, PDFBox, HTML lint
+* xref:migration.adoc[Migration guide] — version-to-version changes and the flat DSL deprecation plan

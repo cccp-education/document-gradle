@@ -1,0 +1,16 @@
+= Structured Book pipeline
+
+[source,text]
+----
+pages (OCR AsciiDoc) + TOC + photos
+   → assembleBook (BookTree, Matter, numbering, images, navigation)
+   → translateBook / translateBookAllLanguages (domain translation)
+   → enrichDocument → convertDocumentToHtml / Pdf / Epub
+   → publishBookAllLanguages (fan-out language × format)
+   → collectDocumentRetrieve (N3 metadata.json + composite-context.json)
+----
+
+The book follows the TOC hierarchy (`:doctype: book`, `toc::[]`, anchors
+`[[ref]]`). Matter policy is derived from the TOC (`MatterPolicyMode.DERIVED`),
+illustrations are resolved from the scan directory, and the source AsciiDoc is
+never modified (read-only boundary).

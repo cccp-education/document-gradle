@@ -1,0 +1,14 @@
+= Translation pipeline
+
+* Pivot blocks preserve headings, anchors, tables, plantuml, code blocks and
+  frontmatter structure; failures are frozen as `PENDING` and retried on the
+  next run (delta by block checksum).
+* Refusal policy: a provider refusal is not written; a source-fallback guard
+  never writes the source language back over a validated variant (including
+  non-latin script detection).
+* Code comments: only comments of `[source]` blocks are sent to the model; the
+  code is reinjected byte-identically with a reinjection guard. A language
+  without an adapter is `PRESERVED` (zero LLM call).
+* Book translation: `translateBook` translates the domain `BookTree` entries
+  and `BookAssembler` regenerates the structure; `publishBookAllLanguages`
+  fans out languages × formats.
