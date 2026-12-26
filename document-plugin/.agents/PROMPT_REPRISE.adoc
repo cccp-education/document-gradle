@@ -1,23 +1,30 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
-:session: 338
+:session: 339
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-26
-:etat: ✅ S-338 — **DOC-PRO-CI TERMINÉ : PR gate + package `education.cccp.document` (breaking 0.1.0)** (CI `51870760149` 14/14 + coverage `51870763868` 86,51 %)
+:etat: ✅ S-339 — **Release `0.1.0` (breaking package `education.cccp.document`) publiée Central + Portal + tag `v0.1.0`, consommateur racine aligné**
 :epic_actif: DOC-PRO-* (revue `CODE_REVIEW_PROFESSIONAL_READINESS.adoc`) — Sprint 4 clos
-:epic_suivant: train `0.1.0` (MEMPHIS 0.0.264 + document 0.1.0 + alignement consommateur) ; puis DOC-PRO-DOCS (reliquat), DOC-PLANTUML-DELEGATE, GBL-010
+:epic_suivant: DOC-PRO-DOCS (reliquat), DOC-PLANTUML-DELEGATE, GBL-010
+
+== Session 339 — Release 0.1.0 + alignement consommateur (2026-12-26)
+
+* Train MEMPHIS `0.0.264` (catalogue/BOM `ea5ca094`, tag `v0.0.264`, lock
+  `a32baa4`) ; `document-plugin 0.1.0` (Central `3e1e76b9` + Portal local, tag
+  `v0.1.0`, GitHub Release + SBOM `document-plugin-0.1.0.cdx.json`).
+* Fix workflow GitHub Release : asset uploadé via `uploads.github.com` (au lieu
+  de `api.github.com` → 404) ; assets 0.0.50 et 0.1.0 uploadés manuellement.
+* Consommateur racine aligné `document = 0.1.0` + imports
+  `education.cccp.document.*` ; `examples/basic-article` 0.1.0 ;
+  `buildDocsSite` VERT. CI tag `51908431658` : 14/14 tests verts (asset CI
+  corrigé sans re-run). **DOC-PRO-CI TERMINÉ (S-338) + release 0.1.0 livrée.**
 
 == Session 338 — DOC-PRO-CI (2026-12-26)
 
 * PR gate `.github/workflows/pr-gate.yml` (`pull_request` + paths-ignore docs,
-  static/unit/functional a/b, JUnit reports) + garde `PrGateWorkflowTest` ;
-  matrice complète et publish restent `workflow_dispatch`/tag.
+  static/unit/functional a/b, JUnit reports) + garde `PrGateWorkflowTest`.
 * Renommage breaking `document` → `education.cccp.document` (479 fichiers,
-  dossiers déplacés, imports/KDoc/scripts TestKit/runners/sélecteurs CI/Kover
-  patterns mis à jour, `api/document-plugin.api` régénéré). Plugin id et DSL
-  `document { }` inchangés. Migration docs + CHANGELOG. Consommateur racine
-  conservé sur 0.0.50 jusqu'au train 0.1.0.
-* CI `51870760149` verte 14/14 (BDD c re-run après 429 plugin) + coverage
-  `51870763868` 86,51 % (26150/167755). **DOC-PRO-CI TERMINÉ.**
+  `api/document-plugin.api` régénéré, workflows/Kover patterns mis à jour).
+  CI `51870760149` 14/14 + coverage `51870763868` 86,51 %.
 
 == Jalons antérieurs (détails dans `.agents/sessions/`)
 

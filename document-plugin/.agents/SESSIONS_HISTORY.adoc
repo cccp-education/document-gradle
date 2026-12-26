@@ -887,3 +887,13 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
 * CI `51870760149` verte 14/14 (BDD c re-run après 429 plugin) + coverage
   `51870763868` 86,51 %. Rapport
   `.agents/sessions/338-doc-pro-ci-pr-gate-package-rename.adoc`.
+
+== Session 339 (2026-12-26) — Release 0.1.0 (breaking package) + alignement consommateur ✅ TERMINÉ
+
+* Train MEMPHIS `0.0.264` (BOM/catalogue `ea5ca094`, tag `v0.0.264`, lock
+  `a32baa4`) ; `document-plugin 0.1.0` (Central `3e1e76b9` + Portal, tag
+  `v0.1.0`, GitHub Release + SBOM).
+* Fix workflow GitHub Release asset (`uploads.github.com`), assets 0.0.50/0.1.0
+  uploadés manuellement. Consommateur racine et exemples alignés `0.1.0` +
+  imports `education.cccp.document.*`. CI tag `51908431658` 14/14 tests verts.
+  Rapport `.agents/sessions/339-release-0.1.0-consumer-alignment.adoc`.

@@ -238,3 +238,14 @@
 === Prochaine session
 * Train `0.1.0` (MEMPHIS workspace-bom/catalog 0.0.264 + document 0.1.0) puis
   alignement consommateur racine.
+
+== Session 339 — 2026-12-26 — Release 0.1.0 (breaking package) + alignement consommateur ✅
+
+=== Fait
+* Train MEMPHIS `0.0.264` (BOM/catalogue `ea5ca094`, tag `v0.0.264`, lock
+  `a32baa4`) ; `document-plugin 0.1.0` (Central `3e1e76b9` + Portal, tag
+  `v0.1.0`, GitHub Release + SBOM `document-plugin-0.1.0.cdx.json`).
+* Fix workflow asset (`uploads.github.com`) ; consommateur racine et exemples
+  alignés 0.1.0 + imports `education.cccp.document.*` (`buildDocsSite` VERT).
+* CI tag `51908431658` 14/14 tests verts. Rapport
+  `.agents/sessions/339-release-0.1.0-consumer-alignment.adoc`.

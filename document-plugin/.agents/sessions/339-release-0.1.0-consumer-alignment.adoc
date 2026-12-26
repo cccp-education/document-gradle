@@ -1,0 +1,47 @@
+= Session 339 — Release `0.1.0` (breaking package), alignement consommateur racine, fix asset GitHub Release
+:session: 339
+:date: 2026-12-26
+:epic: DOC-PRO-CI (release majeure) + MEMPHIS train 0.0.264
+:statut: ✅ TERMINÉ (release 0.1.0 Central `3e1e76b9` + Portal, tag `v0.1.0`)
+
+== Fait
+
+* *Train majeur MEMPHIS `0.0.264`* : `document-plugin 0.1.0` déclaré dans le
+  catalogue/BOM `0.0.264` (Central `ea5ca094`, tag `v0.0.264`), train lock
+  `a32baa4` (28 artefacts, document `0.1.0` / tag `v0.1.0` / ref `c5860fb`),
+  gardes tags 28/28 + identité 18 repos + provenance 28 + version pinned +
+  propagation 252 fichiers 200 (MEMPHIS S-455).
+* *Release `document-plugin 0.1.0`* : tag `v0.1.0`, Central bundle
+  `3e1e76b9-df62-4fca-a3af-adc2865c4e9b` + Portal (`publishPlugins` local,
+  secrets Portal absents en CI), POM/JAR 200, GitHub Release `v0.1.0` + SBOM
+  `document-plugin-0.1.0.cdx.json` (asset uploadé manuellement via
+  `uploads.github.com`).
+* *Fix workflow GitHub Release* : l'étape CI uploadait l'asset sur
+  `api.github.com` (404) ; corrigée en `uploads.github.com` dans `test.yml`
+  (l'asset 0.0.50 et 0.1.0 ont été uploadés manuellement).
+* *Consommateur racine aligné* : `gradle/libs.versions.toml` `document = 0.1.0`
+  + imports `education.cccp.document.*` dans `build.gradle.kts` ;
+  `examples/basic-article` 0.1.0 ; `./gradlew buildDocsSite` VERT (plugin 0.1.0
+  résolu depuis Central).
+
+== Gates (Local = Build, Tests = CI)
+
+* `compileKotlin`/`compileTestKotlin`/`compileFunctionalTestKotlin`/
+  `ktlintCheck`/`spotlessCheck`/`validatePlugins`/`checkKotlinAbi`/`assemble`
+  VERTS avant tag (re-pin 0.0.264 + 0.1.0).
+* CI tag `51908431658` : 14/14 jobs tests VERTES (Static, Unit, Functional
+  a/b, BDD a-e, Smoke, POM, SBOM, API docs, Docs site) ; publish Central
+  réussi ; étape GitHub Release asset échouée (bug `api.github.com` corrigé,
+  asset uploadé à la main — pas de re-run CI).
+
+== Surface consommateur
+
+* *Rupture majeure publiée* : package `education.cccp.document.*` (0.1.0) ;
+  consommateur racine aligné. Candidat train : ✅ train `0.0.264` exécuté.
+
+== Prochaine session
+
+* `DOC-PRO-DOCS` (reliquat) : déploiement hébergé Pages, English only tests.
+* `DOC-I18N-OUTPUT` US-3/4 (bloqué `CB-I18N-SAFETY`), `DOC-PLANTUML-DELEGATE`
+  US-4/5 (cross-borough bakery + corpus), `GBL-010` cross-borough,
+  `DOC-FPA-PUBLISH-0` STANDBY (corpus A1).

@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
-import document.ConvertDocumentTask
-import document.DocumentFormat
-import document.security.IncludeGuardMode
-import document.xref.XrefValidationMode
+import education.cccp.document.ConvertDocumentTask
+import education.cccp.document.DocumentFormat
+import education.cccp.document.security.IncludeGuardMode
+import education.cccp.document.xref.XrefValidationMode
 import org.asciidoctor.SafeMode
 
 // Gradle 9.9.4 pins the embedded Kotlin annotations (`strictly 13.0`) while the
