@@ -113,6 +113,17 @@ graph (a stale lockfile fails resolution; a missing checksum fails verification)
 - Release notes can also be generated from git history with
   `./gradlew releaseNotesGenerate` (`releaseNotes { }` DSL).
 
+## CI validation
+
+- **Pull requests**: `.github/workflows/pr-gate.yml` runs the lightweight gate
+  (static + unit + functional shards a/b) automatically on `pull_request` to
+  `main`, ignoring documentation-only paths (`**/*.md`, `**/*.adoc`,
+  `.agents/**`, `docs/**`, `document-plugin/docs-site/**`).
+- **Full validation** stays manual (`workflow_dispatch`): run
+  `gh workflow run test.yml --repo cccp-education/document-gradle`; the
+  coverage gate is `coverage.yml`. Publication runs from a `v*` tag
+  (`workflow_dispatch --ref vX.Y.Z`).
+
 ## Coding rules
 
 - **English only** in code, identifiers, comments, KDoc, test names and Gherkin

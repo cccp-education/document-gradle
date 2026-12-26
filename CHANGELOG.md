@@ -7,6 +7,12 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **DOC-PRO-CI (P2-2)** — lightweight PR gate (`.github/workflows/pr-gate.yml`):
+  `pull_request` on `main` with documentation `paths-ignore`, running static
+  (`ci/run.sh fast`), unit (`ci/run.sh test`) and functional TestKit shards a/b,
+  with JUnit report artifacts and summaries. Full matrix (`test.yml`) and
+  publication remain `workflow_dispatch`/tag only — documented OSS exception
+  preserving manual validation. Guarded by `PrGateWorkflowTest`.
 - **DOC-PRO-QUALITY (P0-2)** — coverage gate ratcheted **70 % → 85 %** on
   production code only (`includedSourceSets = main`); CI measured **86.51 %**
   (missed=26 150, covered=167 755, run `51861197920`). Gradle-only classes

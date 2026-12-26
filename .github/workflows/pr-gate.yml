@@ -1,0 +1,117 @@
+name: PR Gate
+
+# DOC-PRO-CI (P2-2) — lightweight pull-request gate (documented OSS exception to
+# the manual-validation governance): external contributors get automatic
+# feedback on PRs. The full matrix (`test.yml`) and publication remain
+# workflow_dispatch/tag only (validation MANUELLE conservée par gouvernance).
+# Documentation-only changes (.adoc, .md, .agents/**, docs/**) never trigger it.
+on:
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - '**/*.md'
+      - '**/*.adoc'
+      - '.agents/**'
+      - 'document-plugin/docs-site/**'
+      - 'docs/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  static:
+    name: Static (ktlint + validatePlugins + ABI)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: cccpeducation/cccp-ci-base@sha256:03ead3787ed8f09068cc582191e4cd8f5e48e3ce696fe53836ecd826de57ea1f
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verify Gradle wrapper version
+        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@main
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+      - name: Lint and plugin validation
+        run: ci/run.sh fast
+
+  unit:
+    name: Unit (test)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    container:
+      image: cccpeducation/cccp-ci-base@sha256:03ead3787ed8f09068cc582191e4cd8f5e48e3ce696fe53836ecd826de57ea1f
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verify Gradle wrapper version
+        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@main
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+      - name: Unit tests
+        run: ci/run.sh test
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pr-gate-reports-unit
+          path: |
+            document-plugin/build/test-results/
+            document-plugin/build/reports/tests/
+          if-no-files-found: ignore
+      - name: Test summary
+        if: always()
+        shell: bash
+        run: ci/test-report.sh document-plugin/build/test-results "PR unit"
+
+  functional:
+    name: Functional shard ${{ matrix.shard }} (TestKit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - shard: a
+            tests: >-
+              --tests "document.AssembleBook*"
+              --tests "document.Book*"
+              --tests "document.Collect*"
+          - shard: b
+            tests: >-
+              --tests "document.Asciidoctor*"
+              --tests "document.Convert*"
+              --tests "document.Document*"
+              --tests "document.ReleaseNotes*"
+              --tests "document.Table*"
+              --tests "document.translation.*"
+              --tests "document.Validate*"
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verify Gradle wrapper version
+        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@main
+      - name: Set up JDK 25
+        uses: actions/setup-java@v6
+        with:
+          java-version: '25'
+          distribution: 'temurin'
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+      - name: Functional tests (shard ${{ matrix.shard }})
+        run: ./gradlew functionalTest ${{ matrix.tests }}
+        working-directory: document-plugin
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pr-gate-reports-functional-${{ matrix.shard }}
+          path: |
+            document-plugin/build/test-results/
+            document-plugin/build/reports/tests/
+          if-no-files-found: ignore
+      - name: Test summary
+        if: always()
+        shell: bash
+        run: ci/test-report.sh document-plugin/build/test-results "PR functional shard ${{ matrix.shard }}"
