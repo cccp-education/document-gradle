@@ -1,46 +1,46 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
-:session: 337
+:session: 338
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
-:date: 2026-12-25
-:etat: ✅ S-337 — **DOC-PRO-RELEASE TERMINÉ : audit licences dépendances en CI (409 composants, 0 violation)** (CI `51863680584` 14/14)
-:epic_actif: DOC-PRO-* (revue `CODE_REVIEW_PROFESSIONAL_READINESS.adoc`) — Sprint 4
-:epic_suivant: DOC-PRO-CI (PR gate + package `education.cccp.document` majeure) ; puis DOC-PRO-DOCS (reliquat), DOC-PLANTUML-DELEGATE, GBL-010
+:date: 2026-12-26
+:etat: ✅ S-338 — **DOC-PRO-CI TERMINÉ : PR gate + package `education.cccp.document` (breaking 0.1.0)** (CI `51870760149` 14/14 + coverage `51870763868` 86,51 %)
+:epic_actif: DOC-PRO-* (revue `CODE_REVIEW_PROFESSIONAL_READINESS.adoc`) — Sprint 4 clos
+:epic_suivant: train `0.1.0` (MEMPHIS 0.0.264 + document 0.1.0 + alignement consommateur) ; puis DOC-PRO-DOCS (reliquat), DOC-PLANTUML-DELEGATE, GBL-010
 
-== Session 337 — DOC-PRO-RELEASE P2-4 (2026-12-25)
+== Session 338 — DOC-PRO-CI (2026-12-26)
 
-* `cyclonedxDirectBom` active `includeMetadataResolution` (licences dans le
-  SBOM) ; `verification-metadata.xml` +18 lignes (POM de métadonnées).
-* `ci/license-allowlist.txt` + `ci/license-exceptions.txt` (2 revues :
-  `isorelax` sans licence POM, `net.sourceforge.plantuml:plantuml` GPL runtime
-  de validation) + `ci/license-audit.sh` (jq) — 409 composants, 407 autorisés,
-  2 exemptés, 0 violation.
-* Câblé `ci/run.sh licenseAudit` + étape `Audit dependency licenses` du job CI
-  `SBOM` (gate avant `publish`). CONTRIBUTING + CHANGELOG.
-* CI `51863680584` verte (14/14). **DOC-PRO-RELEASE TERMINÉ.**
+* PR gate `.github/workflows/pr-gate.yml` (`pull_request` + paths-ignore docs,
+  static/unit/functional a/b, JUnit reports) + garde `PrGateWorkflowTest` ;
+  matrice complète et publish restent `workflow_dispatch`/tag.
+* Renommage breaking `document` → `education.cccp.document` (479 fichiers,
+  dossiers déplacés, imports/KDoc/scripts TestKit/runners/sélecteurs CI/Kover
+  patterns mis à jour, `api/document-plugin.api` régénéré). Plugin id et DSL
+  `document { }` inchangés. Migration docs + CHANGELOG. Consommateur racine
+  conservé sur 0.0.50 jusqu'au train 0.1.0.
+* CI `51870760149` verte 14/14 (BDD c re-run après 429 plugin) + coverage
+  `51870763868` 86,51 % (26150/167755). **DOC-PRO-CI TERMINÉ.**
 
 == Jalons antérieurs (détails dans `.agents/sessions/`)
 
+* S-337 — DOC-PRO-RELEASE : audit licences CI (CI `51863680584`).
 * S-336 — DOC-PRO-QUALITY : couverture 86,51 %, explicitApi/ABI, ConversionOptions
   (CI `51861194015` + coverage `51861197920`).
 * S-335 — DOC-PRO-ARCH P1-3 : `AsciidoctorBuildService` Gradle (CI `51839275948`).
 * S-334 — DOC-PRO-SECURITY P0-3 : défauts sûrs SafeMode/IncludeGuard (CI `51826458539`).
 * S-333 — DOC-PRO-ARCH P1-2 : DSL plat déprécié (CI `51823676989`).
 * S-332 — DOC-PRO-CI P2-5 : observabilité JUnit + KPI (CI `51822382260`).
-* S-331 — DOC-PRO-RELEASE P2-4 : SPDX/Apache + Spotless + NOTICE (CI `51821250152`).
-* S-330 — DOC-PRO-RELEASE P2-3 : GitHub Release + SBOM (CI `51816451797`).
 
 == Règles
 
 * `foundry/public` : Local = Build (compiles, ktlint, spotlessCheck,
   validatePlugins, checkKotlinAbi, `build -x test`), Tests = CI
-  (workflow_dispatch / tag). `coverage.yml` = gate Kover (~18 min).
-* Ne pas lancer le release train sans ordre explicite du pilote (0.0.50
-  candidate avec P1-3 + P1-5 ; publier avant le renommage de package majeur).
+  (`workflow_dispatch` / tag ; PR gate pour les PR externes).
+* Release train autorisé par pilote ; publier `0.1.0` (rupture package) via
+  MEMPHIS puis aligner consommateur racine (imports `education.cccp.document.*`
+  + `document = 0.1.0`).
 * Zéro Python ; English only code/tests/features ; zéro secret ; zéro chemin
   personnel (corpus via `-Pdocument.corpus.dir`).
 * Supply-chain : après bump, rafraîchir locks + metadata (voir `CONTRIBUTING.md`).
   Après changement d'API publique : `./gradlew updateKotlinAbi` + commit dump.
-* Backlog restant : `DOC-PRO-CI` (PR gate + package majeure), `DOC-PRO-DOCS`
-  (Pages, English tests), `DOC-I18N-OUTPUT` US-3/4 (`CB-I18N-SAFETY`),
-  `DOC-PLANTUML-DELEGATE` US-4/5 (bakery/corpus), `GBL-010` cross-borough,
-  `DOC-FPA-PUBLISH-0` STANDBY (corpus A1).
+* Backlog restant : `DOC-PRO-DOCS` (Pages, English tests), `DOC-I18N-OUTPUT`
+  US-3/4 (`CB-I18N-SAFETY`), `DOC-PLANTUML-DELEGATE` US-4/5 (bakery/corpus),
+  `GBL-010` cross-borough, `DOC-FPA-PUBLISH-0` STANDBY (corpus A1).

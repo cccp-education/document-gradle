@@ -2064,3 +2064,12 @@ Couverture Kover main-only : **86,51 %** (`missed=26150, covered=167755`),
 seuil 85 % — exclusions Gradle-only documentées (`*Task`, `*Registrar`,
 `DocumentPlugin*`, `*Dsl`, `DocumentDslDefaults*`, `DocumentExtension*`).
 Preuves : CI `51861194015` (14/14) + coverage `51861197920` vertes.
+
+== Session 338 (2026-12-26) — DOC-PRO-CI : PR gate + package education.cccp.document
+
+Test ajouté : `PrGateWorkflowTest` (2 UT : contrat du PR gate — pull_request +
+paths-ignore docs + jobs static/unit/functional + rapports ; workflow complet
+reste workflow_dispatch sans pull_request). Renommage du package sur tous les
+tests (aucun test supprimé). Couverture Kover main-only : **86,51 %**
+(missed=26150, covered=167755), seuil 85 % maintenu après renommage.
+Preuves : CI `51870760149` (14/14, BDD c re-run 429) + coverage `51870763868`.

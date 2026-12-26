@@ -875,3 +875,15 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
 * Job CI `SBOM` : étape `Audit dependency licenses` (`ci/run.sh licenseAudit`).
   CI `51863680584` verte (14/14). Rapport
   `.agents/sessions/337-dependency-license-audit.adoc`.
+
+== Session 338 (2026-12-26) — DOC-PRO-CI TERMINÉ : PR gate + package `education.cccp.document` ✅ TERMINÉ
+
+* PR gate `.github/workflows/pr-gate.yml` (`pull_request` + paths-ignore docs,
+  static/unit/functional a/b, JUnit reports) + garde `PrGateWorkflowTest`.
+* Renommage breaking `document` → `education.cccp.document` (479 fichiers,
+  dossiers, imports, KDoc, runners Cucumber, sélecteurs CI, Kover patterns,
+  `api/document-plugin.api` régénéré) ; migration + CHANGELOG. Plugin id et
+  DSL `document { }` inchangés.
+* CI `51870760149` verte 14/14 (BDD c re-run après 429 plugin) + coverage
+  `51870763868` 86,51 %. Rapport
+  `.agents/sessions/338-doc-pro-ci-pr-gate-package-rename.adoc`.

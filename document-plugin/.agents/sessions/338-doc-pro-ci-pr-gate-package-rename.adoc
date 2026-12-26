@@ -1,0 +1,62 @@
+= Session 338 — DOC-PRO-CI : PR gate + renommage du package `education.cccp.document`
+:session: 338
+:date: 2026-12-26
+:epic: DOC-PRO-CI (P2-2, P2-6)
+:statut: ✅ TERMINÉ (CI `51870760149` 14/14 + coverage `51870763868` 86,51 %)
+
+== Fait
+
+* *PR gate (P2-2)* : `.github/workflows/pr-gate.yml` — déclenchement
+  `pull_request` sur `main` avec `paths-ignore` documentation (`**/*.md`,
+  `**/*.adoc`, `.agents/**`, `docs/**`, `document-plugin/docs-site/**`) ;
+  jobs `static` (`ci/run.sh fast`), `unit` (`ci/run.sh test`), `functional`
+  shards a/b TestKit ; rapports JUnit en artefacts + résumés. Exception OSS
+  documentée : la matrice complète (`test.yml`) et la publication restent
+  `workflow_dispatch`/tag uniquement. Garde `PrGateWorkflowTest` (2 UT).
+* *Renommage du package (P2-6, breaking — 0.1.0)* : racine `document` →
+  `education.cccp.document` sur tout le code (main/test/functionalTest +
+  `src/test/scenarios`), déplacements physiques des répertoires, imports,
+  KDoc, scripts de build TestKit, classes de runners Cucumber, sélecteurs
+  `--tests` des workflows, patterns Kover (`education.cccp.document.*Task`…),
+  `implementationClass`/`runnerClass`. L'id de plugin
+  `education.cccp.document` et le DSL `document { }` sont inchangés.
+  `api/document-plugin.api` régénéré (4 250 lignes, classes
+  `education/cccp/document/...`). `docs-site/migration.adoc` + `CHANGELOG.md`
+  (`Changed`, breaking 0.1.0). Consommateur racine conservé sur 0.0.50 le temps
+  du train majeur (alignement package/version après release 0.1.0).
+* *Correctifs de migration* : noms de sortie `document.pdf`/`document.epub`
+  restaurés (collision avec les sous-packages `document.pdf`/`document.epub`),
+  `CorruptingTranslationService` import direct `FakeTranslationService`.
+
+== Gates (Local = Build, Tests = CI)
+
+* `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin`,
+  `ktlintCheck`, `spotlessCheck`, `validatePlugins`, `checkKotlinAbi`,
+  `assemble` VERTS (post-renommage).
+* **CI `51870760149`** (commit `1f74746`, `test.yml`) : **VERTE 14/14 jobs**
+  après re-run ciblé du shard BDD c (résolution transitoire du plugin nmcp —
+  règle 429/CDN). Unit (dont `PrGateWorkflowTest`), Functional a/b, BDD a-e,
+  Static, Smoke, POM, SBOM, API docs, Docs site verts.
+* **CI `51870763868`** (commit `1f74746`, `coverage.yml`) : **VERTE** —
+  `Instruction coverage: 86.51% (missed=26150, covered=167755)` ≥ 85 %.
+
+== Surface consommateur
+
+* *Rupture majeure* : package `education.cccp.document.*` (imports/build scripts
+  à migrer). Release train `0.1.0` requise (autorisation pilote).
+* *PR gate* : outillage CI (non publié).
+
+== Bilan DOC-PRO-CI
+
+* P2-2 PR gate ✅ (S-338), P2-5 observabilité JUnit/KPI ✅ (S-332), P2-6
+  package `education.cccp.document` ✅ (S-338), P2-1 gouvernance réconciliée
+  ✅ (S-324). **EPIC DOC-PRO-CI TERMINÉ.**
+
+== Prochaine étape
+
+* Train `0.1.0` : MEMPHIS `workspace-bom/catalog` 0.0.264 (document-plugin
+  0.1.0) → document-plugin 0.1.0 Central + Portal + tag `v0.1.0` → alignement
+  consommateur racine (`document = 0.1.0` + imports `education.cccp.document.*`).
+* Reste backlog : DOC-PRO-DOCS (Pages hébergé, English tests), DOC-I18N-OUTPUT
+  US-3/4 (bloqué `CB-I18N-SAFETY`), DOC-PLANTUML-DELEGATE US-4/5, GBL-010,
+  DOC-FPA-PUBLISH-0 STANDBY.

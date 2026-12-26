@@ -1,6 +1,23 @@
 = BACKLOG — Document Gradle (New Orleans 🟢)
 :toc:
 
+== ✅ DOC-PRO-CI (P2-2/P2-6) — PR gate + package `education.cccp.document` (S-338, 2026-12-26)
+
+* *PR gate (P2-2)* : `.github/workflows/pr-gate.yml` (`pull_request` sur
+  `main`, `paths-ignore` docs, jobs static/unit/functional a/b, JUnit reports)
+  + garde `PrGateWorkflowTest` (2 UT) ; matrice complète `test.yml` et publish
+  restent `workflow_dispatch`/tag (exception OSS documentée).
+* *Renommage breaking (P2-6)* : `document` → `education.cccp.document`
+  (479 fichiers, dossiers déplacés, imports/KDoc/scripts TestKit/runners
+  Cucumber/sélecteurs CI/Kover patterns mis à jour, `api/document-plugin.api`
+  régénéré). Plugin id `education.cccp.document` et DSL `document { }` inchangés.
+  `docs-site/migration.adoc` (breaking 0.1.0) + `CHANGELOG.md`.
+* Consommateur racine conservé sur 0.0.50 jusqu'au train `0.1.0` (alignement
+  imports + version après release).
+* CI `51870760149` verte 14/14 (BDD c re-run 429) + coverage `51870763868`
+  **86,51 %** (26150/167755). **DOC-PRO-CI TERMINÉ** (P2-1 S-324, P2-2/P2-5/P2-6
+  S-332/S-338).
+
 == ✅ DOC-PRO-RELEASE (P2-4) — Audit automatisé des licences de dépendances (S-337, 2026-12-25)
 
 * SBOM CycloneDX enrichi des licences POM
@@ -88,8 +105,8 @@
 * `CONTRIBUTING.md` § Test reports and KPIs ; CHANGELOG `[Unreleased]`.
 * **DOC-TEST-PERF US-6 ✅** (KPI par job ; seuil PR non applicable).
 * CI `51822382260` verte (14/14 jobs).
-* Reste `DOC-PRO-CI` : PR gate (validation manuelle conservée par gouvernance),
-  package `education.cccp.document` (majeure).
+* `DOC-PRO-CI` ✅ TERMINÉ (S-338) : PR gate + package `education.cccp.document`
+  (majeure).
 
 == ✅ DOC-PRO-RELEASE (P2-4) — SPDX/Apache + Spotless + NOTICE (S-331, 2026-12-25)
 

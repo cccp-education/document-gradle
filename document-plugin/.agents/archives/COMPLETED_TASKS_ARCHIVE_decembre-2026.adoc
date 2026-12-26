@@ -223,3 +223,18 @@
   renommage `education.cccp.document` (majeure — publier 0.0.50 avant sur
   ordre pilote).
 * DOC-PRO-DOCS (reliquat) : déploiement Pages hébergé, English only tests.
+
+== Session 338 — 2026-12-26 — DOC-PRO-CI TERMINÉ : PR gate + package `education.cccp.document` ✅
+
+=== Fait
+* PR gate `.github/workflows/pr-gate.yml` (`pull_request`, paths-ignore docs,
+  static/unit/functional a/b, JUnit reports) + garde `PrGateWorkflowTest`.
+* Renommage breaking `document` → `education.cccp.document` (479 fichiers,
+  dossiers, imports, KDoc, runners, sélecteurs CI, Kover patterns,
+  `api/document-plugin.api` régénéré) ; migration + CHANGELOG.
+* CI `51870760149` 14/14 (re-run BDD c 429) + coverage `51870763868` 86,51 %.
+  Rapport `.agents/sessions/338-doc-pro-ci-pr-gate-package-rename.adoc`.
+
+=== Prochaine session
+* Train `0.1.0` (MEMPHIS workspace-bom/catalog 0.0.264 + document 0.1.0) puis
+  alignement consommateur racine.
