@@ -2,6 +2,14 @@
 
 == Unreleased
 
+* **Package rename to `education.cccp.document` (DOC-PRO-CI, breaking — 0.1.0).**
+  The plugin's Kotlin/Java package root moves from `document` to
+  `education.cccp.document` (`document.ConvertDocumentTask` →
+  `education.cccp.document.ConvertDocumentTask`, and all subpackages such as
+  `document.security` → `education.cccp.document.security`). The Gradle plugin
+  id (`education.cccp.document`) and the `document { }` DSL are unchanged.
+  Update build-script imports and any programmatic API consumer; the versioned
+  ABI dump (`api/document-plugin.api`) is regenerated accordingly.
 * **Secure defaults (DOC-PRO-SECURITY).** `safeMode` now defaults to
   `SafeMode.SAFE` (was `UNSAFE`) and `includeGuard` to `IncludeGuardMode.LENIENT`
   (was `OFF`). Migrate explicitly if you relied on permissive defaults:

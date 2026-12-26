@@ -57,6 +57,11 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   GitHub run summary (`ci/test-report.sh`).
 
 ### Changed
+- **DOC-PRO-CI (P2-6, breaking — 0.1.0)** — package root renamed from `document`
+  to `education.cccp.document` (all subpackages included). The Gradle plugin id
+  `education.cccp.document` and the `document { }` DSL are unchanged; update
+  Kotlin/Java imports and programmatic consumers. `api/document-plugin.api`
+  regenerated. Migration guide updated (`docs-site/migration.adoc`).
 - **DOC-PRO-ARCH (P1-3)** — the AsciidoctorJ instance is now owned by the Gradle
   `BuildService` `AsciidoctorBuildService` (one per build, closed when the build
   ends) instead of the daemon-wide `AsciidoctorHolder` singleton. Every

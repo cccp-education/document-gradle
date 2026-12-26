@@ -76,18 +76,18 @@ jobs:
         include:
           - shard: a
             tests: >-
-              --tests "document.AssembleBook*"
-              --tests "document.Book*"
-              --tests "document.Collect*"
+              --tests "education.cccp.document.AssembleBook*"
+              --tests "education.cccp.document.Book*"
+              --tests "education.cccp.document.Collect*"
           - shard: b
             tests: >-
-              --tests "document.Asciidoctor*"
-              --tests "document.Convert*"
-              --tests "document.Document*"
-              --tests "document.ReleaseNotes*"
-              --tests "document.Table*"
-              --tests "document.translation.*"
-              --tests "document.Validate*"
+              --tests "education.cccp.document.Asciidoctor*"
+              --tests "education.cccp.document.Convert*"
+              --tests "education.cccp.document.Document*"
+              --tests "education.cccp.document.ReleaseNotes*"
+              --tests "education.cccp.document.Table*"
+              --tests "education.cccp.document.translation.*"
+              --tests "education.cccp.document.Validate*"
     steps:
       - uses: actions/checkout@v7
       - name: Verify Gradle wrapper version

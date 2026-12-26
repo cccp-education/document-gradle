@@ -122,11 +122,11 @@ The six guard knobs on the `converter { }` block are **typed enums**: they must
 be imported in the consumer build script.
 
 ```kotlin
-import document.epub.EpubValidationMode        // converter { epubCheck }
-import document.pdf.PdfValidationMode          // converter { pdfCheck }
-import document.security.IncludeGuardMode      // converter { includeGuard }
-import document.validation.HtmlLinkLintMode    // converter { htmlLinkLint }
-import document.xref.XrefValidationMode        // converter { xrefValidation }
+import education.cccp.document.epub.EpubValidationMode        // converter { epubCheck }
+import education.cccp.document.pdf.PdfValidationMode          // converter { pdfCheck }
+import education.cccp.document.security.IncludeGuardMode      // converter { includeGuard }
+import education.cccp.document.validation.HtmlLinkLintMode    // converter { htmlLinkLint }
+import education.cccp.document.xref.XrefValidationMode        // converter { xrefValidation }
 import org.asciidoctor.SafeMode                // converter { safeMode }
 
 document {

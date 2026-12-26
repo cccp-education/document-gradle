@@ -264,22 +264,22 @@ cucumberConventions {
             // DOC-TEST-PERF US-4 — document.feature (@document) and
             // release-notes.feature (@doc8) had no focused runner: their
             // scenarios were executed by no task. The shared
-            // `document.scenarios` glue owns their steps.
+            // `education.cccp.document.scenarios` glue owns their steps.
             CucumberTaskSpec(
                 name = "coreDocumentCucumberTest",
-                runnerClass = "document.scenarios.CoreDocumentCucumberRunner",
+                runnerClass = "education.cccp.document.scenarios.CoreDocumentCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "preserveCucumberTest",
                 features = listOf("src/test/resources/features/preserve_n0.feature"),
                 tags = listOf("@preserve"),
-                runnerClass = "document.translation.PreserveCucumberRunner",
+                runnerClass = "education.cccp.document.translation.PreserveCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "tableTranslationCucumberTest",
                 features = listOf("src/test/resources/features/table_translation.feature"),
                 tags = listOf("@table"),
-                runnerClass = "document.translation.TableTranslationCucumberRunner",
+                runnerClass = "education.cccp.document.translation.TableTranslationCucumberRunner",
             ),
             // DOC-TRANSLATION-PIPELINE US-6 — phase 3: only the comments of a
             // [source] block are translated; the code is never sent to the model.
@@ -287,182 +287,182 @@ cucumberConventions {
                 name = "codeCommentTranslationCucumberTest",
                 features = listOf("src/test/resources/features/code_comment_translation.feature"),
                 tags = listOf("@code-comments"),
-                runnerClass = "document.translation.CodeCommentTranslationCucumberRunner",
+                runnerClass = "education.cccp.document.translation.CodeCommentTranslationCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "tableValidationCucumberTest",
                 features = listOf("src/test/resources/features/table_validation.feature"),
                 tags = listOf("@table-validation"),
-                runnerClass = "document.translation.validation.TableValidationCucumberRunner",
+                runnerClass = "education.cccp.document.translation.validation.TableValidationCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "plantumlValidationCucumberTest",
                 features = listOf("src/test/resources/features/plantuml_validation.feature"),
                 tags = listOf("@plantuml-validation"),
-                runnerClass = "document.plantumlvalidation.PlantUmlValidationCucumberRunner",
+                runnerClass = "education.cccp.document.plantumlvalidation.PlantUmlValidationCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "frontmatterRetranslateCucumberTest",
                 features = listOf("src/test/resources/features/frontmatter_retranslate.feature"),
                 tags = listOf("@frontmatter-retranslate"),
-                runnerClass = "document.translation.FrontmatterRetranslateCucumberRunner",
+                runnerClass = "education.cccp.document.translation.FrontmatterRetranslateCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "crossBoroughCucumberTest",
                 features = listOf("src/test/resources/features/cross_borough_book.feature"),
                 tags = listOf("@cross-borough"),
-                runnerClass = "document.crossborough.CrossBoroughCucumberRunner",
+                runnerClass = "education.cccp.document.crossborough.CrossBoroughCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "bookTreeCucumberTest",
                 features = listOf("src/test/resources/features/book_tree.feature"),
                 tags = listOf("@book-tree"),
-                runnerClass = "document.booktree.BookTreeCucumberRunner",
+                runnerClass = "education.cccp.document.booktree.BookTreeCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "bookValidationCucumberTest",
                 features = listOf("src/test/resources/features/book_validation.feature"),
                 tags = listOf("@book-validation"),
-                runnerClass = "document.bookvalidation.BookValidationCucumberRunner",
+                runnerClass = "education.cccp.document.bookvalidation.BookValidationCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "ocrQualityCucumberTest",
                 features = listOf("src/test/resources/features/ocr_quality.feature"),
                 tags = listOf("@ocr-quality"),
-                runnerClass = "document.ocrquality.OcrQualityCucumberRunner",
+                runnerClass = "education.cccp.document.ocrquality.OcrQualityCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "converterSafeModeCucumberTest",
                 features = listOf("src/test/resources/features/converter_safe_mode.feature"),
                 tags = listOf("@converter-safe-mode"),
-                runnerClass = "document.convertersafemode.ConverterSafeModeCucumberRunner",
+                runnerClass = "education.cccp.document.convertersafemode.ConverterSafeModeCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "includeGuardCucumberTest",
                 features = listOf("src/test/resources/features/converter_include_guard.feature"),
                 tags = listOf("@converter-include-guard"),
-                runnerClass = "document.includeguard.IncludeGuardCucumberRunner",
+                runnerClass = "education.cccp.document.includeguard.IncludeGuardCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "securityPolicyCucumberTest",
                 features = listOf("src/test/resources/features/converter_security_policy.feature"),
                 tags = listOf("@converter-security-policy"),
-                runnerClass = "document.securitypolicy.SecurityPolicyCucumberRunner",
+                runnerClass = "education.cccp.document.securitypolicy.SecurityPolicyCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "xrefValidationCucumberTest",
                 features = listOf("src/test/resources/features/xref_validation.feature"),
                 tags = listOf("@xref-validation"),
-                runnerClass = "document.xrefvalidation.XrefValidationCucumberRunner",
+                runnerClass = "education.cccp.document.xrefvalidation.XrefValidationCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "documentValidationCucumberTest",
                 features = listOf("src/test/resources/features/document_validation.feature"),
                 tags = listOf("@document-validation"),
-                runnerClass = "document.validation.DocumentValidationCucumberRunner",
+                runnerClass = "education.cccp.document.validation.DocumentValidationCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "htmlLinkLintCucumberTest",
                 features = listOf("src/test/resources/features/html_link_lint.feature"),
                 tags = listOf("@html-link-lint"),
-                runnerClass = "document.htmllint.HtmlLinkLintCucumberRunner",
+                runnerClass = "education.cccp.document.htmllint.HtmlLinkLintCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "metadataValidationCucumberTest",
                 features = listOf("src/test/resources/features/metadata_validation.feature"),
                 tags = listOf("@metadata-validation"),
-                runnerClass = "document.metadatavalidation.MetadataValidationCucumberRunner",
+                runnerClass = "education.cccp.document.metadatavalidation.MetadataValidationCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "n3PipelineCucumberTest",
                 features = listOf("src/test/resources/features/n3_pipeline.feature"),
                 tags = listOf("@n3-pipeline"),
-                runnerClass = "document.n3pipeline.N3PipelineCucumberRunner",
+                runnerClass = "education.cccp.document.n3pipeline.N3PipelineCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "n3CollectCustomCucumberTest",
                 features = listOf("src/test/resources/features/n3_collect_custom.feature"),
                 tags = listOf("@n3-collect-custom"),
-                runnerClass = "document.n3collect.N3CollectCustomCucumberRunner",
+                runnerClass = "education.cccp.document.n3collect.N3CollectCustomCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "epubCheckCucumberTest",
                 features = listOf("src/test/resources/features/epub_check.feature"),
                 tags = listOf("@epub-check"),
-                runnerClass = "document.epubcheck.EpubCheckCucumberRunner",
+                runnerClass = "education.cccp.document.epubcheck.EpubCheckCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "pdfCheckCucumberTest",
                 features = listOf("src/test/resources/features/pdf_check.feature"),
                 tags = listOf("@pdf-check"),
-                runnerClass = "document.pdfcheck.PdfCheckCucumberRunner",
+                runnerClass = "education.cccp.document.pdfcheck.PdfCheckCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "bookImagesCucumberTest",
                 features = listOf("src/test/resources/features/book_images.feature"),
                 tags = listOf("@book-images"),
-                runnerClass = "document.bookimages.BookImagesCucumberRunner",
+                runnerClass = "education.cccp.document.bookimages.BookImagesCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "bookMatterCucumberTest",
                 features = listOf("src/test/resources/features/book_matter.feature"),
                 tags = listOf("@book-matter"),
-                runnerClass = "document.bookmatter.BookMatterCucumberRunner",
+                runnerClass = "education.cccp.document.bookmatter.BookMatterCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "bookNavigationCucumberTest",
                 features = listOf("src/test/resources/features/book_navigation.feature"),
                 tags = listOf("@book-navigation"),
-                runnerClass = "document.booknavigation.BookNavigationCucumberRunner",
+                runnerClass = "education.cccp.document.booknavigation.BookNavigationCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "bookTranslateCucumberTest",
                 features = listOf("src/test/resources/features/book_translate.feature"),
                 tags = listOf("@book-translate"),
-                runnerClass = "document.booktranslate.BookTranslateCucumberRunner",
+                runnerClass = "education.cccp.document.booktranslate.BookTranslateCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "bookMultilangCucumberTest",
                 features = listOf("src/test/resources/features/book_multilang.feature"),
                 tags = listOf("@book-multilang"),
-                runnerClass = "document.bookmultilang.BookMultilangCucumberRunner",
+                runnerClass = "education.cccp.document.bookmultilang.BookMultilangCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "bookPublishCucumberTest",
                 features = listOf("src/test/resources/features/book_publish.feature"),
                 tags = listOf("@book-publish"),
-                runnerClass = "document.bookpublish.BookPublishCucumberRunner",
+                runnerClass = "education.cccp.document.bookpublish.BookPublishCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "releaseGateCucumberTest",
                 features = listOf("src/test/resources/features/release_gate.feature"),
                 tags = listOf("@release-gate"),
-                runnerClass = "document.ci.ReleaseGateCucumberRunner",
+                runnerClass = "education.cccp.document.ci.ReleaseGateCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "tableSemanticCucumberTest",
                 features = listOf("src/test/resources/features/table_semantic.feature"),
                 tags = listOf("@table-semantic"),
-                runnerClass = "document.tablesemantic.TableSemanticCucumberRunner",
+                runnerClass = "education.cccp.document.tablesemantic.TableSemanticCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "translationResilienceCucumberTest",
                 features = listOf("src/test/resources/features/translation_resilience.feature"),
                 tags = listOf("@translation-resilience"),
-                runnerClass = "document.translation.resilience.TranslationResilienceCucumberRunner",
+                runnerClass = "education.cccp.document.translation.resilience.TranslationResilienceCucumberRunner",
             ),
             CucumberTaskSpec(
                 name = "articleTreeCucumberTest",
                 features = listOf("src/test/resources/features/article_tree.feature"),
                 tags = listOf("@article-tree"),
-                runnerClass = "document.translation.tree.ArticleTreeCucumberRunner",
+                runnerClass = "education.cccp.document.translation.tree.ArticleTreeCucumberRunner",
             ),
             // DOC-A11Y / GBL-011-3 — accessible render + producer report.
             CucumberTaskSpec(
                 name = "a11yCucumberTest",
                 features = listOf("src/test/resources/features/a11y.feature"),
                 tags = listOf("@a11y"),
-                runnerClass = "document.a11y.A11yCucumberRunner",
+                runnerClass = "education.cccp.document.a11y.A11yCucumberRunner",
             ),
         )
 }
@@ -474,7 +474,7 @@ gradlePlugin {
     plugins {
         create("document") {
             id = "education.cccp.document"
-            implementationClass = "document.DocumentPlugin"
+            implementationClass = "education.cccp.document.DocumentPlugin"
             displayName = "Document Plugin"
             description = "Gradle plugin for AsciiDoc document creation and multi-format publication (HTML, PDF, EPUB, DocBook, ManPage) via AsciidoctorJ."
             tags.set(listOf("asciidoc", "documentation", "pdf", "html", "epub", "asciidoctorj", "publishing"))
@@ -528,15 +528,15 @@ afterEvaluate {
             filters {
                 excludes {
                     classes(
-                        "document.*Task",
-                        "document.*Task\$*",
-                        "document.*Registrar",
-                        "document.*Registrar\$*",
-                        "document.DocumentPlugin*",
-                        "document.*Dsl",
-                        "document.*Dsl\$*",
-                        "document.DocumentDslDefaults*",
-                        "document.DocumentExtension*",
+                        "education.cccp.document.*Task",
+                        "education.cccp.document.*Task\$*",
+                        "education.cccp.document.*Registrar",
+                        "education.cccp.document.*Registrar\$*",
+                        "education.cccp.document.DocumentPlugin*",
+                        "education.cccp.document.*Dsl",
+                        "education.cccp.document.*Dsl\$*",
+                        "education.cccp.document.DocumentDslDefaults*",
+                        "education.cccp.document.DocumentExtension*",
                     )
                 }
             }
