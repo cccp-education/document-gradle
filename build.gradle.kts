@@ -53,9 +53,13 @@ docsSitePages.forEach { page ->
             description = "Converts docs-site/$page.adoc to HTML."
             sourceFile.set(layout.projectDirectory.file("document-plugin/docs-site/$page.adoc"))
             format.set(DocumentFormat.HTML)
-            safeMode.set(SafeMode.UNSAFE)
-            includeGuard.set(IncludeGuardMode.OFF)
-            xrefValidation.set(XrefValidationMode.OFF)
+            // Secure defaults, even for our own trusted docs-site: the consumer
+            // root is the snippet external projects copy, so it never demonstrates
+            // an opt-out. Includes stay jailed under the repository root and the
+            // audit guards warn without failing the site build.
+            safeMode.set(SafeMode.SAFE)
+            includeGuard.set(IncludeGuardMode.LENIENT)
+            xrefValidation.set(XrefValidationMode.LENIENT)
             metaLanguage.set("en")
             outputFile.set(layout.buildDirectory.file("docs-site/$page.html"))
         }

@@ -3,7 +3,10 @@ package education.cccp.document.releasenotes
 
 import contracts.pipeline.ConventionalCommit
 import contracts.pipeline.GitLogParser
+import org.slf4j.LoggerFactory
 import java.io.File
+import java.util.concurrent.TimeUnit
+import kotlin.concurrent.thread
 
 /**
  * CLI-based [GitLogParser] — shells out to `git log` via [ProcessBuilder].
@@ -19,6 +22,8 @@ public class CliGitLogParser(
     private val projectDir: File,
     private val commitParser: ConventionalCommitParser = ConventionalCommitParser(),
 ) : GitLogParser {
+    private val log = LoggerFactory.getLogger(CliGitLogParser::class.java)
+
     override fun parse(
         fromTag: String,
         toTag: String,
@@ -68,11 +73,41 @@ public class CliGitLogParser(
         val process =
             ProcessBuilder("git", *args)
                 .directory(projectDir)
-                .redirectErrorStream(false)
                 .start()
-        val stdout = process.inputStream.bufferedReader().readText()
-        val exitCode = process.waitFor()
-        if (exitCode != 0) return ""
+        val stderr = StringBuilder()
+        val stderrReader =
+            thread(name = "git-stderr", isDaemon = true) {
+                process.errorStream.bufferedReader().use { reader ->
+                    stderr.append(reader.readText())
+                }
+            }
+        val stdout = process.inputStream.bufferedReader().use { it.readText() }
+        val finished = process.waitFor(GIT_TIMEOUT_SECONDS, TimeUnit.SECONDS)
+        if (!finished) {
+            process.destroyForcibly()
+            stderrReader.join(1_000)
+            log.warn(
+                "[CliGitLogParser] git {} timed out after {}s",
+                args.firstOrNull() ?: "",
+                GIT_TIMEOUT_SECONDS,
+            )
+            return ""
+        }
+        stderrReader.join(5_000)
+        val exitCode = process.exitValue()
+        if (exitCode != 0) {
+            log.warn(
+                "[CliGitLogParser] git {} exited {}: {}",
+                args.firstOrNull() ?: "",
+                exitCode,
+                stderr.toString().trim(),
+            )
+            return ""
+        }
         return stdout
+    }
+
+    private companion object {
+        private const val GIT_TIMEOUT_SECONDS: Long = 60L
     }
 }

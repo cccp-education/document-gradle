@@ -66,6 +66,10 @@ public class PivotYamlParser {
                     i++
                     while (i < lines.size && lines[i].trim().startsWith("\"")) {
                         val idx = lines[i].indexOf(':')
+                        if (idx < 0) {
+                            i++
+                            continue
+                        }
                         val k = unquote(lines[i].substring(0, idx).trim())
                         val v = unquote(lines[i].substring(idx + 1).trim())
                         jbake[k] = v
@@ -78,6 +82,10 @@ public class PivotYamlParser {
                     i++
                     while (i < lines.size && lines[i].trim().startsWith("\"")) {
                         val idx = lines[i].indexOf(':')
+                        if (idx < 0) {
+                            i++
+                            continue
+                        }
                         val k = unquote(lines[i].substring(0, idx).trim())
                         val v = unquote(lines[i].substring(idx + 1).trim())
                         asciidoc[k] = v
