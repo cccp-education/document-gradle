@@ -8,7 +8,8 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT/document-plugin"
 
 job="${1:-}"
-# GBL-014 — publication channel (default central; jitpack is the dormant legacy opt-in).
+# GBL-014 — publication channel: default central; `jitpack` is the disabled
+# fallback channel (`-Pchannel=jitpack`), kept on purpose (never removed).
 channel="${CHANNEL:-central}"
 case "$job" in
   fast)

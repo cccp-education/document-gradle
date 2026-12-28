@@ -12,11 +12,14 @@
   seul, 86,51 %). Build : `mavenLocal()` opt-in (`-PuseMavenLocal=true`), toml
   local purgé, racine consommateur `SAFE`/`LENIENT`. Code : `CliGitLogParser`
   (timeout 60 s, stderr drainé, échec journalisé), `PivotYamlParser` (attribut
-  sans `:` toléré) + `PivotYamlParserTest` (2 UT).
+  sans `:` toléré) + `PivotYamlParserTest` (2 UT). Canal JitPack **conservé**
+  (désactivé par défaut, jamais supprimé — décision pilote GBL-014).
 * Vérifs locales sans tests : compiles + ktlint + spotless + validatePlugins
   VERT (1m39s) ; `buildDocsSite` VERT (30s). Surface consommateur : **non**
   (aucun bump). Suivi : `langchain4j-ollama` local `1.16.3 → 1.22.0` au prochain
-  train ; surface API/ABI ; JitPack legacy ; `.a11y.tmp`/`CancellationException`.
+  train ; surface API/ABI ; canal de secours `jitpack` conservé/désactivé
+  (pins shim 0.0.19 + catalogue 0.0.136 à réaligner, smoke manuel — ne jamais le
+  supprimer) ; `.a11y.tmp`/`CancellationException`.
 
 == ✅ DOC-PRO-CI (P2-2/P2-6) — PR gate + package `education.cccp.document` (S-338, 2026-12-26)
 

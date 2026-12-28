@@ -13,7 +13,8 @@
 * CI `test.yml` run `52299685858` verte 14/14 (`PivotYamlParserTest` 2/2).
 
 === Prochaine session
-* Suivis P2/P3 (langchain4j, surface API/ABI, JitPack legacy, `.a11y.tmp`).
+* Suivis P2/P3 (langchain4j, surface API/ABI, maintien du canal de secours
+  `jitpack` — conservé/désactivé, pins à réaligner, `.a11y.tmp`).
 
 == Session 317 — 2026-12-19 — Re-pin catalogue/BOM 0.0.251
 

@@ -100,8 +100,12 @@ Code métier sain, très testé (ratio 1,89×), propre (0 commentaire FR, 0 `!!`
 * *Fichiers/parsers maison volumineux* : `AsciiDocParser.kt` 919 l.,
   `DocumentTranslator.kt` 719 l., `DocumentConverter.kt` 485 l.,
   `ContentTranslationService.kt` 481 l.
-* *JitPack legacy bit-rot* : canal `jitpack` (`settings.gradle.kts` shim 0.0.19,
-  pins 0.0.136) non exercé par la CI — marquer déprécié/retirer (GBL-014).
+* *Canal de secours `jitpack` (conservé, désactivé par défaut — décision pilote
+  GBL-014, ne jamais supprimer)* : `settings.gradle.kts` shim 0.0.19 + pins
+  0.0.136 non exercés par la CI. Ce n'est pas du code mort : c'est le filet de
+  sécurité si Sonatype/Portal deviennent indisponibles. Suivi = réaligner ses
+  pins au prochain train + smoke manuel de résolution JitPack, sans jamais le
+  retirer.
 * *`EpubAccessibilityEnhancer`* : rewrite HTML par regex, `.a11y.tmp` laissé en
   cas d'échec ; `ContentTranslationService.translateParallel` : `catch (Exception)`
   avale `CancellationException` ; `verification-metadata.xml` :
@@ -128,5 +132,6 @@ Code métier sain, très testé (ratio 1,89×), propre (0 commentaire FR, 0 `!!`
 . Corrigés en S-340 : gouvernance, arbre propre, scope coverage, épinglage
   action, `mavenLocal` opt-in, défauts sûrs racine, purge toml, durcissements.
 . Suivants (backlog) : aligner `langchain4j-ollama` local au BOM au prochain
-  train ; réduire la surface publique/ABI ; retirer le canal JitPack legacy ;
+  train ; réduire la surface publique/ABI ; maintenir le canal de secours
+  `jitpack` opérationnel (pins réalignés + smoke manuel, **ne pas supprimer**) ;
   nettoyer `.a11y.tmp` + `CancellationException`.

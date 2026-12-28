@@ -78,8 +78,11 @@ cd ..
   prochain train — impact lockfile/POM.
 * Réduire la surface publique/ABI (3 464 déclarations) et purger les 26
   propriétés DSL `@Deprecated` en 2.0.
-* Retirer le canal JitPack legacy ; nettoyer `.a11y.tmp` et
-  `CancellationException` dans `ContentTranslationService.translateParallel`.
+* Maintenir le canal de secours `jitpack` opérationnel (conservé/désactivé par
+  défaut — décision pilote GBL-014, **ne jamais le supprimer** : réaligner le
+  shim/catalogue au prochain train + smoke manuel de résolution) ; nettoyer
+  `.a11y.tmp` et `CancellationException` dans
+  `ContentTranslationService.translateParallel`.
 
 == Candidat train
 

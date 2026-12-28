@@ -136,7 +136,8 @@ document-plugin/                   # autonomous build (wrapper, settings, catalo
   `reportDocumentAccessibility` is advisory by default
   (`-Pdocument.a11yStrict=true` fails on `ERROR`).
 - **Publication guards**: version derived from the catalog (no duplicated
-  literal), channel-projected BOM platform (Central default, JitPack dormant),
+  literal), channel-projected BOM platform (Central default; `jitpack` is the
+  disabled fallback channel, kept on purpose),
   `DocumentPluginPublicationTest` (4 guards), `guardsTest` scope.
 - **Ollama constraint (global)**: ports `11434–11436` forbidden; rotate over
   `11437–11465`; authorized models `gpt-oss:120b-cloud`, `gemma4:31b-cloud`,

@@ -34,8 +34,10 @@
      prochain train (impact lockfile/POM) ;
    - réduire la surface publique/ABI (3 464 déclarations), purger les 26
      propriétés DSL `@Deprecated` en 2.0 ;
-   - retirer le canal JitPack legacy ; nettoyer `.a11y.tmp` et
-     `CancellationException` (`ContentTranslationService.translateParallel`).
+   - maintenir le canal de secours `jitpack` (conservé/désactivé par défaut,
+     ne jamais le supprimer) : réaligner shim/catalogue + smoke manuel ;
+     nettoyer `.a11y.tmp` et `CancellationException`
+     (`ContentTranslationService.translateParallel`).
 2. Aucune release prévue : `0.1.0` est la dernière publiée (Central + Portal,
    tag `v0.1.0`) — ne jamais republier.
 
