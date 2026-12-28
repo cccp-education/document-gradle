@@ -445,7 +445,7 @@ une clé de bloc ne peut être réinsérée qu'une fois ; assertion `taille(vari
 troncature ou une langue source ≠ cible force `PENDING` (jamais `TRANSLATED`),
 via le verdict `CB-I18N-SAFETY` ; fin du faux vert du store
 | 2
-| 🟡 À FAIRE
+| 🟡 À FAIRE — prérequis codebase ✅ S-299 (`CB-SAFE-1/2/3` : `TranslationSafetyWrapper`, `TranslationSafetyVerdict`, `ResilientTranslationService`, CI `52314134126` verte, `publishToMavenLocal` 0.0.19) ; reste release N1 par train MEMPHIS + dépendance `codebase-plugin` dans document + câblage des 3 chemins d'écriture
 
 | DOC-OUT-4
 | **Preuve** — BDD `@translation-output` (classifieur, dédup, statut) + FT deux

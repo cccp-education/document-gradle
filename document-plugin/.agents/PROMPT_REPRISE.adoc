@@ -25,10 +25,13 @@
 
 == Ordre du jour — prochaine session
 
-1. `DOC-OUT-3` est **bloqué** par `CB-I18N-SAFETY` (codebase N1, EPIC 🟡 non
-   livré) : prochaine session recommandée = **codebase** (Queens) pour livrer
-   `CB-I18N-SAFETY` (4 US ~8 pts), puis **document** `DOC-OUT-3` (statut réel de
-   sortie → `PENDING`), puis `DOC-OUT-4` (BDD `@translation-output` + FT + dogfooding).
+1. `DOC-OUT-3` — prérequis **codebase** livré S-299 (`CB-SAFE-1/2/3` :
+   `codebase.i18n.TranslationSafetyWrapper`/`TranslationSafetyVerdict`/
+   `ResilientTranslationService`, CI `52314134126` verte, `publishToMavenLocal`
+   0.0.19). Reste : release N1 par **train MEMPHIS** (codebase-plugin > 0.0.19),
+   ajout de la dépendance `codebase-plugin` dans `document-plugin`, puis câblage
+   du verdict sur les 3 chemins d'écriture (statut réel `PENDING`/`TRANSLATED`),
+   puis `DOC-OUT-4` (BDD `@translation-output` + FT + dogfooding).
 2. `DOC-FPA-PUBLISH-0` : STANDBY tant que `livre-navigable/livre.adoc` porte un
    `[ILLISIBLE]` (gate G1 A1 non atteint ; itération humaine Tombouctou).
 3. Suivis revue S-340 (hors EPIC) : maintien du canal de secours `jitpack`
