@@ -3,7 +3,11 @@
 
 pluginManagement {
     repositories {
-        mavenLocal()
+        // Local repository is opt-in (`-PuseMavenLocal=true`): a published plugin
+        // build must resolve released artifacts, never a stale local shadow.
+        if (providers.gradleProperty("useMavenLocal").orNull == "true") {
+            mavenLocal()
+        }
         gradlePluginPortal()
         mavenCentral()
     }
@@ -51,7 +55,9 @@ nmcpSettings {
 
 dependencyResolutionManagement {
     repositories {
-        mavenLocal()
+        if (providers.gradleProperty("useMavenLocal").orNull == "true") {
+            mavenLocal()
+        }
         mavenCentral()
         gradlePluginPortal()
     }

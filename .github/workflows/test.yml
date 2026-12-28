@@ -39,7 +39,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Verify Gradle wrapper version
-        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@main
+        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@d54b69cc7e88ddf72a5622edd0b4ee2083cec140 # v0.0.55
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
       # GBL-013 US-5 — the runtime image provides JDK 25; `ci/run.sh fast` is the gate.
@@ -55,7 +55,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Verify Gradle wrapper version
-        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@main
+        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@d54b69cc7e88ddf72a5622edd0b4ee2083cec140 # v0.0.55
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
       - name: Unit tests
@@ -107,7 +107,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Verify Gradle wrapper version
-        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@main
+        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@d54b69cc7e88ddf72a5622edd0b4ee2083cec140 # v0.0.55
       - name: Set up JDK 25
         uses: actions/setup-java@v6
         with:
@@ -169,7 +169,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Verify Gradle wrapper version
-        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@main
+        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@d54b69cc7e88ddf72a5622edd0b4ee2083cec140 # v0.0.55
       - name: Set up JDK 25
         uses: actions/setup-java@v6
         with:
@@ -222,7 +222,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Verify Gradle wrapper version
-        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@main
+        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@d54b69cc7e88ddf72a5622edd0b4ee2083cec140 # v0.0.55
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
       # GBL-019 US-2 — the deliverable proof: a reduced versioned fixture is
@@ -255,7 +255,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Verify Gradle wrapper version
-        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@main
+        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@d54b69cc7e88ddf72a5622edd0b4ee2083cec140 # v0.0.55
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
       - name: Verify publishToMavenLocal (POM)
@@ -276,7 +276,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Verify Gradle wrapper version
-        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@main
+        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@d54b69cc7e88ddf72a5622edd0b4ee2083cec140 # v0.0.55
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
       - name: Generate CycloneDX SBOM
@@ -301,7 +301,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Verify Gradle wrapper version
-        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@main
+        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@d54b69cc7e88ddf72a5622edd0b4ee2083cec140 # v0.0.55
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
       - name: Generate Dokka HTML
@@ -324,7 +324,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Verify Gradle wrapper version
-        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@main
+        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@d54b69cc7e88ddf72a5622edd0b4ee2083cec140 # v0.0.55
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v6
       - name: Build docs-site HTML

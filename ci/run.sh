@@ -8,7 +8,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT/document-plugin"
 
 job="${1:-}"
-# GBL-014 — publication channel (jitpack default until the Sonatype reset).
+# GBL-014 — publication channel (default central; jitpack is the dormant legacy opt-in).
 channel="${CHANNEL:-central}"
 case "$job" in
   fast)
@@ -30,9 +30,11 @@ case "$job" in
     ./gradlew smokeTest -Pchannel="$channel" --no-daemon --console=plain
     ;;
   coverage)
-    # DOC-PRO-QUALITY — Kover gate: unit tests instrumented, XML report
-    # generated, threshold enforced by the conventions task (fast job; the
-    # functional/BDD shards keep their own jobs).
+    # DOC-PRO-QUALITY — Kover gate: the unit suite (`test`) is instrumented, the
+    # XML report is generated and the 85 % threshold is enforced by the
+    # conventions task. `functionalTest` also feeds coverage when run, but this
+    # gate job deliberately measures the unit suite only (86.51 % measured, run
+    # 51861197920); the functional/BDD shards keep their own jobs.
     ./gradlew test koverThresholdCheck -Pchannel="$channel" --no-daemon --console=plain
     ;;
   sbom)
