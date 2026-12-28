@@ -1,6 +1,28 @@
 = BACKLOG — Document Gradle (New Orleans 🟢)
 :toc:
 
+== ✅ S-342 — DOC-OUT-3 TERMINÉ : verdict CB-I18N-SAFETY → bloc PENDING (2026-12-28)
+
+* Prérequis livré : `codebase-plugin 0.0.20` (train MEMPHIS `0.0.265`,
+  `CB-I18N-SAFETY` CB-SAFE-1/2/3 — `TranslationSafetyWrapper`,
+  `TranslationSafetyVerdict`, `ResilientTranslationService`, CI codebase
+  `52314134126` + `52394267629` vertes, Central bundle `e9084a71…` + Portal,
+  propagation 28×9 = 252 fichiers 200).
+* `document-plugin` re-pin catalogue/BOM `0.0.265` + dépendance
+  `implementation(ws.codebase.plugin)` (locks + `verification-metadata.xml`
+  rafraîchis depuis Central).
+* `GuardedTranslationService` (décorateur N2) + `OllamaTranslationAdapter` /
+  `PooledOllamaTranslationAdapter` : chaque `TranslationResult.Success` passe
+  `TranslationSafetyWrapper.guard` ; un rejet (refus, langue source,
+  placeholder perdu, troncature, `PreserveRule`) devient `Failure` → le bloc
+  reste `PENDING` via `BlockChecksum.resolveStatuses` (jamais de faux
+  `TRANSLATED`).
+* Tests : `TranslationSafetyTest` (8 UT — 5 rejets, safe, décorateur, preuve
+  `PENDING` en delta sur fichier réel).
+* Vérifs locales : compiles + ktlint + spotless + validatePlugins VERT.
+  Surface consommateur : **non** (aucun bump). Rapport
+  `.agents/sessions/342-doc-out-3-safety-verdict-pending.adoc`.
+
 == ✅ S-341 — Clôture DOC-PLANTUML-DELEGATE (preuves cross-borough) + suivis S-340 (2026-12-27)
 
 * *DOC-PLT-4 ✅ TERMINÉ* (preuve cross-borough, cheroliv.com S-091 US-7
@@ -399,7 +421,7 @@ désormais l'arbre article→AST et le statut délégué de ses feuilles PlantUM
 La suite de l'EPIC est **cross-borough** : `bakery G-1b` (delta par sous-arbre),
 puis `G-4` (audit unifié, cheroliv.com) et `G-5` (reprise économie d'encre).
 
-== 🟡 EPIC DOC-I18N-OUTPUT — Le contrat de sortie de l'AST traduit (CADRÉ S-077, revue i18n S-263)
+== 🟡 EPIC DOC-I18N-OUTPUT — Le contrat de sortie de l'AST traduit (CADRÉ S-077, revue i18n S-263) — 3/4 US (S-342)
 
 *Source* : revue externe `foundry/public/bakery-gradle/bakery-plugin/.agents/i18n_review.adoc`
 (S-263) ; mesure cheroliv.com S-077 (`section-count-drift` 318, `duplicated-content` 81,
@@ -445,7 +467,7 @@ une clé de bloc ne peut être réinsérée qu'une fois ; assertion `taille(vari
 troncature ou une langue source ≠ cible force `PENDING` (jamais `TRANSLATED`),
 via le verdict `CB-I18N-SAFETY` ; fin du faux vert du store
 | 2
-| 🟡 À FAIRE — prérequis codebase ✅ S-299 (`CB-SAFE-1/2/3` : `TranslationSafetyWrapper`, `TranslationSafetyVerdict`, `ResilientTranslationService`, CI `52314134126` verte, `publishToMavenLocal` 0.0.19) ; reste release N1 par train MEMPHIS + dépendance `codebase-plugin` dans document + câblage des 3 chemins d'écriture
+| ✅ TERMINÉ (S-342 — codebase `0.0.20` via train `0.0.265` ; `GuardedTranslationService` + `OllamaTranslationAdapter`/`PooledOllamaTranslationAdapter` câblés sur `TranslationSafetyWrapper.guard` ; `TranslationSafetyTest` 8 UT dont preuve `PENDING` en delta)
 
 | DOC-OUT-4
 | **Preuve** — BDD `@translation-output` (classifieur, dédup, statut) + FT deux
@@ -455,13 +477,14 @@ sur la branche Data)
 | 🟡 À FAIRE
 |===
 
-*Total* : 4 US ~10 pts. *Dépend de* : `MEM-I18N-PRESERVE` (N0), `CB-I18N-SAFETY`
-(N1). *Doc* : `.agents/i18n_review.adoc` (S-263), `CADRAGE_EPIC_GBL_010_ARBRE_TRADUCTION_SITE.adoc`.
+*Total* : 4 US ~10 pts — **3/4 US livrées** (DOC-OUT-1 S-290, DOC-OUT-2 S-028,
+DOC-OUT-3 S-342) ; reste DOC-OUT-4. *Dépend de* : `MEM-I18N-PRESERVE` (N0),
+`CB-I18N-SAFETY` (N1 ✅ S-299/0.0.20). *Doc* : `.agents/i18n_review.adoc` (S-263),
+`CADRAGE_EPIC_GBL_010_ARBRE_TRADUCTION_SITE.adoc`.
 
-*Avancement S-028* : `DOC-OUT-1` ✅ (S-290) et `DOC-OUT-2` ✅ (garde
-structurelle `TranslationOutputIntegrity` + idempotence prouvée par deux
-passes). Reste `DOC-OUT-3` (statut réel, dépend de `CB-I18N-SAFETY`) et
-`DOC-OUT-4` (BDD `@translation-output` + dogfooding corpus).
+*Avancement S-342* : `DOC-OUT-1` ✅ (S-290), `DOC-OUT-2` ✅ (S-028),
+`DOC-OUT-3` ✅ (S-342). Reste `DOC-OUT-4` (BDD `@translation-output` + FT deux
+passes + dogfooding corpus cheroliv.com).
 
 == ✅ EPIC DOC-PLANTUML-DELEGATE — document délègue le bloc PlantUML (GBL-007) — TERMINÉ 5/5 (S-341)
 

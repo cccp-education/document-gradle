@@ -1,6 +1,17 @@
 = TEST_COVERAGE_ANALYSIS — document-gradle (New Orleans 🟢)
-:date: 2026-12-27
-:session: 340
+:date: 2026-12-28
+:session: 342
+
+== Session 342 — DOC-OUT-3 : safety verdict → PENDING ✅
+
+* Test ajouté : `TranslationSafetyTest` (8 UT) — refus, langue source,
+  placeholder, troncature, `PreserveRule` (5 rejets via
+  `GuardedTranslationService`), traduction sûre, décorateur Success/Failure,
+  preuve `PENDING` en delta sur fichiers réels (bloc refusé `PENDING`, bloc
+  traduit `TRANSLATED`).
+* Aucun test local exécuté (Local = Build, Tests = CI) ; compiles + ktlintCheck
+  + spotlessCheck + validatePlugins VERTS localement.
+* Preuve CI attendue : `test.yml` Run `52399028205` (commit `cb991ed`).
 
 == Session 340 — Code review 0.1.0 + correctifs P1/P2 ✅
 

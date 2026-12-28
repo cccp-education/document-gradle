@@ -929,3 +929,18 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
 * Reste : `DOC-I18N-OUTPUT` US-3/4 (bloqué `CB-I18N-SAFETY` codebase) ;
   `DOC-FPA-PUBLISH-0` STANDBY (1 `[ILLISIBLE]`). Surface consommateur : non.
   Rapport `.agents/sessions/341-close-plantuml-delegate-follow-ups.adoc`.
+
+== Session 342 (2026-12-28) — DOC-OUT-3 : verdict CB-I18N-SAFETY → PENDING ✅ TERMINÉ
+
+* Prérequis cross-borough : codebase S-299 (`CB-SAFE-1/2/3`), train MEMPHIS
+  `0.0.265` (`codebase-plugin 0.0.20` Central `e9084a71…` + Portal, propagation
+  252 fichiers 200, lock `03871ae`, tag `v0.0.265`) ; bakery aligné document
+  `0.1.0` + workspace `0.0.265` (imports migrés, 37 fichiers).
+* `GuardedTranslationService` + `OllamaTranslationAdapter` +
+  `PooledOllamaTranslationAdapter` : `Success` → `TranslationSafetyWrapper.guard` ;
+  rejet → `Failure` → `PENDING` (`BlockChecksum.resolveStatuses`), jamais
+  `TRANSLATED`. `TranslationSafetyTest` 8 UT (dont preuve `PENDING` en delta).
+* Re-pin document catalogue/BOM `0.0.265` + `implementation(ws.codebase.plugin)`
+  (locks + verification metadata rafraîchis depuis Central). Compiles + ktlint +
+  spotless + validatePlugins VERTS. Reste `DOC-OUT-4`. Surface consommateur :
+  non. Rapport `.agents/sessions/342-doc-out-3-safety-verdict-pending.adoc`.

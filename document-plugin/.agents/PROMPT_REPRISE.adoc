@@ -1,48 +1,45 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
 
-:session: 341
+:session: 342
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
-:date: 2026-12-27
-:etat: ✅ S-341 clôturée — `DOC-PLANTUML-DELEGATE` clos 5/5 (preuves cross-borough) + suivis S-340 (toml langchain4j, `.a11y.tmp`, `CancellationException`).
-:epic_actif: aucun (DOC-PRO-* ✅, DOC-PLANTUML-DELEGATE ✅)
-:epic_suivant: `DOC-I18N-OUTPUT` US-3/4 (bloqué `CB-I18N-SAFETY` côté codebase) ; `DOC-FPA-PUBLISH-0` STANDBY (corpus A1)
+:date: 2026-12-28
+:etat: ✅ S-342 clôturée — `DOC-OUT-3` ✅ : verdict `CB-I18N-SAFETY` consommé (`codebase-plugin 0.0.20` via train 0.0.265) → bloc `PENDING`, jamais `TRANSLATED`.
+:epic_actif: `DOC-I18N-OUTPUT` 3/4 US (reste `DOC-OUT-4`)
+:epic_suivant: `DOC-OUT-4` (BDD `@translation-output` + FT deux passes + dogfooding) ; `DOC-FPA-PUBLISH-0` STANDBY
 
-== Session 341 (CLÔTURÉE) — Clôture DOC-PLANTUML-DELEGATE + suivis S-340
+== Session 342 (CLÔTURÉE) — DOC-OUT-3 : safety verdict → PENDING
 
-* Preuves cross-borough : `DOC-PLT-4` ✅ (cheroliv S-091 US-7 : re-bake FR + 21
-  variantes, 0 diagramme blanc, `DiagramIntegrity`, `PLT-DIAGRAM-OWNERSHIP` 8/8) ;
-  `DOC-PLT-5` ✅ (bakery S-271 US-6a + `69ae1ec3` US-6b :
-  `PlantUmlTranslationChainTest`, contrat + rendu PNG `Rendered`).
-* `BACKLOG.adoc` : `DOC-PLANTUML-DELEGATE` ✅ TERMINÉ 5/5 (S-341).
-* Suivis S-340 : toml `langchain4j-ollama 1.16.3 → 1.22.0` (résolution déjà
-  1.22.0, lockfile inchangé) ; `EpubAccessibilityEnhancer` nettoie `.a11y.tmp`
-  (`try/finally`) ; `ContentTranslationService.translateParallel` propage
-  `CancellationException`.
-* Vérifs locales (sans tests) : compiles + ktlint + spotless + validatePlugins
-  VERT (38s) ; CI `test.yml` run `52306368710` **verte** (commit `29e6b52`).
-  Aucun test ajouté. Surface consommateur : **non**.
-* Rapport : `.agents/sessions/341-close-plantuml-delegate-follow-ups.adoc`.
+* Prérequis codebase livré S-299 (`CB-SAFE-1/2/3`), publié `0.0.20` par le
+  train MEMPHIS `0.0.265` (Central bundle `e9084a71…` + Portal, propagation
+  252 fichiers 200 ; lock `03871ae`, tag `v0.0.265`).
+* `document-plugin` : re-pin catalogue/BOM `0.0.265`, dépendance
+  `implementation(ws.codebase.plugin)` (stdlib exclu), locks + verification
+  metadata rafraîchis depuis Central.
+* `GuardedTranslationService` (décorateur) + `OllamaTranslationAdapter` +
+  `PooledOllamaTranslationAdapter` : tout `Success` passe
+  `TranslationSafetyWrapper.guard` ; rejet → `Failure` → bloc `PENDING`
+  (`BlockChecksum.resolveStatuses`), jamais `TRANSLATED`.
+* `TranslationSafetyTest` : 8 UT (5 rejets, safe, décorateur, preuve `PENDING`
+  en delta).
+* Vérifs locales (sans tests) : compiles + ktlint + spotless +
+  validatePlugins VERTS. CI `test.yml` : à consigner.
+* Rapport : `.agents/sessions/342-doc-out-3-safety-verdict-pending.adoc`.
 
 == Ordre du jour — prochaine session
 
-1. `DOC-OUT-3` — prérequis **codebase** livré S-299 (`CB-SAFE-1/2/3` :
-   `codebase.i18n.TranslationSafetyWrapper`/`TranslationSafetyVerdict`/
-   `ResilientTranslationService`, CI `52314134126` verte, `publishToMavenLocal`
-   0.0.19). Reste : release N1 par **train MEMPHIS** (codebase-plugin > 0.0.19),
-   ajout de la dépendance `codebase-plugin` dans `document-plugin`, puis câblage
-   du verdict sur les 3 chemins d'écriture (statut réel `PENDING`/`TRANSLATED`),
-   puis `DOC-OUT-4` (BDD `@translation-output` + FT + dogfooding).
+1. `DOC-OUT-4` (2 pts) : BDD `@translation-output` (classifieur, dédup,
+   statut), FT deux passes sur fichiers réels, dogfooding corpus cheroliv.com
+   (0 défaut non documenté sur la branche Data).
 2. `DOC-FPA-PUBLISH-0` : STANDBY tant que `livre-navigable/livre.adoc` porte un
-   `[ILLISIBLE]` (gate G1 A1 non atteint ; itération humaine Tombouctou).
-3. Suivis revue S-340 (hors EPIC) : maintien du canal de secours `jitpack`
-   (conservé/désactivé par défaut, **ne jamais supprimer** — pins shim/catalogue
-   à réaligner + smoke manuel) ; réduction surface API/ABI (purge `@Deprecated`
-   en 2.0).
-4. Aucune release prévue : `0.1.0` est la dernière publiée (Central + Portal,
-   tag `v0.1.0`) — ne jamais republier.
+   `[ILLISIBLE]` (gate G1 A1 non atteint).
+3. Suivis P2/P3 S-340 : maintien canal de secours `jitpack` (pins à réaligner,
+   smoke manuel — ne jamais supprimer) ; réduction surface API/ABI (purge
+   `@Deprecated` en 2.0).
+4. Aucune release prévue : `0.1.0` est la dernière publiée — toute
+   publication passe par un train MEMPHIS.
 
 == Règles dures
 
 * Local = Build, Tests = CI. Aucun `git add -A`. Zéro secret.
 * PUBLISH autorisé (accord pilote permanent) — invariants DAG/tag/propagation.
-* Toute release = changement de surface consommateur (ce n'est pas le cas S-341).
+* Toute release = changement de surface consommateur.

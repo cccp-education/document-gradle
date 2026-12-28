@@ -1,0 +1,66 @@
+= Session 342 — DOC-OUT-3 : verdict CB-I18N-SAFETY → bloc PENDING (jamais TRANSLATED)
+
+*Date* : 2026-12-28
+*Borough* : New Orleans — document-gradle (N2, WRITE + PUBLISH)
+*Type* : feat (DOC-OUT-3) + re-pin train 0.0.265 — zéro bump
+
+== Contexte
+
+`DOC-OUT-3` était bloqué par `CB-I18N-SAFETY` (codebase N1). Codebase S-299 a
+livré `CB-SAFE-1/2/3`, puis le train MEMPHIS `0.0.265` a publié
+`codebase-plugin 0.0.20` (Central bundle `e9084a71…` + Portal, propagation
+28×9 = 252 fichiers 200). Document consomme désormais le verdict partagé.
+
+== Livré
+
+* Re-pin `workspace-catalog`/`workspace-bom` `0.0.265` ; ajout
+  `implementation(ws.codebase.plugin)` (exclusions `kotlin-stdlib*`, pattern
+  issue #5) ; `gradle.lockfile` + `verification-metadata.xml` +
+  `settings-gradle.lockfile` rafraîchis depuis Central.
+* `GuardedTranslationService` (décorateur `TranslationService`) :
+  `TranslationResult.Success` → `TranslationSafetyWrapper.guard(request, text)` ;
+  un rejet (refus LLM, langue source résiduelle, placeholder perdu, troncature,
+  violation `PreserveRule`) devient `TranslationResult.Failure`.
+* `OllamaTranslationAdapter` : `TranslationSafetyWrapper.guard(request, cleaned)`
+  au lieu de `Success(cleaned)`.
+* `PooledOllamaTranslationAdapter` : rejet safety → tentative du pool suivant,
+  dernier motif explicite si tous épuisés.
+* Effet aval : `Failure` → `DocumentTranslator` marque le bloc top-level en
+  échec → `BlockChecksum.resolveStatuses` stocke `PENDING` (jamais
+  `TRANSLATED`) sur les 3 chemins d'écriture de `ContentTranslationService`.
+* Tests : `TranslationSafetyTest` (8 UT) — refus, langue, placeholder,
+  troncature, `PreserveRule`, traduction sûre, décorateur Success/Failure,
+  preuve `PENDING` en delta sur fichiers réels (bloc 3 refusé → `PENDING`,
+  bloc 1 traduit → `TRANSLATED`).
+
+== Vérifications locales (Local = Build, sans tests)
+
+[source,shell]
+----
+cd document-plugin
+./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin \
+  ktlintCheck spotlessCheck validatePlugins --no-daemon --console=plain
+# BUILD SUCCESSFUL
+----
+
+* Locks/metadata réécrits via `--write-locks --write-verification-metadata sha256`
+  contre Central (aucune dépendance mavenLocal).
+* Zéro secret. Version inchangée (`0.1.0`). Surface consommateur : **non**
+  (la dépendance transitive est un changement de POM, mais le train suivant la
+  portera dans une release document si nécessaire).
+* Preuve CI : `test.yml` (`workflow_dispatch`, scope `all`) sur le commit poussé.
+
+== Cross-borough (S-299 / S-456)
+
+* Codebase S-299 : `CB-SAFE-1/2/3` livrés (CI `52314134126` verte).
+* MEMPHIS S-456 : train `0.0.265` — `codebase-plugin 0.0.20` + catalogue/BOM
+  `0.0.265` ; lock `03871ae`, tag `v0.0.265`, `awaitPropagation` 28/28 × 9 à 200.
+* Bakery aligné : `workspaceCatalogVersion=v0.0.264` → `0.0.265` + migration
+  des imports `document.*` → `education.cccp.document.*` (37 fichiers, 112
+  imports) contre document `0.1.0` (commits `760161dd`, `1c1d0830`).
+
+== Suivi
+
+* `DOC-OUT-4` (2 pts) : BDD `@translation-output` + FT deux passes + dogfooding
+  corpus cheroliv.com.
+* `DOC-FPA-PUBLISH-0` : STANDBY (1 `[ILLISIBLE]` dans `livre-navigable/livre.adoc`).

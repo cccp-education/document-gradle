@@ -1,5 +1,20 @@
 
 
+== Session 342 — 2026-12-28 — DOC-OUT-3 : verdict CB-I18N-SAFETY → PENDING
+
+=== Fait
+* Re-pin catalogue/BOM `0.0.265` + `implementation(ws.codebase.plugin)` ;
+  locks + verification metadata rafraîchis depuis Central.
+* `GuardedTranslationService` + adapters Ollama câblés sur
+  `TranslationSafetyWrapper.guard` → rejet = `Failure` → bloc `PENDING`.
+* `TranslationSafetyTest` 8 UT (dont preuve `PENDING` en delta).
+* Cross-borough : codebase S-299, train MEMPHIS `0.0.265` (0.0.20), bakery
+  aligné document `0.1.0`.
+
+=== Prochaine session
+* `DOC-OUT-4` (BDD `@translation-output` + FT + dogfooding) ; `DOC-FPA-PUBLISH-0`
+  STANDBY.
+
 == Session 341 — 2026-12-27 — Clôture DOC-PLANTUML-DELEGATE + suivis S-340
 
 === Fait

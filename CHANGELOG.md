@@ -24,6 +24,12 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   backlog, session prompt).
 
 ### Added
+- **DOC-I18N-OUTPUT (DOC-OUT-3)** — shared LLM output safety verdict wired via
+  `GuardedTranslationService` and the Ollama adapters
+  (`codebase.i18n.TranslationSafetyWrapper`, `codebase-plugin 0.0.20`): a
+  refusal, source-language residue, lost placeholder, truncation or
+  `PreserveRule` violation becomes a `TranslationResult.Failure`, so the delta
+  store keeps the owning block `PENDING` (never a fake `TRANSLATED`).
 - **DOC-PRO-CI (P2-2)** — lightweight PR gate (`.github/workflows/pr-gate.yml`):
   `pull_request` on `main` with documentation `paths-ignore`, running static
   (`ci/run.sh fast`), unit (`ci/run.sh test`) and functional TestKit shards a/b,
