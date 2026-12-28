@@ -36,7 +36,7 @@ class TranslationSafetyTest {
             if (request.sourceText == refused) {
                 TranslationResult.Success("I'm sorry, I cannot translate this text.")
             } else {
-                TranslationResult.Success(request.sourceText + " [EN]")
+                TranslationResult.Success("Translated text")
             }
     }
 
@@ -90,12 +90,13 @@ Dernier paragraphe sur le site.
     }
 
     @Test
-    fun `a preserve rule violation marks the top-level block failed`() {
-        val outcome =
-            DocumentTranslator(GuardedTranslationService(FixedResponseService("See tik::[] here.")))
-                .translateOutcome("= Titre\n\nVoir toc::[] ici.", "fr", "en")
+    fun `a preserve rule violation is rejected by the guarded service`() {
+        val request = TranslationRequest("Voir toc::[] ici.", "fr", "en")
 
-        assertTrue(outcome.trace.translationFailures.isNotEmpty())
+        val result = GuardedTranslationService(FixedResponseService("See tik::[] here.")).translate(request)
+
+        assertTrue(result is TranslationResult.Failure)
+        assertTrue(result.reason.contains("preserve-rule-violation"))
     }
 
     @Test

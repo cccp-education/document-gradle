@@ -54,6 +54,11 @@ nmcpSettings {
 }
 
 dependencyResolutionManagement {
+    // DOC-CI-ISOLATION — the conventions plugin adds `mavenLocal()` at project
+    // level (PREFER_PROJECT by default), which would shadow released artifacts
+    // even when our opt-in is off. PREFER_SETTINGS keeps the repositories block
+    // below authoritative (`mavenLocal()` only with -PuseMavenLocal=true).
+    repositoriesMode.set(org.gradle.api.initialization.resolve.RepositoriesMode.PREFER_SETTINGS)
     repositories {
         if (providers.gradleProperty("useMavenLocal").orNull == "true") {
             mavenLocal()

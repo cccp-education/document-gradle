@@ -2368,6 +2368,11 @@ public final class education/cccp/document/translation/FrontmatterStaleReport {
 	public fun toString ()Ljava/lang/String;
 }
 
+public final class education/cccp/document/translation/GuardedTranslationService : contracts/i18n/TranslationService {
+	public fun <init> (Lcontracts/i18n/TranslationService;)V
+	public fun translate (Lcontracts/i18n/TranslationRequest;)Lcontracts/i18n/TranslationResult;
+}
+
 public final class education/cccp/document/translation/HAlign : java/lang/Enum {
 	public static final field CENTER Leducation/cccp/document/translation/HAlign;
 	public static final field LEFT Leducation/cccp/document/translation/HAlign;

@@ -3,6 +3,7 @@
 # licenses is compliant when at least one of them is listed here.
 Apache-2.0
 MIT
+MIT-0
 BSD-2-Clause
 BSD-3-Clause
 BSD-4-Clause
