@@ -10,6 +10,7 @@
 * `TranslationSafetyTest` 8 UT (dont preuve `PENDING` en delta).
 * Cross-borough : codebase S-299, train MEMPHIS `0.0.265` (0.0.20), bakery
   aligné document `0.1.0`.
+* CI `test.yml` run `52401747889` verte 14/14 (commit `3c64d3b`).
 
 === Prochaine session
 * `DOC-OUT-4` (BDD `@translation-output` + FT + dogfooding) ; `DOC-FPA-PUBLISH-0`

@@ -44,7 +44,7 @@
   `ContentTranslationService.translateParallel` propage `CancellationException`
   (ne l'avale plus dans `catch (Exception)`).
 * *Reste réel document* : `DOC-I18N-OUTPUT` US-3/4 (bloqué par `CB-I18N-SAFETY`
-  côté codebase, 🟡 non livré) ; `DOC-FPA-PUBLISH-0` STANDBY (corpus A1 :
+  côté codebase, depuis livré S-299 et consommé S-342) ; `DOC-FPA-PUBLISH-0` STANDBY (corpus A1 :
   `livre-navigable/livre.adoc` porte encore **1 `[ILLISIBLE]`**, gate G1 non
   atteint) ; suivis P2/P3 (surface API/ABI 2.0, maintien JitPack fallback).
 * Surface consommateur modifiée : **non** (aucun bump). Rapport
