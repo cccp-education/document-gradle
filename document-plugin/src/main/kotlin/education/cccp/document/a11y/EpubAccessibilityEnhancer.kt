@@ -145,20 +145,24 @@ public object EpubAccessibilityEnhancer {
     ) {
         val temp = File(epub.parentFile, epub.name + ".a11y.tmp")
         val ordered = entries.sortedBy { if (it.name == "mimetype") 0 else 1 }
-        ZipOutputStream(temp.outputStream().buffered()).use { zip ->
-            ordered.forEach { entry ->
-                val zipEntry = ZipEntry(entry.name)
-                if (entry.time > 0) zipEntry.time = entry.time
-                if (entry.name == "mimetype") {
-                    zipEntry.method = ZipEntry.STORED
-                    zipEntry.size = entry.content.size.toLong()
-                    zipEntry.crc = CRC32().apply { update(entry.content) }.value
+        try {
+            ZipOutputStream(temp.outputStream().buffered()).use { zip ->
+                ordered.forEach { entry ->
+                    val zipEntry = ZipEntry(entry.name)
+                    if (entry.time > 0) zipEntry.time = entry.time
+                    if (entry.name == "mimetype") {
+                        zipEntry.method = ZipEntry.STORED
+                        zipEntry.size = entry.content.size.toLong()
+                        zipEntry.crc = CRC32().apply { update(entry.content) }.value
+                    }
+                    zip.putNextEntry(zipEntry)
+                    if (entry.content.isNotEmpty()) zip.write(entry.content)
+                    zip.closeEntry()
                 }
-                zip.putNextEntry(zipEntry)
-                if (entry.content.isNotEmpty()) zip.write(entry.content)
-                zip.closeEntry()
             }
+            Files.move(temp.toPath(), epub.toPath(), StandardCopyOption.REPLACE_EXISTING)
+        } finally {
+            if (temp.exists()) temp.delete()
         }
-        Files.move(temp.toPath(), epub.toPath(), StandardCopyOption.REPLACE_EXISTING)
     }
 }

@@ -10,6 +10,7 @@ import education.cccp.document.translation.delta.BlockTranslationStatus
 import education.cccp.document.translation.validation.PlantUmlValidationResult
 import education.cccp.document.translation.validation.TableValidationResult
 import education.cccp.document.translation.validation.ValidationMode
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -187,6 +188,8 @@ public class ContentTranslationService(
                                     translateSingleFile(file, sourceLanguage, targetLanguage)
                                     translated.add(relPath)
                                     log.info("[translate] [{}] OK : {}", targetLanguage, relPath)
+                                } catch (e: CancellationException) {
+                                    throw e
                                 } catch (e: Exception) {
                                     val msg = "$relPath: ${e.message}"
                                     errors.add(msg)

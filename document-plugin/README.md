@@ -70,7 +70,7 @@ document-plugin/                   # autonomous build (wrapper, settings, catalo
 
 - **AsciidoctorJ** `3.0.1`, **diagram** `3.2.1`, **diagram-plantuml** `1.2026.2`,
   **pdf** `2.3.23`, **epub3** `2.2.0`
-- **koog** `1.3.0` + **langchain4j-ollama** `1.16.3` — generation / translation
+- **koog** `1.3.0` + **langchain4j-ollama** `1.22.0` — generation / translation
 - **Jackson** `2.21.2`, **PDFBox** `3.0.4`, **epubcheck** `5.2.1`,
   **kotlinx-coroutines** `1.10.2`, **slf4j** `2.0.17` + **logback** `1.5.32`
 - Test stack: **JUnit5** + **AssertJ** `3.27.7` + **Mockito Kotlin** `6.2.3`
