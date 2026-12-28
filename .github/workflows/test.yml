@@ -146,6 +146,7 @@ jobs:
               n3PipelineCucumberTest tableSemanticCucumberTest articleTreeCucumberTest
               bookTreeCucumberTest bookImagesCucumberTest preserveCucumberTest
               tableTranslationCucumberTest codeCommentTranslationCucumberTest
+              translationOutputCucumberTest
           - shard: b
             tasks: >-
               frontmatterRetranslateCucumberTest includeGuardCucumberTest

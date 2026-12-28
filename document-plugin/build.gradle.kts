@@ -460,6 +460,13 @@ cucumberConventions {
                 tags = listOf("@translation-resilience"),
                 runnerClass = "education.cccp.document.translation.resilience.TranslationResilienceCucumberRunner",
             ),
+            // DOC-I18N-OUTPUT / DOC-OUT-4 — classifier, block dedup and real block status.
+            CucumberTaskSpec(
+                name = "translationOutputCucumberTest",
+                features = listOf("src/test/resources/features/translation_output.feature"),
+                tags = listOf("@translation-output"),
+                runnerClass = "education.cccp.document.translation.output.TranslationOutputCucumberRunner",
+            ),
             CucumberTaskSpec(
                 name = "articleTreeCucumberTest",
                 features = listOf("src/test/resources/features/article_tree.feature"),
