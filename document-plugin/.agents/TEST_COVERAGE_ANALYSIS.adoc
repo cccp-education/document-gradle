@@ -8,8 +8,8 @@
   tolérée ; attributs cités jbake/asciidoc préservés).
 * Aucun test local exécuté (Local = Build, Tests = CI) ; compiles + ktlintCheck
   + spotlessCheck + validatePlugins VERT locaux ; `buildDocsSite` VERT.
-* Preuve CI attendue : `test.yml` (`workflow_dispatch`) sur le commit S-340
-  (le test `PivotYamlParserTest` est dans le job `unit`).
+* Preuve CI : `test.yml` run **`52299685858`** (commit `333d16b`) **verte 14/14**
+  — `PivotYamlParserTest` **2/2 PASSED** dans le job `Unit`, zéro échec.
 
 == Session 325 — Dependabot + docs-site + CorpusDirectoryTest ✅
 

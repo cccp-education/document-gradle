@@ -911,5 +911,7 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
   consommateur `SAFE`/`LENIENT`. Code : `CliGitLogParser` timeout/stderr/log,
   `PivotYamlParser` robuste + `PivotYamlParserTest` (2 UT).
 * Vérifs locales sans tests : compiles + ktlint + spotless + validatePlugins
-  VERT (1m39s) ; `buildDocsSite` VERT (30s). Surface consommateur : non.
+  VERT (1m39s) ; `buildDocsSite` VERT (30s). CI `test.yml` run `52299685858`
+  **verte 14/14** (commits `abf2162`/`4fa7dfa`/`333d16b`, `PivotYamlParserTest`
+  2/2 PASSED). Surface consommateur : non.
   Rapport `.agents/sessions/340-code-review-document-p1-p2.adoc`.

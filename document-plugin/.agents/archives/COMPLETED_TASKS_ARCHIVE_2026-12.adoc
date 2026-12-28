@@ -10,10 +10,10 @@
   `mavenLocal` opt-in, toml purgé, racine `SAFE`/`LENIENT` ; code :
   `CliGitLogParser` (timeout/stderr/log), `PivotYamlParser` + 2 UT.
 * Compiles + ktlint + spotless + validatePlugins + `buildDocsSite` VERTS.
+* CI `test.yml` run `52299685858` verte 14/14 (`PivotYamlParserTest` 2/2).
 
 === Prochaine session
-* Déclencher `test.yml` sur le commit S-340 ; suivis P2/P3 (langchain4j,
-  surface API/ABI, JitPack legacy, `.a11y.tmp`).
+* Suivis P2/P3 (langchain4j, surface API/ABI, JitPack legacy, `.a11y.tmp`).
 
 == Session 317 — 2026-12-19 — Re-pin catalogue/BOM 0.0.251
 

@@ -23,21 +23,20 @@
   (2 UT).
 * Vérifs locales (sans tests) : `compileKotlin compileTestKotlin
   compileFunctionalTestKotlin ktlintCheck spotlessCheck validatePlugins` VERT
-  (1m39s) ; `buildDocsSite` VERT (30s, 8 pages).
+  (1m39s) ; `buildDocsSite` VERT (30s, 8 pages) ; CI `test.yml` run
+  `52299685858` **verte 14/14** (`PivotYamlParserTest` 2/2 PASSED).
 * Rapport : `.agents/sessions/340-code-review-document-p1-p2.adoc`.
 
 == Ordre du jour — prochaine session
 
-1. Déclencher `test.yml` (`workflow_dispatch`) sur le commit S-340 pour la
-   preuve CI (les 2 UT `PivotYamlParserTest` + compilations inchangées).
-2. Suivis de la revue S-340 (backlog) :
+1. Suivis de la revue S-340 (backlog) :
    - aligner `langchain4j-ollama` local `1.16.3 → 1.22.0` (BOM 0.0.264) au
      prochain train (impact lockfile/POM) ;
    - réduire la surface publique/ABI (3 464 déclarations), purger les 26
      propriétés DSL `@Deprecated` en 2.0 ;
    - retirer le canal JitPack legacy ; nettoyer `.a11y.tmp` et
      `CancellationException` (`ContentTranslationService.translateParallel`).
-3. Aucune release prévue : `0.1.0` est la dernière publiée (Central + Portal,
+2. Aucune release prévue : `0.1.0` est la dernière publiée (Central + Portal,
    tag `v0.1.0`) — ne jamais republier.
 
 == Règles dures

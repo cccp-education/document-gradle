@@ -84,5 +84,7 @@ cd ..
 == Candidat train
 
 * Surface consommateur modifiée : **non** → aucun bump, aucun train.
-* CI de preuve : déclencher `test.yml` (`workflow_dispatch`) sur le commit poussé
-  pour confirmer le delta (build + nouveaux 2 UT `PivotYamlParserTest`).
+* Preuve CI : `test.yml` (`workflow_dispatch`, scope `all`) run **`52299685858`**
+  sur le commit `333d16b` — **conclusion `success`**, 14/14 jobs verts
+  (Static, Unit, Functional a/b, BDD a→e, Smoke, POM, SBOM, Dokka, Docs site ;
+  Publish skipped), `PivotYamlParserTest` **2/2 PASSED** dans le job Unit.
