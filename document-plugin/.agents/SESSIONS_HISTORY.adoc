@@ -925,6 +925,7 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
 * Suivis S-340 : toml `langchain4j-ollama 1.16.3 → 1.22.0` (no-op résolution) ;
   `EpubAccessibilityEnhancer` nettoie `.a11y.tmp` ; `translateParallel` propage
   `CancellationException`. Compiles + ktlint + spotless + validatePlugins VERT.
+  CI `test.yml` run `52306368710` **verte** (commits `5c5a394`/`29e6b52`).
 * Reste : `DOC-I18N-OUTPUT` US-3/4 (bloqué `CB-I18N-SAFETY` codebase) ;
   `DOC-FPA-PUBLISH-0` STANDBY (1 `[ILLISIBLE]`). Surface consommateur : non.
   Rapport `.agents/sessions/341-close-plantuml-delegate-follow-ups.adoc`.

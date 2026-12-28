@@ -19,7 +19,8 @@
   (`try/finally`) ; `ContentTranslationService.translateParallel` propage
   `CancellationException`.
 * Vérifs locales (sans tests) : compiles + ktlint + spotless + validatePlugins
-  VERT (38s). Aucun test ajouté. Surface consommateur : **non**.
+  VERT (38s) ; CI `test.yml` run `52306368710` **verte** (commit `29e6b52`).
+  Aucun test ajouté. Surface consommateur : **non**.
 * Rapport : `.agents/sessions/341-close-plantuml-delegate-follow-ups.adoc`.
 
 == Ordre du jour — prochaine session

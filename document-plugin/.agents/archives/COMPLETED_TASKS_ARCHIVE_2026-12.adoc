@@ -8,6 +8,7 @@
 * Suivis S-340 : toml `langchain4j-ollama 1.22.0` (lockfile inchangé),
   `.a11y.tmp` nettoyé (`try/finally`), `CancellationException` propagée.
 * Compiles + ktlint + spotless + validatePlugins VERTS (38s).
+* CI `test.yml` run `52306368710` verte (commit `29e6b52`).
 
 === Prochaine session
 * `DOC-OUT-3/4` bloqué par `CB-I18N-SAFETY` (codebase) ; `DOC-FPA-PUBLISH-0`

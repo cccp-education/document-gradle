@@ -70,5 +70,5 @@ cd document-plugin
 == Candidat train
 
 * Surface consommateur modifiée : **non** → aucun bump.
-* CI de preuve : `test.yml` (`workflow_dispatch`, scope `all`) sur le commit
-  poussé (delta code : `EpubAccessibilityEnhancer`, `ContentTranslationService`).
+* Preuve CI : `test.yml` (`workflow_dispatch`, scope `all`) run **`52306368710`**
+  sur le commit `29e6b52` — **conclusion `success`** (Publish skipped).
