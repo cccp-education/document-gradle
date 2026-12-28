@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security fixes are applied to the latest published `0.0.x` line of
+Security fixes are applied to the latest published `0.1.x` line of
 `education.cccp:document-plugin` (and the matching `workspace-bom` catalog).
 
 ## Reporting a vulnerability

@@ -6,6 +6,23 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+- **Revue S-340** — static review of 0.1.0 and hygiene fixes (no public surface
+  change): `CliGitLogParser` now bounds `git` with a 60 s timeout, drains
+  stderr and logs non-zero exits; `PivotYamlParser` tolerates a malformed
+  attribute line without a colon; the consumer root documents-site build runs
+  with secure defaults (`SafeMode.SAFE` + `IncludeGuardMode.LENIENT`); the
+  local version catalog drops dead duplicate entries; `mavenLocal()` is opt-in
+  (`-PuseMavenLocal=true`) in the plugin build.
+
+### Changed
+- **Revue S-340** — CI hygiene: `verify-gradle-wrapper` is pinned by commit SHA
+  (`conventions-gradle` `v0.0.55`), the coverage gate is manual
+  (`workflow_dispatch`) and documented as measuring the unit suite only
+  (`test`, 86.51 %); `codeql.yml` stays on pull requests as a documented OSS
+  exception. Documentation resynchronised to `0.1.0` (READMEs, SECURITY,
+  backlog, session prompt).
+
 ### Added
 - **DOC-PRO-CI (P2-2)** — lightweight PR gate (`.github/workflows/pr-gate.yml`):
   `pull_request` on `main` with documentation `paths-ignore`, running static

@@ -1,36 +1,47 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
 
-:session: 316
+:session: 340
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
-:date: 2026-12-16
-:etat: ✅ S-310 clôturée — GBL-019 **US-2** : smoke de livrable (PDF/EPUB) livré et **vert en CI** (`49826139919`).
-:epic_actif: aucun (US-0→US-8 ✅ ; GBL-019 US-2 ✅)
-:epic_suivant: DOC-ASCIIDOC-KERNEL (reader N1) ; convergence cheroliv (côté site)
+:date: 2026-12-27
+:etat: ✅ S-340 clôturée — revue statique HEAD `0.1.0` (aucun P0) + correctifs P1/P2 (gouvernance, CI, build, robustesse).
+:epic_actif: aucun (DOC-PRO-* ✅ TERMINÉ S-324→S-338 ; REVUE S-340 ✅)
+:epic_suivant: aucun imposé — suivis P2/P3 de la revue S-340 ; GBL-010 ; convergence cheroliv (côté site)
 
-== Session 310 (CLÔTURÉE) — GBL-019 US-2
+== Session 340 (CLÔTURÉE) — Code review 0.1.0 + correctifs P1/P2
 
-* Convention `education.cccp.build.smoke` adoptée (`0.0.33`), `smoke {
-  deliverable = "pdf" }` → `verifySmokeCoverage` câblée à `check`.
-* Fixture **versionnée** avec un défaut réel (`ghost-diagram.png` fantôme) ;
-  smoke `@Tag("smoke")` : réparation par `BookImageRewriter`, conversion par
-  `DocumentConverter`, assertions par `PdfBoxValidatorAdapter` +
-  `LibEpubCheckAdapter` (pas d'`office/`, pas de TestKit).
-* Défaut corrigé : `runtimeOnly` (gems `asciidoctorj-pdf`/`epub3`) **non hérité**
-  par le source set `functionalTest` → `functionalTestRuntimeOnly` explicite.
-* `ci/run.sh smoke` + job CI `Smoke (deliverable)`, `needs` du job de publish.
-* `smokeTest` **hors `check`** (prouvé `check --dry-run`).
-* Rapport `.agents/sessions/310-gbl-019-us2-smoke-deliverable.adoc`.
+* Revue : `.agents/CODE_REVIEW_DOCUMENT_S340.adoc` (mesures, findings, conformité).
+* P1 corrigés : `PROMPT_REPRISE.adoc` (S-340), `BACKLOG.adoc` racine (DOC-PRO-*
+  ✅), `README.md` + `document-plugin/README.md` (0.1.0, catalogue/BOM 0.0.264,
+  layout `education/cccp/document/`), `SECURITY.md` (0.1.x), `CHANGELOG.md` ;
+  arbre propre (diff `build.gradle.kts` non conforme ktlint → HEAD restauré) ;
+  scope coverage aligné (`test` seul, 86,51 %, run `51861197920`).
+* P2 corrigés : `verify-gradle-wrapper` épinglé SHA `v0.0.55` (4 workflows) ;
+  `coverage.yml` en `workflow_dispatch` seul ; `mavenLocal()` opt-in
+  (`-PuseMavenLocal=true`) ; toml local purgé (entrées mortes) ; racine
+  consommateur en `SAFE`/`LENIENT` ; `CliGitLogParser` (timeout 60 s, stderr,
+  log) ; `PivotYamlParser` (attribut sans `:` toléré) + `PivotYamlParserTest`
+  (2 UT).
+* Vérifs locales (sans tests) : `compileKotlin compileTestKotlin
+  compileFunctionalTestKotlin ktlintCheck spotlessCheck validatePlugins` VERT
+  (1m39s) ; `buildDocsSite` VERT (30s, 8 pages).
+* Rapport : `.agents/sessions/340-code-review-document-p1-p2.adoc`.
 
 == Ordre du jour — prochaine session
 
-1. Suivre la campagne de convergence (côté site, pas document).
-2. Aucune release prévue : `0.0.44` est la dernière publiée, ne jamais republier.
+1. Déclencher `test.yml` (`workflow_dispatch`) sur le commit S-340 pour la
+   preuve CI (les 2 UT `PivotYamlParserTest` + compilations inchangées).
+2. Suivis de la revue S-340 (backlog) :
+   - aligner `langchain4j-ollama` local `1.16.3 → 1.22.0` (BOM 0.0.264) au
+     prochain train (impact lockfile/POM) ;
+   - réduire la surface publique/ABI (3 464 déclarations), purger les 26
+     propriétés DSL `@Deprecated` en 2.0 ;
+   - retirer le canal JitPack legacy ; nettoyer `.a11y.tmp` et
+     `CancellationException` (`ContentTranslationService.translateParallel`).
+3. Aucune release prévue : `0.1.0` est la dernière publiée (Central + Portal,
+   tag `v0.1.0`) — ne jamais republier.
 
 == Règles dures
 
 * Local = Build, Tests = CI. Aucun `git add -A`. Zéro secret.
-
-== Clôture S-316 — Release 0.0.47 (train 0.0.250)
-
-Correctif issue #5 publié Central + Portal (bundle b377e24d), tag v0.0.47 ; CI 50277471238 et guards 50283431480 vertes.
-Rapport : `.agents/sessions/316-release-0.0.47-train-0.0.250.adoc`.
+* PUBLISH autorisé (accord pilote permanent) — invariants DAG/tag/propagation.
+* Toute release = changement de surface consommateur (ce n'est pas le cas S-340).

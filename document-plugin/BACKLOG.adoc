@@ -1,6 +1,23 @@
 = BACKLOG — Document Gradle (New Orleans 🟢)
 :toc:
 
+== ✅ REVUE S-340 — Code review HEAD 0.1.0 + correctifs P1/P2 (S-340, 2026-12-27)
+
+* Revue `.agents/CODE_REVIEW_DOCUMENT_S340.adoc` : aucun P0 ; 3 P1 (gouvernance,
+  arbre sale non conforme ktlint, scope coverage) + 8 P2 corrigés.
+* Gouvernance resynchronisée (PROMPT_REPRISE S-340, `BACKLOG.adoc` racine
+  DOC-PRO-* ✅, READMEs 0.1.0, SECURITY 0.1.x, CHANGELOG Unreleased).
+* CI : `verify-gradle-wrapper` épinglé SHA `v0.0.55` (4 workflows),
+  `coverage.yml` en `workflow_dispatch` seul, scope coverage aligné (`test`
+  seul, 86,51 %). Build : `mavenLocal()` opt-in (`-PuseMavenLocal=true`), toml
+  local purgé, racine consommateur `SAFE`/`LENIENT`. Code : `CliGitLogParser`
+  (timeout 60 s, stderr drainé, échec journalisé), `PivotYamlParser` (attribut
+  sans `:` toléré) + `PivotYamlParserTest` (2 UT).
+* Vérifs locales sans tests : compiles + ktlint + spotless + validatePlugins
+  VERT (1m39s) ; `buildDocsSite` VERT (30s). Surface consommateur : **non**
+  (aucun bump). Suivi : `langchain4j-ollama` local `1.16.3 → 1.22.0` au prochain
+  train ; surface API/ABI ; JitPack legacy ; `.a11y.tmp`/`CancellationException`.
+
 == ✅ DOC-PRO-CI (P2-2/P2-6) — PR gate + package `education.cccp.document` (S-338, 2026-12-26)
 
 * *PR gate (P2-2)* : `.github/workflows/pr-gate.yml` (`pull_request` sur

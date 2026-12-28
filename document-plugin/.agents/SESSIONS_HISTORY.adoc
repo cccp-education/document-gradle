@@ -897,3 +897,19 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
   uploadés manuellement. Consommateur racine et exemples alignés `0.1.0` +
   imports `education.cccp.document.*`. CI tag `51908431658` 14/14 tests verts.
   Rapport `.agents/sessions/339-release-0.1.0-consumer-alignment.adoc`.
+
+== Session 340 (2026-12-27) — Code review HEAD 0.1.0 + correctifs P1/P2 ✅ TERMINÉ
+
+* Revue statique `.agents/CODE_REVIEW_DOCUMENT_S340.adoc` : aucun P0 ; 3 P1
+  (gouvernance, arbre sale non conforme ktlint, scope coverage) + 8 P2
+  corrigés dans la session.
+* Gouvernance resynchronisée (PROMPT_REPRISE S-340, BACKLOG racine DOC-PRO-*
+  ✅, READMEs 0.1.0, SECURITY 0.1.x, CHANGELOG Unreleased).
+* CI : `verify-gradle-wrapper` épinglé SHA `v0.0.55` (4 workflows),
+  `coverage.yml` en `workflow_dispatch` seul, scope coverage documenté (`test`
+  seul, 86,51 %). Build : `mavenLocal()` opt-in, toml local purgé, racine
+  consommateur `SAFE`/`LENIENT`. Code : `CliGitLogParser` timeout/stderr/log,
+  `PivotYamlParser` robuste + `PivotYamlParserTest` (2 UT).
+* Vérifs locales sans tests : compiles + ktlint + spotless + validatePlugins
+  VERT (1m39s) ; `buildDocsSite` VERT (30s). Surface consommateur : non.
+  Rapport `.agents/sessions/340-code-review-document-p1-p2.adoc`.

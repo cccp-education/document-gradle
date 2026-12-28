@@ -1,6 +1,15 @@
 = TEST_COVERAGE_ANALYSIS — document-gradle (New Orleans 🟢)
-:date: 2026-12-25
-:session: 325
+:date: 2026-12-27
+:session: 340
+
+== Session 340 — Code review 0.1.0 + correctifs P1/P2 ✅
+
+* Test ajouté : `PivotYamlParserTest` (2 UT : ligne d'attribut sans `:`
+  tolérée ; attributs cités jbake/asciidoc préservés).
+* Aucun test local exécuté (Local = Build, Tests = CI) ; compiles + ktlintCheck
+  + spotlessCheck + validatePlugins VERT locaux ; `buildDocsSite` VERT.
+* Preuve CI attendue : `test.yml` (`workflow_dispatch`) sur le commit S-340
+  (le test `PivotYamlParserTest` est dans le job `unit`).
 
 == Session 325 — Dependabot + docs-site + CorpusDirectoryTest ✅
 

@@ -1,18 +1,36 @@
 
-== 🟡 DOC-PRO-* — professionnalisation OSS (revue S-323, exécution S-324)
+== ✅ DOC-PRO-* — professionnalisation OSS (revue S-323, exécution S-324→S-338, clôture S-340)
 
 *Cadrage* : `.agents/CODE_REVIEW_PROFESSIONAL_READINESS.adoc` (6 EPICs, ~58 pts).
+*Revue S-340* : `.agents/CODE_REVIEW_DOCUMENT_S340.adoc` (revue HEAD 0.1.0 + correctifs P1/P2).
 
 [cols="2,6,2", options="header"]
 |===
 | EPIC | Livré / reste | Statut
-| `DOC-PRO-SECURITY` | Corpus `-Pdocument.corpus.dir` ✅ ; `SECURITY.md` ✅ ; Dependabot/CodeQL ✅ ; verification-metadata + lockfiles + SBOM CycloneDX (CI `SBOM`) ✅ S-326 ; défauts sûrs `SafeMode.SAFE` + `IncludeGuardMode.LENIENT` + `baseDir` jail ✅ S-334 | ✅ TERMINÉ (S-324→S-334)
-| `DOC-PRO-QUALITY` | Kover gate 70 % (mesure 72,34 %) ✅ ; `allWarningsAsErrors` ✅ ; `!!` 10→0 + `catch(Exception)` 19→9 ✅ S-328 ; reste ratchet 85 %, `explicitApi`/BCV | 🟡 partiel
-| `DOC-PRO-RELEASE` | `compatibility` CC+IP ✅ ; cible `portal` + étape CI conditionnelle ✅ ; CHANGELOG ✅ ; Portal CI corrigé (`ci/run.sh publish`) + SBOM ✅ S-326 ; GitHub Release au tag + SBOM joint + procédure SemVer ✅ S-330 ; SPDX/Apache sur 463 sources + Spotless + NOTICE ✅ S-331 ; reste audit automatisé licences dépendances | 🟡 partiel
-| `DOC-PRO-ARCH` | `DocumentPlugin` 1301 → 33 l. (DSL + 5 registrars) ✅ ; dépréciation DSL plat + blocs imbriqués canoniques (26 propriétés `@Deprecated`, conventions inversées) ✅ S-333 ; reste `AsciidoctorHolder` BuildService | 🟡 partiel
-| `DOC-PRO-DOCS` | READMEs ✅, exemples ✅, fichiers OSS standards ✅, docs-site (sources + `buildDocsSite` + artifact CI) ✅ S-329, Dokka + artifact CI ✅ S-329, English only `src/main` ✅ S-327 | ✅ TERMINÉ (S-327→S-329)
-| `DOC-PRO-CI` | Gouvernance réconciliée ✅, coverage workflow ✅, observabilité (artefacts JUnit/HTML + résumés/KPI) ✅ S-332 ; reste PR gate (validation manuelle conservée), package `education.cccp` (majeure) | 🟡 partiel
+| `DOC-PRO-SECURITY` | Corpus `-Pdocument.corpus.dir` ✅ ; `SECURITY.md` ✅ ; Dependabot/CodeQL ✅ ; verification-metadata + lockfiles + SBOM CycloneDX (CI `SBOM`) ✅ S-326 ; défauts sûrs `SafeMode.SAFE` + `IncludeGuardMode.LENIENT` + `baseDir` jail ✅ S-334 ; `mavenLocal()` opt-in + action wrapper épinglée SHA ✅ S-340 | ✅ TERMINÉ (S-324→S-334, S-340)
+| `DOC-PRO-QUALITY` | Kover gate 70 % → 85 % (mesure 86,51 %, `test` unit seul) ✅ S-336 ; `allWarningsAsErrors` ✅ ; `!!` 10→0 + `catch(Exception)` 19→9 ✅ S-328 ; `explicitApi=strict` + validation ABI (`api/document-plugin.api`) ✅ S-336 ; périmètre coverage aligné sur le job ✅ S-340 | ✅ TERMINÉ (S-328, S-336, S-340)
+| `DOC-PRO-RELEASE` | `compatibility` CC+IP ✅ ; cible `portal` + étape CI conditionnelle ✅ ; CHANGELOG ✅ ; Portal CI corrigé (`ci/run.sh publish`) + SBOM ✅ S-326 ; GitHub Release au tag + SBOM joint + procédure SemVer ✅ S-330 ; SPDX/Apache sur 463 sources + Spotless + NOTICE ✅ S-331 ; audit automatisé licences (409 composants, 0 violation) ✅ S-337 | ✅ TERMINÉ (S-326, S-330→S-331, S-337)
+| `DOC-PRO-ARCH` | `DocumentPlugin` 1301 → 36 l. (DSL + 5 registrars) ✅ S-324 ; dépréciation DSL plat + blocs imbriqués canoniques (26 propriétés `@Deprecated`, conventions inversées) ✅ S-333 ; `AsciidoctorHolder` → `AsciidoctorBuildService` ✅ S-335 | ✅ TERMINÉ (S-324, S-333, S-335)
+| `DOC-PRO-DOCS` | READMEs ✅, exemples ✅, fichiers OSS standards ✅, docs-site (sources + `buildDocsSite` + artifact CI) ✅ S-329, Dokka + artifact CI ✅ S-329, English only `src/main` ✅ S-327 ; READMEs/SECURITY alignés 0.1.0 ✅ S-340 | ✅ TERMINÉ (S-327→S-329, S-340)
+| `DOC-PRO-CI` | Gouvernance réconciliée ✅, observabilité (artefacts JUnit/HTML + résumés/KPI) ✅ S-332 ; PR gate + renommage `education.cccp.document` ✅ S-338 ; coverage manuel (`workflow_dispatch`) + action épinglée ✅ S-340 | ✅ TERMINÉ (S-332, S-338, S-340)
 |===
+
+== ✅ REVUE S-340 — correctifs P1/P2 (hygiène, CI, robustesse) — TERMINÉ
+
+* `CODE_REVIEW_DOCUMENT_S340.adoc` : revue statique HEAD `eb27b4a` (0.1.0) — aucun P0,
+  P1 gouvernance/CI, P2 hygiène/robustesse.
+* Gouvernance resynchronisée (PROMPT_REPRISE S-340, ce BACKLOG, READMEs 0.1.0,
+  SECURITY 0.1.x, INDEX, SESSIONS_HISTORY, archive, TEST_COVERAGE_ANALYSIS).
+* CI : `verify-gradle-wrapper` épinglé SHA `v0.0.55` (4 workflows), `coverage.yml`
+  en `workflow_dispatch` seul, périmètre Kover du job documenté.
+* Build : `mavenLocal()` opt-in (`-PuseMavenLocal=true`), toml local purgé des
+  versions dupliquées mortes (`planner`, `plantuml-*`, contrats, `kotlin-stdlib-jdk8`),
+  racine consommateur en défauts sûrs (`SAFE`/`LENIENT`).
+* Code : `CliGitLogParser` (timeout 60 s, stderr drainé, échec journalisé),
+  `PivotYamlParser` (ligne d'attribut sans `:` tolérée) + `PivotYamlParserTest` (2 UT).
+* Suivi : aligner `langchain4j-ollama` toml local `1.16.3 → 1.22.0` au prochain train
+  (impact lockfile/POM) ; `CliGitLogParser` stderr/timeout testés en CI.
+* Surface consommateur modifiée : **non** (aucun bump).
 
 == ✅ DOC-A11Y / GBL-011-3 — rendu accessible HTML/EPUB + rapport producteur (S-291 socle, S-320 rendu)
 

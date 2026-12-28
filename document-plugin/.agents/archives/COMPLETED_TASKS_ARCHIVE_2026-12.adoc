@@ -1,5 +1,20 @@
 
 
+== Session 340 — 2026-12-27 — Code review 0.1.0 + correctifs P1/P2
+
+=== Fait
+* Revue `.agents/CODE_REVIEW_DOCUMENT_S340.adoc` (aucun P0 ; 3 P1 + 8 P2).
+* Gouvernance resynchronisée (PROMPT_REPRISE S-340, BACKLOG racine, READMEs
+  0.1.0, SECURITY 0.1.x, CHANGELOG) ; arbre propre ; scope coverage aligné.
+* CI : wrapper action épinglé SHA `v0.0.55`, coverage manuel ; build :
+  `mavenLocal` opt-in, toml purgé, racine `SAFE`/`LENIENT` ; code :
+  `CliGitLogParser` (timeout/stderr/log), `PivotYamlParser` + 2 UT.
+* Compiles + ktlint + spotless + validatePlugins + `buildDocsSite` VERTS.
+
+=== Prochaine session
+* Déclencher `test.yml` sur le commit S-340 ; suivis P2/P3 (langchain4j,
+  surface API/ABI, JitPack legacy, `.a11y.tmp`).
+
 == Session 317 — 2026-12-19 — Re-pin catalogue/BOM 0.0.251
 
 === Fait

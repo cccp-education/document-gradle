@@ -8,7 +8,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/cccp-education/document-gradle/test.yml?branch=main&label=tests)](https://github.com/cccp-education/document-gradle/actions/workflows/test.yml)
 [![License](https://img.shields.io/github/license/cccp-education/document-gradle?label=License)](../LICENSE)
 
-- **Version**: `0.0.49` (derived from `ws.versions.document.plugin`) · **Group**: `education.cccp` · **Plugin ID**: `education.cccp.document`
+- **Version**: `0.1.0` (derived from `ws.versions.document.plugin`) · **Group**: `education.cccp` · **Plugin ID**: `education.cccp.document`
 - **Toolchain**: Java 25 · Kotlin 2.5.0 · Gradle 9.9.4
 - **Build conventions**: `education.cccp.build.*` `0.0.33`
 - **Rendering**: AsciidoctorJ `3.0.1` (html5, pdf `2.3.23`, epub3 `2.2.0`, docbook5, manpage) · Diagram `3.2.1` + PlantUML `1.2026.2`
@@ -22,10 +22,10 @@
 ```
 document-plugin/                   # autonomous build (wrapper, settings, catalog)
 ├── build.gradle.kts               # plugin definition, publication, tests, smoke
-├── settings.gradle.kts            # channel-aware ws catalog pin (0.0.261)
+├── settings.gradle.kts            # channel-aware ws catalog pin (0.0.264)
 ├── gradle/libs.versions.toml      # local version catalog
 └── src/
-    ├── main/kotlin/document/
+    ├── main/kotlin/education/cccp/document/
     │   ├── DocumentPlugin.kt      # plugin entry point — registers extensions + tasks
     │   ├── DocumentExtension.kt   # typed `document { }` DSL (legacy flat + nested blocks)
     │   ├── DocumentConverter.kt   # AsciidoctorJ adapter (theme, language, EPUB enhancement)
@@ -50,15 +50,16 @@ document-plugin/                   # autonomous build (wrapper, settings, catalo
 
 ## Consumed artefacts (N0 / N1 → N2)
 
-- `workspace-catalog` `0.0.261` (channel-aware, Central by default) provides
+- `workspace-catalog` `0.0.264` (channel-aware, Central by default) provides
   `ws.*` dependencies; the plugin **version is derived** from
   `ws.versions.document.plugin` and guarded by `DocumentPluginPublicationTest`
   (build == published catalog == local catalog).
-- `workspace-bom` `0.0.261` is pinned as a `platform` (Central channel) for
+- `workspace-bom` `0.0.264` is pinned as a `platform` (Central channel) for
   third-party alignment (Kotlin 2.5.0, Jackson 2.21.2, koog 1.3.0,
   langchain4j 1.22.0, …).
 - Contracts `plantuml-contracts`, `i18n-contracts`,
-  `opencode-session-contracts`, `pipeline-contracts` `0.0.136` (N0).
+  `opencode-session-contracts`, `pipeline-contracts` (N0, resolved from the
+  workspace catalog pin).
 - Composition only (compileOnly, no cycle): `planner-plugin` (LLM bridge) and
   `plantuml-plugin` (diagram composition). No direct dependency on `codex`
   (parallel N2, boundary: AsciiDoc on disk is the only bridge).

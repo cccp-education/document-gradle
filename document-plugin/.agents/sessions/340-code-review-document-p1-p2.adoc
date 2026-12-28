@@ -1,0 +1,88 @@
+= Session 340 — Code review document-gradle (HEAD 0.1.0) + correctifs P1/P2
+
+*Date* : 2026-12-27
+*Borough* : New Orleans — document-gradle (N2, WRITE + PUBLISH)
+*Type* : code review + hygiène/CI/robustesse (zéro logique métier, zéro bump)
+
+== Contexte
+
+Revue statique demandée du borough au HEAD `eb27b4a` (tag `v0.1.0`, S-339),
+6 jours après la revue S-323 (0.0.49) et les 6 EPICs `DOC-PRO-*` livrés
+(S-324→S-339). Aucun test local exécuté (Local = Build, Tests = CI).
+
+== Livrables
+
+* Revue : `.agents/CODE_REVIEW_DOCUMENT_S340.adoc` — mesures à jour
+  (219 fichiers / 20 447 LOC main ; 253 fichiers / 38 721 LOC tests ; 1 223 UT +
+  177 FT + 241 scénarios / 34 features ; couverture 86,51 % ; 4 250 l. d'API
+  publique), points forts, findings P1/P2/P3, conformité, recommandations.
+* Verdict : aucun P0 ; 3 P1 (gouvernance/CI) + 8 P2 corrigés dans la session.
+
+== Correctifs P1
+
+* *Gouvernance resynchronisée* : `PROMPT_REPRISE.adoc` (S-340, ≤ 70 l.),
+  `BACKLOG.adoc` racine (DOC-PRO-* ✅ TERMINÉ, section REVUE S-340),
+  `BACKLOG.adoc` plugin, `README.md` (0.1.0 + défauts des guards),
+  `document-plugin/README.md` (0.1.0, catalogue/BOM 0.0.264, layout
+  `education/cccp/document/`), `SECURITY.md` (0.1.x), `CHANGELOG.md` (Unreleased),
+  `INDEX.adoc`, `SESSIONS_HISTORY.adoc`, archive 2026-12,
+  `TEST_COVERAGE_ANALYSIS.adoc`.
+* *Arbre de travail propre* : le diff non commité de
+  `document-plugin/build.gradle.kts` était **non conforme ktlint** (prouvé :
+  `ktlintKotlinScriptCheck` → `34:40 Expected newline before '.'`) ; HEAD
+  restauré, `git status` propre hors delta de session.
+* *Périmètre coverage aligné* : `ci/run.sh coverage` = `test koverThresholdCheck`
+  (unit seul, mesure 86,51 % run `51861197920`) ; commentaires `ci/run.sh` et
+  `build.gradle.kts` corrigés (plus de mention « test + functionalTest » pour la
+  gate).
+
+== Correctifs P2
+
+* CI : `verify-gradle-wrapper` épinglé SHA
+  `d54b69cc7e88ddf72a5622edd0b4ee2083cec140` (`v0.0.55`) dans `pr-gate.yml`,
+  `coverage.yml`, `test.yml` ; `coverage.yml` restreint à `workflow_dispatch`
+  (validation manuelle) ; `codeql.yml` conservé sur PR (`build-mode: none`,
+  exception OSS documentée).
+* Build : `mavenLocal()` opt-in (`-PuseMavenLocal=true`) dans
+  `document-plugin/settings.gradle.kts` (pluginManagement + DRM) ; toml local
+  purgé des entrées mortes (`planner`, `plantuml-plugin`, contrats `0.0.136`,
+  `kotlin-stdlib-jdk8`) — `ws.*` résout depuis le catalogue 0.0.264.
+* Exemple consommateur : racine `build.gradle.kts` passe de
+  `UNSAFE/OFF/OFF` à `SAFE/LENIENT/LENIENT` (docs-site dogfooding) avec
+  commentaire ; `./gradlew buildDocsSite` VERT (8 pages, warnings xref LENIENT).
+* Code : `CliGitLogParser` (timeout 60 s + `destroyForcibly`, stderr drainé en
+  thread, exit≠0 journalisé) ; `PivotYamlParser` (ligne d'attribut sans `:`
+  tolérée) ; nouveau `PivotYamlParserTest` (2 UT).
+
+== Vérifications (locales, sans tests)
+
+[source,shell]
+----
+cd document-plugin
+./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin \
+  ktlintCheck spotlessCheck validatePlugins --no-daemon --console=plain
+# BUILD SUCCESSFUL in 1m 39s (18 tasks)
+
+cd ..
+./gradlew buildDocsSite --no-daemon --console=plain
+# BUILD SUCCESSFUL in 30s (8 pages)
+----
+
+* Zéro secret ajouté (grep `TOKEN|SECRET|PASSWORD|API_KEY|gho_|ghp_` delta = 0).
+* `verification-metadata.xml` / `gradle.lockfile` inchangés (purge toml = entrées
+  mortes uniquement, aucune résolution modifiée).
+
+== Suivi (backlog)
+
+* Aligner `langchain4j-ollama` toml local `1.16.3 → 1.22.0` (BOM 0.0.264) au
+  prochain train — impact lockfile/POM.
+* Réduire la surface publique/ABI (3 464 déclarations) et purger les 26
+  propriétés DSL `@Deprecated` en 2.0.
+* Retirer le canal JitPack legacy ; nettoyer `.a11y.tmp` et
+  `CancellationException` dans `ContentTranslationService.translateParallel`.
+
+== Candidat train
+
+* Surface consommateur modifiée : **non** → aucun bump, aucun train.
+* CI de preuve : déclencher `test.yml` (`workflow_dispatch`) sur le commit poussé
+  pour confirmer le delta (build + nouveaux 2 UT `PivotYamlParserTest`).

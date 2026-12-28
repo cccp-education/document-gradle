@@ -1,0 +1,132 @@
+= CODE_REVIEW — document-gradle (S-340, 2026-12-27)
+
+*Périmètre* : HEAD `eb27b4a` (tag `v0.1.0`, S-339), plugin
+`education.cccp.document:0.1.0`, `foundry/public/document-gradle/`.
+*Méthode* : revue **statique** uniquement (code `src/main`, tests, build, CI,
+gouvernance, sécurité). Aucun test exécuté localement (Local = Build, Tests = CI).
+*Revue précédente* : `.agents/CODE_REVIEW_PROFESSIONAL_READINESS.adoc` (S-323,
+0.0.49 @ `88a0c77`) — base de comparaison.
+
+== 1. Verdict
+
+Niveau professionnel atteint depuis la revue S-323 : les 6 EPICs `DOC-PRO-*`
+sont livrés (S-324 → S-339). **Aucun P0** sécurité/qualité bloquant.
+**3 P1** (gouvernance/CI, pas de logique métier), **8 P2** hygiène/robustesse.
+Code métier sain, très testé (ratio 1,89×), propre (0 commentaire FR, 0 `!!`,
+2 `@Suppress`).
+
+== 2. Mesures (HEAD 0.1.0)
+
+[cols="3,4", options="header"]
+|===
+| Indicateur | Valeur
+| `src/main` | 219 fichiers / 20 447 LOC
+| Tests (`test` + `functionalTest`) | 253 fichiers / 38 721 LOC — 1 223 `@Test` unit (142 fichiers), 177 `@Test` FT (37 fichiers), 241 scénarios / 34 features, 34 runners BDD
+| Couverture | 86,51 % (seuil Kover 85 %), `allWarningsAsErrors`, `-Xexplicit-api=strict`, validation ABI
+| API publique publiée | `api/document-plugin.api` : 4 250 lignes, 3 464 déclarations `public`
+| Hygiène | 0 `!!` (hors KDoc), 2 `@Suppress`, 9 `catch (Exception)` (frontières de dégradation), 0 TODO, 0 chemin perso, 1 `ProcessBuilder` (git)
+| Supply chain | `gradle.lockfile` (643) + `verification-metadata.xml` (855 composants) + SBOM CycloneDX + audit licences (409 composants, 0 violation) + Spotless/SPDX
+| CI | `test.yml` 14 jobs (dispatch + tag), `pr-gate.yml` (PR), `coverage.yml`, `codeql.yml`, Dependabot, CODEOWNERS
+| Gouvernance | 170 rapports de session (avant S-340), INDEX à jour S-339
+|===
+
+== 3. Points forts
+
+* *Sécurité par défaut* : `SafeMode.SAFE` + `IncludeGuardMode.LENIENT` + jail
+  `baseDir` commun source↔sortie (`DocumentConverter.kt:349,379-390`), politique
+  de sécurité BDD-testée.
+* *Modularité* : `DocumentPlugin.kt` 36 lignes (était 1 301) délégué à 5
+  registrars + `DocumentDslDefaults`.
+* *Traduction fiable* : `DocumentTranslator` stateless, garde source-fallback
+  (`TranslationSourceFallbackGuard`), garde d'intégrité de sortie,
+  idempotence/hash (Économie d'Encre).
+* *Accessibilité* : `EpubAccessibilityEnhancer` idempotent (`alt=""`,
+  métadonnées OPF, `mimetype` non compressé).
+* *Release* : DAG N0→N2 respecté, tag `v0.1.0` Central+Portal, GitHub Release +
+  SBOM, CHANGELOG/SECURITY/CONTRIBUTING/examples/docs-site/Dokka.
+
+== 4. Findings
+
+=== P1 — corrigés en S-340
+
+. *Gouvernance désynchronisée (procédure 8 étapes, étapes 2 et 7)* —
+  `PROMPT_REPRISE.adoc` encore en session 316 / 0.0.44 ; `BACKLOG.adoc` racine
+  listait `DOC-PRO-QUALITY/RELEASE/ARCH/CI` en `🟡 partiel` avec des restes déjà
+  livrés (S-335→S-338) ; READMEs racine + plugin `0.0.49` ; `SECURITY.md`
+  `0.0.x`. *Corrigé* : PROMPT_REPRISE S-340, BACKLOG racine, READMEs `0.1.0`,
+  SECURITY `0.1.x`, INDEX/HISTORY/archive.
+. *Arbre de travail sale sur `document-plugin/build.gradle.kts`* — diff non
+  commité sur la chaîne `ws.versions.document.plugin.get()` **non conforme
+  ktlint** (`Expected newline before '.'`, prouvé par `ktlintKotlinScriptCheck`).
+  La version HEAD (multi-ligne) est conforme. *Corrigé* : HEAD restauré
+  (`git checkout --`), arbre propre.
+. *Job coverage ≠ périmètre Kover annoncé* — `ci/run.sh coverage` exécute
+  `test koverThresholdCheck` (unit seul) alors que build/S-336 décrivaient
+  `test` + `functionalTest`. La mesure 86,51 % (run `51861197920`) porte sur
+  `test` seul. *Corrigé* : commentaires `ci/run.sh` et `build.gradle.kts` alignés
+  sur la réalité (gate = unit ; `functionalTest` alimente la couverture quand il
+  est exécuté).
+
+=== P2 — corrigés en S-340
+
+. *Actions tierces non épinglées* — `verify-gradle-wrapper@main` (13
+  occurrences) → épinglé SHA `d54b69cc7e88ddf72a5622edd0b4ee2083cec140` (`v0.0.55`)
+  dans `pr-gate.yml`, `coverage.yml`, `test.yml`.
+. *`mavenLocal()` en premier* (`document-plugin/settings.gradle.kts`,
+  `pluginManagement` + `dependencyResolutionManagement`) → opt-in
+  `-PuseMavenLocal=true` (un build publié résout Central, jamais un shadow local).
+. *Exemple consommateur en contradiction avec les défauts sûrs* — racine
+  `build.gradle.kts:56-58` forçait `SafeMode.UNSAFE` + `includeGuard=OFF` +
+  `xrefValidation=OFF` sur le docs-site → `SAFE`/`LENIENT`/`LENIENT` + commentaire.
+  Preuve locale : `buildDocsSite` VERT (8 pages).
+. *Catalogue local obsolète/dupliqué* — `document-plugin/gradle/libs.versions.toml`
+  purgé des entrées mortes (`planner`, `plantuml-plugin`, `plantuml-contracts`,
+  `i18n-contracts`, `opencode-session-contracts`, `pipeline-contracts`,
+  `kotlin-stdlib-jdk8`), non utilisées (`ws.*` vient du catalogue 0.0.264).
+  *Suivi* : `langchain4j-ollama` local `1.16.3` vs BOM `1.22.0` à aligner au
+  prochain train (impact lockfile/POM).
+. *Robustesse* — `CliGitLogParser` : timeout 60 s + `destroyForcibly`, stderr
+  drainé en thread, exit≠0 journalisé ; `PivotYamlParser` : ligne d'attribut
+  sans `:` tolérée (plus de `substring(0,-1)`) ; 2 UT `PivotYamlParserTest`.
+. *Workflows sur PR* — `coverage.yml` restreint à `workflow_dispatch` (validation
+  manuelle) ; `codeql.yml` conservé sur PR (`build-mode: none`, documenté
+  exception OSS) ; PR gate inchangée (exception documentée).
+
+=== P2 / P3 — hors correctif S-340 (suivi)
+
+* *Surface API/ABI très large* (3 464 déclarations publiques) : passer `internal`
+  ce qui n'est ni tâche Gradle ni surface consommateur ; purger les 26 propriétés
+  DSL `@Deprecated` en 2.0.
+* *Fichiers/parsers maison volumineux* : `AsciiDocParser.kt` 919 l.,
+  `DocumentTranslator.kt` 719 l., `DocumentConverter.kt` 485 l.,
+  `ContentTranslationService.kt` 481 l.
+* *JitPack legacy bit-rot* : canal `jitpack` (`settings.gradle.kts` shim 0.0.19,
+  pins 0.0.136) non exercé par la CI — marquer déprécié/retirer (GBL-014).
+* *`EpubAccessibilityEnhancer`* : rewrite HTML par regex, `.a11y.tmp` laissé en
+  cas d'échec ; `ContentTranslationService.translateParallel` : `catch (Exception)`
+  avale `CancellationException` ; `verification-metadata.xml` :
+  `verify-signatures=false`.
+* *Cosmétique* : journal « Dernière mise à jour » de `INDEX.adoc` très long ;
+  tests corpus réels auto-skippés (`assumeTrue`, corpus privé).
+
+== 5. Conformité règles
+
+[cols="3,2", options="header"]
+|===
+| Règle | Statut
+| Règle 6 — zéro secret | ✅ (creds CI jamais affichées)
+| Règle 7 — source non modifiée | ✅
+| Local = Build, Tests = CI | ✅ (aucun test local)
+| English only `src/main` | ✅ (0 commentaire FR)
+| SPDX/Apache-2.0 | ✅ (Spotless + `spotlessCheck`)
+| Zéro Python | ✅
+| Hook de fermeture (8 étapes) | ✅ après S-340
+|===
+
+== 6. Recommandations priorisées
+
+. Corrigés en S-340 : gouvernance, arbre propre, scope coverage, épinglage
+  action, `mavenLocal` opt-in, défauts sûrs racine, purge toml, durcissements.
+. Suivants (backlog) : aligner `langchain4j-ollama` local au BOM au prochain
+  train ; réduire la surface publique/ABI ; retirer le canal JitPack legacy ;
+  nettoyer `.a11y.tmp` + `CancellationException`.
