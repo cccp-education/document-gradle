@@ -11,7 +11,8 @@
   traduit `TRANSLATED`).
 * Aucun test local exécuté (Local = Build, Tests = CI) ; compiles + ktlintCheck
   + spotlessCheck + validatePlugins VERTS localement.
-* Preuve CI attendue : `test.yml` Run `52399028205` (commit `cb991ed`).
+* Preuve CI : `test.yml` run **`52401747889`** (commit `3c64d3b`) **verte 14/14**
+  — `TranslationSafetyTest` 8/8 PASSED dans le job `Unit`.
 
 == Session 340 — Code review 0.1.0 + correctifs P1/P2 ✅
 

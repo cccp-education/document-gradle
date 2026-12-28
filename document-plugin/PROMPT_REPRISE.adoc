@@ -22,7 +22,8 @@
 * `TranslationSafetyTest` : 8 UT (5 rejets, safe, décorateur, preuve `PENDING`
   en delta).
 * Vérifs locales (sans tests) : compiles + ktlint + spotless +
-  validatePlugins VERTS. CI `test.yml` : à consigner.
+  validatePlugins VERTS ; CI `test.yml` run `52401747889` **verte 14/14**
+  (commit `3c64d3b`).
 * Rapport : `.agents/sessions/342-doc-out-3-safety-verdict-pending.adoc`.
 
 == Ordre du jour — prochaine session

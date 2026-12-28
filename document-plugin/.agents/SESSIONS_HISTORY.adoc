@@ -942,5 +942,7 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
   `TRANSLATED`. `TranslationSafetyTest` 8 UT (dont preuve `PENDING` en delta).
 * Re-pin document catalogue/BOM `0.0.265` + `implementation(ws.codebase.plugin)`
   (locks + verification metadata rafraîchis depuis Central). Compiles + ktlint +
-  spotless + validatePlugins VERTS. Reste `DOC-OUT-4`. Surface consommateur :
-  non. Rapport `.agents/sessions/342-doc-out-3-safety-verdict-pending.adoc`.
+  spotless + validatePlugins VERTS ; CI `test.yml` run `52401747889` **verte
+  14/14** (commit `3c64d3b` ; fixes : ABI dump, licence `MIT-0`,
+  `PREFER_SETTINGS`, 2 tests). Reste `DOC-OUT-4`. Surface consommateur : non.
+  Rapport `.agents/sessions/342-doc-out-3-safety-verdict-pending.adoc`.

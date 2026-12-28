@@ -48,7 +48,14 @@ cd document-plugin
 * Zéro secret. Version inchangée (`0.1.0`). Surface consommateur : **non**
   (la dépendance transitive est un changement de POM, mais le train suivant la
   portera dans une release document si nécessaire).
-* Preuve CI : `test.yml` (`workflow_dispatch`, scope `all`) sur le commit poussé.
+* Preuve CI : `test.yml` (`workflow_dispatch`, scope `all`) run **`52401747889`**
+  (commit `3c64d3b`) — **conclusion `success`**, 14/14 jobs verts. Corrections
+  de CI apportées au passage : dump ABI `api/document-plugin.api` régénéré
+  (`GuardedTranslationService`), licence `MIT-0` ajoutée à
+  `ci/license-allowlist.txt` (442 composants, 0 violation),
+  `RepositoriesMode.PREFER_SETTINGS` (le `mavenLocal()` project-level de la
+  convention masquait Central), 2 tests ajustés (`RefuseOneBlockService` renvoie
+  une traduction anglaise valide ; `PreserveRule` testé sur le décorateur).
 
 == Cross-borough (S-299 / S-456)
 
