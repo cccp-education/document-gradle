@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 package education.cccp.document.translation
 
+import codebase.i18n.TranslationSafetyWrapper
 import contracts.i18n.TranslationRequest
 import contracts.i18n.TranslationResult
 import contracts.i18n.TranslationService
@@ -54,7 +55,14 @@ public class PooledOllamaTranslationAdapter(
                     lastError = RuntimeException("$reason from $baseUrl")
                     continue
                 }
-                return TranslationResult.Success(cleaned)
+                val guarded = TranslationSafetyWrapper.guard(request, cleaned)
+                if (guarded !is TranslationResult.Success) {
+                    val rejected = (guarded as TranslationResult.Failure).reason
+                    log.warn("[PooledOllamaTranslationAdapter] {} rejected by safety gate: {}", baseUrl, rejected)
+                    lastError = RuntimeException(rejected)
+                    continue
+                }
+                return guarded
             } catch (e: Exception) {
                 log.warn("[PooledOllamaTranslationAdapter] {} failed: {}, trying next", baseUrl, e.message)
                 lastError = e

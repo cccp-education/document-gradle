@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 package education.cccp.document.translation
 
+import codebase.i18n.TranslationSafetyWrapper
 import contracts.i18n.TranslationRequest
 import contracts.i18n.TranslationResult
 import contracts.i18n.TranslationService
@@ -38,7 +39,7 @@ public class OllamaTranslationAdapter(
             if (cleaned.isBlank()) {
                 TranslationResult.Failure("LLM returned blank response")
             } else {
-                TranslationResult.Success(cleaned)
+                TranslationSafetyWrapper.guard(request, cleaned)
             }
         } catch (e: Exception) {
             log.warn("[OllamaTranslationAdapter] LLM call failed: {}", e.message)

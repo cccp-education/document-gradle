@@ -42,8 +42,8 @@ dependencies {
     // Issue #5 — build-time only: publishing the platform pushed its
     // kotlin-stdlib 2.5.0 constraint onto the consumer's buildscript classpath.
     if (centralChannel) {
-        compileOnly(platform("education.cccp:workspace-bom:0.0.264"))
-        testImplementation(platform("education.cccp:workspace-bom:0.0.264"))
+        compileOnly(platform("education.cccp:workspace-bom:0.0.265"))
+        testImplementation(platform("education.cccp:workspace-bom:0.0.265"))
     } else {
         compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
         testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
@@ -96,6 +96,15 @@ dependencies {
     // plugin: document consumes the N0 contract directly (D2 — ends the N2→N2 type
     // coupling; the plugin is kept only for PlantumlService, the native parser).
     implementation(ws.plantuml.contracts)
+
+    // CB-I18N-SAFETY (DOC-OUT-3) — shared N1 translation output validation
+    // (TranslationSafetyWrapper / TranslationSafetyVerdict). codebase is the LLM
+    // hub; document consumes it instead of re-implementing the heuristics.
+    implementation(ws.codebase.plugin) {
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk7")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk8")
+    }
 
     // N0 contracts — i18n (internationalisation documents)
     // + opencode-session (traçabilité release notes, vision MEM-4 — non implémenté, gardé pour roadmap)
