@@ -1,5 +1,18 @@
 
 
+== Session 341 — 2026-12-27 — Clôture DOC-PLANTUML-DELEGATE + suivis S-340
+
+=== Fait
+* `DOC-PLT-4` ✅ (cheroliv S-091 US-7) et `DOC-PLT-5` ✅ (bakery S-271/`69ae1ec3`
+  US-6a/6b `PlantUmlTranslationChainTest`) → EPIC `DOC-PLANTUML-DELEGATE` 5/5 clos.
+* Suivis S-340 : toml `langchain4j-ollama 1.22.0` (lockfile inchangé),
+  `.a11y.tmp` nettoyé (`try/finally`), `CancellationException` propagée.
+* Compiles + ktlint + spotless + validatePlugins VERTS (38s).
+
+=== Prochaine session
+* `DOC-OUT-3/4` bloqué par `CB-I18N-SAFETY` (codebase) ; `DOC-FPA-PUBLISH-0`
+  STANDBY (1 `[ILLISIBLE]`).
+
 == Session 340 — 2026-12-27 — Code review 0.1.0 + correctifs P1/P2
 
 === Fait

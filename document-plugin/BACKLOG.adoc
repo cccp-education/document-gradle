@@ -1,6 +1,33 @@
 = BACKLOG — Document Gradle (New Orleans 🟢)
 :toc:
 
+== ✅ S-341 — Clôture DOC-PLANTUML-DELEGATE (preuves cross-borough) + suivis S-340 (2026-12-27)
+
+* *DOC-PLT-4 ✅ TERMINÉ* (preuve cross-borough, cheroliv.com S-091 US-7
+  `091-gbl007-us7-diagram-rebake.adoc` du 2026-11-12) : re-bake référence FR +
+  21 variantes, `xmlns=''` = 0, 0 diagramme blanc (`stack-architecture.svg`
+  corrigé, preuve Chromium σ=0,133), garde `DiagramIntegrity`/`DiagramBaseline`
+  vidée ; `PLT-DIAGRAM-OWNERSHIP` clos **8/8**. Côté document, la délégation au
+  port était livrée S-283/S-284 (`DOC-PLT-3`) — plus rien à faire ici.
+* *DOC-PLT-5 ✅ TERMINÉ* (preuve cross-borough, bakery S-271 US-6a + commit
+  `69ae1ec3` US-6b du 2026-11-12) : `PlantUmlTranslationChainTest` couvre la
+  chaîne **bakery → document → port N0 → plantuml** (labels traduits, round-trip
+  `SyntaxValidationResult.Valid`, rendu PNG réel `DiagramOutputVerdict.Rendered`
+  non blanc, LLM fake réseau-free).
+* *EPIC `DOC-PLANTUML-DELEGATE` ✅ TERMINÉ* (5/5 US) — le backlog document est
+  synchronisé sur la réalité cross-borough (aucun code document modifié).
+* *Suivis S-340 appliqués* : `langchain4j-ollama` toml local aligné `1.16.3 →
+  1.22.0` (résolution déjà 1.22.0 via BOM/plantuml — sans impact lockfile/POM) ;
+  `EpubAccessibilityEnhancer` supprime `.a11y.tmp` en cas d'échec (`try/finally`) ;
+  `ContentTranslationService.translateParallel` propage `CancellationException`
+  (ne l'avale plus dans `catch (Exception)`).
+* *Reste réel document* : `DOC-I18N-OUTPUT` US-3/4 (bloqué par `CB-I18N-SAFETY`
+  côté codebase, 🟡 non livré) ; `DOC-FPA-PUBLISH-0` STANDBY (corpus A1 :
+  `livre-navigable/livre.adoc` porte encore **1 `[ILLISIBLE]`**, gate G1 non
+  atteint) ; suivis P2/P3 (surface API/ABI 2.0, maintien JitPack fallback).
+* Surface consommateur modifiée : **non** (aucun bump). Rapport
+  `.agents/sessions/341-close-plantuml-delegate-follow-ups.adoc`.
+
 == ✅ REVUE S-340 — Code review HEAD 0.1.0 + correctifs P1/P2 (S-340, 2026-12-27)
 
 * Revue `.agents/CODE_REVIEW_DOCUMENT_S340.adoc` : aucun P0 ; 3 P1 (gouvernance,
@@ -436,7 +463,7 @@ structurelle `TranslationOutputIntegrity` + idempotence prouvée par deux
 passes). Reste `DOC-OUT-3` (statut réel, dépend de `CB-I18N-SAFETY`) et
 `DOC-OUT-4` (BDD `@translation-output` + dogfooding corpus).
 
-== 🟡 EPIC DOC-PLANTUML-DELEGATE — document délègue le bloc PlantUML (GBL-007)
+== ✅ EPIC DOC-PLANTUML-DELEGATE — document délègue le bloc PlantUML (GBL-007) — TERMINÉ 5/5 (S-341)
 
 *GBL* : EPIC transverse **GBL-007** (BACKLOG racine workspace) — propriété du
 pipeline PlantUML. Décision pilote S-068/S-219 : le borough plantuml **possède** le
@@ -466,11 +493,11 @@ plus PlantUML | 1 | ✅ S-282 (livré 0.0.21)
 bakery construit/injecte l'adaptateur) | 4 | ✅ TERMINÉ S-283 (seam) + S-284 (délégation complète : types privés + adaptateur supprimés, bakery injecte le port) |
 | DOC-PLT-4 | **D2 corpus** — re-générer les variantes gelées (`@startuml` bruts) :
 purge ciblée du store delta + re-traduction (le fix a priori ne répare pas
-l'existant) | 3 | 🟡 À FAIRE (+ bakery)
-| DOC-PLT-5 | **Chaîne E2E** — bakery → document → port → plantuml, rendu non blanc | 3 | 🟡 À FAIRE
+l'existant) | 3 | ✅ TERMINÉ (S-341 — preuve cheroliv.com S-091 US-7 : re-bake FR + 21 variantes, `xmlns=''`=0, 0 diagramme blanc, `DiagramIntegrity`, `PLT-DIAGRAM-OWNERSHIP` 8/8)
+| DOC-PLT-5 | **Chaîne E2E** — bakery → document → port → plantuml, rendu non blanc | 3 | ✅ TERMINÉ (S-341 — preuve bakery S-271 US-6a + `69ae1ec3` US-6b : `PlantUmlTranslationChainTest` contrat + rendu PNG `Rendered` non blanc)
 |===
 
-*Total restant* : ~10 pts. *Dépend de* : `plantuml-contracts` (N0) ✅, `bakery`.
+*Total restant* : **0 pt** — EPIC clos 5/5. *Dépend de* : `plantuml-contracts` (N0) ✅, `bakery` ✅.
 
 _Date revision_ : 2026-10-06 (session 280 — **DOC-TRANSLATE-RESILIENCE ✅**
 (fix cross-borough, priorité 2 dette cheroliv S-052). Un échec LLM n'est plus

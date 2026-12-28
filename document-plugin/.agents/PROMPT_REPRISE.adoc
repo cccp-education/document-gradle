@@ -1,53 +1,44 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
-:session: 339
+
+:session: 341
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
-:date: 2026-12-26
-:etat: ✅ S-339 — **Release `0.1.0` (breaking package `education.cccp.document`) publiée Central + Portal + tag `v0.1.0`, consommateur racine aligné**
-:epic_actif: DOC-PRO-* (revue `CODE_REVIEW_PROFESSIONAL_READINESS.adoc`) — Sprint 4 clos
-:epic_suivant: DOC-PRO-DOCS (reliquat), DOC-PLANTUML-DELEGATE, GBL-010
+:date: 2026-12-27
+:etat: ✅ S-341 clôturée — `DOC-PLANTUML-DELEGATE` clos 5/5 (preuves cross-borough) + suivis S-340 (toml langchain4j, `.a11y.tmp`, `CancellationException`).
+:epic_actif: aucun (DOC-PRO-* ✅, DOC-PLANTUML-DELEGATE ✅)
+:epic_suivant: `DOC-I18N-OUTPUT` US-3/4 (bloqué `CB-I18N-SAFETY` côté codebase) ; `DOC-FPA-PUBLISH-0` STANDBY (corpus A1)
 
-== Session 339 — Release 0.1.0 + alignement consommateur (2026-12-26)
+== Session 341 (CLÔTURÉE) — Clôture DOC-PLANTUML-DELEGATE + suivis S-340
 
-* Train MEMPHIS `0.0.264` (catalogue/BOM `ea5ca094`, tag `v0.0.264`, lock
-  `a32baa4`) ; `document-plugin 0.1.0` (Central `3e1e76b9` + Portal local, tag
-  `v0.1.0`, GitHub Release + SBOM `document-plugin-0.1.0.cdx.json`).
-* Fix workflow GitHub Release : asset uploadé via `uploads.github.com` (au lieu
-  de `api.github.com` → 404) ; assets 0.0.50 et 0.1.0 uploadés manuellement.
-* Consommateur racine aligné `document = 0.1.0` + imports
-  `education.cccp.document.*` ; `examples/basic-article` 0.1.0 ;
-  `buildDocsSite` VERT. CI tag `51908431658` : 14/14 tests verts (asset CI
-  corrigé sans re-run). **DOC-PRO-CI TERMINÉ (S-338) + release 0.1.0 livrée.**
+* Preuves cross-borough : `DOC-PLT-4` ✅ (cheroliv S-091 US-7 : re-bake FR + 21
+  variantes, 0 diagramme blanc, `DiagramIntegrity`, `PLT-DIAGRAM-OWNERSHIP` 8/8) ;
+  `DOC-PLT-5` ✅ (bakery S-271 US-6a + `69ae1ec3` US-6b :
+  `PlantUmlTranslationChainTest`, contrat + rendu PNG `Rendered`).
+* `BACKLOG.adoc` : `DOC-PLANTUML-DELEGATE` ✅ TERMINÉ 5/5 (S-341).
+* Suivis S-340 : toml `langchain4j-ollama 1.16.3 → 1.22.0` (résolution déjà
+  1.22.0, lockfile inchangé) ; `EpubAccessibilityEnhancer` nettoie `.a11y.tmp`
+  (`try/finally`) ; `ContentTranslationService.translateParallel` propage
+  `CancellationException`.
+* Vérifs locales (sans tests) : compiles + ktlint + spotless + validatePlugins
+  VERT (38s). Aucun test ajouté. Surface consommateur : **non**.
+* Rapport : `.agents/sessions/341-close-plantuml-delegate-follow-ups.adoc`.
 
-== Session 338 — DOC-PRO-CI (2026-12-26)
+== Ordre du jour — prochaine session
 
-* PR gate `.github/workflows/pr-gate.yml` (`pull_request` + paths-ignore docs,
-  static/unit/functional a/b, JUnit reports) + garde `PrGateWorkflowTest`.
-* Renommage breaking `document` → `education.cccp.document` (479 fichiers,
-  `api/document-plugin.api` régénéré, workflows/Kover patterns mis à jour).
-  CI `51870760149` 14/14 + coverage `51870763868` 86,51 %.
+1. `DOC-OUT-3` est **bloqué** par `CB-I18N-SAFETY` (codebase N1, EPIC 🟡 non
+   livré) : prochaine session recommandée = **codebase** (Queens) pour livrer
+   `CB-I18N-SAFETY` (4 US ~8 pts), puis **document** `DOC-OUT-3` (statut réel de
+   sortie → `PENDING`), puis `DOC-OUT-4` (BDD `@translation-output` + FT + dogfooding).
+2. `DOC-FPA-PUBLISH-0` : STANDBY tant que `livre-navigable/livre.adoc` porte un
+   `[ILLISIBLE]` (gate G1 A1 non atteint ; itération humaine Tombouctou).
+3. Suivis revue S-340 (hors EPIC) : maintien du canal de secours `jitpack`
+   (conservé/désactivé par défaut, **ne jamais supprimer** — pins shim/catalogue
+   à réaligner + smoke manuel) ; réduction surface API/ABI (purge `@Deprecated`
+   en 2.0).
+4. Aucune release prévue : `0.1.0` est la dernière publiée (Central + Portal,
+   tag `v0.1.0`) — ne jamais republier.
 
-== Jalons antérieurs (détails dans `.agents/sessions/`)
+== Règles dures
 
-* S-337 — DOC-PRO-RELEASE : audit licences CI (CI `51863680584`).
-* S-336 — DOC-PRO-QUALITY : couverture 86,51 %, explicitApi/ABI, ConversionOptions
-  (CI `51861194015` + coverage `51861197920`).
-* S-335 — DOC-PRO-ARCH P1-3 : `AsciidoctorBuildService` Gradle (CI `51839275948`).
-* S-334 — DOC-PRO-SECURITY P0-3 : défauts sûrs SafeMode/IncludeGuard (CI `51826458539`).
-* S-333 — DOC-PRO-ARCH P1-2 : DSL plat déprécié (CI `51823676989`).
-* S-332 — DOC-PRO-CI P2-5 : observabilité JUnit + KPI (CI `51822382260`).
-
-== Règles
-
-* `foundry/public` : Local = Build (compiles, ktlint, spotlessCheck,
-  validatePlugins, checkKotlinAbi, `build -x test`), Tests = CI
-  (`workflow_dispatch` / tag ; PR gate pour les PR externes).
-* Release train autorisé par pilote ; publier `0.1.0` (rupture package) via
-  MEMPHIS puis aligner consommateur racine (imports `education.cccp.document.*`
-  + `document = 0.1.0`).
-* Zéro Python ; English only code/tests/features ; zéro secret ; zéro chemin
-  personnel (corpus via `-Pdocument.corpus.dir`).
-* Supply-chain : après bump, rafraîchir locks + metadata (voir `CONTRIBUTING.md`).
-  Après changement d'API publique : `./gradlew updateKotlinAbi` + commit dump.
-* Backlog restant : `DOC-PRO-DOCS` (Pages, English tests), `DOC-I18N-OUTPUT`
-  US-3/4 (`CB-I18N-SAFETY`), `DOC-PLANTUML-DELEGATE` US-4/5 (bakery/corpus),
-  `GBL-010` cross-borough, `DOC-FPA-PUBLISH-0` STANDBY (corpus A1).
+* Local = Build, Tests = CI. Aucun `git add -A`. Zéro secret.
+* PUBLISH autorisé (accord pilote permanent) — invariants DAG/tag/propagation.
+* Toute release = changement de surface consommateur (ce n'est pas le cas S-341).

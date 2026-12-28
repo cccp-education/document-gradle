@@ -915,3 +915,16 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
   **verte 14/14** (commits `abf2162`/`4fa7dfa`/`333d16b`, `PivotYamlParserTest`
   2/2 PASSED). Surface consommateur : non.
   Rapport `.agents/sessions/340-code-review-document-p1-p2.adoc`.
+
+== Session 341 (2026-12-27) — Clôture DOC-PLANTUML-DELEGATE + suivis S-340 ✅ TERMINÉ
+
+* Preuves cross-borough : `DOC-PLT-4` ✅ (cheroliv S-091 US-7 : re-bake FR + 21
+  variantes, `xmlns=''`=0, 0 blanc, `DiagramIntegrity`, 8/8) ; `DOC-PLT-5` ✅
+  (bakery S-271 US-6a + `69ae1ec3` US-6b : `PlantUmlTranslationChainTest`,
+  contrat + rendu PNG `Rendered`). **EPIC `DOC-PLANTUML-DELEGATE` ✅ TERMINÉ 5/5.**
+* Suivis S-340 : toml `langchain4j-ollama 1.16.3 → 1.22.0` (no-op résolution) ;
+  `EpubAccessibilityEnhancer` nettoie `.a11y.tmp` ; `translateParallel` propage
+  `CancellationException`. Compiles + ktlint + spotless + validatePlugins VERT.
+* Reste : `DOC-I18N-OUTPUT` US-3/4 (bloqué `CB-I18N-SAFETY` codebase) ;
+  `DOC-FPA-PUBLISH-0` STANDBY (1 `[ILLISIBLE]`). Surface consommateur : non.
+  Rapport `.agents/sessions/341-close-plantuml-delegate-follow-ups.adoc`.

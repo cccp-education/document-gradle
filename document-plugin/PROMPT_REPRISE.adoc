@@ -1,48 +1,44 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
 
-:session: 340
+:session: 341
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-27
-:etat: ✅ S-340 clôturée — revue statique HEAD `0.1.0` (aucun P0) + correctifs P1/P2 (gouvernance, CI, build, robustesse).
-:epic_actif: aucun (DOC-PRO-* ✅ TERMINÉ S-324→S-338 ; REVUE S-340 ✅)
-:epic_suivant: aucun imposé — suivis P2/P3 de la revue S-340 ; GBL-010 ; convergence cheroliv (côté site)
+:etat: ✅ S-341 clôturée — `DOC-PLANTUML-DELEGATE` clos 5/5 (preuves cross-borough) + suivis S-340 (toml langchain4j, `.a11y.tmp`, `CancellationException`).
+:epic_actif: aucun (DOC-PRO-* ✅, DOC-PLANTUML-DELEGATE ✅)
+:epic_suivant: `DOC-I18N-OUTPUT` US-3/4 (bloqué `CB-I18N-SAFETY` côté codebase) ; `DOC-FPA-PUBLISH-0` STANDBY (corpus A1)
 
-== Session 340 (CLÔTURÉE) — Code review 0.1.0 + correctifs P1/P2
+== Session 341 (CLÔTURÉE) — Clôture DOC-PLANTUML-DELEGATE + suivis S-340
 
-* Revue : `.agents/CODE_REVIEW_DOCUMENT_S340.adoc` (mesures, findings, conformité).
-* P1 corrigés : `PROMPT_REPRISE.adoc` (S-340), `BACKLOG.adoc` racine (DOC-PRO-*
-  ✅), `README.md` + `document-plugin/README.md` (0.1.0, catalogue/BOM 0.0.264,
-  layout `education/cccp/document/`), `SECURITY.md` (0.1.x), `CHANGELOG.md` ;
-  arbre propre (diff `build.gradle.kts` non conforme ktlint → HEAD restauré) ;
-  scope coverage aligné (`test` seul, 86,51 %, run `51861197920`).
-* P2 corrigés : `verify-gradle-wrapper` épinglé SHA `v0.0.55` (4 workflows) ;
-  `coverage.yml` en `workflow_dispatch` seul ; `mavenLocal()` opt-in
-  (`-PuseMavenLocal=true`) ; toml local purgé (entrées mortes) ; racine
-  consommateur en `SAFE`/`LENIENT` ; `CliGitLogParser` (timeout 60 s, stderr,
-  log) ; `PivotYamlParser` (attribut sans `:` toléré) + `PivotYamlParserTest`
-  (2 UT).
-* Vérifs locales (sans tests) : `compileKotlin compileTestKotlin
-  compileFunctionalTestKotlin ktlintCheck spotlessCheck validatePlugins` VERT
-  (1m39s) ; `buildDocsSite` VERT (30s, 8 pages) ; CI `test.yml` run
-  `52299685858` **verte 14/14** (`PivotYamlParserTest` 2/2 PASSED).
-* Rapport : `.agents/sessions/340-code-review-document-p1-p2.adoc`.
+* Preuves cross-borough : `DOC-PLT-4` ✅ (cheroliv S-091 US-7 : re-bake FR + 21
+  variantes, 0 diagramme blanc, `DiagramIntegrity`, `PLT-DIAGRAM-OWNERSHIP` 8/8) ;
+  `DOC-PLT-5` ✅ (bakery S-271 US-6a + `69ae1ec3` US-6b :
+  `PlantUmlTranslationChainTest`, contrat + rendu PNG `Rendered`).
+* `BACKLOG.adoc` : `DOC-PLANTUML-DELEGATE` ✅ TERMINÉ 5/5 (S-341).
+* Suivis S-340 : toml `langchain4j-ollama 1.16.3 → 1.22.0` (résolution déjà
+  1.22.0, lockfile inchangé) ; `EpubAccessibilityEnhancer` nettoie `.a11y.tmp`
+  (`try/finally`) ; `ContentTranslationService.translateParallel` propage
+  `CancellationException`.
+* Vérifs locales (sans tests) : compiles + ktlint + spotless + validatePlugins
+  VERT (38s). Aucun test ajouté. Surface consommateur : **non**.
+* Rapport : `.agents/sessions/341-close-plantuml-delegate-follow-ups.adoc`.
 
 == Ordre du jour — prochaine session
 
-1. Suivis de la revue S-340 (backlog) :
-   - aligner `langchain4j-ollama` local `1.16.3 → 1.22.0` (BOM 0.0.264) au
-     prochain train (impact lockfile/POM) ;
-   - réduire la surface publique/ABI (3 464 déclarations), purger les 26
-     propriétés DSL `@Deprecated` en 2.0 ;
-   - maintenir le canal de secours `jitpack` (conservé/désactivé par défaut,
-     ne jamais le supprimer) : réaligner shim/catalogue + smoke manuel ;
-     nettoyer `.a11y.tmp` et `CancellationException`
-     (`ContentTranslationService.translateParallel`).
-2. Aucune release prévue : `0.1.0` est la dernière publiée (Central + Portal,
+1. `DOC-OUT-3` est **bloqué** par `CB-I18N-SAFETY` (codebase N1, EPIC 🟡 non
+   livré) : prochaine session recommandée = **codebase** (Queens) pour livrer
+   `CB-I18N-SAFETY` (4 US ~8 pts), puis **document** `DOC-OUT-3` (statut réel de
+   sortie → `PENDING`), puis `DOC-OUT-4` (BDD `@translation-output` + FT + dogfooding).
+2. `DOC-FPA-PUBLISH-0` : STANDBY tant que `livre-navigable/livre.adoc` porte un
+   `[ILLISIBLE]` (gate G1 A1 non atteint ; itération humaine Tombouctou).
+3. Suivis revue S-340 (hors EPIC) : maintien du canal de secours `jitpack`
+   (conservé/désactivé par défaut, **ne jamais supprimer** — pins shim/catalogue
+   à réaligner + smoke manuel) ; réduction surface API/ABI (purge `@Deprecated`
+   en 2.0).
+4. Aucune release prévue : `0.1.0` est la dernière publiée (Central + Portal,
    tag `v0.1.0`) — ne jamais republier.
 
 == Règles dures
 
 * Local = Build, Tests = CI. Aucun `git add -A`. Zéro secret.
 * PUBLISH autorisé (accord pilote permanent) — invariants DAG/tag/propagation.
-* Toute release = changement de surface consommateur (ce n'est pas le cas S-340).
+* Toute release = changement de surface consommateur (ce n'est pas le cas S-341).

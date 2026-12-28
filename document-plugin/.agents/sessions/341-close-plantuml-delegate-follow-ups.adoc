@@ -1,0 +1,74 @@
+= Session 341 — Clôture DOC-PLANTUML-DELEGATE (preuves cross-borough) + suivis S-340
+
+*Date* : 2026-12-27
+*Borough* : New Orleans — document-gradle (N2, WRITE + PUBLISH)
+*Type* : synchronisation backlog (gouvernance) + hygiène code (aucun bump)
+
+== Contexte
+
+Reprise du backlog document après la revue S-340. Vérification des preuves
+cross-borough des US `DOC-PLT-4` / `DOC-PLT-5` (EPIC `DOC-PLANTUML-DELEGATE`) et
+application des suivis S-340 sans dépendance externe.
+
+== Constats (preuves lues)
+
+* *DOC-PLT-4* (D2 corpus, re-génération variantes gelées) — livré par
+  **cheroliv.com S-091** (`office/sites/cheroliv.com/.agents/sessions/091-gbl007-us7-diagram-rebake.adoc`,
+  2026-11-12) : re-bake référence FR + 21 variantes, `xmlns=''` = 0, 0 diagramme
+  blanc (`stack-architecture.svg` corrigé, preuve Chromium σ=0,133), garde
+  `DiagramIntegrity`/`DiagramBaseline` vidée, `PLT-DIAGRAM-OWNERSHIP` clos 8/8.
+* *DOC-PLT-5* (chaîne E2E bakery → document → port → plantuml, rendu non blanc) —
+  livré par **bakery S-271** US-6a (`271-gbl007-us6a-plantuml-e2e-contract.adoc`,
+  2026-11-12) + commit `69ae1ec3` US-6b : `PlantUmlTranslationChainTest`
+  (labels traduits, round-trip `SyntaxValidationResult.Valid`, rendu PNG réel
+  `DiagramOutputVerdict.Rendered`, LLM fake réseau-free).
+* Côté document, la délégation au port était déjà livrée S-283/S-284
+  (`DOC-PLT-3`) → **EPIC `DOC-PLANTUML-DELEGATE` 5/5 TERMINÉ**.
+
+== Livré
+
+* `BACKLOG.adoc` : `DOC-PLT-4` et `DOC-PLT-5` ✅ TERMINÉ avec références ;
+  en-tête EPIC ✅ (5/5) ; section S-341 ajoutée.
+* Suivis S-340 appliqués (document-only) :
+  - `gradle/libs.versions.toml` : `langchain4j-ollama` `1.16.3 → 1.22.0`
+    (résolution déjà 1.22.0 via BOM/plantuml ; lockfile/POM inchangés) ;
+    `document-plugin/README.md` aligné.
+  - `a11y/EpubAccessibilityEnhancer.kt` : suppression du fichier temporaire
+    `.a11y.tmp` en cas d'échec (`try/finally`, aucun résidu).
+  - `translation/ContentTranslationService.kt` : `CancellationException`
+    propagée (`translateParallel`) au lieu d'être avalée par `catch (Exception)`.
+* Gouvernance : `PROMPT_REPRISE.adoc` (racine + `.agents/`, copies
+  resynchronisées S-341), `INDEX.adoc`, `SESSIONS_HISTORY.adoc`, archive
+  2026-12, ce rapport.
+
+== Reste réel document (après S-341)
+
+[cols="3,2,4", options="header"]
+|===
+| Item | Statut | Blocage / détail
+| `DOC-I18N-OUTPUT` `DOC-OUT-3` (2 pts) | 🟡 À FAIRE | **Bloqué** : dépend de `CB-I18N-SAFETY` (codebase N1, EPIC 🟡 non livré) — prochaine session cross-borough suggérée : codebase puis document
+| `DOC-I18N-OUTPUT` `DOC-OUT-4` (2 pts) | 🟡 À FAIRE | Preuve BDD `@translation-output` + FT deux passes + dogfooding (partiellement dépendant de OUT-3)
+| `DOC-FPA-PUBLISH-0` (1 pt) | 🟡 STANDBY | Corpus A1 : `livre-navigable/livre.adoc` porte encore **1 `[ILLISIBLE]`** (gate G1 `ILLISIBLE == 0` non atteint) — itération humaine Tombouctou
+| Suivis revue S-340 | hors EPIC | Surface API/ABI (3 464 déclarations, purge `@Deprecated` en 2.0) ; maintien canal de secours `jitpack` (pins à réaligner + smoke manuel, **jamais supprimer**)
+|===
+
+== Vérifications (locales, sans tests)
+
+[source,shell]
+----
+cd document-plugin
+./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin \
+  ktlintCheck spotlessCheck validatePlugins --no-daemon --console=plain
+# BUILD SUCCESSFUL in 38s (18 tasks)
+----
+
+* `gradle.lockfile` / `verification-metadata.xml` inchangés (alignement toml sans
+  effet de résolution).
+* Aucun test ajouté/modifié (pas de mise à jour `TEST_COVERAGE_ANALYSIS.adoc`).
+* Zéro secret. Surface consommateur modifiée : **non** → aucun bump, aucun train.
+
+== Candidat train
+
+* Surface consommateur modifiée : **non** → aucun bump.
+* CI de preuve : `test.yml` (`workflow_dispatch`, scope `all`) sur le commit
+  poussé (delta code : `EpubAccessibilityEnhancer`, `ContentTranslationService`).
