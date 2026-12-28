@@ -195,6 +195,11 @@ Dernier paragraphe sur le site.
         if (firstArtefact.isEmpty() && targetFile.isFile) firstArtefact = targetFile.readText()
     }
 
+    @When("the output delta translation runs")
+    fun theOutputDeltaTranslationRuns() {
+        theOutputTranslationRuns()
+    }
+
     @When("the output translation runs a second time with the same delta")
     fun theOutputTranslationRunsASecondTime() {
         theOutputTranslationRuns()
