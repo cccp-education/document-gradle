@@ -4,15 +4,15 @@
 import build.CucumberTaskSpec
 
 plugins {
-    id("education.cccp.build.gradle-plugin") version "0.0.33"
-    id("education.cccp.build.publishing") version "0.0.33"
-    id("education.cccp.build.functional-test") version "0.0.33"
-    id("education.cccp.build.cucumber") version "0.0.33"
-    id("education.cccp.build.lint") version "0.0.33"
+    id("education.cccp.build.gradle-plugin") version "0.0.56"
+    id("education.cccp.build.publishing") version "0.0.56"
+    id("education.cccp.build.functional-test") version "0.0.56"
+    id("education.cccp.build.cucumber") version "0.0.56"
+    id("education.cccp.build.lint") version "0.0.56"
     // GBL-019 US-2 — deliverable smoke (usable artefact, @Tag("smoke"), never in check).
-    id("education.cccp.build.smoke") version "0.0.33"
+    id("education.cccp.build.smoke") version "0.0.56"
     // DOC-PRO-QUALITY — Kover coverage instrumentation + threshold gate.
-    id("education.cccp.build.kover") version "0.0.33"
+    id("education.cccp.build.kover") version "0.0.56"
     // Portal publication (fallback while Central quota is exhausted).
     id("com.gradle.plugin-publish") version "2.2.1"
     // DOC-PRO-SECURITY / DOC-PRO-RELEASE (P0-4, P2-3) — CycloneDX SBOM of the
@@ -148,17 +148,12 @@ dependencies {
 // DOC-PRO-SECURITY — the private content corpus is opt-in and never a hardcoded
 // developer path: `-Pdocument.corpus.dir=<path>` (or the DOCUMENT_CORPUS_DIR
 // environment variable read by CorpusDirectory) is forwarded to the test JVM.
-// DOC-PRO-ARCH P1-3 — the AsciidoctorJ runtime is now a per-build BuildService:
-// every Gradle TestKit build starts a cold JRuby runtime, so the shared TestKit
-// daemon needs more headroom than the 512 MiB default.
-val testKitHome = File(System.getProperty("user.home"), ".gradle-testkit")
-testKitHome.mkdirs()
-File(testKitHome, "gradle.properties").writeText("org.gradle.jvmargs=-Xmx1g -XX:MaxMetaspaceSize=512m\n")
+// CNV-21 — the shared TestKit home (`~/.gradle-testkit` + its gradle.properties
+// and `org.gradle.testkit.dir`) is supplied by conventions 0.0.56.
 tasks.withType<Test>().configureEach {
     providers.gradleProperty("document.corpus.dir").orNull?.takeIf { it.isNotBlank() }?.let {
         systemProperty("document.corpus.dir", it)
     }
-    systemProperty("org.gradle.testkit.dir", testKitHome.absolutePath)
 }
 
 // DOC-PRO-QUALITY — treat every Kotlin warning as an error (main and tests are
