@@ -30,3 +30,10 @@
   `verifyPublishedPin` VERTS.
 * Zéro secret, zéro bump, zéro publication, zéro tag.
 * Surface consommateur : **non** (pilote interne).
+
+== Preuve CI
+
+* `gh workflow run test.yml --repo cccp-education/document-gradle -f scope=all` → run
+  `52448359981` **verte** après re-run ciblé du job `POM check` (flake de
+  résolution du plugin Portal `com.gradleup.nmcp.settings 1.5.0`, preuves
+  `success` sur tous les autres jobs). Commit `4d7b814`.

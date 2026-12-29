@@ -3,7 +3,7 @@
 :session: 347
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-29
-:etat: ✅ S-347 clôturée — CNV-21-4 pilote : settings plugin `build.workspace` + convention `quality` (conventions 0.0.57, catalogue 0.0.268).
+:etat: ✅ S-347 clôturée — CNV-21-4 pilote : settings plugin `build.workspace` + convention `quality` (conventions 0.0.57, catalogue 0.0.268) ; CI `52448359981` verte.
 
 == Session 347 (CLÔTURÉE) — CNV-21-4 pilote settings plugin + convention `quality`
 
