@@ -1,6 +1,21 @@
 = BACKLOG — Document Gradle (New Orleans 🟢)
 :toc:
 
+== ✅ S-346 — CNV-21-3 : adoption `verifyPublishedPin` + catalogue 0.0.267 (2026-12-29)
+
+* Catalogue/BOM workspace `0.0.266 → 0.0.267` (settings + build + lockfiles +
+  checksum `workspace-catalog-0.0.267.toml`).
+* `verifyPublishedPin` adopté (données injectées du catalogue publié) :
+  `PUBLISHED PIN OK: document-plugin == 2.0.0`.
+* `verifyPublishedPom` non activé (conflit issue #5 : BOM `compileOnly`, POM
+  sans `dependencyManagement`, garde `PublishedKotlinStdBoundaryTest`) ;
+  `verifyShardCoverage` non activé (runners ciblés par tags, pas de
+  `CucumberShard*Runner`) ; gardes locales conservées.
+* Vérifs locales : compiles ×3 + ktlint + spotless + checkKotlinAbi +
+  validatePlugins + verifyPublishedPin VERTS (aucun test local).
+* Aucun bump, aucune publication, aucun tag. Surface consommateur : **non**.
+  Rapport `.agents/sessions/346-cnv-21-3-adoption-guards.adoc`.
+
 == ✅ S-345 — Rollout conventions 0.0.56 + retrait home TestKit manuel (CNV-21-2) (2026-12-29)
 
 * Pins `education.cccp.build.*` `0.0.33 → 0.0.56` sur les 7 plugins,

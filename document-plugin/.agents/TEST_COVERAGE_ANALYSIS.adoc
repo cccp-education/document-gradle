@@ -2128,3 +2128,10 @@ Preuves : CI `51870760149` (14/14, BDD c re-run 429) + coverage `51870763868`.
 * Vérifs locales (Local = Build, aucun test local) : compiles ×3 +
   `ktlintCheck` + `spotlessCheck` + `checkKotlinAbi` + `validatePlugins` VERTS.
 * Couverture inchangée (aucun delta de code source).
+
+== Session 346 — CNV-21-3 adoption verifyPublishedPin + catalogue 0.267 ✅
+
+* Aucun nouveau test, aucun test modifié ; `verifyPublishedPin` ajouté via
+  conventions 0.0.56 (garde statique, pas un test local).
+* Constats documentés (conflit issue #5 pour `verifyPublishedPom`, non
+  équivalence `verifyShardCoverage`).

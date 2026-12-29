@@ -1006,3 +1006,19 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
   VERTS. Commit `2a3243f`. Aucun bump, aucune publication, aucun tag.
   Surface consommateur : **non**. Rapport
   `.agents/sessions/345-cnv-21-2-rollout-conventions-0.0.56.adoc`.
+
+== Session 346 (2026-12-29) — CNV-21-3 adoption CNV-20 + catalogue 0.0.267
+
+* Catalogue/BOM workspace `0.0.266 → 0.0.267` (settings, build, lockfiles,
+  checksum `workspace-catalog-0.0.267.toml` dans `verification-metadata.xml`).
+* `verifyPublishedPin` adopté via `publishingConventions` (données injectées du
+  catalogue publié) : `verifyPublishedPin` VERT (`document-plugin == 2.0.0`).
+* Constats documentés : `verifyPublishedPom` incompatible avec issue #5
+  (`PublishedKotlinStdBoundaryTest`, POM sans `dependencyManagement`) ;
+  `verifyShardCoverage` non équivalent (runners ciblés par tags, pas de
+  `CucumberShard*Runner`) ; `DocumentPluginPublicationTest` et
+  `CucumberShardPartitionTest` conservés (invariants non couverts).
+* Vérifs locales : compiles ×3 + `ktlintCheck` + `spotlessCheck` +
+  `checkKotlinAbi` + `validatePlugins` + `verifyPublishedPin` VERTS.
+* Aucun bump, aucune publication, aucun tag. Surface consommateur : **non**.
+  Rapport `.agents/sessions/346-cnv-21-3-adoption-guards.adoc`.

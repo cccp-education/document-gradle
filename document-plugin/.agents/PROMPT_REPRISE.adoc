@@ -1,11 +1,29 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
 
-:session: 345
+:session: 346
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-29
-:etat: ✅ S-345 clôturée — rollout conventions 0.0.56 (CNV-21-2), home TestKit manuel retiré.
-:epic_actif: aucun (backlog document sans US ouverte)
+:etat: ✅ S-346 clôturée — CNV-21-3 : `verifyPublishedPin` adopté + catalogue 0.0.267.
+:epic_actif: CNV-21 (conventions over configuration)
 :epic_suivant: `DOC-FPA-PUBLISH-0` STANDBY ; reste P3 surface API/ABI ; GBL-010 G-5 partiel
+
+== Session 346 (CLÔTURÉE) — CNV-21-3 adoption CNV-20 (verifyPublishedPin) + catalogue 0.0.267
+
+* Catalogue/BOM workspace `0.0.266 → 0.0.267` (settings + build + lockfiles +
+  checksum `workspace-catalog-0.0.267.toml`).
+* `publishingConventions` : `publishedPinArtifact = "document-plugin"`,
+  `publishedPinExpectedVersion = ws.versions.document.plugin.get()`,
+  `publishedPinPluginId = "education.cccp.document"`. Preuve :
+  `./gradlew verifyPublishedPin` → `PUBLISHED PIN OK: document-plugin == 2.0.0`.
+* `verifyPublishedPom` NON activé : contradictoire avec issue #5
+  (`PublishedKotlinStdBoundaryTest`, BOM `compileOnly`, POM sans
+  `dependencyManagement`). `verifyShardCoverage` NON activé : pas de
+  `CucumberShard*Runner` (runners ciblés par tags, partition CI par tâche).
+  `DocumentPluginPublicationTest` et `CucumberShardPartitionTest` conservés.
+* Vérifs locales : compiles ×3 + ktlint + spotless + checkKotlinAbi +
+  validatePlugins + verifyPublishedPin VERTS. Aucun test local, zéro secret.
+* Aucun bump, aucune publication, aucun tag. Surface consommateur : **non**.
+  Rapport `.agents/sessions/346-cnv-21-3-adoption-guards.adoc`.
 
 == Session 345 (CLÔTURÉE) — conventions 0.0.56 + retrait home TestKit manuel
 

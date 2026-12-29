@@ -1,0 +1,52 @@
+= Session 346 — CNV-21-3 adoption CNV-20 (verifyPublishedPin) + catalogue 0.0.267
+:session: 346
+:date: 2026-12-29
+:borough: New Orleans — document-gradle (N2)
+:type: adoption gardes + alignement train
+
+== Mission
+
+CNV-21-3 (conventions over configuration) : adopter les gardes livrées dans
+conventions 0.0.56 (`verifyPublishedPin`, `verifyPublishedPom`,
+`verifyShardCoverage`) et supprimer les copies locales devenues redondantes.
+
+== Livré
+
+* Catalogue/BOM workspace aligné `0.0.266 → 0.0.267` (settings + build,
+  lockfiles `gradle.lockfile` / `settings-gradle.lockfile`, checksum
+  `workspace-catalog-0.0.267.toml` ajouté à `verification-metadata.xml`).
+* `publishingConventions` câblé avec `publishedPinArtifact = "document-plugin"`,
+  `publishedPinExpectedVersion = ws.versions.document.plugin.get()`
+  (injecté du catalogue publié), `publishedPinPluginId = "education.cccp.document"`.
+  Preuve locale : `./gradlew verifyPublishedPin` →
+  `PUBLISHED PIN OK: document-plugin == 2.0.0`.
+
+== Constats bloquants (documentés, pas de forcing)
+
+* `verifyPublishedPom` (CNV-20.2) exige un import `workspace-bom` dans
+  `<dependencyManagement>` du POM publié. Or issue #5 (commit `1ade13d`) a
+  délibérément passé la plateforme en `compileOnly` : le POM 2.0.0 ne porte
+  pas de `dependencyManagement` et `PublishedKotlinStdBoundaryTest` verrouille
+  cette frontière (ne jamais publier le BOM / sa contrainte kotlin-stdlib).
+  Activer la garde casserait `check` et rouvrirait issue #5. Garde laissée
+  désactivée ; test local conservé.
+* `verifyShardCoverage` (CNV-20.5) audite des fichiers
+  `CucumberShard*Runner.kt` à `@SelectClasspathResource("features/<fichier>")`.
+  Document n'a pas de runners de shard : ses 30 runners ciblés sont filtrés
+  par tags (`@SelectClasspathResource("features")`) et la partition vit dans
+  la matrice CI par nom de tâche. La garde locale `CucumberShardPartitionTest`
+  couvre des invariants distincts (partition CI, `publish.needs`, couverture
+  des features, agrégat hors `check`) : conservée.
+* `DocumentPluginPublicationTest` : ses invariants (dérivation de version,
+  synchronisation toml local ↔ catalogue publié, pin BOM de la plateforme,
+  stabilité group/id) ne sont pas couverts par `verifyPublishedPin` (qui
+  n'audite que les littéraux de version de l'artefact / marker). Conservé
+  intact.
+
+== Vérifications locales (Local = Build, aucun test local)
+
+* `compileKotlin` / `compileTestKotlin` / `compileFunctionalTestKotlin` VERT.
+* `ktlintCheck` + `spotlessCheck` + `checkKotlinAbi` + `validatePlugins` VERTS.
+* `verifyPublishedPin` VERT (`PUBLISHED PIN OK: document-plugin == 2.0.0`).
+* Zéro secret, zéro bump, zéro publication, zéro tag.
+* Surface consommateur : **non**.

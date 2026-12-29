@@ -115,3 +115,13 @@
 * Compiles + ktlint + spotless + checkKotlinAbi + validatePlugins VERTS.
 * Commit `2a3243f`, aucun bump/publication/tag. Rapport
   `.agents/sessions/345-cnv-21-2-rollout-conventions-0.0.56.adoc`.
+
+== Session 346 (2026-12-29) — CNV-21-3 adoption verifyPublishedPin + catalogue 0.0.267
+
+* Catalogue/BOM workspace 0.0.267 (lockfiles + checksum catalogue).
+* `verifyPublishedPin` adopté via `publishingConventions` (données injectées).
+* Constats : `verifyPublishedPom` bloqué par issue #5 ; `verifyShardCoverage`
+  non équivalent (runners par tags). Gardes locales conservées.
+* Compiles + ktlint + spotless + checkKotlinAbi + validatePlugins +
+  verifyPublishedPin VERTS. Aucun bump/publication/tag. Surface : non.
+  Rapport `.agents/sessions/346-cnv-21-3-adoption-guards.adoc`.

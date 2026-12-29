@@ -42,8 +42,8 @@ dependencies {
     // Issue #5 — build-time only: publishing the platform pushed its
     // kotlin-stdlib 2.5.0 constraint onto the consumer's buildscript classpath.
     if (centralChannel) {
-        compileOnly(platform("education.cccp:workspace-bom:0.0.266"))
-        testImplementation(platform("education.cccp:workspace-bom:0.0.266"))
+        compileOnly(platform("education.cccp:workspace-bom:0.0.267"))
+        testImplementation(platform("education.cccp:workspace-bom:0.0.267"))
     } else {
         compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.266"))
         testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.266"))
@@ -497,6 +497,18 @@ publishingConventions {
     publicationType = "PLUGIN"
     pomName = gradlePlugin.plugins.getByName("document").displayName
     pomDescription = gradlePlugin.plugins.getByName("document").description
+    // CNV-21-3 / CNV-20 — the published-pin guard lives in conventions 0.0.56; the
+    // borough only supplies its data (injected from the published ws catalogue).
+    // `verifyPublishedPom` stays intentionally disabled: issue #5 keeps the BOM
+    // `compileOnly` so the published POM carries no `dependencyManagement` import
+    // (PublishedKotlinStdBoundaryTest). The shard guard stays local too: the
+    // focused runners are tag-selected (`@SelectClasspathResource("features")`)
+    // and sharded by CI task names, not by `CucumberShard*Runner` files.
+    publishedPinArtifact = "document-plugin"
+    publishedPinExpectedVersion =
+        ws.versions.document.plugin
+            .get()
+    publishedPinPluginId = "education.cccp.document"
 }
 
 // DOC-PRO-QUALITY — coverage gate (Kover) wired into `check` and the CI coverage job.
