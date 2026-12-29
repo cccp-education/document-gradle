@@ -1,6 +1,22 @@
 = TEST_COVERAGE_ANALYSIS — document-gradle (New Orleans 🟢)
 :date: 2026-12-28
-:session: 342
+:session: 343
+
+== Session 343 — DOC-OUT-4 : BDD @translation-output + FT deux passes ✅
+
+* BDD : `translation_output.feature` (6 scénarios `@translation-output`) +
+  `TranslationOutputSteps` + `TranslationOutputCucumberRunner` +
+  `translationOutputCucumberTest` (shard BDD `a`) — classifieur, dédup,
+  deux passes idempotentes, statut `PENDING`/`TRANSLATED`.
+* FT : `TranslationOutputFunctionalTest` (3 tests fichiers réels) — deux passes
+  idempotentes sans duplication ni rappel LLM, refus `PENDING` → convergence,
+  renderer dupliquant rejeté avant écriture.
+* Dogfooding cheroliv.com branche Data : 170 défauts documentés / 0 non
+  documenté (`reportDeployedSite`/`verifyDeployedSite`).
+* Preuve CI : `test.yml` run **`52411278435`** (commit `1a22025`) **verte
+  14/14** — Unit, Functional a/b (FT 3/3 PASSED), BDD a→e (6/6 scénarios
+  `translationOutputCucumberTest` PASSED), Static, Smoke, SBOM, API docs,
+  Docs site, POM check. Aucun test local exécuté.
 
 == Session 342 — DOC-OUT-3 : safety verdict → PENDING ✅
 

@@ -85,3 +85,12 @@
 
 * Release Central + Portal, tag v0.0.48, CI verte, train 0.257.
 * Rapport `.agents/sessions/319-release-0.0.48-train-0.0.257.adoc`.
+
+== Session 343 (2026-12-28) — DOC-OUT-4 : BDD @translation-output + FT deux passes + dogfooding
+
+* BDD `@translation-output` 6 scénarios + runner dédié (`translationOutputCucumberTest`,
+  shard BDD `a`) ; FT `TranslationOutputFunctionalTest` 3 tests fichiers réels.
+* Dogfooding cheroliv.com branche Data : 170 défauts documentés / 0 non documenté.
+* **EPIC `DOC-I18N-OUTPUT` ✅ TERMINÉ 4/4.** CI `test.yml` run `52411278435` verte
+  14/14 (commit `1a22025`). Zéro bump, zéro publication.
+  Rapport `.agents/sessions/343-doc-out-4-bdd-ft-dogfooding.adoc`.

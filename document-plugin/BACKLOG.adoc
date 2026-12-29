@@ -1,6 +1,29 @@
 = BACKLOG — Document Gradle (New Orleans 🟢)
 :toc:
 
+== ✅ S-343 — DOC-OUT-4 TERMINÉ : preuve DOC-I18N-OUTPUT + EPIC clos 4/4 (2026-12-28)
+
+* `translation_output.feature` (`@translation-output`, 6 scénarios) : classifieur
+  (macro pure non traduisible / prose citant une macro traduisible), dédup
+  (rendu dupliqué rejeté avant écriture), deux passes idempotentes, statut
+  réel (refus → `PENDING` jamais `TRANSLATED`, traduction sûre → tous
+  `TRANSLATED`). `TranslationOutputSteps` (glue dédiée, préfixes `output`),
+  `TranslationOutputCucumberRunner` (runner dédié) + `CucumberTaskSpec`
+  `translationOutputCucumberTest` câblé au shard BDD `a`.
+* `TranslationOutputFunctionalTest` (3 FT fichiers réels) : deux passes
+  idempotentes sans duplication et sans rappel LLM des blocs déjà `TRANSLATED` ;
+  bloc refusé persisté `PENDING` puis convergence ; renderer dupliquant rejeté
+  avant écriture.
+* Dogfooding corpus cheroliv.com (branche Data, lecture seule via
+  `reportDeployedSite`/`verifyDeployedSite` du runner) : **170 défauts
+  documentés / 0 non documenté** (`diagram-count-drift` 13,
+  `duplicated-content` 8, `language-refusal` 35, `section-count-drift` 85,
+  `table-options-lost` 1, `wrong-script` 28 ; arbre articles BROKEN 147,
+  diagrammes PENDING 364) — aucun défaut hors baseline.
+* CI `test.yml` **verte 14/14** (run `52411278435`, commit `1a22025`).
+* Surface consommateur : **non** (aucun bump, zéro publication). Rapport
+  `.agents/sessions/343-doc-out-4-bdd-ft-dogfooding.adoc`.
+
 == ✅ S-342 — DOC-OUT-3 TERMINÉ : verdict CB-I18N-SAFETY → bloc PENDING (2026-12-28)
 
 * Prérequis livré : `codebase-plugin 0.0.20` (train MEMPHIS `0.0.265`,
@@ -43,8 +66,7 @@
   `EpubAccessibilityEnhancer` supprime `.a11y.tmp` en cas d'échec (`try/finally`) ;
   `ContentTranslationService.translateParallel` propage `CancellationException`
   (ne l'avale plus dans `catch (Exception)`).
-* *Reste réel document* : `DOC-I18N-OUTPUT` US-3/4 (bloqué par `CB-I18N-SAFETY`
-  côté codebase, depuis livré S-299 et consommé S-342) ; `DOC-FPA-PUBLISH-0` STANDBY (corpus A1 :
+* *Reste réel document* : `DOC-I18N-OUTPUT` ✅ TERMINÉ 4/4 (S-343) ; `DOC-FPA-PUBLISH-0` STANDBY (corpus A1 :
   `livre-navigable/livre.adoc` porte encore **1 `[ILLISIBLE]`**, gate G1 non
   atteint) ; suivis P2/P3 (surface API/ABI 2.0, maintien JitPack fallback).
 * Surface consommateur modifiée : **non** (aucun bump). Rapport
@@ -421,7 +443,7 @@ désormais l'arbre article→AST et le statut délégué de ses feuilles PlantUM
 La suite de l'EPIC est **cross-borough** : `bakery G-1b` (delta par sous-arbre),
 puis `G-4` (audit unifié, cheroliv.com) et `G-5` (reprise économie d'encre).
 
-== 🟡 EPIC DOC-I18N-OUTPUT — Le contrat de sortie de l'AST traduit (CADRÉ S-077, revue i18n S-263) — 3/4 US (S-342)
+== ✅ EPIC DOC-I18N-OUTPUT — Le contrat de sortie de l'AST traduit (CADRÉ S-077, revue i18n S-263) — TERMINÉ 4/4 US (S-343)
 
 *Source* : revue externe `foundry/public/bakery-gradle/bakery-plugin/.agents/i18n_review.adoc`
 (S-263) ; mesure cheroliv.com S-077 (`section-count-drift` 318, `duplicated-content` 81,
@@ -474,17 +496,16 @@ via le verdict `CB-I18N-SAFETY` ; fin du faux vert du store
 passes sur fichiers réels + dogfooding corpus cheroliv.com (0 défaut non documenté
 sur la branche Data)
 | 2
-| 🟡 À FAIRE
+| ✅ TERMINÉ (S-343 — 6 scénarios `@translation-output` + `TranslationOutputFunctionalTest` 3 FT fichiers réels + dogfooding cheroliv 170 défauts / 0 non documenté)
 |===
 
-*Total* : 4 US ~10 pts — **3/4 US livrées** (DOC-OUT-1 S-290, DOC-OUT-2 S-028,
-DOC-OUT-3 S-342) ; reste DOC-OUT-4. *Dépend de* : `MEM-I18N-PRESERVE` (N0),
+*Total* : 4 US ~10 pts — **4/4 US livrées** (DOC-OUT-1 S-290, DOC-OUT-2 S-028,
+DOC-OUT-3 S-342, DOC-OUT-4 S-343). *Dépend de* : `MEM-I18N-PRESERVE` (N0),
 `CB-I18N-SAFETY` (N1 ✅ S-299/0.0.20). *Doc* : `.agents/i18n_review.adoc` (S-263),
 `CADRAGE_EPIC_GBL_010_ARBRE_TRADUCTION_SITE.adoc`.
 
-*Avancement S-342* : `DOC-OUT-1` ✅ (S-290), `DOC-OUT-2` ✅ (S-028),
-`DOC-OUT-3` ✅ (S-342). Reste `DOC-OUT-4` (BDD `@translation-output` + FT deux
-passes + dogfooding corpus cheroliv.com).
+*Avancement S-343* : `DOC-OUT-1` ✅ (S-290), `DOC-OUT-2` ✅ (S-028),
+`DOC-OUT-3` ✅ (S-342), `DOC-OUT-4` ✅ (S-343). **EPIC TERMINÉ 4/4.**
 
 == ✅ EPIC DOC-PLANTUML-DELEGATE — document délègue le bloc PlantUML (GBL-007) — TERMINÉ 5/5 (S-341)
 

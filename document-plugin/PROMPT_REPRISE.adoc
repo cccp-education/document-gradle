@@ -1,43 +1,40 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
 
-:session: 342
+:session: 343
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-28
-:etat: ✅ S-342 clôturée — `DOC-OUT-3` ✅ : verdict `CB-I18N-SAFETY` consommé (`codebase-plugin 0.0.20` via train 0.0.265) → bloc `PENDING`, jamais `TRANSLATED`.
-:epic_actif: `DOC-I18N-OUTPUT` 3/4 US (reste `DOC-OUT-4`)
-:epic_suivant: `DOC-OUT-4` (BDD `@translation-output` + FT deux passes + dogfooding) ; `DOC-FPA-PUBLISH-0` STANDBY
+:etat: ✅ S-343 clôturée — `DOC-OUT-4` ✅ : EPIC `DOC-I18N-OUTPUT` ✅ TERMINÉ 4/4.
+:epic_actif: aucun (backlog document sans US ouverte)
+:epic_suivant: `DOC-FPA-PUBLISH-0` STANDBY ; suivis P2/P3 S-340
 
-== Session 342 (CLÔTURÉE) — DOC-OUT-3 : safety verdict → PENDING
+== Session 343 (CLÔTURÉE) — DOC-OUT-4 : preuve + clôture EPIC
 
-* Prérequis codebase livré S-299 (`CB-SAFE-1/2/3`), publié `0.0.20` par le
-  train MEMPHIS `0.0.265` (Central bundle `e9084a71…` + Portal, propagation
-  252 fichiers 200 ; lock `03871ae`, tag `v0.0.265`).
-* `document-plugin` : re-pin catalogue/BOM `0.0.265`, dépendance
-  `implementation(ws.codebase.plugin)` (stdlib exclu), locks + verification
-  metadata rafraîchis depuis Central.
-* `GuardedTranslationService` (décorateur) + `OllamaTranslationAdapter` +
-  `PooledOllamaTranslationAdapter` : tout `Success` passe
-  `TranslationSafetyWrapper.guard` ; rejet → `Failure` → bloc `PENDING`
-  (`BlockChecksum.resolveStatuses`), jamais `TRANSLATED`.
-* `TranslationSafetyTest` : 8 UT (5 rejets, safe, décorateur, preuve `PENDING`
-  en delta).
-* Vérifs locales (sans tests) : compiles + ktlint + spotless +
-  validatePlugins VERTS ; CI `test.yml` run `52401747889` **verte 14/14**
-  (commit `3c64d3b`).
-* Rapport : `.agents/sessions/342-doc-out-3-safety-verdict-pending.adoc`.
+* BDD `translation_output.feature` (`@translation-output`, 6 scénarios) :
+  classifieur, dédup, deux passes idempotentes, statut réel (`PENDING` vs
+  `TRANSLATED`), traduction sûre. `TranslationOutputSteps` + runner
+  `TranslationOutputCucumberRunner` + `CucumberTaskSpec`
+  `translationOutputCucumberTest` (shard BDD `a`).
+* FT `TranslationOutputFunctionalTest` (3 tests fichiers réels) : deux passes
+  idempotentes sans duplication ni rappel LLM, refus → `PENDING` → convergence,
+  renderer dupliquant rejeté avant écriture.
+* Dogfooding corpus cheroliv.com branche Data (lecture seule, runner
+  `reportDeployedSite`/`verifyDeployedSite`) : **170 défauts documentés /
+  0 non documenté** (arbre articles BROKEN 147, diagrammes PENDING 364).
+* Vérifs locales sans tests : compiles ×3 + ktlint + spotless + validatePlugins
+  VERTS. CI `test.yml` run **`52411278435`** **verte 14/14** (commit `1a22025`).
+* Rapport : `.agents/sessions/343-doc-out-4-bdd-ft-dogfooding.adoc`.
 
 == Ordre du jour — prochaine session
 
-1. `DOC-OUT-4` (2 pts) : BDD `@translation-output` (classifieur, dédup,
-   statut), FT deux passes sur fichiers réels, dogfooding corpus cheroliv.com
-   (0 défaut non documenté sur la branche Data).
-2. `DOC-FPA-PUBLISH-0` : STANDBY tant que `livre-navigable/livre.adoc` porte un
+1. `DOC-FPA-PUBLISH-0` : STANDBY tant que `livre-navigable/livre.adoc` porte un
    `[ILLISIBLE]` (gate G1 A1 non atteint).
-3. Suivis P2/P3 S-340 : maintien canal de secours `jitpack` (pins à réaligner,
+2. Suivis P2/P3 S-340 : maintien canal de secours `jitpack` (pins à réaligner,
    smoke manuel — ne jamais supprimer) ; réduction surface API/ABI (purge
    `@Deprecated` en 2.0).
-4. Aucune release prévue : `0.1.0` est la dernière publiée — toute
-   publication passe par un train MEMPHIS.
+3. Aucune release prévue : `0.1.0` est la dernière publiée — toute publication
+   passe par un train MEMPHIS.
+4. `DOC-I18N-OUTPUT` est clos ; aucun candidat train (surface consommateur
+   inchangée).
 
 == Règles dures
 

@@ -946,3 +946,28 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
   14/14** (commit `3c64d3b` ; fixes : ABI dump, licence `MIT-0`,
   `PREFER_SETTINGS`, 2 tests). Reste `DOC-OUT-4`. Surface consommateur : non.
   Rapport `.agents/sessions/342-doc-out-3-safety-verdict-pending.adoc`.
+
+== Session 343 (2026-12-28) — DOC-OUT-4 : BDD @translation-output + FT deux passes + dogfooding ✅ TERMINÉ
+
+* `DOC-OUT-4` ✅ — **EPIC `DOC-I18N-OUTPUT` ✅ TERMINÉ 4/4** (DOC-OUT-1 S-290,
+  DOC-OUT-2 S-028, DOC-OUT-3 S-342, DOC-OUT-4 S-343).
+* BDD `translation_output.feature` (**6 scénarios** `@translation-output`) +
+  `TranslationOutputSteps` (glue `education.cccp.document.translation.output`,
+  préfixes `output`) + `TranslationOutputCucumberRunner` + `CucumberTaskSpec`
+  `translationOutputCucumberTest` (shard BDD `a`). Couvre classifieur (macro
+  pure / prose citant macro), dédup (rendu dupliqué rejeté avant écriture),
+  deux passes idempotentes, statut réel (refus → `PENDING`, safe → tous
+  `TRANSLATED`).
+* FT `TranslationOutputFunctionalTest` (**3 tests fichiers réels**) : deux
+  passes idempotentes sans duplication et sans rappel LLM des blocs déjà
+  `TRANSLATED` ; bloc refusé persisté `PENDING` puis convergence ; renderer
+  dupliquant rejeté avant écriture.
+* Dogfooding corpus **cheroliv.com** branche Data, lecture seule via runner
+  (`reportDeployedSite`/`verifyDeployedSite`) : **170 défauts documentés /
+  0 non documenté** (diagram-count-drift 13, duplicated-content 8,
+  language-refusal 35, section-count-drift 85, table-options-lost 1,
+  wrong-script 28 ; arbre articles BROKEN 147, diagrammes PENDING 364).
+* Vérifs locales (Local = Build, aucun test local) : compiles ×3 + ktlintCheck
+  + spotlessCheck + validatePlugins VERTS. CI `test.yml` run `52411278435`
+  **verte 14/14** (commit `1a22025`). Surface consommateur : **non**.
+  Rapport `.agents/sessions/343-doc-out-4-bdd-ft-dogfooding.adoc`.

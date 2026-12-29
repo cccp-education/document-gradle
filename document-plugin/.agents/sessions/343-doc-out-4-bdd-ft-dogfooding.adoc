@@ -1,0 +1,73 @@
+= Session 343 — DOC-OUT-4 : BDD @translation-output + FT deux passes + dogfooding
+
+:date: 2026-12-28
+:borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
+:type: test (DOC-OUT-4) — zéro bump, zéro publication
+:epic: DOC-I18N-OUTPUT — TERMINÉ 4/4
+
+== Contexte
+
+Dernière US du contrat de sortie de l'AST traduit (revue i18n S-263) :
+`DOC-OUT-1` ✅ classifieur N0 (S-290), `DOC-OUT-2` ✅ garde de dédup (S-028),
+`DOC-OUT-3` ✅ verdict `CB-I18N-SAFETY` → `PENDING` (S-342). Reste la **preuve**
+`DOC-OUT-4` (clôture EPIC).
+
+== Livré
+
+* BDD `translation_output.feature` (`@translation-output`, **6 scénarios**) :
+  classifieur (macro pure non traduisible / prose citant une macro traduisible),
+  dédup (rendu dupliqué rejeté avant écriture), deux passes idempotentes,
+  statut réel (refus → `PENDING` jamais `TRANSLATED`, traduction sûre → tous
+  `TRANSLATED`).
+* `TranslationOutputSteps` (glue dédiée `education.cccp.document.translation.output`,
+  préfixes `output` anti-collision S-088) + `TranslationOutputCucumberRunner` +
+  `CucumberTaskSpec("translationOutputCucumberTest")` câblé au shard BDD `a`
+  (`.github/workflows/test.yml`).
+* FT `TranslationOutputFunctionalTest` (**3 tests fichiers réels**) :
+  - deux passes idempotentes : artefact byte-identique au 2e passage, zéro
+    rappel LLM d'un bloc déjà `TRANSLATED`, nombre de blocs source == rendu ;
+  - bloc refusé (`I'm sorry, I cannot translate this text.`) persisté
+    `PENDING` (jamais `TRANSLATED`), fallback source écrit, puis convergence
+    `TRANSLATED` au passage suivant ;
+  - renderer dupliquant rejeté par `TranslationOutputIntegrity` avant écriture
+    de l'artefact.
+* Dogfooding corpus **cheroliv.com** branche Data (lecture seule, runner
+  `reportDeployedSite`/`verifyDeployedSite` avec `-PsiteStructureRoot=.../office/sites/cheroliv.com`) :
+  **170 défauts documentés / 0 défaut non documenté**
+  (`diagram-count-drift` 13, `duplicated-content` 8, `language-refusal` 35,
+  `section-count-drift` 85, `table-options-lost` 1, `wrong-script` 28 ; arbre
+  articles BROKEN 147, diagrammes PENDING 364). Aucun défaut hors baseline.
+  Note : 30 findings de déploiement `UNTRANSLATED_ARTICLE_TEXT` préexistants
+  (campagne cheroliv S-146 en cours) — hors baseline artefact, non imputables
+  à document.
+
+== Vérifications locales (Local = Build, aucun test local)
+
+[source,shell]
+----
+cd document-plugin
+./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin \
+  ktlintCheck spotlessCheck validatePlugins --no-daemon --console=plain
+# BUILD SUCCESSFUL
+----
+
+* Aucun test local (règle EAGER Local = Build, Tests = CI). Zéro secret.
+* Version inchangée (`0.1.0`). Surface consommateur : **non** → aucun candidat
+  train (pas de publication).
+
+== Preuve CI
+
+* `test.yml` (`workflow_dispatch`, scope `all`) run **`52411278435`** (commit
+  `1a22025`) — **conclusion `success`**, 14/14 jobs verts (Unit, Functional
+  a/b, BDD a→e, Static, Smoke, SBOM, API docs, Docs site, POM check).
+* Run intermédiaire `52409339395` (commit `ff460dd`) : FT 3/3 PASSED et 4/6
+  scénarios BDD PASSED ; 2 scénarios en échec pour un alias de step manquant
+  (`the output delta translation runs`) — corrigé dans `1a22025` (même méthode,
+  alias `@When`).
+
+== Suivi
+
+* **EPIC `DOC-I18N-OUTPUT` ✅ TERMINÉ 4/4** — backlog document sans US ouverte.
+* `DOC-FPA-PUBLISH-0` : STANDBY (1 `[ILLISIBLE]` dans `livre-navigable/livre.adoc`,
+  gate G1 A1 non atteint).
+* Suivis P2/P3 S-340 (canal `jitpack` de secours, purge `@Deprecated` 2.0).
