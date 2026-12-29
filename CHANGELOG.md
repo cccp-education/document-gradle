@@ -6,6 +6,19 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Removed
+- **Flat DSL removed (breaking, 2.0.0)** — the 26 legacy mirror properties on
+  `DocumentExtension` (`enrichPlantUml`, `enrichImages`, `enrichPassthrough`,
+  `bookPagesDir`, `bookPhotosDir`, `bookTitle`, `bookAuthor`, `bookTocFile`,
+  `bookPdfsDir`, `bookValidationMode`, `bookMatterPolicy`, `bookMatterBreaks`,
+  `bookNavigation`, `bookSourceLanguage`, `bookTargetLanguage`,
+  `bookTranslateToAll`, `bookTargetLanguages`, `bookPublishFormats`,
+  `bookPublishIncludeSource`, `safeMode`, `includeGuard`, `xrefValidation`,
+  `tableSemantics`, `htmlLinkLint`, `epubCheck`, `pdfCheck`) were deprecated in
+  0.1.0 and are removed. Use the nested `document { }` blocks (`enrich { }`,
+  `book { }`, `converter { }`, `semantic { }`); CLI properties
+  (`-Pdocument.*`) are unchanged. `api/document-plugin.api` regenerated.
+
 ### Fixed
 - **Revue S-340** — static review of 0.1.0 and hygiene fixes (no public surface
   change): `CliGitLogParser` now bounds `git` with a 60 s timeout, drains

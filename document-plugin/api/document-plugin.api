@@ -732,51 +732,25 @@ public abstract class education/cccp/document/DocumentExtension {
 	public final fun formats ([Leducation/cccp/document/DocumentFormat;)V
 	public final fun getBatch ()Leducation/cccp/document/batch/BatchDsl;
 	public final fun getBook ()Leducation/cccp/document/BookDsl;
-	public abstract fun getBookAuthor ()Lorg/gradle/api/provider/Property;
-	public abstract fun getBookMatterBreaks ()Lorg/gradle/api/provider/Property;
-	public abstract fun getBookMatterPolicy ()Lorg/gradle/api/provider/Property;
-	public abstract fun getBookNavigation ()Lorg/gradle/api/provider/Property;
-	public abstract fun getBookPagesDir ()Lorg/gradle/api/file/DirectoryProperty;
-	public abstract fun getBookPdfsDir ()Lorg/gradle/api/file/DirectoryProperty;
-	public abstract fun getBookPhotosDir ()Lorg/gradle/api/file/DirectoryProperty;
-	public abstract fun getBookPublishFormats ()Lorg/gradle/api/provider/ListProperty;
-	public abstract fun getBookPublishIncludeSource ()Lorg/gradle/api/provider/Property;
-	public abstract fun getBookSourceLanguage ()Lorg/gradle/api/provider/Property;
-	public abstract fun getBookTargetLanguage ()Lorg/gradle/api/provider/Property;
-	public abstract fun getBookTargetLanguages ()Lorg/gradle/api/provider/ListProperty;
-	public abstract fun getBookTitle ()Lorg/gradle/api/provider/Property;
-	public abstract fun getBookTocFile ()Lorg/gradle/api/file/RegularFileProperty;
-	public abstract fun getBookTranslateToAll ()Lorg/gradle/api/provider/Property;
-	public abstract fun getBookValidationMode ()Lorg/gradle/api/provider/Property;
 	public final fun getConverter ()Leducation/cccp/document/ConverterDsl;
 	public final fun getEnrich ()Leducation/cccp/document/DocumentEnrichDsl;
-	public abstract fun getEnrichImages ()Lorg/gradle/api/provider/Property;
-	public abstract fun getEnrichPassthrough ()Lorg/gradle/api/provider/Property;
-	public abstract fun getEnrichPlantUml ()Lorg/gradle/api/provider/Property;
-	public abstract fun getEpubCheck ()Lorg/gradle/api/provider/Property;
 	public abstract fun getEpubStylesheet ()Lorg/gradle/api/file/RegularFileProperty;
 	public abstract fun getFormats ()Lorg/gradle/api/provider/ListProperty;
-	public abstract fun getHtmlLinkLint ()Lorg/gradle/api/provider/Property;
 	public abstract fun getHtmlStylesheet ()Lorg/gradle/api/file/RegularFileProperty;
-	public abstract fun getIncludeGuard ()Lorg/gradle/api/provider/Property;
 	public abstract fun getLlmMode ()Lorg/gradle/api/provider/Property;
 	public abstract fun getLogo ()Lorg/gradle/api/file/RegularFileProperty;
 	public final fun getMetadata ()Leducation/cccp/document/DocumentMetadataDsl;
 	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
 	public final fun getOutputs ()Leducation/cccp/document/DocumentOutputsDsl;
-	public abstract fun getPdfCheck ()Lorg/gradle/api/provider/Property;
 	public abstract fun getPdfTheme ()Lorg/gradle/api/file/RegularFileProperty;
 	public abstract fun getPrompt ()Lorg/gradle/api/provider/Property;
 	public final fun getReleaseNotes ()Leducation/cccp/document/ReleaseNotesDsl;
-	public abstract fun getSafeMode ()Lorg/gradle/api/provider/Property;
 	public final fun getSemantic ()Leducation/cccp/document/SemanticDsl;
 	public abstract fun getSource ()Lorg/gradle/api/file/RegularFileProperty;
 	public abstract fun getSystemPrompt ()Lorg/gradle/api/provider/Property;
-	public abstract fun getTableSemantics ()Lorg/gradle/api/provider/Property;
 	public final fun getTemplate ()Leducation/cccp/document/template/TemplateDsl;
 	public final fun getTranslation ()Leducation/cccp/document/translation/TranslationDsl;
 	public final fun getVerification ()Leducation/cccp/document/VerificationDsl;
-	public abstract fun getXrefValidation ()Lorg/gradle/api/provider/Property;
 	public final fun metadata (Lorg/gradle/api/Action;)V
 	public final fun outputs (Lorg/gradle/api/Action;)V
 	public final fun releaseNotes (Lorg/gradle/api/Action;)V

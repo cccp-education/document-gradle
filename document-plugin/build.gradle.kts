@@ -45,8 +45,8 @@ dependencies {
         compileOnly(platform("education.cccp:workspace-bom:0.0.265"))
         testImplementation(platform("education.cccp:workspace-bom:0.0.265"))
     } else {
-        compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
-        testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.136"))
+        compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.264"))
+        testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.264"))
     }
 
     // Issue #5 — suppress the Kotlin plugin's default `kotlin-stdlib` publishing

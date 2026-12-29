@@ -22,7 +22,7 @@ if (publicationChannel == "jitpack") {
     pluginManagement.repositories.maven("https://jitpack.io")
     pluginManagement.resolutionStrategy.eachPlugin {
         if (requested.id.id.startsWith("education.cccp.build.")) {
-            useModule("com.github.cccp-education.conventions-gradle:conventions-plugin:0.0.19")
+            useModule("com.github.cccp-education.conventions-gradle:conventions-plugin:0.0.20")
         }
     }
 }
@@ -76,7 +76,7 @@ dependencyResolutionManagement {
             if (publicationChannel == "central") {
                 from("education.cccp:workspace-catalog:0.0.265")
             } else {
-                from("com.github.cccp-education.workspace-bom:workspace-catalog:0.0.136")
+                from("com.github.cccp-education.workspace-bom:workspace-catalog:0.0.264")
             }
         }
     }

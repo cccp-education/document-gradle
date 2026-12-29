@@ -27,7 +27,7 @@ document-plugin/                   # autonomous build (wrapper, settings, catalo
 └── src/
     ├── main/kotlin/education/cccp/document/
     │   ├── DocumentPlugin.kt      # plugin entry point — registers extensions + tasks
-    │   ├── DocumentExtension.kt   # typed `document { }` DSL (legacy flat + nested blocks)
+    │   ├── DocumentExtension.kt   # typed `document { }` DSL (nested blocks)
     │   ├── DocumentConverter.kt   # AsciidoctorJ adapter (theme, language, EPUB enhancement)
     │   ├── ConvertDocumentTask.kt # convertDocumentToHtml/Pdf/Epub/DocBook/ManPage
     │   ├── a11y/                  # DOC-A11Y report, HTML/EPUB inspectors, EPUB enhancer

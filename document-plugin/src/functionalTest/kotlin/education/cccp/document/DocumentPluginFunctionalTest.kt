@@ -599,8 +599,10 @@ class DocumentPluginFunctionalTest {
 
             document {
                 source.set(file("source.adoc"))
-                enrichPlantUml.set(true)
-                enrichPassthrough.set(true)
+                enrich {
+                    plantuml.set(true)
+                    passthrough.set(true)
+                }
             }
             """.trimIndent(),
         )
@@ -1059,9 +1061,11 @@ class DocumentPluginFunctionalTest {
             }
 
             document {
-                bookPagesDir.set(file("pages"))
-                bookTitle.set("Test Book")
-                bookAuthor.set("Test Author")
+                book {
+                    pagesDir.set(file("pages"))
+                    title.set("Test Book")
+                    author.set("Test Author")
+                }
             }
             """.trimIndent(),
         )
@@ -1101,10 +1105,12 @@ class DocumentPluginFunctionalTest {
             }
 
             document {
-                bookPagesDir.set(file("pages"))
-                bookPhotosDir.set(file("photos"))
-                bookTitle.set("Photo Book")
-                bookAuthor.set("Author")
+                book {
+                    pagesDir.set(file("pages"))
+                    photosDir.set(file("photos"))
+                    title.set("Photo Book")
+                    author.set("Author")
+                }
             }
             """.trimIndent(),
         )

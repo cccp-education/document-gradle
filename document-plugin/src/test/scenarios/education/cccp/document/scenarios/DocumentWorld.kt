@@ -248,7 +248,7 @@ class DocumentWorld {
 
             document {
                 source.set(file("source.adoc"))
-                enrichPlantUml.set(true)
+                enrich { plantuml.set(true) }
             }
             """.trimIndent(),
         )
@@ -284,7 +284,7 @@ class DocumentWorld {
 
             document {
                 source.set(file("source.adoc"))
-                enrichPassthrough.set(true)
+                enrich { passthrough.set(true) }
             }
             """.trimIndent(),
         )
@@ -531,10 +531,12 @@ class DocumentWorld {
                 appendLine("plugins { id(\"education.cccp.document\") }")
                 appendLine()
                 appendLine("document {")
-                appendLine("    bookPagesDir.set(file(\"pages\"))")
-                if (photos) appendLine("    bookPhotosDir.set(file(\"photos\"))")
-                appendLine("    bookTitle.set(\"Test Book\")")
-                appendLine("    bookAuthor.set(\"Test Author\")")
+                appendLine("    book {")
+                appendLine("        pagesDir.set(file(\"pages\"))")
+                if (photos) appendLine("        photosDir.set(file(\"photos\"))")
+                appendLine("        title.set(\"Test Book\")")
+                appendLine("        author.set(\"Test Author\")")
+                appendLine("    }")
                 if (formats) {
                     appendLine("    source.set(file(\"build/docs/document/book.adoc\"))")
                 }
@@ -565,10 +567,12 @@ class DocumentWorld {
 
             document {
                 source.set(file("build/docs/document/book.adoc"))
-                bookPagesDir.set(file("pages"))
-                bookPhotosDir.set(file("photos"))
-                bookTitle.set("Cross Borough Book")
-                bookAuthor.set("Runner N3")
+                book {
+                    pagesDir.set(file("pages"))
+                    photosDir.set(file("photos"))
+                    title.set("Cross Borough Book")
+                    author.set("Runner N3")
+                }
             }
             """.trimIndent(),
         )
@@ -591,10 +595,12 @@ class DocumentWorld {
 
             document {
                 source.set(file("build/docs/document/book.adoc"))
-                bookPagesDir.set(file("pages"))
-                bookPhotosDir.set(file("photos"))
-                bookTitle.set("Combined N3 Book")
-                bookAuthor.set("Runner N3")
+                book {
+                    pagesDir.set(file("pages"))
+                    photosDir.set(file("photos"))
+                    title.set("Combined N3 Book")
+                    author.set("Runner N3")
+                }
             }
             """.trimIndent(),
         )

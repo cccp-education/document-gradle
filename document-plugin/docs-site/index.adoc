@@ -8,4 +8,4 @@
 * xref:book.adoc[Structured Book pipeline] — scanned pages, TOC, matter, images, navigation
 * xref:translation.adoc[Translation pipeline] — pivot blocks, refusal policy, code comments, book translation
 * xref:validation.adoc[Guards and validation] — include guard, xref, security, epubcheck, PDFBox, HTML lint
-* xref:migration.adoc[Migration guide] — version-to-version changes and the flat DSL deprecation plan
+* xref:migration.adoc[Migration guide] — version-to-version changes (2.0.0 removes the legacy flat DSL)
