@@ -1,0 +1,51 @@
+= Session 345 — Rollout conventions 0.0.56 + retrait du home TestKit manuel (CNV-21-2)
+
+:date: 2026-12-29
+:borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
+:type: refactor build (governance-only)
+:statut: ✅ TERMINÉ
+
+== Périmètre
+
+Clôture de la session du commit déjà poussé `2a3243f`
+(« refactor(document): adopt conventions 0.0.56 and remove manual TestKit home
+(CNV-21, S-097) »). Gouvernance seule — aucun code modifié, aucun test,
+aucune publication, aucun bump, aucun tag.
+
+== 1. Adopt conventions 0.0.56 (CNV-21)
+
+* Pins `education.cccp.build.*` `0.0.33 → 0.0.56` sur les **7 plugins** dans
+  `document-plugin/build.gradle.kts` : `gradle-plugin`, `publishing`,
+  `functional-test`, `cucumber`, `lint`, `smoke`, `kover`.
+* `gradle/verification-metadata.xml` rafraîchi (+5 lignes) pour les nouveaux
+  artefacts conventions 0.0.56.
+
+== 2. Retrait du home TestKit manuel
+
+* Suppression du bloc manuel qui créait `~/.gradle-testkit`, écrivait son
+  `gradle.properties` (`-Xmx1g`, `MaxMetaspaceSize=512m`) et posait
+  `systemProperty("org.gradle.testkit.dir", testKitHome.absolutePath)`.
+* Le home TestKit partagé (`~/.gradle-testkit`, `gradle.properties`,
+  `org.gradle.testkit.dir`) est désormais fourni par les conventions `0.0.56`.
+* `-Pdocument.corpus.dir` (`DOCUMENT_CORPUS_DIR`) **conservé** dans
+  `tasks.withType<Test>()` — le corpus privé reste opt-in, jamais de chemin
+  développeur en dur.
+
+== 3. Vérifications locales (Local = Build, tests = CI)
+
+* `compileKotlin`, `compileTestKotlin`, `compileFunctionalTestKotlin` VERTS.
+* `ktlintCheck`, `spotlessCheck`, `checkKotlinAbi`, `validatePlugins` VERTS.
+* Aucun test local exécuté. Zéro secret.
+
+== 4. Git / publication
+
+* Commit : `2a3243f` — `refactor(document): adopt conventions 0.0.56 and remove
+  manual TestKit home (CNV-21, S-097)` (2 fichiers : `build.gradle.kts`,
+  `gradle/verification-metadata.xml`).
+* Aucun bump de version, aucune publication, aucun tag.
+* Surface consommateur modifiée : **non** (build interne uniquement).
+
+== Suite
+
+* Aucune US ouverte : `DOC-FPA-PUBLISH-0` STANDBY ; reste P3 (internalisation
+  surface API/ABI et gros parsers).

@@ -105,3 +105,13 @@
   bundle `36f5288f…` + GitHub Release + Portal local) ; train MEMPHIS `0.0.266`
   (bump `a13b814`, tag `v0.0.266`, Central `03c88153…`, lock `a7c2558`,
   gardes vertes). Rapport `.agents/sessions/344-flat-dsl-removal-2.0.0-jitpack-train.adoc`.
+
+== Session 345 (2026-12-29) — Rollout conventions 0.0.56 + retrait home TestKit manuel (CNV-21-2)
+
+* Pins `education.cccp.build.*` `0.0.33 → 0.0.56` (7 plugins),
+  `verification-metadata.xml` rafraîchi.
+* Home TestKit manuel supprimé (fourni par conventions 0.0.56) ;
+  `-Pdocument.corpus.dir` conservé.
+* Compiles + ktlint + spotless + checkKotlinAbi + validatePlugins VERTS.
+* Commit `2a3243f`, aucun bump/publication/tag. Rapport
+  `.agents/sessions/345-cnv-21-2-rollout-conventions-0.0.56.adoc`.

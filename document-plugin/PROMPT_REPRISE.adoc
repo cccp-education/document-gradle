@@ -1,29 +1,38 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
 
-:session: 344
+:session: 345
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-29
-:etat: ✅ S-344 clôturée — purge DSL plat (2.0.0), JitPack réaligné, GBL-010, train 0.0.266.
+:etat: ✅ S-345 clôturée — rollout conventions 0.0.56 (CNV-21-2), home TestKit manuel retiré.
 :epic_actif: aucun (backlog document sans US ouverte)
 :epic_suivant: `DOC-FPA-PUBLISH-0` STANDBY ; reste P3 surface API/ABI ; GBL-010 G-5 partiel
 
+== Session 345 (CLÔTURÉE) — conventions 0.0.56 + retrait home TestKit manuel
+
+* Pins `education.cccp.build.*` `0.0.33 → 0.0.56` sur les 7 plugins
+  (`gradle-plugin`, `publishing`, `functional-test`, `cucumber`, `lint`,
+  `smoke`, `kover`) ; `verification-metadata.xml` rafraîchi (+5 lignes).
+* Suppression du bloc manuel `~/.gradle-testkit` (`gradle.properties` +
+  `org.gradle.testkit.dir`) — le home TestKit partagé est fourni par les
+  conventions 0.0.56. `-Pdocument.corpus.dir` (`DOCUMENT_CORPUS_DIR`)
+  conservé (corpus privé opt-in).
+* Vérifs locales : compiles ×3 + `ktlintCheck` + `spotlessCheck` +
+  `checkKotlinAbi` + `validatePlugins` VERTS (aucun test local, zéro secret).
+* Commit `2a3243f` (déjà poussé). Aucun bump, aucune publication, aucun tag.
+  Surface consommateur : **non**.
+* Rapport : `.agents/sessions/345-cnv-21-2-rollout-conventions-0.0.56.adoc`.
+
 == Session 344 (CLÔTURÉE) — 2.0.0 + train 0.0.266
 
-* Breaking 2.0.0 : suppression des 26 propriétés DSL plates `@Deprecated`
-  (enrich/book/converter/semantic) ; conventions posées directement sur les
-  blocs imbriqués ; tests/build scripts/docs migrés ; ABI régénéré.
-* JitPack fallback conservé et réaligné (`conventions 0.0.55`,
-  `workspace-catalog/BOM 0.0.266`) + smoke manuel `help -Pchannel=jitpack
-  --dependency-verification off` VERT ; POM JitPack 200.
-* GBL-010 : G-4 audit unifié cheroliv (170 défauts / 0 non documenté ; arbre
-  articles BROKEN 147, diagrammes PENDING 364) ; G-5 no-op prouvé
-  (`scanVariantDefects` 0, `scanCorruptedTranslations` 0) ; refus restants
-  suivis campagne S-146 (G-5 🟡 partiel).
+* Breaking 2.0.0 : suppression des 26 propriétés DSL plates `@Deprecated` ;
+  conventions sur les blocs imbriqués ; tests/build scripts/docs migrés ;
+  ABI régénéré.
 * Release `document-plugin 2.0.0` (tag `v2.0.0`, CI `52418561998` 14/14,
   Central bundle `36f5288f…`, GitHub Release + SBOM, Portal local) ;
   MEMPHIS train `0.0.266` (bump `a13b814`, tag `v0.0.266`, Central
   `03c88153…`, lock `a7c2558`, gardes vertes, propagation 252 fichiers 200).
-* Consommateurs : root/examples/docs alignés 2.0.0 (`buildDocsSite` VERT).
+* JitPack fallback réaligné (`conventions 0.0.55`, `catalog/BOM 0.0.266`) ;
+  GBL-010 G-4/G-5 (G-5 partiel).
 * Rapport : `.agents/sessions/344-flat-dsl-removal-2.0.0-jitpack-train.adoc`.
 
 == Ordre du jour — prochaine session

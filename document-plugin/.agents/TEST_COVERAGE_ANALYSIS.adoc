@@ -2120,3 +2120,11 @@ reste workflow_dispatch sans pull_request). Renommage du package sur tous les
 tests (aucun test supprimé). Couverture Kover main-only : **86,51 %**
 (missed=26150, covered=167755), seuil 85 % maintenu après renommage.
 Preuves : CI `51870760149` (14/14, BDD c re-run 429) + coverage `51870763868`.
+
+== Session 345 — Rollout conventions 0.0.56 + retrait home TestKit manuel ✅
+
+* Aucun nouveau test, aucun test modifié : refactor build uniquement (pins
+  conventions `0.0.33 → 0.0.56`, suppression du home TestKit manuel).
+* Vérifs locales (Local = Build, aucun test local) : compiles ×3 +
+  `ktlintCheck` + `spotlessCheck` + `checkKotlinAbi` + `validatePlugins` VERTS.
+* Couverture inchangée (aucun delta de code source).
