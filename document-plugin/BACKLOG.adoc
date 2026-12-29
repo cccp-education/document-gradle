@@ -3467,3 +3467,8 @@ portée par runner N3 (`RUN-SLD-1`).
 
 *Limite assumée* : le PDF reste non balisé (limite déclarée GBL-011) ; le
 support accessible ciblé est HTML (EPUB selon le besoin).
+
+== ✅ S-347 — CNV-21-4 pilote `build.workspace` + `quality` (2026-12-29)
+
+* Settings plugin + convention quality adoptés ; conventions 0.0.57, catalogue 0.268.
+  Rapport `.agents/sessions/347-cnv-21-4-settings-plugin-quality-pilot.adoc`.

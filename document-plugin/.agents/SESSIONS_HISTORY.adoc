@@ -1024,3 +1024,5 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
   Rapport `.agents/sessions/346-cnv-21-3-adoption-guards.adoc`.
 
 [2026-12-29] Session 346 (suite) — CI `test.yml` run `52439771574` **verte** (commit `7609c5c`).
+
+[2026-12-29] Session 347 — **CNV-21-4 pilote : settings plugin `build.workspace` + convention `quality`** : conventions `0.0.57`, catalogue/BOM `0.0.268` (lockfiles + checksums), `settings.gradle.kts` factorisé via `workspaceConventions` (bootstrap `pluginManagement` + plugins externes seulement), convention `quality` appliquée (warnings-as-errors, explicit API strict, ABI, locking retirés du build), plugins `education.cccp.build.*` sans version. Compiles ×3 + ktlint + spotless + checkKotlinAbi + validatePlugins + verifyPublishedPin VERTS (Local = Build). Aucun bump/publication/tag ; surface consommateur non modifiée. Rapport `.agents/sessions/347-cnv-21-4-settings-plugin-quality-pilot.adoc`.

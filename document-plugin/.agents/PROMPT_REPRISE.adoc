@@ -1,9 +1,25 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
 
-:session: 346
+:session: 347
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-29
-:etat: ✅ S-346 clôturée — CNV-21-3 : `verifyPublishedPin` adopté + catalogue 0.0.267 ; CI `52439771574` verte.
+:etat: ✅ S-347 clôturée — CNV-21-4 pilote : settings plugin `build.workspace` + convention `quality` (conventions 0.0.57, catalogue 0.0.268).
+
+== Session 347 (CLÔTURÉE) — CNV-21-4 pilote settings plugin + convention `quality`
+
+* Conventions `0.0.57`, catalogue/BOM `0.0.268` (`settings`, `build`, lockfiles,
+  checksums catalogue + deps classpath settings).
+* `settings.gradle.kts` factorisé via `education.cccp.build.workspace` :
+  bootstrap `pluginManagement` + plugins externes + `nmcpSettings` +
+  `workspaceConventions { catalogVersion = "0.0.268"; jitpackCatalogVersion =
+  "0.0.266"; jitpackConventionsVersion = "0.0.57"; projectName = "document-plugin" }`.
+* Convention `quality` appliquée : `allWarningsAsErrors`, explicit API strict,
+  `abiValidation()`, `dependencyLocking` retirés du build (gelés dans le plugin).
+* Plugins `education.cccp.build.*` sans version (classpath settings).
+* Vérifs locales : compiles ×3 + ktlintCheck + spotlessCheck + checkKotlinAbi +
+  validatePlugins + verifyPublishedPin VERTS. Aucun test local, zéro secret.
+* Aucun bump, aucune publication, aucun tag. Surface consommateur : **non**.
+  Rapport `.agents/sessions/347-cnv-21-4-settings-plugin-quality-pilot.adoc`.
 :epic_actif: CNV-21 (conventions over configuration)
 :epic_suivant: `DOC-FPA-PUBLISH-0` STANDBY ; reste P3 surface API/ABI ; GBL-010 G-5 partiel
 

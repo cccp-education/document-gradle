@@ -125,3 +125,9 @@
 * Compiles + ktlint + spotless + checkKotlinAbi + validatePlugins +
   verifyPublishedPin VERTS. Aucun bump/publication/tag. Surface : non.
   Rapport `.agents/sessions/346-cnv-21-3-adoption-guards.adoc`.
+
+== Session 347 (2026-12-29) — CNV-21-4 pilote settings plugin + qualité
+
+* Conventions 0.0.57, catalogue 0.268, `workspaceConventions` + `quality`.
+* Aucun test modifié ; compiles ×3 + gates statiques VERTS.
+* Rapport `.agents/sessions/347-cnv-21-4-settings-plugin-quality-pilot.adoc`.

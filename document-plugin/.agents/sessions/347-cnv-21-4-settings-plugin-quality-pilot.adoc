@@ -1,0 +1,32 @@
+= Session 347 — CNV-21-4 pilote : settings plugin `build.workspace` + convention `quality`
+:session: 347
+:date: 2026-12-29
+:borough: New Orleans — document-gradle (N2)
+:type: adoption pilote (conventions 0.0.57, catalogue 0.0.268)
+
+== Livré
+
+* Conventions `0.0.57` (release + train MEMPHIS `0.0.268`), catalogue/BOM
+  workspace `0.0.267 → 0.0.268` (settings, build, lockfiles, checksum
+  `workspace-catalog-0.0.268.toml`, 2 dépendances de classpath settings ajoutées
+  à `verification-metadata.xml`).
+* **Settings plugin** `education.cccp.build.workspace` (CNV-20.6) :
+  `settings.gradle.kts` réduit au bootstrap (`pluginManagement`), aux plugins
+  externes (`foojay`, `nmcp.settings`, `workspace`), à `nmcpSettings` tolérant
+  et au bloc de données `workspaceConventions { catalogVersion; jitpackCatalogVersion;
+  jitpackConventionsVersion; projectName }`. Canal, repos DRM, catalogue `ws`,
+  dépôt JitPack et shim `useModule` vivent dans le plugin.
+* **Convention `quality`** : bloc `kotlin { allWarningsAsErrors; abiValidation() }`,
+  `compileKotlin` `-Xexplicit-api=strict`, `dependencyLocking { lockAllConfigurations() }`
+  supprimés du build (≈25 lignes) — politiques gelées dans le plugin.
+* Les plugins `education.cccp.build.*` sont déclarés **sans version** : le jar
+  des conventions est déjà sur le classpath via le settings plugin (version
+  unique pilotée par `settings.gradle.kts`).
+
+== Vérifications locales (Local = Build, aucun test local)
+
+* `compileKotlin` / `compileTestKotlin` / `compileFunctionalTestKotlin` VERT.
+* `ktlintCheck` + `spotlessCheck` + `checkKotlinAbi` + `validatePlugins` +
+  `verifyPublishedPin` VERTS.
+* Zéro secret, zéro bump, zéro publication, zéro tag.
+* Surface consommateur : **non** (pilote interne).

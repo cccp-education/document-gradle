@@ -1,18 +1,18 @@
 // SPDX-License-Identifier: Apache-2.0
-@file:OptIn(org.jetbrains.kotlin.gradle.dsl.abi.ExperimentalAbiValidation::class)
-
 import build.CucumberTaskSpec
 
 plugins {
-    id("education.cccp.build.gradle-plugin") version "0.0.56"
-    id("education.cccp.build.publishing") version "0.0.56"
-    id("education.cccp.build.functional-test") version "0.0.56"
-    id("education.cccp.build.cucumber") version "0.0.56"
-    id("education.cccp.build.lint") version "0.0.56"
+    id("education.cccp.build.gradle-plugin")
+    id("education.cccp.build.publishing")
+    id("education.cccp.build.functional-test")
+    id("education.cccp.build.cucumber")
+    id("education.cccp.build.lint")
     // GBL-019 US-2 — deliverable smoke (usable artefact, @Tag("smoke"), never in check).
-    id("education.cccp.build.smoke") version "0.0.56"
+    id("education.cccp.build.smoke")
     // DOC-PRO-QUALITY — Kover coverage instrumentation + threshold gate.
-    id("education.cccp.build.kover") version "0.0.56"
+    id("education.cccp.build.kover")
+    // CNV-21-4 — frozen quality policy (warnings-as-errors, explicit API, ABI, locking).
+    id("education.cccp.build.quality")
     // Portal publication (fallback while Central quota is exhausted).
     id("com.gradle.plugin-publish") version "2.2.1"
     // DOC-PRO-SECURITY / DOC-PRO-RELEASE (P0-4, P2-3) — CycloneDX SBOM of the
@@ -42,8 +42,8 @@ dependencies {
     // Issue #5 — build-time only: publishing the platform pushed its
     // kotlin-stdlib 2.5.0 constraint onto the consumer's buildscript classpath.
     if (centralChannel) {
-        compileOnly(platform("education.cccp:workspace-bom:0.0.267"))
-        testImplementation(platform("education.cccp:workspace-bom:0.0.267"))
+        compileOnly(platform("education.cccp:workspace-bom:0.0.268"))
+        testImplementation(platform("education.cccp:workspace-bom:0.0.268"))
     } else {
         compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.266"))
         testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.266"))
@@ -156,31 +156,9 @@ tasks.withType<Test>().configureEach {
     }
 }
 
-// DOC-PRO-QUALITY — treat every Kotlin warning as an error (main and tests are
-// warning-free; prevents silent drift).
-kotlin {
-    compilerOptions {
-        allWarningsAsErrors.set(true)
-    }
-    // plus ABI compatibility gate. Kotlin's built-in ABI validation supersedes
-    // files (major version 69).
-    abiValidation()
-}
-
-// DOC-PRO-QUALITY (P1-5) — explicit API mode on the published `main` compilation
-// only (test and functionalTest keep concise conventions).
-tasks.named<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>("compileKotlin") {
-    compilerOptions {
-        freeCompilerArgs.add("-Xexplicit-api=strict")
-    }
-}
-
-// DOC-PRO-SECURITY (P0-4) — dependency locking: every resolvable configuration
-// is pinned in `gradle.lockfile` (refreshed together with the workspace BOM
-// pin via `./gradlew dependencies --write-locks`, see CONTRIBUTING.md).
-dependencyLocking {
-    lockAllConfigurations()
-}
+// DOC-PRO-QUALITY (P1-5) — warnings-as-errors, explicit API strict, ABI
+// validation and dependency locking are frozen in the `quality` convention
+// (CNV-21-4): no per-build block remains here.
 
 // Forward the dogfooding publish flag to the test JVM so the BOOK-4
 // integration test can copy generated artifacts into the private content
