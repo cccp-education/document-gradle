@@ -42,11 +42,11 @@ dependencies {
     // Issue #5 — build-time only: publishing the platform pushed its
     // kotlin-stdlib 2.5.0 constraint onto the consumer's buildscript classpath.
     if (centralChannel) {
-        compileOnly(platform("education.cccp:workspace-bom:0.0.265"))
-        testImplementation(platform("education.cccp:workspace-bom:0.0.265"))
+        compileOnly(platform("education.cccp:workspace-bom:0.0.266"))
+        testImplementation(platform("education.cccp:workspace-bom:0.0.266"))
     } else {
-        compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.264"))
-        testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.264"))
+        compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.266"))
+        testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.266"))
     }
 
     // Issue #5 — suppress the Kotlin plugin's default `kotlin-stdlib` publishing
