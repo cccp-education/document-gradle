@@ -947,6 +947,26 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
   `PREFER_SETTINGS`, 2 tests). Reste `DOC-OUT-4`. Surface consommateur : non.
   Rapport `.agents/sessions/342-doc-out-3-safety-verdict-pending.adoc`.
 
+== Session 344 (2026-12-29) — Purge DSL plat 2.0.0 + JitPack réaligné + GBL-010 + train 0.0.266 ✅ TERMINÉ
+
+* Breaking 2.0.0 : suppression des 26 propriétés DSL plates `@Deprecated`
+  (`DocumentExtension`), conventions sur les blocs imbriqués, ABI régénéré,
+  tests/build scripts/docs/READMEs/exemples migrés.
+* JitPack fallback conservé et réaligné (`conventions 0.0.55`,
+  `workspace-catalog/BOM 0.0.266`) + smoke manuel VERT (`help -Pchannel=jitpack
+  --dependency-verification off`), POM JitPack 200.
+* GBL-010 : G-4 audit unifié cheroliv 170 défauts / 0 non documenté (arbre
+  articles BROKEN 147, diagrammes PENDING 364) ; G-5 no-op `scanVariantDefects` 0
+  + `scanCorruptedTranslations` 0 (refus campagne S-146 en cours → partiel).
+* Release `document-plugin 2.0.0` : tag `v2.0.0`, CI run `52418561998` verte
+  14/14, Central bundle `36f5288f-2f4e-4068-afea-3cc0a458bfde` + GitHub Release
+  `v2.0.0`/SBOM + Portal local ; train MEMPHIS `0.0.266` : bump `a13b814`, tag
+  `v0.0.266`, Central `03c88153-5974-42d9-8f05-fd3ac113cf12`, lock `a7c2558`,
+  gardes vertes, propagation 252 fichiers 200.
+* Consommateurs root/examples/docs alignés 2.0.0 (`buildDocsSite` VERT). Surface
+  consommateur : **oui (breaking)** → train exécuté. Rapport
+  `.agents/sessions/344-flat-dsl-removal-2.0.0-jitpack-train.adoc`.
+
 == Session 343 (2026-12-28) — DOC-OUT-4 : BDD @translation-output + FT deux passes + dogfooding ✅ TERMINÉ
 
 * `DOC-OUT-4` ✅ — **EPIC `DOC-I18N-OUTPUT` ✅ TERMINÉ 4/4** (DOC-OUT-1 S-290,

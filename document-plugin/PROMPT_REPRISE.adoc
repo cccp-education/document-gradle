@@ -1,40 +1,39 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
 
-:session: 343
+:session: 344
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
-:date: 2026-12-28
-:etat: ✅ S-343 clôturée — `DOC-OUT-4` ✅ : EPIC `DOC-I18N-OUTPUT` ✅ TERMINÉ 4/4.
+:date: 2026-12-29
+:etat: ✅ S-344 clôturée — purge DSL plat (2.0.0), JitPack réaligné, GBL-010, train 0.0.266.
 :epic_actif: aucun (backlog document sans US ouverte)
-:epic_suivant: `DOC-FPA-PUBLISH-0` STANDBY ; suivis P2/P3 S-340
+:epic_suivant: `DOC-FPA-PUBLISH-0` STANDBY ; reste P3 surface API/ABI ; GBL-010 G-5 partiel
 
-== Session 343 (CLÔTURÉE) — DOC-OUT-4 : preuve + clôture EPIC
+== Session 344 (CLÔTURÉE) — 2.0.0 + train 0.0.266
 
-* BDD `translation_output.feature` (`@translation-output`, 6 scénarios) :
-  classifieur, dédup, deux passes idempotentes, statut réel (`PENDING` vs
-  `TRANSLATED`), traduction sûre. `TranslationOutputSteps` + runner
-  `TranslationOutputCucumberRunner` + `CucumberTaskSpec`
-  `translationOutputCucumberTest` (shard BDD `a`).
-* FT `TranslationOutputFunctionalTest` (3 tests fichiers réels) : deux passes
-  idempotentes sans duplication ni rappel LLM, refus → `PENDING` → convergence,
-  renderer dupliquant rejeté avant écriture.
-* Dogfooding corpus cheroliv.com branche Data (lecture seule, runner
-  `reportDeployedSite`/`verifyDeployedSite`) : **170 défauts documentés /
-  0 non documenté** (arbre articles BROKEN 147, diagrammes PENDING 364).
-* Vérifs locales sans tests : compiles ×3 + ktlint + spotless + validatePlugins
-  VERTS. CI `test.yml` run **`52411278435`** **verte 14/14** (commit `1a22025`).
-* Rapport : `.agents/sessions/343-doc-out-4-bdd-ft-dogfooding.adoc`.
+* Breaking 2.0.0 : suppression des 26 propriétés DSL plates `@Deprecated`
+  (enrich/book/converter/semantic) ; conventions posées directement sur les
+  blocs imbriqués ; tests/build scripts/docs migrés ; ABI régénéré.
+* JitPack fallback conservé et réaligné (`conventions 0.0.55`,
+  `workspace-catalog/BOM 0.0.266`) + smoke manuel `help -Pchannel=jitpack
+  --dependency-verification off` VERT ; POM JitPack 200.
+* GBL-010 : G-4 audit unifié cheroliv (170 défauts / 0 non documenté ; arbre
+  articles BROKEN 147, diagrammes PENDING 364) ; G-5 no-op prouvé
+  (`scanVariantDefects` 0, `scanCorruptedTranslations` 0) ; refus restants
+  suivis campagne S-146 (G-5 🟡 partiel).
+* Release `document-plugin 2.0.0` (tag `v2.0.0`, CI `52418561998` 14/14,
+  Central bundle `36f5288f…`, GitHub Release + SBOM, Portal local) ;
+  MEMPHIS train `0.0.266` (bump `a13b814`, tag `v0.0.266`, Central
+  `03c88153…`, lock `a7c2558`, gardes vertes, propagation 252 fichiers 200).
+* Consommateurs : root/examples/docs alignés 2.0.0 (`buildDocsSite` VERT).
+* Rapport : `.agents/sessions/344-flat-dsl-removal-2.0.0-jitpack-train.adoc`.
 
 == Ordre du jour — prochaine session
 
-1. `DOC-FPA-PUBLISH-0` : STANDBY tant que `livre-navigable/livre.adoc` porte un
-   `[ILLISIBLE]` (gate G1 A1 non atteint).
-2. Suivis P2/P3 S-340 : maintien canal de secours `jitpack` (pins à réaligner,
-   smoke manuel — ne jamais supprimer) ; réduction surface API/ABI (purge
-   `@Deprecated` en 2.0).
-3. Aucune release prévue : `0.1.0` est la dernière publiée — toute publication
-   passe par un train MEMPHIS.
-4. `DOC-I18N-OUTPUT` est clos ; aucun candidat train (surface consommateur
-   inchangée).
+1. `DOC-FPA-PUBLISH-0` : STANDBY (`livre-navigable/livre.adoc` : 1 `[ILLISIBLE]`).
+2. P3 : internaliser les déclarations publiques hors surface consommateur
+   (ABI 3 464 déclarations) ; gros parsers (`AsciiDocParser`, `DocumentTranslator`).
+3. GBL-010 G-5 : convergence refus cheroliv + `check` VERT site (cross-borough).
+4. Aucune release prévue avant changement de surface : `2.0.0` publiée
+   (dernière version) ; toute publication passe par un train MEMPHIS.
 
 == Règles dures
 

@@ -94,3 +94,14 @@
 * **EPIC `DOC-I18N-OUTPUT` ✅ TERMINÉ 4/4.** CI `test.yml` run `52411278435` verte
   14/14 (commit `1a22025`). Zéro bump, zéro publication.
   Rapport `.agents/sessions/343-doc-out-4-bdd-ft-dogfooding.adoc`.
+
+== Session 344 (2026-12-29) — purge DSL plat 2.0.0 + JitPack réaligné + GBL-010 + train 0.0.266
+
+* 26 propriétés DSL plates supprimées (breaking 2.0.0), ABI régénéré, tests et
+  docs migrés ; JitPack fallback pins 0.0.55/0.0.266 + smoke help OK ;
+  G-4 audit unifié (170 défauts / 0 non documenté) + G-5 no-op (`scanVariantDefects`
+  0, `scanCorruptedTranslations` 0, refus campagne S-146 en cours).
+* Release `document-plugin 2.0.0` (tag `v2.0.0`, CI `52418561998` verte, Central
+  bundle `36f5288f…` + GitHub Release + Portal local) ; train MEMPHIS `0.0.266`
+  (bump `a13b814`, tag `v0.0.266`, Central `03c88153…`, lock `a7c2558`,
+  gardes vertes). Rapport `.agents/sessions/344-flat-dsl-removal-2.0.0-jitpack-train.adoc`.

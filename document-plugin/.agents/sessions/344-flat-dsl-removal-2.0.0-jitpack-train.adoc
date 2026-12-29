@@ -1,0 +1,94 @@
+= Session 344 — Suivis P2/P3 : purge DSL plat (2.0.0), JitPack réaligné, GBL-010, train 0.0.266
+
+:date: 2026-12-29
+:borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
+:type: feat breaking (2.0.0) + release/train + preuves cross-borough
+:statut: ✅ TERMINÉ
+
+== Périmètre (items 2, 3, 4 — pas DOC-FPA STANDBY)
+
+Demande pilote : traiter les suivis P2/P3 S-340 (item 2), GBL-010
+cross-borough (item 3), publication par train MEMPHIS (item 4) ; laisser
+`DOC-FPA-PUBLISH-0` STANDBY (item 1).
+
+== 1. Suivis P2/P3 S-340 (item 2)
+
+* **Purge des 26 propriétés DSL plates `@Deprecated`** (breaking, 2.0.0) :
+  supprimées de `DocumentExtension` (enrich/book/converter/semantic flat
+  aliases). `DocumentDslDefaults` pose désormais les conventions directement
+  sur les blocs imbriqués (`enrich { }`, `book { }`, `converter { }`,
+  `semantic { }`) — plus de `@file:Suppress("DEPRECATION")` ni de wiring
+  `nested.convention(flat)`. CLI `-Pdocument.*` inchangé.
+* Tests/build scripts migrés (DocumentWorld, DocumentPluginFunctionalTest) vers
+  les blocs imbriqués ; `api/document-plugin.api` régénéré (`checkKotlinAbi`
+  VERT) ; `docs-site/migration.adoc` section `2.0.0 (breaking)` ; CHANGELOG
+  `Removed`, READMEs/exemples/quickstart alignés 2.0.0.
+* **JitPack fallback conservé et réaligné** (jamais supprimé) : shim
+  conventions `0.0.19 → 0.0.55`, catalogue/BOM JitPack `0.0.136 → 0.0.266`
+  (settings + platform build). Smoke manuel : POM JitPack 200 pour
+  `conventions-plugin:0.0.55`, `workspace-catalog:0.0.266`,
+  `workspace-bom:0.0.266` ; `./gradlew help -Pchannel=jitpack
+  --dependency-verification off` (lockfiles Central retirés pour le smoke,
+  restaurés) → **BUILD SUCCESSFUL** (les métadonnées de vérification ne
+  contiennent que le canal Central ; le canal de secours reste hors CI).
+* `langchain4j-ollama` déjà aligné 1.22.0 (S-341) ; `.a11y.tmp`/
+  `CancellationException` déjà livrés S-341. Reste P3 non bloquant :
+  internaliser les déclarations publiques hors surface consommateur (3 464
+  déclarations ABI) et les gros parsers — non fait dans cette session.
+
+== 2. GBL-010 cross-borough (item 3 — preuves lecture seule)
+
+* **G-4 — audit d'arbre unifié** (cheroliv.com, branche Data, runner
+  `reportDeployedSite`/`verifyDeployedSite` avec
+  `-PsiteStructureRoot=.../office/sites/cheroliv.com`) :
+  **170 défauts documentés / 0 non documenté** (`diagram-count-drift` 13,
+  `duplicated-content` 8, `language-refusal` 35, `section-count-drift` 85,
+  `table-options-lost` 1, `wrong-script` 28) ; arbre articles **BROKEN 147**,
+  diagrammes **PENDING 364** ; rapport
+  `runner-gradle/build/deployed-site/{artifact-integrity,translation-tree}.adoc`.
+* **G-5 — reprise économie d'encre (preuve partielle)** :
+  `scanVariantDefects` (dry-run) → **0 article** à réparer (second passage
+  no-op) ; `scanCorruptedTranslations` → **0 path** corrompu ;
+  `scanRefusals` liste encore des refus ciblés (`pt`, `th`, `ur`, `vi`, …) —
+  campagne cheroliv S-146 en cours dans un working tree non commité, non
+  touchée. G-5 reste 🟡 partiel (convergence + `check` VERT site à prouver).
+
+== 3. Publication — release `document-plugin 2.0.0` + train `0.0.266` (item 4)
+
+* **Pré-tag CI** : `test.yml` run `52416086239` (commit `5438b2e`, scope all)
+  **verte 14/14**.
+* **Tag `v2.0.0`** poussé ; CI tag (`--ref v2.0.0`) run **`52418561998`**
+  **verte 14/14** + job `Publish to Maven Central` ✓ (bundle nmcp
+  `36f5288f-2f4e-4068-afea-3cc0a458bfde`, AUTOMATIC) ; GitHub Release `v2.0.0`
+  + SBOM `document-plugin-2.0.0.cdx.json` ; **Plugin Portal** publié en local
+  (`./gradlew publishPlugins`, secrets Portal absents en CI) ✓.
+* **Propagation Central** : POM/JAR `document-plugin:2.0.0` 200 ; marker
+  `education.cccp.document.gradle.plugin:2.0.0` 200.
+* **MEMPHIS train `0.0.266`** : `workspaceBump` (`document-plugin 0.1.0→2.0.0`,
+  `workspace-bom 0.0.265→0.0.266`), commit `a13b814`, tag `v0.0.266` ;
+  BOM+catalogue 0.0.266 publiés Central (bundle nmcp
+  `03c88153-5974-42d9-8f05-fd3ac113cf12`, AUTOMATIC), propagation 200 ;
+  `workspaceTrainPlan` 28 artefacts (`release/release.lock.yml`, document
+  `2.0.0` / tag `v2.0.0` / ref `5438b2e`), `workspaceLock` → `sources.lock.yml`,
+  commit lock `a7c2558`.
+* **Gardes MEMPHIS vertes** : `verifyVersionPinned`, `verifySourceManifest` 28,
+  `verifySourceRefsPinned`, `verifyTrainLockMatchesTags` 28/28,
+  `verifyTagCommitIdentity` 18 repos, `verifyCatalogueChannels`,
+  `verifyBomChannel`, `awaitPropagation` 28 × 9 = 252 fichiers 200.
+* **Consommateurs** : root document-gradle `document = 2.0.0` (catalogue
+  local) + `buildDocsSite` VERT contre 2.0.0 Central ; `examples/basic-article`
+  et docs-site alignés 2.0.0 ; commit `d61509e`. Autres consommateurs
+  (bakery/runner/sites) restent sur `0.0.265` (document 0.1.0) — compatibles ;
+  re-pin au prochain train selon besoin (le catalogue 0.0.266 déclare 2.0.0).
+
+== Vérifications locales (Local = Build, tests = CI)
+
+* `compileKotlin`/`compileTestKotlin`/`compileFunctionalTestKotlin` +
+  `ktlintCheck` + `spotlessCheck` + `checkKotlinAbi` + `validatePlugins` VERTS ;
+  `buildDocsSite` VERT (avant/après alignement).
+* Aucun test local. Zéro secret. Aucune suppression du canal JitPack.
+
+== Surface consommateur
+
+* **Oui — rupture majeure** : suppression des 26 propriétés DSL plates
+  (2.0.0). Candidat train ✅ exécuté (train `0.0.266`, tag `v2.0.0`).

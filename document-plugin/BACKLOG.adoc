@@ -1,6 +1,34 @@
 = BACKLOG — Document Gradle (New Orleans 🟢)
 :toc:
 
+== ✅ S-344 — Purge DSL plat 2.0.0 + JitPack réaligné + GBL-010 + train 0.0.266 (2026-12-29)
+
+* *Breaking 2.0.0* : suppression des 26 propriétés DSL plates `@Deprecated`
+  (`enrich*`, `book*`, `safeMode`/`includeGuard`/`xrefValidation`/
+  `tableSemantics`/`htmlLinkLint`/`epubCheck`/`pdfCheck`) ; conventions posées
+  directement sur les blocs imbriqués ; tests/build scripts/docs/READMEs/
+  exemples migrés ; `api/document-plugin.api` régénéré (`checkKotlinAbi` VERT).
+  CLI `-Pdocument.*` inchangé.
+* *JitPack fallback conservé et réaligné* : shim conventions `0.0.55`,
+  catalogue/BOM JitPack `0.0.266` ; POM JitPack 200 ×3 ; smoke manuel
+  `help -Pchannel=jitpack --dependency-verification off` VERT (lockfiles Central
+  retirés/restaurés pour le smoke). Reste P3 non bloquant : internalisation des
+  déclarations publiques hors surface consommateur (ABI large) et gros parsers.
+* *GBL-010 cross-borough (lecture seule)* : G-4 audit unifié cheroliv
+  **170 défauts / 0 non documenté** (arbre articles BROKEN 147, diagrammes
+  PENDING 364) ; G-5 no-op prouvé (`scanVariantDefects` 0 article,
+  `scanCorruptedTranslations` 0 path) ; refus restants (`scanRefusals`) suivis
+  par la campagne cheroliv S-146 → G-5 🟡 partiel.
+* *Release + train* : `document-plugin 2.0.0` (tag `v2.0.0`, CI pré-tag
+  `52416086239` + tag `52418561998` **vertes 14/14**, Central bundle
+  `36f5288f-2f4e-4068-afea-3cc0a458bfde`, GitHub Release `v2.0.0`/SBOM, Portal
+  local) ; MEMPHIS train `0.0.266` (bump `a13b814`, tag `v0.0.266`, Central
+  `03c88153-5974-42d9-8f05-fd3ac113cf12`, lock `a7c2558`, gardes vertes,
+  propagation 252 fichiers 200). Root/examples/docs alignés 2.0.0
+  (`buildDocsSite` VERT).
+* Surface consommateur : **oui (breaking)** → candidat train ✅ exécuté.
+  Rapport `.agents/sessions/344-flat-dsl-removal-2.0.0-jitpack-train.adoc`.
+
 == ✅ S-343 — DOC-OUT-4 TERMINÉ : preuve DOC-I18N-OUTPUT + EPIC clos 4/4 (2026-12-28)
 
 * `translation_output.feature` (`@translation-output`, 6 scénarios) : classifieur
@@ -68,7 +96,9 @@
   (ne l'avale plus dans `catch (Exception)`).
 * *Reste réel document* : `DOC-I18N-OUTPUT` ✅ TERMINÉ 4/4 (S-343) ; `DOC-FPA-PUBLISH-0` STANDBY (corpus A1 :
   `livre-navigable/livre.adoc` porte encore **1 `[ILLISIBLE]`**, gate G1 non
-  atteint) ; suivis P2/P3 (surface API/ABI 2.0, maintien JitPack fallback).
+  atteint) ; suivis P2/P3 : purge `@Deprecated` 2.0 ✅ S-344, JitPack fallback
+  réaligné + smoke ✅ S-344, reste P3 internalisation surface API (ABI) et gros
+  parsers non bloquant.
 * Surface consommateur modifiée : **non** (aucun bump). Rapport
   `.agents/sessions/341-close-plantuml-delegate-follow-ups.adoc`.
 
@@ -440,8 +470,12 @@ du port, ✅ `GBL-007` US-2/3). *Relie* : `DOC-PLANTUML-DELEGATE` (délégation)
 
 *Statut branche Data* : `G-2` ✅ S-286 + `G-2b` ✅ S-289 — document expose
 désormais l'arbre article→AST et le statut délégué de ses feuilles PlantUML.
-La suite de l'EPIC est **cross-borough** : `bakery G-1b` (delta par sous-arbre),
-puis `G-4` (audit unifié, cheroliv.com) et `G-5` (reprise économie d'encre).
+La suite de l'EPIC est **cross-borough** : `bakery G-1b` (delta par sous-arbre
+✅ S-262), `G-4` (audit unifié cheroliv.com — preuve S-344 : 170 défauts
+documentés / 0 non documenté, arbre articles BROKEN 147, diagrammes PENDING 364)
+et `G-5` (reprise économie d'encre — S-344 : second passage no-op
+`scanVariantDefects` 0 + `scanCorruptedTranslations` 0 ; refus restants suivis
+par la campagne cheroliv S-146, donc 🟡 partiel).
 
 == ✅ EPIC DOC-I18N-OUTPUT — Le contrat de sortie de l'AST traduit (CADRÉ S-077, revue i18n S-263) — TERMINÉ 4/4 US (S-343)
 
