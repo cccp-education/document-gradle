@@ -14,7 +14,7 @@ buildscript {
 }
 
 plugins {
-    id("education.cccp.document") version "0.1.0"
+    id("education.cccp.document") version "2.0.0"
 }
 
 document {

@@ -8,7 +8,7 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/cccp-education/document-gradle/test.yml?branch=main&label=tests)](https://github.com/cccp-education/document-gradle/actions/workflows/test.yml)
 [![License](https://img.shields.io/github/license/cccp-education/document-gradle?label=License)](../LICENSE)
 
-- **Version**: `0.1.0` (derived from `ws.versions.document.plugin`) · **Group**: `education.cccp` · **Plugin ID**: `education.cccp.document`
+- **Version**: `2.0.0` (derived from `ws.versions.document.plugin`) · **Group**: `education.cccp` · **Plugin ID**: `education.cccp.document`
 - **Toolchain**: Java 25 · Kotlin 2.5.0 · Gradle 9.9.4
 - **Build conventions**: `education.cccp.build.*` `0.0.33`
 - **Rendering**: AsciidoctorJ `3.0.1` (html5, pdf `2.3.23`, epub3 `2.2.0`, docbook5, manpage) · Diagram `3.2.1` + PlantUML `1.2026.2`
