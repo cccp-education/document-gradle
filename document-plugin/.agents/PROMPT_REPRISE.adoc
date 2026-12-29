@@ -3,7 +3,7 @@
 :session: 346
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-29
-:etat: ✅ S-346 clôturée — CNV-21-3 : `verifyPublishedPin` adopté + catalogue 0.0.267.
+:etat: ✅ S-346 clôturée — CNV-21-3 : `verifyPublishedPin` adopté + catalogue 0.0.267 ; CI `52439771574` verte.
 :epic_actif: CNV-21 (conventions over configuration)
 :epic_suivant: `DOC-FPA-PUBLISH-0` STANDBY ; reste P3 surface API/ABI ; GBL-010 G-5 partiel
 

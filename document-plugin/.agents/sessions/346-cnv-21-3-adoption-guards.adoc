@@ -50,3 +50,8 @@ conventions 0.0.56 (`verifyPublishedPin`, `verifyPublishedPom`,
 * `verifyPublishedPin` VERT (`PUBLISHED PIN OK: document-plugin == 2.0.0`).
 * Zéro secret, zéro bump, zéro publication, zéro tag.
 * Surface consommateur : **non**.
+
+== Preuve CI
+
+* `gh workflow run test.yml --repo cccp-education/document-gradle -f scope=all` → run
+  `52439771574` **verte** (commit `7609c5c`).

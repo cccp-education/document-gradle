@@ -1022,3 +1022,5 @@ Commit `5224a99`. Rapport `.agents/sessions/312-hygiene-asciidoc.adoc`.
   `checkKotlinAbi` + `validatePlugins` + `verifyPublishedPin` VERTS.
 * Aucun bump, aucune publication, aucun tag. Surface consommateur : **non**.
   Rapport `.agents/sessions/346-cnv-21-3-adoption-guards.adoc`.
+
+[2026-12-29] Session 346 (suite) — CI `test.yml` run `52439771574` **verte** (commit `7609c5c`).
