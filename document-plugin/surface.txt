@@ -100,11 +100,13 @@ task: test
 task: translationOutputCucumberTest
 task: translationResilienceCucumberTest
 task: updateKotlinAbi
+task: verifyCentralPortalCentralized
 task: verifyChannel
 task: verifyGradleWrapper
 task: verifyNoDeprecatedBuildScripts
 task: verifyPluginCompatibility
 task: verifyPublishedPin
 task: verifySmokeCoverage
+task: verifyWorkspaceBomPin
 task: writeSmokeReport
 task: xrefValidationCucumberTest
