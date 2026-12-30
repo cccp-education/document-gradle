@@ -32,4 +32,11 @@ Vague E du rollout CNV-25 : le settings plugin `education.cccp.build.workspace`
 * `grep -n "nmcpSettings\|globalProps\|com.gradleup.nmcp.settings\|ossrhUsername\|ossrhPassword" settings.gradle.kts` → 0.
 * `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin ktlintCheck validatePlugins checkKotlinAbi --no-daemon --console=plain` → BUILD SUCCESSFUL.
 * `./gradlew verifyCentralPortalCentralized -PverifyCentralPortalCentralized.enabled=true --no-daemon --console=plain` → `CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`.
+* CI `test.yml` run `52786145847` (commit `aaf2926`) **rouge** : 2 tests obsolètes
+  `SettingsCredentialIsolationTest` (ils exigeaient le bloc nmcp local) + SBOM
+  `verification-metadata.xml` sans `arrow-stack-2.3.0.pom`. Correctif
+  `f4c2019` : politique/guard alignés sur la centralisation CNV-25 (délégation
+  à `education.cccp.build.workspace`, zéro bloc nmcp/ossrh local), sha256
+  `arrow-stack-2.3.0.pom` ajouté ; gates locales revérifiées VERTS.
+* CI `test.yml` run `52789032390` (commit `f4c2019`) **verte** (14/14 jobs).
 * Aucun bump, aucune publication, aucun tag. Surface consommateur modifiée ? **non**.

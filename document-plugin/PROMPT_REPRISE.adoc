@@ -17,6 +17,8 @@
   `verification-metadata.xml` complété (sha256).
 * Gates : compiles ×3 + `ktlintCheck` + `validatePlugins` + `checkKotlinAbi`
   VERTS ; `verifyCentralPortalCentralized` → `CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`.
+* CI `test.yml` run `52789032390` **verte** (commit `f4c2019` ; run initial
+  `52786145847` rouge : guard CI obsolète + `arrow-stack-2.3.0.pom` corrigés).
 * Aucun bump, aucune publication, aucun tag. Surface consommateur : **non**.
 * Rapport : `.agents/sessions/349-nmcp-centralized-rollout.adoc`.
 
