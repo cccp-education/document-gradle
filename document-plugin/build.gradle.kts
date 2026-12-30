@@ -91,6 +91,16 @@ dependencies {
         exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk8")
     }
 
+    // N1 contract — engine-neutral AsciiDoc reader (GBL-016 US-6). The renderer
+    // stays AsciidoctorJ; this dependency only powers structure diagnostics.
+    implementation(ws.asciidoc.kernel) {
+        // Issue #5 — asciidoc-kernel publishes kotlin-stdlib:2.5.0; exclude it so
+        // document consumers keep the Gradle-embedded Kotlin.
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk7")
+        exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk8")
+    }
+
     // N0 contract — PlantUML diagram block types (EPIC PLT-DIAGRAM-OWNERSHIP).
     // The validation type (SyntaxValidationResult) lives in the contract, not the
     // plugin: document consumes the N0 contract directly (D2 — ends the N2→N2 type

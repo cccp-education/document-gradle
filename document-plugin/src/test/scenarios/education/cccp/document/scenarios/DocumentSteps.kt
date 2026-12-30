@@ -165,6 +165,14 @@ class DocumentSteps(
         world.executeGradle(taskName, "-Pdocument.prompt=$prompt")
     }
 
+    @When("I am executing the task {string} with reader engine {string}")
+    fun executeTaskWithReaderEngine(
+        taskName: String,
+        engine: String,
+    ) {
+        world.executeGradle(taskName, "-Pdocument.readerEngine=$engine")
+    }
+
     @When("I am executing the task {string} twice in a row")
     fun executeTaskTwice(taskName: String) {
         world.executeGradle(taskName)
@@ -192,6 +200,19 @@ class DocumentSteps(
     @Then("the output should contain {string}")
     fun outputShouldContain(text: String) {
         assertThat(world.buildResult?.output).contains(text)
+    }
+
+    @Then("the structure diagnostics report should name engine {string} and section {string}")
+    fun structureDiagnosticsReportShouldName(
+        engine: String,
+        section: String,
+    ) {
+        val report = world.projectDir?.resolve("build/docs/document/structure-diagnostics.json")
+        assertThat(report).isNotNull
+        assertThat(report!!).exists()
+        val json = report.readText()
+        assertThat(json).contains("\"$engine\"")
+        assertThat(json).contains("\"$section\"")
     }
 
     @Then("the generated document should be a valid AsciiDoc")

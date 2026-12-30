@@ -340,14 +340,43 @@
 * Reste : bascule `SafeMode.UNSAFE`/`IncludeGuardMode.OFF` par défaut (passe
   majeure) — cf. `CODE_REVIEW_PROFESSIONAL_READINESS.adoc` P0-3.
 
-== ✅ EPIC DOC-ASCIIDOC-KERNEL — CADUQUE (S-324)
+== ✅ GBL-016 US-6a — reader neutre AsciiDoc pour diagnostics de structure — TERMINÉ (S-348)
 
-*Arbitrage* : l'US-6 amont (`GBL-016`, adoption document du reader) est marquée
-**CADUQUE** dans le cadrage `asciidoc-kernel` (« `document` n'a qu'un renderer
-AsciidoctorJ »). `DOC-AK-1` et `DOC-AK-2` (descendants de cette US) sont donc
-**CADUQUES** — aucun code, aucun test.
+*Arbitrage amont* : US-8 ✅ (asciidoc-kmp 0.2.0 préprocesseur, kernel 0.1.7) —
+non bloquant ; US-6 amont (`GBL-016`, adoption document du reader) était
+marquée **CADUQUE** (S-004) au motif que `document` n'a qu'un renderer
+AsciidoctorJ. Constat S-348 : zéro dépendance `asciidoc-kernel` côté document,
+diagnostics/structure portés par les parseurs maison → adoption **partielle/
+inexistante**.
+
+*Lot borné US-6a livré (renderer inchangé)* :
+
+[cols="1,4,1,2", options="header"]
+|===
+| US | Contenu | Pts | Statut
+| US-6a
+| Dépendance `implementation(ws.asciidoc.kernel)` (`0.1.7`) ; domaine interne
+  `document.structure` (port `DocumentAsciiDocReader`, adapter
+  `KernelDocumentAsciiDocReader`, factory `DocumentAsciiDocReaders`
+  `asciidoctorj` défaut / `asciidoc-kmp` opt-in, id inconnu refusé,
+  `DocumentStructureAnalyzer`/`DocumentStructureReport`) ; tâche
+  `diagnoseDocumentStructure` (`structure-diagnostics.json`, garde
+  `IncludePathValidator`, runtime AsciidoctorJ partagé) ; DSL `reader { engine }`
+  + CLI `-Pdocument.readerEngine` ; ABI régénéré ; 4 UT + 3 FT + 2 BDD
+  `@document @asciidoc-kernel` (shard e). Aucun bump/publication/tag.
+| 3
+| ✅ S-348
+
+| US-6b
+| Remplacement des parseurs maison (`AsciiDocParser`, `AsciiDocStructureDiagnoser`,
+  `XrefValidator`) par le modèle neutre (corpus OCR + traduction) — périmètre
+  large, hors lot borné, sur décision pilote explicite.
+| —
+| 🟡 À PLANIFIER (non bloquant)
+|===
 
 *Cadrage* : `foundry/public/asciidoc-kernel-gradle/asciidoc-kernel-plugin/.agents/CADRAGE_EPIC_ASCIIDOC_KERNEL.adoc`.
+*Rapport* : `.agents/sessions/348-gbl016-us6-document-structure-reader.adoc`.
 
 == ✅ S-105 — Parser AST `[source]` indenté + politique de refus (2026-12-10)
 

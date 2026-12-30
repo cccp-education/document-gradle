@@ -126,6 +126,7 @@ internal fun configureDocumentDsl(
                 tableSemantics = project.objects.property(TableSemanticsMode::class.java),
                 schemas = project.objects.listProperty(SemanticTableSchema::class.java),
             ),
+        reader = ReaderDsl(project.objects.property(String::class.java)),
     )
 
     // DOC-12 — Nested DSL block conventions (unified document { }).
@@ -196,6 +197,8 @@ internal fun configureDocumentDsl(
     // EPIC DOC-SEMANTIC-TABLE — semantic table lifting OFF by default
     ext.semantic.tableSemantics.convention(TableSemanticsMode.OFF)
     ext.semantic.schemas.convention(emptyList())
+    // GBL-016 US-6 — neutral AsciiDoc reader: reference engine default, KMP opt-in.
+    ext.reader.engine.convention("asciidoctorj")
 
     // DOC-12 — Mirror outputs flags back into the legacy formats list so the
     // existing conversion tasks remain single-source-of-truth.

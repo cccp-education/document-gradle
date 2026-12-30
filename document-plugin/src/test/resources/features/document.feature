@@ -515,3 +515,17 @@ Feature: Document plugin (DOC-1 stub + DOC-2 IA generation)
     And the batch translated output should contain file 'article1.adoc' with content 'image::a.png[First]'
     And the batch translated output should contain file 'article1.adoc' with content 'image::b.png[Second]'
     And the batch translated output file 'article1.adoc' should have 2 lines containing 'image::'
+
+  @document @asciidoc-kernel
+  Scenario: diagnoseDocumentStructure writes the neutral reader report with the reference engine
+    Given a new document project with an AsciiDoc source
+    When I am executing the task 'diagnoseDocumentStructure'
+    Then the build should succeed
+    And the structure diagnostics report should name engine "asciidoctorj" and section "Introduction"
+
+  @document @asciidoc-kernel
+  Scenario: diagnoseDocumentStructure selects asciidoc-kmp through the CLI reader engine
+    Given a new document project with an AsciiDoc source
+    When I am executing the task 'diagnoseDocumentStructure' with reader engine "asciidoc-kmp"
+    Then the build should succeed
+    And the structure diagnostics report should name engine "asciidoc-kmp" and section "Introduction"

@@ -29,6 +29,8 @@ public class AsciidoctorRuntime(
 
     private fun current(): Asciidoctor = instance ?: factory().also { instance = it }
 
+    internal fun asciidoctor(): Asciidoctor = synchronized(lock) { current() }
+
     override fun convertFile(
         source: File,
         options: Options,

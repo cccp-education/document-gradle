@@ -1,6 +1,18 @@
 = TEST_COVERAGE_ANALYSIS — document-gradle (New Orleans 🟢)
-:date: 2026-12-29
-:session: 344
+:date: 2026-12-30
+:session: 348
+
+== Session 348 — GBL-016 US-6a : reader neutre `asciidoc-kernel` ✅
+
+* UT : `DocumentStructureAnalyzerTest` (4 tests) — projection pure modèle neutre,
+  alias d'engines, rejet id inconnu, lecture réelle `asciidoc-kmp` en mémoire.
+* FT : `DiagnoseDocumentStructureFunctionalTest` (3 tests TestKit) — moteur
+  référence `asciidoctorj`, sélection DSL `asciidoc-kmp`, refus d'include non sûr.
+* BDD : 2 scénarios `@document @asciidoc-kernel` ajoutés à `document.feature`
+  (`coreDocumentCucumberTest`, shard e) + 2 steps préfixés dans
+  `DocumentSteps` (rapport `structure-diagnostics.json`, engine CLI).
+* Aucun test local exécuté (Local = Build, Tests = CI) ; compiles ×3 + ktlint
+  + spotless + validatePlugins + checkKotlinAbi + verifyChannel VERTS.
 
 == Session 344 — Breaking 2.0.0 (purge DSL plat) + train 0.0.266 ✅
 

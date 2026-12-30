@@ -26,6 +26,7 @@ internal object DocumentValidationRegistrar {
         registerReportDocumentAccessibility(project, ext)
         registerVerifyHtmlLinksTask(project, ext)
         registerCollectTableSemantics(project, ext)
+        registerDiagnoseDocumentStructure(project, ext)
     }
 
     fun registerValidateDocumentPdf(
@@ -248,5 +249,20 @@ internal object DocumentValidationRegistrar {
         // action throws "NamedDomainObjectProvider.configure … cannot be executed
         // in the current context").
         project.tasks.named("collectDocumentRetrieve").configure { it.mustRunAfter("collectTableSemantics") }
+    }
+
+    fun registerDiagnoseDocumentStructure(
+        project: Project,
+        ext: DocumentExtension,
+    ) {
+        project.tasks.register("diagnoseDocumentStructure", DiagnoseDocumentStructureTask::class.java) { task ->
+            task.group = "document"
+            task.description =
+                "Reads the AsciiDoc source through the engine-neutral asciidoc-kernel reader (default asciidoctorj, opt-in asciidoc-kmp) and writes structure-diagnostics.json. — GBL-016 US-6"
+            task.sourceFile.set(cliProp(project, "source").map { project.layout.projectDirectory.file(it) }.orElse(ext.source))
+            task.readerEngine.set(cliProp(project, "readerEngine").orElse(ext.reader.engine))
+            task.reportFile.set(project.layout.buildDirectory.file("docs/document/structure-diagnostics.json"))
+        }
+        project.tasks.named("collectDocumentRetrieve").configure { it.mustRunAfter("diagnoseDocumentStructure") }
     }
 }

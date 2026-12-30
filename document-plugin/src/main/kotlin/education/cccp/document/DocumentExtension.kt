@@ -133,6 +133,13 @@ public abstract class DocumentExtension {
     public lateinit var semantic: SemanticDsl
         private set
 
+    /**
+     * Nested DSL block `reader { }` (GBL-016 US-6) — engine-neutral AsciiDoc
+     * reader for structure diagnostics (renderer stays AsciidoctorJ).
+     */
+    public lateinit var reader: ReaderDsl
+        private set
+
     internal fun initNested(
         enrich: DocumentEnrichDsl,
         outputs: DocumentOutputsDsl,
@@ -145,6 +152,7 @@ public abstract class DocumentExtension {
         converter: ConverterDsl,
         verification: VerificationDsl,
         semantic: SemanticDsl,
+        reader: ReaderDsl,
     ) {
         this.enrich = enrich
         this.outputs = outputs
@@ -157,6 +165,7 @@ public abstract class DocumentExtension {
         this.converter = converter
         this.verification = verification
         this.semantic = semantic
+        this.reader = reader
     }
 
     /**
@@ -228,6 +237,13 @@ public abstract class DocumentExtension {
      */
     public fun semantic(action: Action<SemanticDsl>) {
         action.execute(semantic)
+    }
+
+    /**
+     * Nested DSL block `reader { }` (GBL-016 US-6).
+     */
+    public fun reader(action: Action<ReaderDsl>) {
+        action.execute(reader)
     }
 
     public fun formats(vararg formats: DocumentFormat) {

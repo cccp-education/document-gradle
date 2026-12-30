@@ -1,0 +1,99 @@
+= Session 348 — GBL-016 US-6 : reader neutre AsciiDoc pour diagnostics de structure (document)
+
+:session: 348
+:date: 2026-12-30
+:borough: New Orleans — document-gradle (N2)
+:epic: GBL-016 (AsciiDoc Kernel) — US-6 document (lot borné US-6a)
+
+== Mission et constat d'ouverture
+
+Mission : avancer GBL-016 volet **US-6 document** (adoption du noyau AsciiDoc
+dans `document-gradle`) et constater l'état de **US-8** (préprocesseur KMP amont).
+Cible unique : `foundry/public/document-gradle` (sous-build `document-plugin`).
+
+* **US-8 amont — ✅ TERMINÉ, non bloquant.** Le cadrage
+  `asciidoc-kernel` et le BACKLOG noyau marquent US-8 ✅ (S-003) :
+  `asciidoc-kmp 0.2.0` publie le préprocesseur ligne-à-ligne (`ParseOptions`,
+  `ParseResult.sourceText`) ; `AsciidocKmpEngine` résout `include::` avec
+  `leveloffset`, `tag`/`tags`, `lines`, `indent`, `opts=optional` et évalue
+  `ifdef`/`ifndef`/`ifeval` (kernel `0.1.2`+). Le noyau est publié en
+  `0.1.7` au catalogue workspace `0.0.268` (cache Gradle vérifié). Aucun
+  prérequis amont ne bloque US-6.
+* **US-6 document — 🟡 CADUQUE amont / zéro adoption dans document.** Le
+  cadrage noyau (S-004) a marqué US-6 **CADUQUE** au motif que « `document`
+  n'a qu'un renderer (AsciidoctorJ), pas de second moteur à basculer ».
+  Vérification : `document-plugin` ne dépendait **pas** d'`asciidoc-kernel`
+  (grep = 0), aucun seam reader n'existait ; la structure/diagnostic était
+  portée par les parseurs maison (`AsciiDocParser` 919 l.,
+  `AsciiDocStructureDiagnoser` heuristique de lignes, `XrefValidator` regex).
+  L'adoption était donc **partielle/inexistante**, pas « déjà faite ».
+
+== Lot livré — US-6a borné (diagnostics/structure, renderer inchangé)
+
+Adoption du contrat N1 `asciidoc-kernel` côté document **sans toucher au
+renderer** (AsciidoctorJ garde HTML/PDF/EPUB/DocBook/ManPage) ni aux parseurs
+de traduction existants.
+
+* **Dépendance N1** : `implementation(ws.asciidoc.kernel)` (catalogue workspace
+  `0.0.268` → `education.cccp:asciidoc-kernel:0.1.7`), exclusions
+  `kotlin-stdlib` (issue #5). Lockfile des 6 classpaths mis à jour
+  (`compile`, `runtime`, `test`/`functionalTest` compile+runtime) ;
+  `verification-metadata.xml` complété (jar kernel + `asciidoc-parser-jvm:0.3.0`
+  + `html-renderer-jvm:0.3.0`).
+* **Domaine `document.structure` (interne, Gradle-free, pur)** :
+  * `DocumentAsciiDocReader` (port `fun interface`) + `KernelDocumentAsciiDocReader`
+    (adapter sur le contrat N1 `AsciiDocEngine`, aucun type moteur ne fuit) ;
+  * `DocumentAsciiDocReaders` : `asciidoctorj` = référence (défaut),
+    `asciidoc-kmp` = opt-in, alias canonisés, id inconnu **refusé**
+    (`AsciiDocEngineException`, jamais dégradé silencieusement) ;
+  * `DocumentStructureAnalyzer` + `DocumentStructureReport` (titre, auteurs,
+    outline de sections, compteurs de blocs déterministes, diagnostics) avec
+    sérialisation JSON `structure-diagnostics.json` (Jackson, `NON_NULL`).
+* **Tâche `diagnoseDocumentStructure`** (`DiagnoseDocumentStructureTask`,
+  groupe `document`, `@DisableCachingByDefault`) : lit la source via le reader
+  neutre et écrit `build/docs/document/structure-diagnostics.json` ;
+  `mustRunAfter` par `collectDocumentRetrieve` (même patron que
+  `collectTableSemantics`). Garde de sécurité : `IncludePathValidator` refuse
+  un `include::` absolu ou sortant de la racine source avant toute lecture
+  (miroir DOC-CR4). L'engine AsciidoctorJ réutilise l'instance du
+  `AsciidoctorBuildService` (pas de second runtime JRuby).
+* **DSL `reader { engine }`** (`ReaderDsl`) : défaut `asciidoctorj`, surcharge
+  CLI `-Pdocument.readerEngine`, précédence CLI > DSL > convention.
+* **ABI** : `api/document-plugin.api` régénéré (`DiagnoseDocumentStructureTask`,
+  `ReaderDsl`, accesseurs `reader` sur `DocumentExtension` — +16 lignes).
+* **Tests (aucun test local exécuté)** :
+  * 4 UT `DocumentStructureAnalyzerTest` (projection modèle neutre, alias
+    d'engine, id inconnu refusé, lecture réelle `asciidoc-kmp` en mémoire) ;
+  * 3 FT TestKit `DiagnoseDocumentStructureFunctionalTest` (rapport moteur
+    référence, sélection DSL `asciidoc-kmp`, refus d'include non sûr) ;
+  * 2 scénarios BDD `@document @asciidoc-kernel` dans `document.feature`
+    (`coreDocumentCucumberTest`, shard e déjà câblé) + 2 steps préfixés dans
+    `DocumentSteps`.
+
+== Preuves locales (Local = Build, aucun test local)
+
+* `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin` VERT.
+* `./gradlew ktlintCheck spotlessCheck` VERT.
+* `./gradlew validatePlugins` VERT.
+* `./gradlew checkKotlinAbi` VERT (ABI à jour).
+* `./gradlew verifyChannel` → `CHANNEL OK: settings.gradle.kts is consistent with channel=central`.
+* Zéro secret, zéro Python. Aucun bump, aucune publication, aucun tag.
+* Surface consommateur : **oui (additive)** — nouvelle tâche
+  `diagnoseDocumentStructure`, bloc DSL `reader { }`, dépendance runtime
+  `asciidoc-kernel:0.1.7` ; pas de bump dans cette session (instruction
+  explicite « aucun bump/publication/tag ») → candidat train ultérieur.
+
+== Reste (hors lot borné)
+
+* **US-6b** (non fait, pas requis par ce lot) : remplacer les parseurs maison
+  (`AsciiDocParser`, `AsciiDocStructureDiagnoser`, `XrefValidator`) par le
+  modèle neutre — périmètre bien plus large et risqué (corpus OCR, traduction).
+* Le cadrage noyau garde US-6 CADUQUE ; ce lot document est tracé localement
+  comme **US-6a livré** (adoption bornée diagnostics/structure), sans éditer le
+  BACKLOG racine.
+* `DOC-FPA-PUBLISH-0` reste STANDBY ; suivis P2/P3 S-340 inchangés.
+
+== Preuve CI
+
+* CI manuelle `test.yml` (`workflow_dispatch`, `scope=all`) — run à consigner
+  après push.

@@ -579,6 +579,15 @@ public abstract class education/cccp/document/DeserializeDocumentConfigTask : or
 	public abstract fun getOutputDir ()Lorg/gradle/api/file/DirectoryProperty;
 }
 
+public abstract class education/cccp/document/DiagnoseDocumentStructureTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public final fun diagnose ()V
+	public abstract fun getAsciidoctorService ()Lorg/gradle/api/provider/Property;
+	public abstract fun getReaderEngine ()Lorg/gradle/api/provider/Property;
+	public abstract fun getReportFile ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getSourceFile ()Lorg/gradle/api/file/RegularFileProperty;
+}
+
 public final class education/cccp/document/DocumentArtifactCollector {
 	public static final field Companion Leducation/cccp/document/DocumentArtifactCollector$Companion;
 	public fun <init> (Ljava/io/File;)V
@@ -744,6 +753,7 @@ public abstract class education/cccp/document/DocumentExtension {
 	public final fun getOutputs ()Leducation/cccp/document/DocumentOutputsDsl;
 	public abstract fun getPdfTheme ()Lorg/gradle/api/file/RegularFileProperty;
 	public abstract fun getPrompt ()Lorg/gradle/api/provider/Property;
+	public final fun getReader ()Leducation/cccp/document/ReaderDsl;
 	public final fun getReleaseNotes ()Leducation/cccp/document/ReleaseNotesDsl;
 	public final fun getSemantic ()Leducation/cccp/document/SemanticDsl;
 	public abstract fun getSource ()Lorg/gradle/api/file/RegularFileProperty;
@@ -753,6 +763,7 @@ public abstract class education/cccp/document/DocumentExtension {
 	public final fun getVerification ()Leducation/cccp/document/VerificationDsl;
 	public final fun metadata (Lorg/gradle/api/Action;)V
 	public final fun outputs (Lorg/gradle/api/Action;)V
+	public final fun reader (Lorg/gradle/api/Action;)V
 	public final fun releaseNotes (Lorg/gradle/api/Action;)V
 	public final fun semantic (Lorg/gradle/api/Action;)V
 	public final fun template (Lorg/gradle/api/Action;)V
@@ -1111,6 +1122,11 @@ public abstract class education/cccp/document/PublishBookAllLanguagesTask : org/
 	public abstract fun getTargetLanguages ()Lorg/gradle/api/provider/ListProperty;
 	public abstract fun getTranslateToAll ()Lorg/gradle/api/provider/Property;
 	public final fun publishBookAllLanguages ()V
+}
+
+public final class education/cccp/document/ReaderDsl {
+	public fun <init> (Lorg/gradle/api/provider/Property;)V
+	public final fun getEngine ()Lorg/gradle/api/provider/Property;
 }
 
 public final class education/cccp/document/ReleaseNotesArtifactEntry {

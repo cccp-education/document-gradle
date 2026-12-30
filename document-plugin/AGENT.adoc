@@ -160,6 +160,7 @@ déclenchement manuel `workflow_dispatch` ou tag pour la publication).
 - Kotlin — DSL Gradle
 - AsciidoctorJ 3.0.1 — conversion multi-format (implementation directe, pas via codex)
 - Asciidoctor Diagram — extension PlantUML inline (implementation)
+- asciidoc-kernel 0.1.7 — reader neutre (diagnostics/structure, renderer inchangé, GBL-016 US-6a)
 - langchain4j — LLM prompting (gpt-oss:120b-cloud)
 - planner-gradle — dependance compileOnly, partage LLM bridge (evite duplication)
 - plantuml-gradle — dependance compileOnly, contrat generation diagramme (composition)

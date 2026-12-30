@@ -126,6 +126,21 @@
   verifyPublishedPin VERTS. Aucun bump/publication/tag. Surface : non.
   Rapport `.agents/sessions/346-cnv-21-3-adoption-guards.adoc`.
 
+== Session 348 (2026-12-30) — GBL-016 US-6a : reader neutre AsciiDoc pour diagnostics/structure
+
+=== Fait
+* US-8 amont ✅ (`asciidoc-kmp 0.2.0` préprocesseur, kernel `0.1.7`) —
+  non bloquant ; US-6 amont CADUQUE et zéro adoption dans document.
+* Lot borné : dépendance `ws.asciidoc.kernel`, domaine `document.structure`
+  (port/adapter/factory, analyseur + rapport JSON), tâche
+  `diagnoseDocumentStructure` (`structure-diagnostics.json`, garde include,
+  runtime AsciidoctorJ partagé), DSL `reader { engine }` + CLI
+  `-Pdocument.readerEngine`, ABI régénéré.
+* Tests : 4 UT + 3 FT TestKit + 2 scénarios BDD `@document @asciidoc-kernel`.
+* Compiles ×3 + ktlint + spotless + validatePlugins + checkKotlinAbi +
+  verifyChannel VERTS (Local = Build). Aucun bump/publication/tag.
+* Rapport `.agents/sessions/348-gbl016-us6-document-structure-reader.adoc`.
+
 == Session 347 (2026-12-29) — CNV-21-4 pilote settings plugin + qualité
 
 * Conventions 0.0.57, catalogue 0.268, `workspaceConventions` + `quality`.

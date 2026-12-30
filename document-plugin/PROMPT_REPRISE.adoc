@@ -1,48 +1,50 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
 
-:session: 345
+:session: 348
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
-:date: 2026-12-29
-:etat: ✅ S-345 clôturée — rollout conventions 0.0.56 (CNV-21-2), home TestKit manuel retiré.
-:epic_actif: aucun (backlog document sans US ouverte)
-:epic_suivant: `DOC-FPA-PUBLISH-0` STANDBY ; reste P3 surface API/ABI ; GBL-010 G-5 partiel
+:date: 2026-12-30
+:etat: ✅ S-348 clôturée — GBL-016 US-6a : reader neutre AsciiDoc pour diagnostics/structure.
+:epic_actif: aucun (US-6a borné livré ; US-6b hors périmètre)
+:epic_suivant: `DOC-FPA-PUBLISH-0` STANDBY ; P3 surface API/ABI ; GBL-010 G-5 partiel
 
-== Session 345 (CLÔTURÉE) — conventions 0.0.56 + retrait home TestKit manuel
+== Session 348 (CLÔTURÉE) — GBL-016 US-6a : reader neutre `asciidoc-kernel`
 
-* Pins `education.cccp.build.*` `0.0.33 → 0.0.56` sur les 7 plugins
-  (`gradle-plugin`, `publishing`, `functional-test`, `cucumber`, `lint`,
-  `smoke`, `kover`) ; `verification-metadata.xml` rafraîchi (+5 lignes).
-* Suppression du bloc manuel `~/.gradle-testkit` (`gradle.properties` +
-  `org.gradle.testkit.dir`) — le home TestKit partagé est fourni par les
-  conventions 0.0.56. `-Pdocument.corpus.dir` (`DOCUMENT_CORPUS_DIR`)
-  conservé (corpus privé opt-in).
+* Constat : US-8 amont ✅ (asciidoc-kmp 0.2.0 préprocesseur, kernel 0.1.7) —
+  non bloquant. US-6 amont CADUQUE (pas de second renderer) et zéro adoption
+  dans `document` → lot borné **US-6a** livré.
+* Dépendance `implementation(ws.asciidoc.kernel)` (`0.1.7`, exclusions
+  kotlin-stdlib) ; lockfile 6 classpaths + `verification-metadata.xml`.
+* Domaine interne `document.structure` : port `DocumentAsciiDocReader` +
+  `KernelDocumentAsciiDocReader` + `DocumentAsciiDocReaders` (`asciidoctorj`
+  défaut, `asciidoc-kmp` opt-in, id inconnu refusé) + `DocumentStructureAnalyzer`
+  / `DocumentStructureReport` → `structure-diagnostics.json`.
+* Tâche `diagnoseDocumentStructure` (groupe `document`, garde
+  `IncludePathValidator` avant lecture, runtime AsciidoctorJ partagé via
+  `AsciidoctorBuildService`) + DSL `reader { engine }` + CLI
+  `-Pdocument.readerEngine` ; `api/document-plugin.api` régénéré (+16 l.).
+* Tests : 4 UT + 3 FT TestKit + 2 scénarios BDD `@document @asciidoc-kernel`
+  (`document.feature`, shard e). Aucun test local.
 * Vérifs locales : compiles ×3 + `ktlintCheck` + `spotlessCheck` +
-  `checkKotlinAbi` + `validatePlugins` VERTS (aucun test local, zéro secret).
-* Commit `2a3243f` (déjà poussé). Aucun bump, aucune publication, aucun tag.
-  Surface consommateur : **non**.
-* Rapport : `.agents/sessions/345-cnv-21-2-rollout-conventions-0.0.56.adoc`.
+  `validatePlugins` + `checkKotlinAbi` + `verifyChannel` VERTS.
+* Aucun bump, aucune publication, aucun tag. Surface consommateur : **oui
+  (additive)** → candidat train ultérieur.
+* Rapport : `.agents/sessions/348-gbl016-us6-document-structure-reader.adoc`.
 
-== Session 344 (CLÔTURÉE) — 2.0.0 + train 0.0.266
+== Session 347 (CLÔTURÉE) — conventions 0.0.57 + settings plugin + qualité
 
-* Breaking 2.0.0 : suppression des 26 propriétés DSL plates `@Deprecated` ;
-  conventions sur les blocs imbriqués ; tests/build scripts/docs migrés ;
-  ABI régénéré.
-* Release `document-plugin 2.0.0` (tag `v2.0.0`, CI `52418561998` 14/14,
-  Central bundle `36f5288f…`, GitHub Release + SBOM, Portal local) ;
-  MEMPHIS train `0.0.266` (bump `a13b814`, tag `v0.0.266`, Central
-  `03c88153…`, lock `a7c2558`, gardes vertes, propagation 252 fichiers 200).
-* JitPack fallback réaligné (`conventions 0.0.55`, `catalog/BOM 0.0.266`) ;
-  GBL-010 G-4/G-5 (G-5 partiel).
-* Rapport : `.agents/sessions/344-flat-dsl-removal-2.0.0-jitpack-train.adoc`.
+* `settings.gradle.kts` bootstrap + `workspaceConventions` ; convention
+  `quality` gelée (`allWarningsAsErrors`, explicit API, ABI, locking).
 
 == Ordre du jour — prochaine session
 
 1. `DOC-FPA-PUBLISH-0` : STANDBY (`livre-navigable/livre.adoc` : 1 `[ILLISIBLE]`).
-2. P3 : internaliser les déclarations publiques hors surface consommateur
-   (ABI 3 464 déclarations) ; gros parsers (`AsciiDocParser`, `DocumentTranslator`).
-3. GBL-010 G-5 : convergence refus cheroliv + `check` VERT site (cross-borough).
-4. Aucune release prévue avant changement de surface : `2.0.0` publiée
-   (dernière version) ; toute publication passe par un train MEMPHIS.
+2. US-6b éventuel (remplacer les parseurs maison par le modèle neutre) —
+   seulement sur décision pilote explicite (périmètre large).
+3. P3 : internaliser les déclarations publiques hors surface consommateur
+   (ABI 3 480 déclarations) ; gros parsers (`AsciiDocParser`, `DocumentTranslator`).
+4. GBL-010 G-5 : convergence refus cheroliv + `check` VERT site (cross-borough).
+5. Aucune release prévue avant changement de surface significatif : `2.0.0`
+   publiée ; toute publication passe par un train MEMPHIS.
 
 == Règles dures
 

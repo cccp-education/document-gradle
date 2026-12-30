@@ -53,6 +53,8 @@ public abstract class AsciidoctorBuildService :
         options: Options,
     ): Document = runtime().load(source, options)
 
+    internal fun asciidoctor(): org.asciidoctor.Asciidoctor = runtime().asciidoctor()
+
     override fun close() {
         synchronized(lock) {
             runtime?.close()
