@@ -249,3 +249,12 @@
   alignés 0.1.0 + imports `education.cccp.document.*` (`buildDocsSite` VERT).
 * CI tag `51908431658` 14/14 tests verts. Rapport
   `.agents/sessions/339-release-0.1.0-consumer-alignment.adoc`.
+
+== Session 349 — 2026-12-30 — CNV-25 : Central Portal / nmcp centralisé
+
+* `settings.gradle.kts` : retrait plugin nmcp/`globalProps`/`nmcpSettings`, bump
+  `build.workspace` `0.0.57 → 0.0.61` ; `workspaceConventions` conservé.
+* `gradle.lockfile` (BOM `0.0.278` sur `functionalTest*`/`test*`) +
+  `verification-metadata.xml` ; gates statiques + `verifyCentralPortalCentralized`
+  VERTS ; surface consommateur **non**. Rapport
+  `.agents/sessions/349-nmcp-centralized-rollout.adoc`.

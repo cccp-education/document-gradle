@@ -1,11 +1,24 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
 
-:session: 348
+:session: 349
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-30
-:etat: ✅ S-348 clôturée — GBL-016 US-6a : reader neutre AsciiDoc pour diagnostics/structure.
-:epic_actif: aucun (US-6a borné livré ; US-6b hors périmètre)
+:etat: ✅ S-349 clôturée — CNV-25 : Central Portal / nmcp centralisé (conventions 0.0.61).
+:epic_actif: aucun
 :epic_suivant: `DOC-FPA-PUBLISH-0` STANDBY ; P3 surface API/ABI ; GBL-010 G-5 partiel
+
+== Session 349 (CLÔTURÉE) — CNV-25 : Central Portal / nmcp centralisé
+
+* `settings.gradle.kts` : retrait plugin `com.gradleup.nmcp.settings`, `globalProps`,
+  `nmcpSettings` ; bump `education.cccp.build.workspace` `0.0.57 → 0.0.61` ;
+  `workspaceConventions` conservé (catalogue `0.0.268`, JitPack inchangé).
+* `gradle.lockfile` réaligné (BOM `0.0.278` sur `functionalTest*`/`test*`,
+  `plantuml-plugin:0.0.25`, `jackson:2.22.4`, `commons-io:2.22.0`) ;
+  `verification-metadata.xml` complété (sha256).
+* Gates : compiles ×3 + `ktlintCheck` + `validatePlugins` + `checkKotlinAbi`
+  VERTS ; `verifyCentralPortalCentralized` → `CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`.
+* Aucun bump, aucune publication, aucun tag. Surface consommateur : **non**.
+* Rapport : `.agents/sessions/349-nmcp-centralized-rollout.adoc`.
 
 == Session 348 (CLÔTURÉE) — GBL-016 US-6a : reader neutre `asciidoc-kernel`
 

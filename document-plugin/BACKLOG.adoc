@@ -3501,3 +3501,12 @@ support accessible ciblé est HTML (EPUB selon le besoin).
 
 * Settings plugin + convention quality adoptés ; conventions 0.0.57, catalogue 0.268.
   Rapport `.agents/sessions/347-cnv-21-4-settings-plugin-quality-pilot.adoc`.
+
+== ✅ S-349 — CNV-25 : Central Portal / nmcp centralisé (2026-12-30)
+
+* `settings.gradle.kts` sans plugin `com.gradleup.nmcp.settings`, `globalProps` ni
+  `nmcpSettings` ; `education.cccp.build.workspace` `0.0.57 → 0.0.61` ;
+  `workspaceConventions` conservé (catalogue `0.268`, JitPack inchangé).
+* `gradle.lockfile` réaligné (BOM `0.278` sur `functionalTest*`/`test*`) ;
+  `verification-metadata.xml` complété ; gates statiques + `verifyCentralPortalCentralized` VERTS.
+  Rapport `.agents/sessions/349-nmcp-centralized-rollout.adoc`.
