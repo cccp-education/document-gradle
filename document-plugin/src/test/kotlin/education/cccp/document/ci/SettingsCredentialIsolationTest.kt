@@ -7,7 +7,7 @@ import java.io.File
 import kotlin.text.Charsets.UTF_8
 
 /**
- * DOC-CI-ISOLATION (D4) — CI isolation guard.
+ * CNV-25 — CI isolation + Central Portal centralization guard.
  *
  * The GitHub runner has no `~/.gradle/gradle.properties`. If
  * `settings.gradle.kts` hard-fails when the credentials are absent, **every**
@@ -15,11 +15,10 @@ import kotlin.text.Charsets.UTF_8
  * the whole "Local = Build, Tests = CI" rule is neutralised
  * (bakery `BKY-CI-ISOLATION`, S-243; recurring here since ≥ 2026-09-25).
  *
- * This guard proves the settings script stays tolerant of an absent
- * credential, so an isolated checkout can configure (and therefore test). The
- * complementary barrier (a guard reading a neighbour repository's working
- * tree) is locked by [education.cccp.document.DocumentPluginPublicationTest] no longer
- * resolving `../workspace-bom`.
+ * Since CNV-25 the nmcp settings plugin and credentials are centralized by the
+ * `education.cccp.build.workspace` settings convention: this guard proves the
+ * script delegates to it and carries no local nmcp/credential block, so an
+ * isolated checkout configures (and therefore tests).
  */
 class SettingsCredentialIsolationTest {
     private val pluginDir = File(System.getProperty("user.dir")).absoluteFile
@@ -37,11 +36,16 @@ class SettingsCredentialIsolationTest {
     }
 
     @Test
-    fun `settings keeps applying the nmcp settings plugin`() {
-        // A tolerant settings script must not "fix" CI by dropping publication:
-        // the credentials are still read and the central portal still configured.
-        assertThat(settingsText).contains("com.gradleup.nmcp.settings")
-        assertThat(settingsText).contains("centralPortal")
-        assertThat(settingsText).contains("ossrhUsername")
+    fun `settings delegates the Central Portal to the workspace convention`() {
+        val verdict = SettingsCredentialPolicy.check(settingsText)
+
+        assertThat(verdict.tolerant)
+            .withFailMessage(verdict.message)
+            .isTrue()
+        assertThat(settingsText).contains("education.cccp.build.workspace")
+        assertThat(settingsText).contains("workspaceConventions")
+        assertThat(settingsText).doesNotContain("com.gradleup.nmcp.settings")
+        assertThat(settingsText).doesNotContain("nmcpSettings")
+        assertThat(settingsText).doesNotContain("ossrhUsername")
     }
 }

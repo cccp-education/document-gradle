@@ -2,21 +2,15 @@
 package education.cccp.document.ci
 
 /**
- * DOC-CI-ISOLATION (D4) — purity guard over the borough's own settings script.
+ * CNV-25 — purity guard over the borough's own settings script.
  *
- * The CI runner has no `~/.gradle/gradle.properties`. A settings script that
- * hard-fails on a missing credential (`?: error("ossrhUsername not found")`)
- * makes **every** invocation — `./gradlew build` included — fail at
- * configuration time, before a single test runs. The whole "Local = Build,
- * Tests = CI" rule is then neutralised and the downstream debt is masked
- * (bakery `BKY-CI-ISOLATION`, S-243; the same failure mode recurred here for
- * ≥ 2026-09-25).
- *
- * Decision D2: credentials are **optional at configuration time** — nmcp is
- * configured with an empty fallback (`?: ""`, bakery-proven) or left
- * unconfigured behind an explicit `if`. Only the real
- * `publishAggregationToCentralPortal` needs them, and it fails later, clearly,
- * on a machine that has no secrets — never at configuration.
+ * The Central Portal (nmcp) configuration is centralized by the
+ * `education.cccp.build.workspace` settings convention: the sub-build settings
+ * script delegates credentials, publishing type and the nmcp plugin to the
+ * convention and only carries `workspaceConventions` data. The historical
+ * hard-fail on a missing credential (`?: error("ossrhUsername not found")`)
+ * broke **every** `./gradlew` invocation on an isolated CI checkout — the
+ * convention keeps credentials optional at configuration time.
  *
  * The policy is a pure function of the settings text so it is unit-testable
  * without a Gradle build (no Gradle types, no I/O).
@@ -29,7 +23,9 @@ object SettingsCredentialPolicy {
 
     private val NMCP_SETTINGS_PLUGIN = Regex("""com\.gradleup\.nmcp\.settings""")
 
-    private val CENTRAL_PORTAL = Regex("""centralPortal""")
+    private val LOCAL_NMCP_BLOCK = Regex("""\bnmcpSettings\s*\{""")
+
+    private val WORKSPACE_PLUGIN = Regex("""education\.cccp\.build\.workspace""")
 
     data class Verdict(
         val tolerant: Boolean,
@@ -37,8 +33,9 @@ object SettingsCredentialPolicy {
     )
 
     /**
-     * @return a tolerant verdict when the settings script configures nmcp
-     *   without hard-failing on an absent credential.
+     * @return a tolerant verdict when the settings script delegates the Central
+     *   Portal to the workspace settings convention without a local nmcp block
+     *   or credential read.
      */
     fun check(settingsText: String): Verdict {
         val hardFail = HARD_FAIL.find(settingsText)
@@ -48,35 +45,34 @@ object SettingsCredentialPolicy {
                 "settings.gradle.kts hard-fails on a missing credential " +
                     "('${hardFail.value}…') — an isolated CI checkout (no " +
                     "~/.gradle/gradle.properties) cannot even configure the build. " +
-                    "Use a tolerant fallback (D2: '?: \"\"' or an explicit if-guard).",
+                    "Use the centralized workspace settings convention (CNV-25).",
             )
         }
 
-        if (!OSSRH_KEY.containsMatchIn(settingsText)) {
+        if (
+            NMCP_SETTINGS_PLUGIN.containsMatchIn(settingsText) ||
+            LOCAL_NMCP_BLOCK.containsMatchIn(settingsText) ||
+            OSSRH_KEY.containsMatchIn(settingsText)
+        ) {
             return Verdict(
                 false,
-                "settings.gradle.kts no longer reads the ossrh credentials at all — " +
-                    "publishing would silently lose its identity. Configuration must " +
-                    "stay tolerant, not absent.",
+                "settings.gradle.kts still carries local nmcp/ossrh settings — " +
+                    "Central Portal configuration must stay centralized in " +
+                    "'education.cccp.build.workspace' (CNV-25).",
             )
         }
 
-        if (!NMCP_SETTINGS_PLUGIN.containsMatchIn(settingsText)) {
+        if (!WORKSPACE_PLUGIN.containsMatchIn(settingsText)) {
             return Verdict(
                 false,
-                "settings.gradle.kts no longer applies 'com.gradleup.nmcp.settings' — " +
-                    "the publishing path was removed instead of made tolerant.",
+                "settings.gradle.kts no longer applies 'education.cccp.build.workspace' — " +
+                    "the publishing path was removed instead of centralized.",
             )
         }
 
-        if (!CENTRAL_PORTAL.containsMatchIn(settingsText)) {
-            return Verdict(
-                false,
-                "settings.gradle.kts no longer configures the central portal — " +
-                    "nmcp settings were removed instead of made tolerant.",
-            )
-        }
-
-        return Verdict(true, "settings.gradle.kts configures nmcp tolerantly (CI-safe).")
+        return Verdict(
+            true,
+            "settings.gradle.kts delegates the Central Portal to the workspace convention (CI-safe).",
+        )
     }
 }
