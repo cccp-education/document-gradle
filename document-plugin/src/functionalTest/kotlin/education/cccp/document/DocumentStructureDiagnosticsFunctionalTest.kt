@@ -12,7 +12,7 @@ import java.io.File
  * [DiagnoseDocumentStructureTask] : neutral reader report with the default
  * reference engine, opt-in `asciidoc-kmp` selection, and the include guard.
  */
-class DiagnoseDocumentStructureFunctionalTest {
+class DocumentStructureDiagnosticsFunctionalTest {
     @TempDir
     lateinit var projectDir: File
 

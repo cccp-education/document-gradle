@@ -6,7 +6,7 @@
 
 * UT : `DocumentStructureAnalyzerTest` (4 tests) — projection pure modèle neutre,
   alias d'engines, rejet id inconnu, lecture réelle `asciidoc-kmp` en mémoire.
-* FT : `DiagnoseDocumentStructureFunctionalTest` (3 tests TestKit) — moteur
+* FT : `DocumentStructureDiagnosticsFunctionalTest` (3 tests TestKit) — moteur
   référence `asciidoctorj`, sélection DSL `asciidoc-kmp`, refus d'include non sûr.
 * BDD : 2 scénarios `@document @asciidoc-kernel` ajoutés à `document.feature`
   (`coreDocumentCucumberTest`, shard e) + 2 steps préfixés dans

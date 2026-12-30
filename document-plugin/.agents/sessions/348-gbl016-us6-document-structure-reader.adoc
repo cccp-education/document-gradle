@@ -64,7 +64,7 @@ de traduction existants.
 * **Tests (aucun test local exécuté)** :
   * 4 UT `DocumentStructureAnalyzerTest` (projection modèle neutre, alias
     d'engine, id inconnu refusé, lecture réelle `asciidoc-kmp` en mémoire) ;
-  * 3 FT TestKit `DiagnoseDocumentStructureFunctionalTest` (rapport moteur
+  * 3 FT TestKit `DocumentStructureDiagnosticsFunctionalTest` (rapport moteur
     référence, sélection DSL `asciidoc-kmp`, refus d'include non sûr) ;
   * 2 scénarios BDD `@document @asciidoc-kernel` dans `document.feature`
     (`coreDocumentCucumberTest`, shard e déjà câblé) + 2 steps préfixés dans
@@ -100,5 +100,5 @@ de traduction existants.
 * Run **`52777658657`** (commit `112610d`) : **success** — 14/14 jobs verts
   (Static, Unit, Functional a/b, BDD a→e, Smoke, SBOM, POM check, API docs,
   Docs site) ; `Publish to Maven Central` skipped (pas de tag). Unit + Functional
-  b (FT `DiagnoseDocumentStructureFunctionalTest` 3/3) + BDD e (2 scénarios
+  b (FT `DocumentStructureDiagnosticsFunctionalTest` 3/3) + BDD e (2 scénarios
   `@document @asciidoc-kernel`) PASSED.
