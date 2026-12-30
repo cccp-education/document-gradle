@@ -95,5 +95,10 @@ de traduction existants.
 
 == Preuve CI
 
-* CI manuelle `test.yml` (`workflow_dispatch`, `scope=all`) — run à consigner
-  après push.
+* CI manuelle `gh workflow run test.yml --repo cccp-education/document-gradle
+  -f scope=all -f note="S-348 GBL-016 US-6a neutral reader structure diagnostics"`.
+* Run **`52777658657`** (commit `112610d`) : **success** — 14/14 jobs verts
+  (Static, Unit, Functional a/b, BDD a→e, Smoke, SBOM, POM check, API docs,
+  Docs site) ; `Publish to Maven Central` skipped (pas de tag). Unit + Functional
+  b (FT `DiagnoseDocumentStructureFunctionalTest` 3/3) + BDD e (2 scénarios
+  `@document @asciidoc-kernel`) PASSED.
