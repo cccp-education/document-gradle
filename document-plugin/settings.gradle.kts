@@ -23,7 +23,7 @@ plugins {
 }
 
 workspaceConventions {
-    catalogVersion = "0.0.268"
+    catalogVersion = "0.0.279"
     jitpackCatalogVersion = "0.0.266"
     jitpackConventionsVersion = "0.0.57"
     projectName = "document-plugin"

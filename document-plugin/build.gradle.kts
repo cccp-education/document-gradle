@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import build.CucumberTaskSpec
+import build.workspace.WorkspaceCatalogCoordinates
 
 plugins {
     id("education.cccp.build.gradle-plugin")
@@ -36,18 +37,18 @@ version =
         )
 
 // GBL-014 — channel-projected BOM platform (Central = real platform, JitPack = POM-only).
-val centralChannel = providers.gradleProperty("channel").getOrElse("central") == "central"
+// PINS-BOM-5 — channel-aware workspace-bom platform derived from the `ws` catalogue.
+val workspaceBomPlatform: String =
+    WorkspaceCatalogCoordinates.workspaceBomNotation(
+        providers.gradleProperty("channel").getOrElse("central"),
+        ws.versions.workspace.bom.get(),
+    )
 
 dependencies {
     // Issue #5 — build-time only: publishing the platform pushed its
     // kotlin-stdlib 2.5.0 constraint onto the consumer's buildscript classpath.
-    if (centralChannel) {
-        compileOnly(platform("education.cccp:workspace-bom:0.0.268"))
-        testImplementation(platform("education.cccp:workspace-bom:0.0.268"))
-    } else {
-        compileOnly(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.266"))
-        testImplementation(platform("com.github.cccp-education.workspace-bom:workspace-bom:0.0.266"))
-    }
+    compileOnly(platform(workspaceBomPlatform))
+    testImplementation(platform(workspaceBomPlatform))
 
     // Issue #5 — suppress the Kotlin plugin's default `kotlin-stdlib` publishing
     // (the Gradle runtime provides it).
@@ -99,6 +100,8 @@ dependencies {
         exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib")
         exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk7")
         exclude(group = "org.jetbrains.kotlin", module = "kotlin-stdlib-jdk8")
+        // PINS-BOM-5 — the kernel's api platform must not drag our BOM back to its build-time version.
+        exclude(group = "education.cccp", module = "workspace-bom")
     }
 
     // N0 contract — PlantUML diagram block types (EPIC PLT-DIAGRAM-OWNERSHIP).

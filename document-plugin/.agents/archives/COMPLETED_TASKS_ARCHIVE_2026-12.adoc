@@ -148,3 +148,9 @@
 * Conventions 0.0.57, catalogue 0.268, `workspaceConventions` + `quality`.
 * Aucun test modifié ; compiles ×3 + gates statiques VERTS.
 * Rapport `.agents/sessions/347-cnv-21-4-settings-plugin-quality-pilot.adoc`.
+
+
+== Session 350 (2026-12-30) — PINS-BOM-5 : adoption verifyWorkspaceBomPin + re-pin 0.0.279
+
+* `catalogVersion` → `0.0.279` ; plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ; locks rafraîchis ; Littéraux BOM remplacés par le helper channel-aware + exclusion `workspace-bom` du transitif `asciidoc-kernel` + verification-metadata `0.0.279`.
+* `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; compiles VERTS ; aucun bump/publication/tag, aucun test local.
