@@ -96,9 +96,21 @@ de traduction existants.
 == Preuve CI
 
 * CI manuelle `gh workflow run test.yml --repo cccp-education/document-gradle
-  -f scope=all -f note="S-348 GBL-016 US-6a neutral reader structure diagnostics"`.
-* Run **`52777658657`** (commit `112610d`) : **success** — 14/14 jobs verts
-  (Static, Unit, Functional a/b, BDD a→e, Smoke, SBOM, POM check, API docs,
-  Docs site) ; `Publish to Maven Central` skipped (pas de tag). Unit + Functional
-  b (FT `DocumentStructureDiagnosticsFunctionalTest` 3/3) + BDD e (2 scénarios
-  `@document @asciidoc-kernel`) PASSED.
+  -f scope=all -f note="..."` (workflow_dispatch, `scope=all`).
+* Run `52777658657` (commit `112610d`) : success 14/14, mais **trou de
+  sélecteur** constaté : `DiagnoseDocumentStructureFunctionalTest` ne
+  correspondait pas au filtre `--tests "education.cccp.document.Document*"` du
+  shard functional b → FT renommé `DocumentStructureDiagnosticsFunctionalTest`
+  (commit `9d1c760`) pour être sélectionné.
+* Run `52779980884` (commit `9d1c760`) : **failure** sur le seul job
+  `SBOM (CycloneDX)` — `cyclonedxDirectBom` résout les métadonnées du
+  `workspace-bom:0.0.227` transitif de `asciidoc-kernel` et exige sa vérification
+  (`workspace-bom-0.0.227.pom`) ; entrées `module` + `pom` ajoutées à
+  `verification-metadata.xml` (commit `c7fec8b`). Les autres jobs (dont
+  Functional b avec les **3/3 FT `DocumentStructureDiagnosticsFunctionalTest`
+  PASSED** et BDD e) étaient verts.
+* Run **`52782507700`** (commit `c7fec8b`) : **success 14/14** (Static, Unit,
+  Functional a/b, BDD a→e, Smoke, SBOM, POM check, API docs, Docs site ;
+  `Publish to Maven Central` skipped — pas de tag). FT
+  `DocumentStructureDiagnosticsFunctionalTest` 3/3 PASSED dans Functional b ;
+  scénarios BDD `@document @asciidoc-kernel` PASSED dans BDD e ; Unit vert.

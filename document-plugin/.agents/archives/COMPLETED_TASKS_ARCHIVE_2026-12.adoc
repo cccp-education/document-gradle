@@ -139,7 +139,8 @@
 * Tests : 4 UT + 3 FT TestKit + 2 scénarios BDD `@document @asciidoc-kernel`.
 * Compiles ×3 + ktlint + spotless + validatePlugins + checkKotlinAbi +
   verifyChannel VERTS (Local = Build). Aucun bump/publication/tag.
-* CI `test.yml` run `52777658657` verte 14/14 (commit `112610d`).
+* CI `test.yml` run `52782507700` verte 14/14 (commit `c7fec8b` ; FT
+  `DocumentStructureDiagnosticsFunctionalTest` 3/3 + BDD e `@asciidoc-kernel`).
 * Rapport `.agents/sessions/348-gbl016-us6-document-structure-reader.adoc`.
 
 == Session 347 (2026-12-29) — CNV-21-4 pilote settings plugin + qualité
