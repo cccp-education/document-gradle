@@ -1,9 +1,17 @@
 = PROMPT_REPRISE — document-gradle (New Orleans 🟢)
 
-:session: 349
+== Session 351 — CNV-HYG-3 rollout : hygiène par substitution source (2026-12-31)
+
+* `document-plugin/settings.gradle.kts` : `includeBuild` conditionnel du source `conventions-gradle` ; `build.gradle.kts` : `education.cccp.build.hygiene` (`actionsPinned.rootDir` racine dépôt, `changelog.file = "../CHANGELOG.md"`, `evals`) + fix ktlint préexistant `ws.versions.workspace.bom.get()`.
+* `verification-metadata.xml` complété (+6 entrées, 26 lignes) ; `CHANGELOG.md` 4 headings corrigés (`—` → `-`).
+* Action `.github/actions/checkout-conventions-source/action.yml` ; `test.yml`/`pr-gate.yml`/`coverage.yml`/`codeql.yml` actions SHA-pinned + checkout conventions ; `.gitignore` `.deps/`.
+* Gates locales `--offline` : compiles + ktlint + validatePlugins VERT ; `verifyActionsPinned` (5 files, 74 uses, 0 warning), `verifyChangelogEntry` (0 error, 1 warning), `verifyEvals` VERT. Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**.
+* Rapport `.agents/sessions/351-cnv-hyg-3-source-rollout.adoc`.
+
+:session: 351
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
-:date: 2026-12-30
-:etat: ✅ S-349 clôturée — CNV-25 : Central Portal / nmcp centralisé (conventions 0.0.61).
+:date: 2026-12-31
+:etat: ✅ S-351 clôturée — CNV-HYG-3 rollout : hygiène par substitution source.
 :epic_actif: aucun
 :epic_suivant: `DOC-FPA-PUBLISH-0` STANDBY ; P3 surface API/ABI ; GBL-010 G-5 partiel
 

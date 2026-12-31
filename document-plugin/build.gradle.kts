@@ -23,6 +23,25 @@ plugins {
     id("org.jetbrains.dokka") version "2.3.1"
     // DOC-PRO-RELEASE (P2-4) — SPDX/Apache license header enforcement.
     id("com.diffplug.spotless") version "8.12.0"
+    // CNV-HYG-3 — engineering hygiene convention resolved from the conventions
+    // source tree (see `settings.gradle.kts` source substitution).
+    id("education.cccp.build.hygiene")
+}
+
+// CNV-HYG-3 — `document-plugin/` is the Gradle build directory while the git
+// repository root holds `.github/` and `CHANGELOG.md`.
+hygieneConventions {
+    actionsPinned {
+        enabled = true
+        rootDir = rootProject.projectDir.parentFile
+    }
+    changelog {
+        enabled = true
+        file = "../CHANGELOG.md"
+    }
+    evals {
+        enabled = true
+    }
 }
 
 group = "education.cccp"
@@ -41,7 +60,8 @@ version =
 val workspaceBomPlatform: String =
     WorkspaceCatalogCoordinates.workspaceBomNotation(
         providers.gradleProperty("channel").getOrElse("central"),
-        ws.versions.workspace.bom.get(),
+        ws.versions.workspace.bom
+            .get(),
     )
 
 dependencies {

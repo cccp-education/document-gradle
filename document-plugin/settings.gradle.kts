@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 @file:Suppress("UnstableApiUsage")
 
+import java.io.File
+
 pluginManagement {
     repositories {
         // Bootstrap only: the settings plugin resolves itself through these.
@@ -12,6 +14,23 @@ pluginManagement {
         gradlePluginPortal()
         mavenCentral()
     }
+}
+
+// CNV-HYG-3 — source substitution for the `education.cccp.build.*` conventions
+// (`education.cccp.build.hygiene` is not in the published 0.0.61 artefact yet).
+val conventionsSourceCandidates =
+    listOf(
+        File(settingsDir, ".deps/conventions-gradle/conventions-plugin"),
+        File(settingsDir, "../.deps/conventions-gradle/conventions-plugin"),
+        File(settingsDir, "../conventions-gradle/conventions-plugin"),
+        File(settingsDir, "../../conventions-gradle/conventions-plugin"),
+    )
+val conventionsSource =
+    conventionsSourceCandidates.firstOrNull { dir ->
+        dir.isDirectory && dir.resolve("settings.gradle.kts").isFile && dir.resolve("build.gradle.kts").isFile
+    }
+if (conventionsSource != null) {
+    includeBuild(conventionsSource.absolutePath)
 }
 
 plugins {

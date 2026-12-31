@@ -1,5 +1,12 @@
 
 
+== Session 351 (2026-12-31) — CNV-HYG-3 rollout (hygiène par substitution source)
+
+* `document-plugin/settings.gradle.kts` : `includeBuild` conditionnel du source conventions ; `build.gradle.kts` : `hygiene` (`actionsPinned`/`changelog`/`evals`) + fix ktlint préexistant ; `verification-metadata.xml` complété (+6 entrées) ; `CHANGELOG.md` 4 headings corrigés.
+* Action `checkout-conventions-source` ; workflows `test`/`pr-gate`/`coverage`/`codeql` actions SHA-pinned + checkout conventions ; `.gitignore` `.deps/`.
+* Gates locales VERTES (`ACTIONS PIN OK: 5 file(s), 74 uses scanned, 0 warning(s)`, `CHANGELOG OK` 1 warning, `EVALS OK`) ; aucun bump/publication/tag/train ; surface consommateur **non**.
+* Rapport `.agents/sessions/351-cnv-hyg-3-source-rollout.adoc`.
+
 == Session 342 — 2026-12-28 — DOC-OUT-3 : verdict CB-I18N-SAFETY → PENDING
 
 === Fait

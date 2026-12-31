@@ -1,0 +1,55 @@
+= Session 351 — CNV-HYG-3 rollout : `education.cccp.build.hygiene` par substitution source (document-gradle)
+:date: 2026-12-31
+:session: 351
+:us: CNV-HYG-3 (rollout, vague 2)
+:borough: New Orleans — document-gradle (N2 WRITE + PUBLISH)
+
+== Mission
+
+Généraliser le pilote `codebase-gradle` (S-328) : consommer
+`education.cccp.build.hygiene` par substitution source de `conventions-plugin`,
+sans release, sans bump (`conventions-plugin` reste `0.0.61`, `document-plugin`
+reste `2.0.0`), sans publication, sans tag ni train.
+
+== Livré
+
+* `document-plugin/settings.gradle.kts` : `includeBuild` conditionnel du source
+  `conventions-gradle` (`.deps/conventions-gradle/conventions-plugin` CI,
+  `../.deps/...`, candidats locaux).
+* `document-plugin/build.gradle.kts` : `id("education.cccp.build.hygiene")` +
+  `hygieneConventions` (`actionsPinned.rootDir` racine dépôt,
+  `changelog.file = "../CHANGELOG.md"`, `evals` défauts) ; fix ktlint préexistant
+  `ws.versions.workspace.bom.get()`.
+* `document-plugin/gradle/verification-metadata.xml` : entrées ajoutées par
+  Gradle (`maven-model-3.6.3.jar`, `annotations-16.0.2.jar`,
+  `kotlin-stdlib-jdk7/jdk8-2.5.0.jar`, `junit-jupiter-api-5.10.1.jar`,
+  `junit-platform-commons-1.10.1.jar`) pour la substitution source.
+* `CHANGELOG.md` : 4 headings de version corrigés (`—` → `-` selon Keep a
+  Changelog 1.1.0).
+* Action composite `.github/actions/checkout-conventions-source/action.yml` ;
+  workflows `test.yml`, `pr-gate.yml`, `coverage.yml`, `codeql.yml` : actions
+  épinglées SHA (`checkout`, `setup-java`, `setup-gradle`, `upload-artifact`,
+  `ghaction-import-gpg`, `codeql-action init/analyze`) + checkout conventions
+  avant Gradle ; `.gitignore` `.deps/`.
+
+== Vérifications locales (aucun test local)
+
+[cols="3,2", options="header"]
+|===
+| Commande | Résultat
+| `./gradlew compileKotlin compileTestKotlin ktlintCheck validatePlugins --offline -q` | ✅ VERT
+| `./gradlew verifyActionsPinned verifyChangelogEntry verifyEvals --offline` | ✅ BUILD SUCCESSFUL — `ACTIONS PIN OK: 5 file(s), 74 uses scanned, 0 warning(s)` ; `CHANGELOG OK: ../CHANGELOG.md (1 warning(s): missing-validation-section)` ; `EVALS OK`
+|===
+
+== Gouvernance
+
+* `PROMPT_REPRISE.adoc` (S-351), `.agents/INDEX.adoc`,
+  `.agents/SESSIONS_HISTORY.adoc`,
+  `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc` synchronisés.
+* Ce rapport : `.agents/sessions/351-cnv-hyg-3-source-rollout.adoc`.
+
+== Bilan
+
+* Aucun bump, aucune publication, aucun tag, aucun train, zéro secret, zéro Python.
+* Surface consommateur modifiée ? **non**.
+* CI `test.yml` manuel à déclencher après push.

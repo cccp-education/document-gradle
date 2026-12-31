@@ -131,7 +131,7 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
   Dokka API reference (`dokkaGeneratePublicationHtml`, CI job `API docs`,
   artifact `dokka-html`).
 
-## [0.0.49] — 2026-12-24
+## [0.0.49] - 2026-12-24
 
 ### Added
 - **DOC-A11Y / GBL-011-3** — accessible text deliverables:
@@ -152,19 +152,19 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 - Consumer root example aligned to `0.0.49` with the Gradle 9.9.4 buildscript
   force (`annotations` 26.0.2-1, `kotlin-stdlib` 2.5.0).
 
-## [0.0.48] — 2026-12-22
+## [0.0.48] - 2026-12-22
 
 ### Added
 - `exportDeckHandout` (`ExportDeckHandoutTask`, `DeckHandoutPlanner`): slide
   deck AsciiDoc → trainer handout PDF/HTML, no slider dependency.
 
-## [0.0.47] — 2026-12-18
+## [0.0.47] - 2026-12-18
 
 ### Fixed
 - Issue #5 — build-time platform no longer leaks `kotlin-stdlib` onto the
   consumer buildscript classpath (`compileOnly` platform).
 
-## [0.0.44] — 2026-12-11
+## [0.0.44] - 2026-12-11
 
 ### Added
 - DOC-TRANSLATION-PIPELINE phase 3 — code-comment translation: only comments

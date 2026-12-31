@@ -1,5 +1,11 @@
 = SESSIONS_HISTORY — document-gradle (New Orleans 🟢)
 
+== Session 351 — 2026-12-31
+Titre:: CNV-HYG-3 rollout — `education.cccp.build.hygiene` par substitution source
+Faits:: `includeBuild` conditionnel du source conventions ; `hygiene` (`actionsPinned`/`changelog`/`evals`) + fix ktlint préexistant ; `verification-metadata.xml` complété ; `CHANGELOG.md` 4 headings corrigés ; action `checkout-conventions-source` ; workflows `test`/`pr-gate`/`coverage`/`codeql` actions SHA-pinned + checkout conventions ; `.gitignore` `.deps/`.
+Preuves:: gates locales `--offline` compiles + ktlint + validatePlugins VERT ; `verifyActionsPinned` 5 files / 74 uses / 0 warning ; `verifyChangelogEntry` 0 error / 1 warning ; `verifyEvals` VERT. Aucun bump/publication/tag/train ; surface consommateur **non**.
+Rapport:: `.agents/sessions/351-cnv-hyg-3-source-rollout.adoc`
+
 == Session 316 — 2026-12-18
 
 Titre:: Release 0.0.47 (train 0.0.250)
