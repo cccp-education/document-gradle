@@ -7,6 +7,11 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Changed
+- CNV-20.7 guard deduplication: removed the local `DocumentPluginPublicationTest`
+  copy in favour of the convention `verifyPublishedPin` guard;
+  `verifyNoGuardDuplication.enabled=true` is now durably activated in
+  `gradle.properties`, and convention plugin substitution is declared inside
+  `pluginManagement` so the guard task resolves from the conventions source.
 - Durable activation of `verifyWorkspaceBomPin` and `verifyCentralPortalCentralized` guards.
 - Adoption of the `education.cccp.build.borough.plugin` convention facade
   (CNV-27 rollout): `gradle-plugin`, `publishing`, `quality`, `lint`, `kover`
