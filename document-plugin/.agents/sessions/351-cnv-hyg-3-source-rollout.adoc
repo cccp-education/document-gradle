@@ -26,6 +26,11 @@ reste `2.0.0`), sans publication, sans tag ni train.
   `junit-platform-commons-1.10.1.jar`) pour la substitution source.
 * `CHANGELOG.md` : 4 headings de version corrigés (`—` → `-` selon Keep a
   Changelog 1.1.0).
+* **Fix test révélé par la CI** : `DocumentPluginPublicationTest` (PINS-BOM-5
+  préexistant) attendait un littéral `platform("education.cccp:workspace-bom:<v>")`
+  alors que le build dérive la plateforme via
+  `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ; garde réécrite
+  (whitespace-insensitive) pour asserter la dérivation + `platform(workspaceBomPlatform)`.
 * Action composite `.github/actions/checkout-conventions-source/action.yml` ;
   workflows `test.yml`, `pr-gate.yml`, `coverage.yml`, `codeql.yml` : actions
   épinglées SHA (`checkout`, `setup-java`, `setup-gradle`, `upload-artifact`,

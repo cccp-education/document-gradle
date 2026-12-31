@@ -58,21 +58,16 @@ class DocumentPluginPublicationTest {
     fun `workspace bom platform pin matches ws catalog bom version`() {
         val buildScript = pluginDir.resolve("build.gradle.kts").readText(UTF_8)
 
-        // GBL-014 — the platform is channel-projected. The active default is
-        // Central (`education.cccp`); the JitPack relabel is a dormant branch whose
-        // legacy pin (`0.0.136`) is not the published Central BOM. Guard the
-        // Central pin against drift (a stale pin is neutralised silently by
-        // transitive resolution — bakery S-233 class of drift).
-        val centralPins =
-            Regex("""platform\("education\.cccp:workspace-bom:([^"]+)"\)""")
-                .findAll(buildScript)
-                .map { it.groupValues[1] }
-                .toList()
-
-        assertThat(centralPins)
-            .withFailMessage("Central workspace-bom platform pin must use the ws catalog BOM version ($publishedBomVersion): $centralPins")
-            .isNotEmpty()
-            .containsOnly(publishedBomVersion)
+        // PINS-BOM-5 — the platform is derived from the published ws catalog via
+        // the channel-aware helper (no hardcoded literal); assert the derivation
+        // and the injected published version (whitespace-insensitive, ktlint safe).
+        assertThat(publishedBomVersion).isNotBlank()
+        val compactBuildScript = buildScript.replace(Regex("""\s+"""), "")
+        assertThat(compactBuildScript)
+            .withFailMessage("workspace-bom platform must derive from the ws catalog BOM version ($publishedBomVersion)")
+            .contains("WorkspaceCatalogCoordinates.workspaceBomNotation(")
+            .contains("ws.versions.workspace.bom.get()")
+            .contains("platform(workspaceBomPlatform)")
     }
 
     /**
