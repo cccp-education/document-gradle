@@ -7,6 +7,7 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Changed
+- Re-pinned workspace catalogue to 0.0.281 and conventions workspace plugin to 0.0.62; locks refreshed.
 - CNV-20.7 guard deduplication: removed the local `DocumentPluginPublicationTest`
   copy in favour of the convention `verifyPublishedPin` guard;
   `verifyNoGuardDuplication.enabled=true` is now durably activated in
