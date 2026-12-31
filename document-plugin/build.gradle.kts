@@ -3,17 +3,15 @@ import build.CucumberTaskSpec
 import build.workspace.WorkspaceCatalogCoordinates
 
 plugins {
-    id("education.cccp.build.gradle-plugin")
-    id("education.cccp.build.publishing")
+    // CNV-27 — ergonomic borough facade: gradle-plugin, publishing, quality,
+    // lint, kover and hygiene composed from the conventions source tree.
+    id("education.cccp.build.borough.plugin")
     id("education.cccp.build.functional-test")
     id("education.cccp.build.cucumber")
-    id("education.cccp.build.lint")
     // GBL-019 US-2 — deliverable smoke (usable artefact, @Tag("smoke"), never in check).
     id("education.cccp.build.smoke")
     // DOC-PRO-QUALITY — Kover coverage instrumentation + threshold gate.
     id("education.cccp.build.kover")
-    // CNV-21-4 — frozen quality policy (warnings-as-errors, explicit API, ABI, locking).
-    id("education.cccp.build.quality")
     // Portal publication (fallback while Central quota is exhausted).
     id("com.gradle.plugin-publish") version "2.2.1"
     // DOC-PRO-SECURITY / DOC-PRO-RELEASE (P0-4, P2-3) — CycloneDX SBOM of the
@@ -23,9 +21,6 @@ plugins {
     id("org.jetbrains.dokka") version "2.3.1"
     // DOC-PRO-RELEASE (P2-4) — SPDX/Apache license header enforcement.
     id("com.diffplug.spotless") version "8.12.0"
-    // CNV-HYG-3 — engineering hygiene convention resolved from the conventions
-    // source tree (see `settings.gradle.kts` source substitution).
-    id("education.cccp.build.hygiene")
 }
 
 // CNV-HYG-3 — `document-plugin/` is the Gradle build directory while the git

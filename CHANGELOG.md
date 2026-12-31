@@ -6,6 +6,12 @@ and the project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- Adoption of the `education.cccp.build.borough.plugin` convention facade
+  (CNV-27 rollout): `gradle-plugin`, `publishing`, `quality`, `lint`, `kover`
+  and `hygiene` are composed through a single plugin id; `functional-test`,
+  `cucumber`, `smoke` and `kover` remain explicit plugin declarations.
+
 ### Removed
 - **Flat DSL removed (breaking, 2.0.0)** — the 26 legacy mirror properties on
   `DocumentExtension` (`enrichPlantUml`, `enrichImages`, `enrichPassthrough`,
