@@ -1,4 +1,12 @@
-= PROMPT_REPRISE — document-gradle (New Orleans 🟢)
+= PROMPT_REPRISE — document-gradle (New Orleans 🟢) — session 352 terminée → 353
+
+== Session 352 — Rollout catalogue workspace 0.0.281 + settings plugin 0.0.62 (2026-12-31)
+
+* `document-plugin/settings.gradle.kts` : catalogue workspace `0.0.281` + settings plugin `education.cccp.build.workspace` `0.0.62`.
+* Locks rafraîchis (`workspace-bom` `0.279 → 0.281`) ; `verification-metadata.xml` aligné ; `CHANGELOG.md` mis à jour.
+* Gardes statiques vertes : `verifyWorkspaceBomPin` (`expected '0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` ; `compileKotlin compileTestKotlin` VERTS. Aucun test local.
+* CI `test.yml` **verte** (commit `53f48da`). Aucun bump/publication/tag/train ; surface consommateur **non**.
+* Rapport `.agents/sessions/352-rollout-bom-0.0.281.adoc`.
 
 == Session 351 — CNV-HYG-3 rollout : hygiène par substitution source (2026-12-31)
 
@@ -8,10 +16,10 @@
 * Gates locales `--offline` : compiles + ktlint + validatePlugins VERT ; `verifyActionsPinned` (5 files, 74 uses, 0 warning), `verifyChangelogEntry` (0 error, 1 warning), `verifyEvals` VERT. Aucun bump/publication/tag/train, aucun test local ; surface consommateur **non**.
 * Rapport `.agents/sessions/351-cnv-hyg-3-source-rollout.adoc`.
 
-:session: 351
+:session: 352
 :borough: New Orleans — document-gradle (N2, WRITE + PUBLISH)
 :date: 2026-12-31
-:etat: ✅ S-351 clôturée — CNV-HYG-3 rollout : hygiène par substitution source.
+:etat: ✅ S-352 clôturée — rollout catalogue workspace 0.0.281 + settings plugin 0.0.62 ; CI verte ; aucun bump/publication.
 :epic_actif: aucun
 :epic_suivant: `DOC-FPA-PUBLISH-0` STANDBY ; P3 surface API/ABI ; GBL-010 G-5 partiel
 

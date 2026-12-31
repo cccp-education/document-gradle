@@ -1,0 +1,48 @@
+= Session 352 — Rollout catalogue workspace 0.0.281 + settings plugin 0.0.62 (document-gradle)
+:date: 2026-12-31
+:session: 352
+:borough: New Orleans — document-gradle (N2 WRITE + PUBLISH)
+
+== Mission
+
+Rollout du catalogue workspace `0.0.281` et du settings plugin
+`education.cccp.build.workspace` `0.0.62`, rafraîchissement des locks
+(`workspace-bom` `0.279 → 0.281`) et validation des gardes statiques, sans bump
+(`document-plugin` reste `2.0.0`), sans publication, tag ni train.
+
+== Livré
+
+* `document-plugin/settings.gradle.kts` : catalogue `0.0.281` + settings plugin
+  `0.0.62`.
+* Locks rafraîchis (`gradle.lockfile`, `settings-gradle.lockfile`) —
+  `workspace-bom` `0.279 → 0.281` ; `verification-metadata.xml` aligné.
+* `CHANGELOG.md` mis à jour.
+* Gardes statiques vertes : `verifyWorkspaceBomPin`
+  (`WORKSPACE BOM PIN OK: expected '0.281'`), `verifyCentralPortalCentralized`,
+  `verifyNoGuardDuplication`.
+
+== Vérifications locales (aucun test local)
+
+[cols="3,2", options="header"]
+|===
+| Commande | Résultat
+| `./gradlew compileKotlin compileTestKotlin` | ✅ VERT
+| `verifyWorkspaceBomPin` / `verifyCentralPortalCentralized` / `verifyNoGuardDuplication` | ✅ VERT
+|===
+
+== Gouvernance
+
+* `PROMPT_REPRISE.adoc` (S-353), `.agents/INDEX.adoc`,
+  `.agents/SESSIONS_HISTORY.adoc`,
+  `.agents/archives/COMPLETED_TASKS_ARCHIVE_2026-12.adoc` synchronisés.
+* Ce rapport : `.agents/sessions/352-rollout-bom-0.0.281.adoc`.
+
+== CI
+
+`test.yml` **verte** (commit `53f48da`).
+
+== Bilan
+
+* Aucun bump de version plugin, aucune publication, aucun tag, aucun train.
+* Aucun test local, zéro secret, zéro Python.
+* Surface consommateur modifiée ? **non**.

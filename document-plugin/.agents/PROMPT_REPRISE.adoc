@@ -1,5 +1,15 @@
 /home/cheroliv/workspace/foundry/public/document-gradle/document-plugin/PROMPT_REPRISE.adoc
 
+== Session 352 — Rollout catalogue workspace 0.0.281 + settings plugin 0.0.62 (2026-12-31)
+
+* `settings.gradle.kts` : catalogue `0.0.281` + settings plugin `0.0.62` ; locks `workspace-bom` `0.279 → 0.281` ; `CHANGELOG.md` mis à jour.
+* `verifyWorkspaceBomPin` (`expected '0.281'`), `verifyCentralPortalCentralized`, `verifyNoGuardDuplication` VERTS ; `compileKotlin compileTestKotlin` VERTS. CI **verte** (`53f48da`). Aucun bump/publication/tag/train ; surface consommateur **non**.
+* Rapport `.agents/sessions/352-rollout-bom-0.0.281.adoc`.
+
+:session: 352
+:date: 2026-12-31
+:etat: ✅ S-352 clôturée — rollout catalogue workspace 0.0.281 + settings plugin 0.0.62.
+
 == Session 350 — PINS-BOM-5 : adoption verifyWorkspaceBomPin + re-pin 0.0.279 (2026-12-30)
 
 * `catalogVersion` → `0.0.279` ; plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ; locks rafraîchis ; Littéraux BOM remplacés par le helper channel-aware + exclusion `workspace-bom` du transitif `asciidoc-kernel` + verification-metadata `0.0.279`.
