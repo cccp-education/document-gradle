@@ -1,6 +1,11 @@
 = TEST_COVERAGE_ANALYSIS — document-gradle (New Orleans 🟢)
-:date: 2026-12-30
-:session: 348
+:date: 2026-12-31
+:session: 351
+
+== Session 351 — CNV-HYG-3 rollout + fix garde de publication PINS-BOM-5
+
+* `DocumentPluginPublicationTest` : garde `workspace bom platform pin matches ws catalog bom version` réécrite pour asserter la dérivation `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` + `platform(workspaceBomPlatform)` ; aucun test ajouté/supprimé sur le fond.
+* CI `test.yml` run `52871258600` success 14/14 ; aucun test local exécuté (Local = Build, Tests = CI).
 
 == Session 348 — GBL-016 US-6a : reader neutre `asciidoc-kernel` ✅
 
