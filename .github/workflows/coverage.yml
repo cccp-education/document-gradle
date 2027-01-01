@@ -25,7 +25,7 @@ jobs:
       - name: Checkout conventions source
         uses: ./.github/actions/checkout-conventions-source
       - name: Verify Gradle wrapper version
-        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@d54b69cc7e88ddf72a5622edd0b4ee2083cec140 # v0.0.55
+        uses: cccp-education/conventions-gradle/.github/actions/verify-gradle-wrapper@834b5714eba50d51afdb6079e2559f20250fccca # v0.0.57
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
       - name: Coverage gate
